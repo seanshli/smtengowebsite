@@ -24,6 +24,7 @@ import { fileURLToPath } from 'node:url'
 import { shellContentFor } from './shell-content.mjs'
 
 const BASE = 'https://www.smtengo.com'
+export const DEFAULT_OG_IMAGE = `${BASE}/og-image-1200x630.jpg`
 const EN_PREFIX = '/en'
 // Keep in step with LOCALE_PREFIXES in src/utils/localePaths.ts (a test compares them).
 export const PREFIXES = { zh: '', zhCN: '/zh-cn', en: EN_PREFIX }
@@ -124,6 +125,68 @@ for (const s of SOLUTIONS) {
   ROUTES[`/solutions/${s.id}`] = Object.fromEntries(LANGS.map((L) => [L, [solutionTitle(s, L), plain(pickL(s.lede, L))]]))
 }
 
+
+const shortTitle = (t) => t.split(/ [|-] /)[0].trim()
+
+// ---- site-level and page-type structured data -----------------------------------------------------
+// Organization and WebSite used to be one static copy in index.html, so /en and /zh-cn shipped the Chinese
+// description and no language. They are now built per locale here and the static copy is stripped from every
+// shell (buildHtml). Legal name stays the Chinese one; the English name is an alternateName.
+const ORG_ADDRESS = {
+  zh: { streetAddress: '八德路二段325號3樓', addressLocality: '台北市中山區' },
+  zhCN: { streetAddress: '八德路二段325号3楼', addressLocality: '台北市中山区' },
+  // Same address as the Chinese one, in the usual English order.
+  en: { streetAddress: '3F, No. 325, Sec. 2, Bade Rd.', addressLocality: 'Zhongshan District, Taipei City' }
+}
+const SAME_AS = [
+  'https://www.facebook.com/smtengo',
+  'https://www.instagram.com/engo_smtengo',
+  'https://www.youtube.com/@enGo%E6%99%BA%E6%85%A7%E7%AE%A1%E5%AE%B6',
+  'https://lin.ee/THIUSjW'
+]
+const HOURS = { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' }
+const CONTACT_POINT = { telephone: '+886-2-27510218', contactType: 'customer service', areaServed: 'TW', availableLanguage: ['zh-TW', 'en'] }
+
+const orgBlock = (L) => ({
+  '@context': 'https://schema.org', '@type': 'Organization', '@id': `${BASE}/#organization`,
+  name: 'enGo',
+  legalName: '智管家科技股份有限公司',
+  alternateName: ['enGo智管家', 'SmtenGo', 'enGo Smart Home', 'Smart enGo Home Technology Corp.'],
+  url: BASE,
+  logo: { '@type': 'ImageObject', url: `${BASE}/logo.png`, width: 200, height: 200 },
+  image: DEFAULT_OG_IMAGE,
+  description: ROUTES['/'][L][1],
+  address: { '@type': 'PostalAddress', ...ORG_ADDRESS[L], addressRegion: 'Taipei', postalCode: '10491', addressCountry: 'TW' },
+  contactPoint: { '@type': 'ContactPoint', telephone: CONTACT_POINT.telephone, email: 'service@smtengo.com', contactType: CONTACT_POINT.contactType, areaServed: 'TW', availableLanguage: CONTACT_POINT.availableLanguage },
+  sameAs: SAME_AS
+})
+const websiteBlock = (L) => ({
+  '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${BASE}${PREFIXES[L]}/#website`,
+  name: 'enGo', url: urlFor('/', L), inLanguage: HTML_LANG[L],
+  description: ROUTES['/'][L][1],
+  publisher: { '@id': `${BASE}/#organization` }
+})
+
+/**
+ * BreadcrumbList. Solution pages carry a visible breadcrumb ("enGo / Solutions / <area>", solution.vue); the
+ * middle crumb has no page of its own, so it points where the site's own "Solutions" menu item points
+ * (header.vue: /solutions/home). Other pages have no visible breadcrumb: two levels, home then the page.
+ */
+export function breadcrumbFor(route, L) {
+  if (route === '/') return null
+  const items = [['enGo', urlFor('/', L)]]
+  if (route.startsWith('/solutions/')) {
+    const s = SOLUTIONS.find((x) => `/solutions/${x.id}` === route)
+    items.push([pickL(SOLUTIONS_CRUMB, L), urlFor('/solutions/home', L)], [pickL(s.area, L), urlFor(route, L)])
+  } else {
+    items.push([shortTitle(ROUTES[route][L][0]), urlFor(route, L)])
+  }
+  return {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item }))
+  }
+}
+
 /**
  * Structured data for crawlers and answer engines (AI-SEO). Lives in the static
  * shells, not the SPA bundle, so it is there before any JavaScript runs.
@@ -134,7 +197,7 @@ export function jsonLdFor(route, lang) {
   // Legal name: Chinese on the Chinese shells (same characters in both scripts), the English name on /en.
   const LEGAL_NAME = L === 'en' ? 'Smart enGo Home Technology Corp.' : '智管家科技股份有限公司'
   const prefix = PREFIXES[L]
-  const blocks = []
+  const blocks = [orgBlock(L), websiteBlock(L)]
   if (route === '/' || route === '/product') {
     blocks.push({
       '@context': 'https://schema.org', '@type': 'MobileApplication',
@@ -160,7 +223,7 @@ export function jsonLdFor(route, lang) {
         : L === 'zhCN'
           ? '给 enGo 社区住户的社区订阅与邻里市集：生鲜、日用与智慧家居配件，送到社区大厅。'
           : '給 enGo 社區住戶的社區訂閱與鄰里市集：生鮮、日用與智慧家居配件，送到社區大廳。',
-      areaServed: 'TW', inLanguage: 'zh-Hant',
+      areaServed: 'TW', inLanguage: HTML_LANG[L],
       parentOrganization: { '@type': 'Organization', name: LEGAL_NAME, url: BASE },
       sameAs: [`${BASE}${prefix}/product#shop`],
     })
@@ -190,6 +253,29 @@ export function jsonLdFor(route, lang) {
         '@type': 'Question', name: plain(pickL(q.q, L)),
         acceptedAnswer: { '@type': 'Answer', text: plain(pickL(q.a, L)) },
       })),
+    })
+  }
+  if (route === '/cases') {
+    // The case list itself is rendered by the page; this types the page without restating any case.
+    blocks.push({
+      '@context': 'https://schema.org', '@type': 'CollectionPage',
+      name: shortTitle(ROUTES[route][L][0]), description: ROUTES[route][L][1],
+      url: urlFor(route, L), inLanguage: HTML_LANG[L],
+      isPartOf: { '@id': `${BASE}${prefix}/#website` },
+      publisher: { '@id': `${BASE}/#organization` }
+    })
+  }
+  if (route === '/contact') {
+    // Phone and hours are the ones already published (PF_LINKS / the Organization contactPoint).
+    blocks.push({
+      '@context': 'https://schema.org', '@type': 'ContactPage',
+      name: shortTitle(ROUTES[route][L][0]), description: ROUTES[route][L][1],
+      url: urlFor(route, L), inLanguage: HTML_LANG[L],
+      isPartOf: { '@id': `${BASE}${prefix}/#website` },
+      mainEntity: {
+        '@type': 'Organization', '@id': `${BASE}/#organization`, name: 'enGo',
+        contactPoint: { '@type': 'ContactPoint', ...CONTACT_POINT, hoursAvailable: HOURS }
+      }
     })
   }
   if (route === '/tutorial') {
@@ -222,6 +308,8 @@ export function jsonLdFor(route, lang) {
       }),
     })
   }
+  const crumbs = breadcrumbFor(route, L)
+  if (crumbs) blocks.push(crumbs)
   return blocks
 }
 
@@ -237,7 +325,6 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 // #app; Vue's app.mount('#app') clears the container, so it is replaced on
 // hydration with no runtime code. Deliberately NOT display:none: hidden duplicate
 // text can be read as cloaking.
-const shortTitle = (t) => t.split(/ [|-] /)[0].trim()
 const PF_STYLE = `  <style data-prerender>.pf{max-width:60ch;margin:0 auto;padding:24px;font-family:'Noto Sans TC',system-ui,sans-serif;color:#152939}.pf h1{white-space:pre-line}.pf ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px}.pf .pf-list{display:block}.pf .pf-list li{margin:0 0 8px}</style>`
 const PF_LINKS = {
   zhCN: { nav: '网站导览', app: 'enGo智慧管家 App', shop: 'enGo 商城', phone: '电话 02-27510218，周一至周五 09:00-18:00', kb: '知识库' },
@@ -290,7 +377,6 @@ function hreflangBlock(route) {
   ].join('\n')
 }
 
-export const DEFAULT_OG_IMAGE = `${BASE}/og-image-1200x630.jpg`
 export const ogImageFor = (route) => (route.startsWith('/solutions/') ? `${BASE}/images/og/solution-${route.slice('/solutions/'.length)}.jpg` : DEFAULT_OG_IMAGE)
 
 export function buildHtml(template, route, lang) {
@@ -326,6 +412,9 @@ export function buildHtml(template, route, lang) {
   // Structured data: strip what a previous pass injected (idempotency, same reason
   // as the alternates above), then add this route's blocks right before </head>.
   html = html.replace(/[ \t]*<script type="application\/ld\+json" data-prerender>[\s\S]*?<\/script>\n?/g, '')
+  // index.html's own Organization / WebSite copy is Traditional Chinese only; every shell gets the per-locale
+  // pair from jsonLdFor instead (otherwise /en and /zh-cn would carry the Chinese one twice).
+  html = html.replace(/[ \t]*<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '')
   const ld = ldScripts(route, lang)
   if (ld) html = html.replace('</head>', `${ld}\n</head>`)
   // Crawlable fallback content (see fallbackBlock). Strip first: the postbuild
