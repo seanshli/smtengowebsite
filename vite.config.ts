@@ -25,6 +25,19 @@ function knowledgeBase() {
   }
 }
 
+// sitemap.xml is generated here, not hand-edited: <lastmod> comes from git (scripts/sitemap.mjs).
+function sitemap() {
+  return {
+    name: 'engo-sitemap',
+    apply: 'build' as const,
+    async closeBundle() {
+      const { buildSitemap } = await import('./scripts/sitemap.mjs')
+      const { writeFileSync } = await import('node:fs')
+      writeFileSync(fileURLToPath(new URL('./dist/sitemap.xml', import.meta.url)), buildSitemap(), 'utf-8')
+    }
+  }
+}
+
 function prerenderMeta() {
   return {
     name: 'engo-prerender-meta',
@@ -38,7 +51,7 @@ function prerenderMeta() {
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [vue(), knowledgeBase(), prerenderMeta()],
+  plugins: [vue(), knowledgeBase(), prerenderMeta(), sitemap()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   css: { modules: { localsConvention: 'camelCase' } },
   // host: true binds IPv4 + IPv6 + LAN. Without it Vite sometimes binds

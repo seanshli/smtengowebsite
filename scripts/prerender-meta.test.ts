@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { buildHtml, jsonLdFor } from './prerender-meta.mjs'
+import { buildSitemap } from './sitemap.mjs'
 // @ts-expect-error -- plain .mjs build script, no type declarations for these exports
 import { ROUTES, PREFIXES, LANGS } from './prerender-meta.mjs'
 import { LOCALE_PREFIXES } from '../src/utils/localePaths'
@@ -239,7 +240,8 @@ describe('/zh-cn shells', () => {
 })
 
 describe('sitemap.xml lists /zh-cn', () => {
-  const xml = readFileSync(resolve(__dirname, '../public/sitemap.xml'), 'utf-8')
+  // Generated at build (scripts/sitemap.mjs); lastmod is covered in scripts/sitemap.test.ts.
+  const xml = buildSitemap(() => '2026-01-01')
   const entries = xml.split('<url>').slice(1).map((b) => ({
     loc: /<loc>(.*?)<\/loc>/.exec(b)![1],
     alts: [...b.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g)].map((m) => [m[1], m[2]])
