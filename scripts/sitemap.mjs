@@ -6,8 +6,9 @@
 // stamp every URL with the date of the most recent string edit anywhere. The three language variants of a page
 // share one date for the same reason.
 //
-// Fallback (no git, a shallow clone where every file would report the tip commit, or a file with no history):
-// the build date. Vercel clones shallowly, so on Vercel expect the fallback unless the clone is deepened.
+// Vercel clones shallowly. In a shallow clone the script first tries to fetch the full history; if that fails it
+// OMITS <lastmod> (valid per sitemaps.org) instead of writing the build date, which would be as inaccurate as the old
+// constant. A route whose files have no history also gets no <lastmod>.
 import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -51,14 +52,21 @@ export const sourcesFor = (route) => (route.startsWith('/solutions/') ? SOLUTION
 let shallow
 const isShallow = () => {
   if (shallow === undefined) {
-    try { shallow = execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() !== 'false' } catch { shallow = true }
+    const check = () => execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() !== 'false'
+    try {
+      shallow = check()
+      if (shallow) {
+        try { execFileSync('git', ['fetch', '--unshallow', '--quiet', '--filter=blob:none'], { cwd: ROOT, stdio: 'ignore', timeout: 30000 }) } catch {}
+        shallow = check()
+      }
+    } catch { shallow = true }
+    if (shallow) console.warn('[sitemap] shallow git clone and history fetch failed: <lastmod> omitted')
   }
   return shallow
 }
-const today = () => new Date().toISOString().slice(0, 10)
 
-/** YYYY-MM-DD of the newest commit touching any of the files, or the build date when git cannot say. */
-export function gitLastmod(files, fallback = today()) {
+/** YYYY-MM-DD of the newest commit touching any of the files, or null (omit <lastmod>) when git cannot say. */
+export function gitLastmod(files, fallback = null) {
   if (isShallow()) return fallback
   const present = files.filter((f) => existsSync(join(ROOT, f)))
   if (!present.length) return fallback
@@ -71,11 +79,11 @@ export function gitLastmod(files, fallback = today()) {
 const urlFor = (route, lang) => BASE + PREFIXES[lang] + (route === '/' && PREFIXES[lang] ? '' : route)
 const prio = (p, lang, route) => (lang === 'zh' || route === '/legal' || !route ? p : Math.round((p - 0.1) * 10) / 10).toFixed(1)
 
-/** @param lastmodFor (files: string[]) => 'YYYY-MM-DD'; injectable for tests. */
+/** @param lastmodFor (files: string[]) => 'YYYY-MM-DD' | null; injectable for tests. */
 export function buildSitemap(lastmodFor = gitLastmod) {
   const out = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"', '        xmlns:xhtml="http://www.w3.org/1999/xhtml">']
   const entry = (loc, lastmod, [freq, p], lang, route) => {
-    out.push('  <url>', `    <loc>${loc}</loc>`, `    <lastmod>${lastmod}</lastmod>`, `    <changefreq>${freq}</changefreq>`, `    <priority>${prio(p, lang, route)}</priority>`)
+    out.push('  <url>', `    <loc>${loc}</loc>`, ...(lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : []), `    <changefreq>${freq}</changefreq>`, `    <priority>${prio(p, lang, route)}</priority>`)
     if (route) {
       for (const l of LANGS) out.push(`    <xhtml:link rel="alternate" hreflang="${HREFLANG[l]}" href="${urlFor(route, l)}"/>`)
       out.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${urlFor(route, 'zh')}"/>`)

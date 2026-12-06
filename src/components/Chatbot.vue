@@ -83,7 +83,11 @@ import solutionsData from '@/data/solutions.json'
 import { useLocaleText } from '@/composables/useLocaleText'
 import { useAnalytics } from '@/utils/analytics'
 import { useI18n } from 'vue-i18n'
-import knowledgeBase from '@/data/knowledge_base.json'
+// knowledge_base.json is ~285 KB: load it when the chat is first opened (or a question is sent),
+// not with every page. Keeps it out of the entry bundle.
+let knowledgeBase: any = null
+let kbLoading: Promise<any> | null = null
+const loadKb = () => (kbLoading ??= import('@/data/knowledge_base.json').then((m) => (knowledgeBase = m.default)))
 import { videoTitle } from '@/utils/videoTitle'
 import { normalizeQuery, expandQuery, rankKnowledge, prefersShopKnowledge, resolveQuestion } from '@/utils/chatbotMatch'
 import { askShopKnowledge } from '../../lib/shop-knowledge'
@@ -206,6 +210,7 @@ const logQuery = async (keyword: string, matchFound: boolean) => {
 const toggleChat = () => {
   isOpen.value = !isOpen.value
   if (isOpen.value) {
+    loadKb()
     trackEvent('chatbot_open')
     scrollToBottom()
   }
@@ -218,7 +223,7 @@ const scrollToBottom = async () => {
   }
 }
 
-const handleSearch = () => {
+const handleSearch = async () => {
   if (!userQuery.value.trim()) return
 
   const rawQuery = userQuery.value
@@ -234,6 +239,7 @@ const handleSearch = () => {
   // Show typing indicator
   isTyping.value = true
   scrollToBottom()
+  await loadKb()
 
   // A prospect question asked word for word (a tapped area question, or typed in any
   // language) gets its fact-checked Q&A answer; the keyword matcher misroutes several of them.
