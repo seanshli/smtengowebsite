@@ -105,7 +105,7 @@ $sky: #0b121c;
 .so-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba($sky, .30) 0%, rgba($sky, .62) 34%, rgba($sky, .88) 70%, rgba($sky, .94) 100%); }
 // No position here: the 示意圖 chip anchors to the hero itself (bottom-left), clear of the chat button.
 .so-hero-inner { width: 100%; max-width: 1248px; margin: 0 auto; padding: clamp(28px, 5vw, 72px) clamp(20px, 6vw, 96px) clamp(56px, 6vw, 88px); }
-.so-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .4em; min-height: 44px; font-size: .9375rem; color: #fff; a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: inherit; padding: 0; margin: 0; } }
+.so-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .4em; min-height: 44px; font-size: .9375rem; color: #fff; a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; padding: 0; margin: 0; } }
 .so-title { margin: 12px 0 0; color: inherit; font-size: var(--fs-h1); font-weight: 600; line-height: 1.16; letter-spacing: -.02em; white-space: pre-line; text-wrap: balance; }
 .so-lede { margin: 18px 0 0; max-width: 40em; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.75; color: rgba(#fff, .9); }
 .so-meta { display: flex; gap: 10px; align-items: center; margin: 18px 0 0; }
