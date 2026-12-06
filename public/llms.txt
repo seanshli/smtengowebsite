@@ -45,7 +45,37 @@
 
 ## 語言
 
-- 網站主要語言為台灣繁體中文；英文版在 /en 路徑下（例如 https://www.smtengo.com/en/product ）。
+- 網站主要語言為台灣繁體中文（網址不加前綴）；英文版在 /en 路徑下，簡體中文版在 /zh-cn 路徑下（小寫）。下表列出主要頁面的各語言版本；其他語言（日文、法文、西班牙文）目前沒有獨立網址。
+
+### 英文版 English (https://www.smtengo.com/en)
+
+- [Home](https://www.smtengo.com/en)
+- [Products](https://www.smtengo.com/en/product)
+- [Tutorials](https://www.smtengo.com/en/tutorial)
+- [Packages](https://www.smtengo.com/en/packages)
+- [Case studies](https://www.smtengo.com/en/cases)
+- [Contact](https://www.smtengo.com/en/contact)
+- [Legal Center](https://www.smtengo.com/en/legal)
+- [Home](https://www.smtengo.com/en/solutions/home)
+- [Care](https://www.smtengo.com/en/solutions/care)
+- [Building & property](https://www.smtengo.com/en/solutions/building)
+- [Shops & channels](https://www.smtengo.com/en/solutions/shop)
+- [System integration](https://www.smtengo.com/en/solutions/integration)
+
+### 簡體中文版 (https://www.smtengo.com/zh-cn)
+
+- [首页](https://www.smtengo.com/zh-cn)
+- [产品介绍](https://www.smtengo.com/zh-cn/product)
+- [使用教学](https://www.smtengo.com/zh-cn/tutorial)
+- [套装方案](https://www.smtengo.com/zh-cn/packages)
+- [案例分享](https://www.smtengo.com/zh-cn/cases)
+- [联络我们](https://www.smtengo.com/zh-cn/contact)
+- [法务文件中心](https://www.smtengo.com/zh-cn/legal)
+- [住家 enGo HMS](https://www.smtengo.com/zh-cn/solutions/home)
+- [照护 enGo Care](https://www.smtengo.com/zh-cn/solutions/care)
+- [大楼与物业 enGo BMS](https://www.smtengo.com/zh-cn/solutions/building)
+- [店家与通路 enGo Shop](https://www.smtengo.com/zh-cn/solutions/shop)
+- [系统集成](https://www.smtengo.com/zh-cn/solutions/integration)
 
 ## 法律文件（受管制文件）
 
