@@ -313,6 +313,44 @@ export function buildHtml(template, route, lang) {
   return html
 }
 
+// ---- 404 page --------------------------------------------------------------------
+// Vercel serves dist/404.html with a real HTTP 404 for every path that is neither a file
+// nor an explicit rewrite (vercel.json no longer has a catch-all to index.html, which used
+// to answer 200 + the home page for any URL: a soft 404 for every bad link). The page
+// cannot know which language the bad URL was in, so it is Traditional Chinese first with the
+// English and Simplified lines under it; once the SPA bundle loads, NotFound.vue replaces it
+// with the visitor's own language. noindex, no canonical, no hreflang, no structured data.
+const NOT_FOUND = {
+  title: '找不到頁面 | enGo',
+  desc: '這個連結可能已經變更或失效。回到首頁，或前往產品介紹、案例分享與聯絡我們。',
+  h1: '這個頁面不存在。',
+  lines: [
+    { lang: 'zh-Hant', text: '連結可能已經變更或失效。以下是幾個常去的地方：', links: [['/', '首頁'], ['/solutions/home', '解決方案'], ['/contact', '聯絡我們']] },
+    { lang: 'zh-Hans', text: '链接可能已经变更或失效。', links: [['/zh-cn', '首页'], ['/zh-cn/solutions/home', '解决方案'], ['/zh-cn/contact', '联系我们']] },
+    { lang: 'en', text: 'This page does not exist. The link may have changed or expired.', links: [['/en', 'Home'], ['/en/solutions/home', 'Solutions'], ['/en/contact', 'Contact us']] }
+  ]
+}
+
+export function build404Html(template) {
+  let html = buildHtml(template, '/', 'zh')
+  const { title, desc, h1, lines } = NOT_FOUND
+  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
+  html = html.replace(/<meta name="description"[\s\S]*?\/>/, `<meta name="description" content="${esc(desc)}" />`)
+  html = html.replace(/<meta property="og:title"[\s\S]*?\/>/, `<meta property="og:title" content="${esc(title)}" />`)
+  html = html.replace(/<meta property="og:description"[\s\S]*?\/>/, `<meta property="og:description" content="${esc(desc)}" />`)
+  html = html.replace(/<meta name="twitter:title"[\s\S]*?\/>/, `<meta name="twitter:title" content="${esc(title)}" />`)
+  html = html.replace(/[ \t]*<meta name="twitter:description"[^>]*\/>\n?/g, '')
+  html = html.replace(/[ \t]*<meta property="og:url"[^>]*\/>\n?/g, '')
+  html = html.replace(/[ \t]*<link rel="canonical"[^>]*>\n?/g, '')
+  html = html.replace(/[ \t]*<link rel="alternate" hreflang="[^"]*"[^>]*>\n?/g, '')
+  html = html.replace(/[ \t]*<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\n?/g, '')
+  html = html.replace(/<meta name="robots"[^>]*\/>/, '<meta name="robots" content="noindex, follow" />')
+  const blocks = lines.map((l) => `<p lang="${l.lang}">${esc(l.text)}</p><ul>${l.links.map(([h, t]) => `<li><a href="${esc(h)}">${esc(t)}</a></li>`).join('')}</ul>`).join('')
+  const body = `<!--prerender:fallback--><main class="pf" lang="zh-Hant"><h1>${esc(h1)}</h1>${blocks}<p class="pf-contact">404</p></main><!--/prerender:fallback-->`
+  html = html.replace(/<!--prerender:fallback-->[\s\S]*?<!--\/prerender:fallback-->/, () => body)
+  return html
+}
+
 export function generatePrerenderShells(distDir) {
   const indexPath = join(distDir, 'index.html')
   if (!existsSync(indexPath)) {
@@ -335,6 +373,8 @@ export function generatePrerenderShells(distDir) {
     }
   }
 
+  writeFileSync(join(distDir, '404.html'), build404Html(template), 'utf-8')
+  console.log('[prerender] 404.html written (served with HTTP 404 by Vercel)')
   console.log(`[prerender] ${n} route shells written to ${distDir}`)
   return n
 }

@@ -31,6 +31,81 @@
             "source": "/zh-hans/:path*",
             "destination": "/zh-cn/:path*",
             "permanent": true
+        },
+        {
+            "source": "/zh",
+            "destination": "/",
+            "permanent": true
+        },
+        {
+            "source": "/zh/:path*",
+            "destination": "/:path*",
+            "permanent": true
+        },
+        {
+            "source": "/solutions",
+            "destination": "/solutions/home",
+            "permanent": true
+        },
+        {
+            "source": "/en/solutions",
+            "destination": "/en/solutions/home",
+            "permanent": true
+        },
+        {
+            "source": "/zh-cn/solutions",
+            "destination": "/zh-cn/solutions/home",
+            "permanent": true
+        },
+        {
+            "source": "/about",
+            "destination": "/brand",
+            "permanent": true
+        },
+        {
+            "source": "/products",
+            "destination": "/product",
+            "permanent": true
+        },
+        {
+            "source": "/shop",
+            "destination": "/solutions/shop",
+            "permanent": true
+        },
+        {
+            "source": "/news",
+            "destination": "/#news",
+            "permanent": true
+        },
+        {
+            "source": "/privacy",
+            "destination": "/privacy.html",
+            "permanent": true
+        },
+        {
+            "source": "/terms",
+            "destination": "/terms.html",
+            "permanent": true
+        },
+        {
+            "source": "/return-policy",
+            "destination": "/return-policy.html",
+            "permanent": true
+        },
+        {
+            "source": "/en/privacy",
+            "destination": "/privacy-en.html",
+            "permanent": true
+        },
+        {
+            "source": "/en/terms",
+            "destination": "/terms-en.html",
+            "permanent": true
+        },
+        {
+            "source": "/en/return-policy",
+            "destination": "/return-policy-en.html",
+            "permanent": true
         }
     ],
     "rewrites": [
@@ -191,7 +266,35 @@
             "destination": "/zh-cn/contact/index.html"
         },
         {
-            "source": "/(.*)",
+            "source": "/login",
+            "destination": "/index.html"
+        },
+        {
+            "source": "/success",
+            "destination": "/index.html"
+        },
+        {
+            "source": "/display",
+            "destination": "/index.html"
+        },
+        {
+            "source": "/admin",
+            "destination": "/index.html"
+        },
+        {
+            "source": "/admin/:path*",
+            "destination": "/index.html"
+        },
+        {
+            "source": "/cases/:id(5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26)",
+            "destination": "/index.html"
+        },
+        {
+            "source": "/en/cases/:id(5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26)",
+            "destination": "/index.html"
+        },
+        {
+            "source": "/zh-cn/cases/:id(5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26)",
             "destination": "/index.html"
         }
     ],
