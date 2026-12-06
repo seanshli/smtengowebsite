@@ -392,18 +392,18 @@ $display: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
 .hm-center { text-align: center; }
 
 // Tiles: edge to edge, 0 gap, the colour change is the divider.
-.hm-tile { padding: clamp(64px, 9vw, 112px) 0; }
+.hm-tile { padding: clamp(48px, 9vw, 112px) 0; }
 .hm-tile-white { background: #fff; color: $ink; }
 .hm-tile-parchment { background: $parchment; color: $ink; }
 .hm-tile-dark { background: $tile-dark; color: #fff; .hm-h2 { color: #fff; } .hm-lead, .hm-moment-body { color: $on-dark-muted; } }
 
 // ─── type ladder: 600 / 400 / 300, negative tracking at display sizes ─────
 .hm-h2 {
-  font-family: $display; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; margin: 0; color: inherit;
-  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-family: $display; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; margin: 0; color: inherit;
+  font-size: var(--fs-h2);
 }
 .hm-lead { font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-weight: 400; line-height: 1.4; letter-spacing: -.005em; color: $ink; margin: 14px auto 0; max-width: 34em; }
-.hm-head { margin-bottom: clamp(36px, 5vw, 64px); }
+.hm-head { margin-bottom: clamp(28px, 5vw, 64px); }
 .hm-head-split {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px clamp(32px, 5vw, 80px); align-items: end;
   .hm-h2, .hm-lead { margin: 0; }
@@ -424,11 +424,11 @@ $display: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
 .hm-pill-primary { background: $brand-orange-text; color: #fff; &:hover { background: darken($brand-orange-text, 6%); } }
 .hm-pill-ghost { color: $brand-orange-text; border: 1px solid $brand-orange-text; &:hover { background: rgba($brand-orange, .06); } }
 .hm-pill-ghost-dark { color: #fff; border-color: rgba(255, 255, 255, .55); &:hover { background: rgba(255, 255, 255, .08); } }
-.hm-link { color: $brand-orange-text; text-decoration: none; font-size: 1.0625rem; letter-spacing: -.022em; &:hover { text-decoration: underline; } }
+.hm-link { display: inline-flex; align-items: center; min-height: 44px; color: $brand-orange-text; text-decoration: none; font-size: 1.0625rem; letter-spacing: -.022em; &:hover { text-decoration: underline; } }
 .hm-link-on-dark { color: $orange2; }
 .hm-chev { margin-left: .25em; }
 .hm-cta-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 28px; }
-.hm-center .hm-cta-row + .hm-link { display: inline-block; margin-top: 18px; }
+.hm-center .hm-cta-row + .hm-link { display: inline-flex; margin-top: 18px; }
 
 // ─── device frames: brushed titanium body (Sean 2026-09-24) + the single product shadow
 @mixin metal-frame($radius, $pad, $glass, $screen-radius) {
@@ -444,7 +444,7 @@ $display: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
 .hm-plate-land img { aspect-ratio: 2000 / 1148; object-fit: cover; object-position: top; }
 .hm-iphone { @include metal-frame(46px, 12px, 6px, 30px); img { aspect-ratio: 800 / 1731; } }
 .hm-iphone-sm { @include metal-frame(34px, 9px, 5px, 22px); }
-.hm-store { display: inline-block; flex: none; line-height: 0; margin-top: 14px; img { height: 40px; width: auto; max-width: none; } }
+.hm-store { display: inline-flex; align-items: center; min-height: 44px; flex: none; line-height: 0; margin-top: 14px; img { height: 40px; width: auto; max-width: none; } }
 .hm-store-google img { height: 58px; margin: -9px -12px; }
 
 // ─── hero ─────────────────────────────────────────────────────────────────
@@ -561,7 +561,7 @@ $display: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
 .hm-showroom {
   border: 1px solid $hairline; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 22px;
   ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; }
-  li { display: flex; flex-direction: column; padding: 12px 0; border-top: 1px solid $hairline; a { color: $ink; font-weight: 600; text-decoration: none; letter-spacing: -.01em; &:hover { color: $brand-orange-text; } } span { font-size: .875rem; color: $ink-80; } }
+  li { display: flex; flex-direction: column; padding: 12px 0; border-top: 1px solid $hairline; a { display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; color: $ink; font-weight: 600; text-decoration: none; letter-spacing: -.01em; &:hover { color: $brand-orange-text; } } span { font-size: .875rem; color: $ink-80; } }
 }
 .hm-showroom-title { font-family: $display; font-weight: 600; font-size: 1.3125rem; letter-spacing: -.01em; line-height: 1.25; margin: 0; }
 

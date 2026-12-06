@@ -233,8 +233,8 @@ onMounted(() => {
   margin: 0; border-radius: 18px; overflow: hidden; background: $tile-dark-2;
   img { display: block; width: 100%; max-height: 640px; object-fit: cover; }
 }
-.cd-h2 { margin: 0; font-family: $display-font; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; color: $ink; font-size: clamp(1.6rem, 2.6vw, 2.25rem); }
-.cd-gallery-title { margin-top: clamp(40px, 6vw, 72px); margin-bottom: clamp(20px, 3vw, 32px); font-size: clamp(2rem, 3.6vw, 3rem); text-align: center; }
+.cd-h2 { margin: 0; font-family: $display-font; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; color: $ink; font-size: var(--fs-h2); }
+.cd-gallery-title { margin-top: clamp(40px, 6vw, 72px); margin-bottom: clamp(20px, 3vw, 32px); font-size: var(--fs-h2); text-align: center; }
 .cd-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; @media (max-width: 1068px) { grid-template-columns: repeat(2, minmax(0, 1fr)); } @media (max-width: 640px) { grid-template-columns: 1fr; } }
 .cd-gallery-item {
   border-radius: 18px; overflow: hidden; background: #fff;

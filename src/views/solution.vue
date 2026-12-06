@@ -102,30 +102,31 @@ $sky: #0b121c;
   &.is-whole .so-photo img { object-position: 60% 40%; }
 }
 .so-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-.so-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba($sky, .05) 30%, rgba($sky, .82) 100%); }
-.so-hero-inner { position: relative; width: 100%; max-width: 1248px; margin: 0 auto; padding: clamp(28px, 5vw, 72px) clamp(20px, 6vw, 96px); }
-.so-crumb { font-size: .9rem; color: rgba(#fff, .8); a { color: inherit; padding: 0; margin: 0; } }
-.so-title { margin: 12px 0 0; color: inherit; font-size: clamp(2rem, 4.4vw, 3.75rem); font-weight: 700; line-height: 1.16; letter-spacing: -.02em; white-space: pre-line; text-wrap: balance; }
+.so-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba($sky, .30) 0%, rgba($sky, .62) 34%, rgba($sky, .88) 70%, rgba($sky, .94) 100%); }
+// No position here: the 示意圖 chip anchors to the hero itself (bottom-left), clear of the chat button.
+.so-hero-inner { width: 100%; max-width: 1248px; margin: 0 auto; padding: clamp(28px, 5vw, 72px) clamp(20px, 6vw, 96px) clamp(56px, 6vw, 88px); }
+.so-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .4em; min-height: 44px; font-size: .9375rem; color: #fff; a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: inherit; padding: 0; margin: 0; } }
+.so-title { margin: 12px 0 0; color: inherit; font-size: var(--fs-h1); font-weight: 600; line-height: 1.16; letter-spacing: -.02em; white-space: pre-line; text-wrap: balance; }
 .so-lede { margin: 18px 0 0; max-width: 40em; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.75; color: rgba(#fff, .9); }
 .so-meta { display: flex; gap: 10px; align-items: center; margin: 18px 0 0; }
 .so-prod { font-weight: 700; color: #ffd2a6; }
-.so-status { font-size: .8rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; border: 1px solid #ffd2a6; color: #ffd2a6; }
-.so-sample { position: absolute; right: 12px; bottom: 10px; padding: 2px 8px; border-radius: 999px; background: rgba(0, 0, 0, .55); font-size: .75rem; color: #fff; }
+.so-status { font-size: .8125rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; border: 1px solid #ffd2a6; color: #ffd2a6; }
+.so-sample { position: absolute; left: 12px; bottom: 10px; padding: 2px 8px; border-radius: 999px; background: rgba(0, 0, 0, .55); font-size: .8125rem; color: #fff; }
 
 .so-body { max-width: 1248px; margin: 0 auto; padding: clamp(48px, 7vw, 96px) clamp(20px, 6vw, 96px); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
-.so-h2 { margin: 0 0 18px; color: inherit; font-size: 1.35rem; font-weight: 700; }
-.so-h2-sub { margin-top: 36px; }
+.so-h2 { margin: 0 0 18px; color: inherit; font-size: var(--fs-h2); font-weight: 600; line-height: 1.2; }
+.so-h2-sub { margin-top: 36px; font-size: var(--fs-h3); line-height: 1.25; }
 .so-points ul { list-style: none; margin: 0; padding: 0; }
 .so-points li { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 16px 0; border-top: 1px solid rgba($ink, .14); font-size: 1.05rem; line-height: 1.6; font-weight: 500; }
-.so-tag { flex: none; font-size: .75rem; font-weight: 700; padding: 1px 9px; border-radius: 999px; border: 1px solid $muted; color: $muted; white-space: nowrap;
+.so-tag { flex: none; font-size: .8125rem; font-weight: 700; padding: 1px 9px; border-radius: 999px; border: 1px solid $muted; color: $muted; white-space: nowrap;
   &.is-live { background: #7fb7a4; border-color: #7fb7a4; color: $ink; }
 }
 .so-products { display: flex; flex-wrap: wrap; gap: 18px; margin: 0; }
-.so-link { color: #b3460f; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.so-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #b3460f; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .so-ask { padding: 24px; border-radius: 16px; background: #2f4a3e; color: $paper;
   p { margin: 0 0 18px; line-height: 1.7; color: rgba($paper, .88); }
 }
-.so-h2-ask { color: $paper; }
+.so-h2-ask { color: $paper; font-size: var(--fs-h3); line-height: 1.25; }
 .so-ask-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .so-btn { font: inherit; font-weight: 700; display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; border: 0; background: #c94f12; color: #fff; cursor: pointer; text-decoration: none;
   &:hover { background: #b3460f; }

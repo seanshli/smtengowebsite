@@ -274,8 +274,8 @@ export default defineComponent({
 .ll-title {
   font-family: $display-font;
   font-weight: 600;
-  font-size: clamp(2.2rem, 6vw, 4.4rem);
-  line-height: 1.08;
+  font-size: var(--fs-h2);
+  line-height: 1.2;
   letter-spacing: -0.02em;
   color: $ink;
   margin: 10px 0 6px;
