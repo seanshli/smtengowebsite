@@ -29,20 +29,20 @@ export const enLocale = {
       description: 'How enGo began, and why we build technology that gives every household a genuinely better everyday life.'
     },
     mission: {
-      title: 'Our Mission | enGo',
-      description: 'Using AIoT to make the smart home an affordable necessity rather than a luxury.'
+      title: 'Our Mission | enGo: The Smart Home as an Affordable Necessity',
+      description: 'Using AIoT to make the smart home an affordable necessity rather than a luxury. Learn why enGo exists, and talk to our team about your own home.'
     },
     team: {
-      title: 'Leadership Team | enGo',
+      title: 'Leadership Team | enGo Founders and Board Advisor',
       description: 'Meet the founders and board advisor behind enGo, spanning AI, operations, design and technology strategy.'
     },
     enviro: {
-      title: 'Environmental Control | enGo',
-      description: 'One system for sunlight and temperature, air quality, water management and kitchen safety.'
+      title: 'Environmental Control | enGo for Sunlight, Air, Water & Kitchen',
+      description: 'One system for sunlight and temperature, air quality, water management and kitchen safety. Book a showroom visit to see how it all works together.'
     },
     vision: {
-      title: 'Our Vision | enGo',
-      description: 'Cloud storage, connected devices and everyday purchasing on a single platform for the smart home.'
+      title: 'Our Vision | enGo: One Platform for the Smart Home',
+      description: 'Cloud storage, connected devices and everyday purchasing on a single platform for the smart home. See where enGo is heading, and get in touch with the team.'
     },
     ecosystem: {
       title: 'Smart Ecosystem | The enGo AIoT Platform',
@@ -54,20 +54,20 @@ export const enLocale = {
       keywords: 'enGo, Smart Home, AIot, Water Purifier, Home Automation'
     },
     home: {
-      title: 'enGo: AI for Sunlight, Air, Water & Food',
-      description: 'enGo integrates sunlight, air, water and food with AI, connecting your whole home through one intelligent hub.'
+      title: 'enGo | Easier days, hidden in what you already have',
+      description: 'enGo is a smart-living system for the home and the community: wall tablet, phone app and cloud service for lights, air conditioning, curtains and sensors, plus community notices, repairs and facility booking.'
     },
     product: {
       title: 'Products | enGo AI Hub, Water System & enGo Shop',
       description: 'The enGo AI control tablet, the Shui Wei Yang smart water system, environmental control, and enGo Shop for community subscriptions and a neighbourhood marketplace.'
     },
     cases: {
-      title: 'Case Studies | enGo Installations',
-      description: 'Real homes, offices and developments running enGo, what was installed and what changed.'
+      title: 'Case Studies | enGo Installations in Homes and Developments',
+      description: 'Real homes, offices and developments running enGo: what was installed, how it was set up and what changed. Book a showroom visit to see it in person.'
     },
     tutorial: {
       title: 'Tutorials | Getting Started with enGo',
-      description: 'Step-by-step guides and videos for setting up and living with your enGo system.'
+      description: 'Step-by-step guides and videos for setting up and living with your enGo system, organised by feature: device control, scenes, device data and more.'
     },
     about: {
       title: 'About | Our Vision & Mission',
@@ -78,12 +78,12 @@ export const enLocale = {
       description: 'Every legal document for store customers, households, developments and partners, in Traditional Chinese and English, with a review acknowledgement form.'
     },
     contact: {
-      title: 'Contact Us | Talk to enGo',
-      description: 'Interested in enGo? Send us a message or reach us on LINE and a specialist will get back to you.'
+      title: 'Contact Us | Talk to enGo about Home, Building, Care or Shop',
+      description: 'Interested in enGo? Send us a message or reach us on LINE, and a specialist will get back to you and arrange a showroom visit and planning advice.'
     },
     packages: {
-      title: 'Packages | enGo',
-      description: 'Choose the smart home package that fits your space, your budget and how you actually live.'
+      title: 'Smart Home Packages | enGo Basic, Advanced & Luxury Editions',
+      description: 'Choose the smart home package that fits your space: Basic, Advanced and Luxury editions, with the functions, scenes and equipment list of each. Ask us for details.'
     },
     login: {
       title: 'Login | enGo Management System',
