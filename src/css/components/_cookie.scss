@@ -76,8 +76,9 @@
         .btn {
             flex: 1;
             padding: 11px 12px;
+            min-height: 44px;
             font-size: 14px;
-            @media (max-width: 768px) { padding: 9px 10px; min-height: 40px; }
+            @media (max-width: 768px) { padding: 9px 10px; }
             border-radius: 999px;
             cursor: pointer;
             display: flex;

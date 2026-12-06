@@ -160,7 +160,10 @@ export default defineComponent({
     color: $ink-80;
     font-size: 17px;
     font-weight: 400;
-    line-height: 2.4;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    line-height: 1.4;
     text-decoration: none;
     cursor: pointer;
     transition: color 0.2s ease;
@@ -195,6 +198,10 @@ export default defineComponent({
 
   a {
     margin: 0;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
     font-weight: 600;
     font-size: 14px;
     color: $ink;
@@ -218,6 +225,9 @@ export default defineComponent({
 
   a {
     margin: 0;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: inherit;
     text-decoration: none;
     transition: color 0.2s ease;
@@ -226,6 +236,12 @@ export default defineComponent({
       color: $brand-orange-text;
     }
   }
+}
+
+.ft-legal {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
 }
 
 .ft-legal i {

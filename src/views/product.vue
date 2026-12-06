@@ -964,7 +964,7 @@ const targetExpand = ref(false)
   }
   .if-yes { color: #fff; font-size: 1.1em; }
   .if-no { color: $on-dark-muted; opacity: .6; }
-  .if-only { display: block; margin-top: 4px; font-size: .75rem; line-height: 1.3; color: $on-dark-muted; }
+  .if-only { display: block; margin-top: 4px; font-size: .8125rem; line-height: 1.3; color: $on-dark-muted; }
   &-hint { margin: 10px 0 0; font-size: .875rem; color: $on-dark-muted; }
   &-note { max-width: 42em; margin: 28px auto 0; text-align: center; font-size: 1.0625rem; line-height: 1.47; color: $on-dark-muted; }
   &-stores {

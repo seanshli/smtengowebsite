@@ -74,19 +74,19 @@ $terrazzo: #e6e0d5;
 $light: #f26b21;
 $action: #c94f12;
 
-.nb { background: $terrazzo; color: $ink; padding: clamp(64px, 9vw, 120px) clamp(20px, 6vw, 96px); }
+.nb { background: $terrazzo; color: $ink; padding: clamp(48px, 9vw, 120px) clamp(20px, 6vw, 96px); }
 .nb-inner { max-width: 1248px; margin: 0 auto; }
-.nb-title { margin: 0 0 clamp(28px, 4vw, 48px); color: inherit; font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 700; line-height: 1.25; }
+.nb-title { margin: 0 0 clamp(28px, 4vw, 48px); color: inherit; font-size: var(--fs-h2); font-weight: 600; line-height: 1.2; }
 .nb-board { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
 
 .nb-leadbox { scroll-margin-top: 84px; }
 .nb-lead { background: $paper; border-radius: 16px; overflow: hidden; box-shadow: 0 18px 40px -22px rgba(30, 42, 37, .45); }
 .nb-photo { position: relative; margin: 0;
   img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-  figcaption { position: absolute; right: 12px; bottom: 10px; padding: 2px 8px; border-radius: 999px; background: rgba(0, 0, 0, .55); font-size: .75rem; color: #fff; }
+  figcaption { position: absolute; left: 12px; bottom: 10px; padding: 2px 8px; border-radius: 999px; background: rgba(0, 0, 0, .55); font-size: .8125rem; color: #fff; }
 }
 .nb-text { padding: clamp(20px, 3vw, 32px); }
-.nb-h { margin: 0; color: inherit; letter-spacing: 0; font-size: clamp(1.3rem, 2vw, 1.75rem); font-weight: 700; line-height: 1.35; text-wrap: balance; }
+.nb-h { margin: 0; color: inherit; letter-spacing: 0; font-size: var(--fs-h3); font-weight: 600; line-height: 1.35; text-wrap: balance; }
 .nb-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 12px 0 0; font-size: .9rem; font-weight: 600; color: $muted; font-variant-numeric: tabular-nums; }
 .nb-area { display: inline-flex; align-items: center; gap: 8px; }
 .nb-sum { margin: 16px 0 0; max-width: 62ch; font-size: 1rem; line-height: 1.8; color: $ink;

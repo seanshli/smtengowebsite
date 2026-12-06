@@ -119,8 +119,8 @@ $ink: #1e2a25;
   width: min(34vw, 520px);
 }
 .bh-title {
-  margin: 0; color: inherit; font-weight: 700; white-space: pre-line;
-  font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.14; letter-spacing: -.02em;
+  margin: 0; color: inherit; font-weight: 600; white-space: pre-line;
+  font-size: var(--fs-h1); line-height: 1.14; letter-spacing: -.02em;
   text-wrap: balance;
 }
 .bh-lede { margin: 1.4rem 0 0; font-size: clamp(1rem, 1.25vw, 1.15rem); line-height: 1.75; color: rgba(#fff, .86); max-width: 30em; }
@@ -144,9 +144,9 @@ $ink: #1e2a25;
   transition: background-color .3s, transform .3s cubic-bezier(.22, 1, .36, 1);
 }
 .bh-role { font-weight: 700; font-size: .88rem; color: $glow; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
-.bh-status { white-space: nowrap; font-weight: 500; font-size: .72rem; padding: 0 7px; border: 1px solid currentColor; border-radius: 999px; line-height: 1.6; }
+.bh-status { white-space: nowrap; font-weight: 500; font-size: .8125rem; padding: 0 7px; border: 1px solid currentColor; border-radius: 999px; line-height: 1.6; }
 .bh-line { font-size: .95rem; line-height: 1.5; font-weight: 500; }
-.bh-prod { font-size: .8rem; font-weight: 700; color: rgba(#fff, .82); }
+.bh-prod { font-size: .8125rem; font-weight: 700; color: rgba(#fff, .82); }
 .bh-spot:hover, .bh-spot:focus-visible {
   outline: none;
   .bh-dot { transform: scale(1.15); box-shadow: 0 0 0 10px rgba($light, .32), 0 6px 18px rgba(0, 0, 0, .35); }
@@ -161,20 +161,20 @@ $ink: #1e2a25;
   box-shadow: 0 18px 44px rgba(0, 0, 0, .38);
 }
 .bh-counter-title { margin: 0 0 10px; font-weight: 700; font-size: 1rem; }
-.bh-areas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.bh-areas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .bh-area {
-  font: inherit; font-size: .8rem; font-weight: 500; color: $ink; cursor: pointer;
-  padding: 4px 10px; border-radius: 999px; border: 1px solid rgba($ink, .5); background: none;
+  font: inherit; font-size: .8125rem; font-weight: 500; color: $ink; cursor: pointer;
+  min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba($ink, .5); background: none;
   &.is-on { background: $ink; color: $paper; border-color: $ink; }
   &:focus-visible { outline: 2px solid #c94f12; outline-offset: 2px; }
 }
 .bh-ask {
   font: inherit; font-weight: 700; font-size: .95rem; color: #fff; cursor: pointer;
-  padding: 10px 22px; border: 0; border-radius: 999px; background: #c94f12;
+  min-height: 44px; padding: 10px 22px; border: 0; border-radius: 999px; background: #c94f12;
   &:hover { background: #b3460f; }
   &:focus-visible { outline: 2px solid $ink; outline-offset: 3px; }
 }
-.bh-sample { position: absolute; right: 12px; bottom: 10px; padding: 2px 8px; border-radius: 999px; background: rgba(0, 0, 0, .55); font-size: .75rem; color: #fff; }
+.bh-sample { position: absolute; left: 12px; bottom: 10px; padding: 2px 8px; border-radius: 999px; background: rgba(0, 0, 0, .55); font-size: .8125rem; color: #fff; }
 
 .bh-list, .bh-list-hint { display: none; }
 
@@ -221,9 +221,9 @@ $ink: #1e2a25;
   .bh-list-text { display: grid; gap: 2px; flex: 1; font-size: .95rem; line-height: 1.5; strong { display: flex; gap: 8px; align-items: center; color: $glow; font-size: .9rem; } }
   .bh-list-go { color: rgba(#fff, .7); }
   .bh-counter { order: 3; position: static; width: auto; margin: 18px 20px 16px; }
-  .bh-area { min-height: 40px; padding: 6px 14px; font-size: .875rem; }
+  .bh-area { min-height: 44px; padding: 0 16px; font-size: .875rem; }
   .bh-ask { min-height: 44px; }
-  // Bottom-right of the 4:3 photo (75vw tall); the fixed header would cover the top.
+  // Bottom-left of the 4:3 photo (75vw tall); the fixed header would cover the top, the chat button the right.
   .bh-sample { top: calc(75vw - 34px); bottom: auto; }
 }
 </style>

@@ -17,6 +17,16 @@ html {
   overflow-x: hidden;
 }
 
+// ─── Type scale tokens (design fix 2026-12-06, critique #6) ───
+// One scale for every page: H1 32 / H2 28 / H3 20 px at 375, growing to 60 / 40 / 24 px on wide screens.
+// Display weight is 600 everywhere (DESIGN.md). Components use these variables instead of private clamp()s.
+:root {
+  --fs-h1: clamp(2rem, 4vw, 3.75rem);
+  --fs-h2: clamp(1.75rem, 3vw, 2.5rem);
+  --fs-h3: clamp(1.25rem, 1.7vw, 1.5rem);
+  --fw-display: 600;
+}
+
 // ─── Heading Styles ───
 h1,
 h2,
@@ -53,18 +63,19 @@ h6 {
 }
 
 h1 {
-  font-size: clamp(2.6rem, 6.4vw, 5rem);
+  font-size: var(--fs-h1);
   letter-spacing: -0.03em;
-  line-height: 1.05;
+  line-height: 1.1;
 }
 
 h2 {
-  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-size: var(--fs-h2);
+  line-height: 1.2;
 }
 
 h3 {
-  font-size: clamp(1.5rem, 2.4vw, 2.125rem);
-  line-height: 1.2;
+  font-size: var(--fs-h3);
+  line-height: 1.25;
 }
 
 h4 {

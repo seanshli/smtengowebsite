@@ -273,7 +273,7 @@ $action: #c94f12;
 .cx { background: $paper; color: $ink; }
 .cx-wrap { max-width: 1248px; margin: 0 auto; padding-left: clamp(20px, 6vw, 96px); padding-right: clamp(20px, 6vw, 96px); }
 .cx-head { padding-top: clamp(112px, 12vw, 160px); padding-bottom: clamp(28px, 4vw, 48px); }
-.cx-title { margin: 0; color: inherit; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+.cx-title { margin: 0; color: inherit; font-size: var(--fs-h1); font-weight: 600; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
 .cx-lede { margin: 14px 0 0; max-width: 40em; font-size: clamp(1rem, 1.3vw, 1.125rem); line-height: 1.75; color: $muted; }
 .cx-asking { display: inline-flex; align-items: center; gap: 10px; margin: 18px 0 0; padding: 6px 14px; border-radius: 999px; background: $terrazzo; font-weight: 600; }
 
@@ -334,7 +334,7 @@ fieldset > legend.cx-h ~ * { clear: both; }
 .cx-desk-lede { margin: 8px 0 0; line-height: 1.7; color: rgba($paper, .88); }
 .cx-desk-block { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba($paper, .18); }
 .cx-desk-h { margin: 0 0 6px; color: $glow; font-size: .95rem; font-weight: 700; letter-spacing: 0; }
-.cx-desk-phone { color: $paper; font-size: 1.6rem; font-weight: 700; text-decoration: none; font-variant-numeric: tabular-nums; &:focus-visible { outline: 2px solid $glow; outline-offset: 3px; } }
+.cx-desk-phone { display: inline-flex; align-items: center; min-height: 44px; color: $paper; font-size: 1.6rem; font-weight: 700; text-decoration: none; font-variant-numeric: tabular-nums; &:focus-visible { outline: 2px solid $glow; outline-offset: 3px; } }
 .cx-desk-note { margin: 4px 0 0; color: rgba($paper, .8); font-size: .9rem; }
 .cx-line {
   font: inherit; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 20px;
@@ -343,8 +343,8 @@ fieldset > legend.cx-h ~ * { clear: both; }
   &:focus-visible { outline: 2px solid $glow; outline-offset: 3px; }
 }
 .cx-rooms { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px;
-  li { display: flex; justify-content: space-between; gap: 12px; }
-  a { color: $paper; text-decoration: underline; text-underline-offset: 4px; &:focus-visible { outline: 2px solid $glow; outline-offset: 2px; } }
+  li { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  a { display: inline-flex; align-items: center; min-height: 44px; color: $paper; text-decoration: underline; text-underline-offset: 4px; &:focus-visible { outline: 2px solid $glow; outline-offset: 2px; } }
   span { color: rgba($paper, .8); }
 }
 

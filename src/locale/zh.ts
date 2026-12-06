@@ -154,7 +154,7 @@ export const zhLocale = {
 
   // WHY enGo section
   whyEngoTitle: 'Why  enGo',
-  whyEngoTagline1: 'One Brain. One Home.',
+  whyEngoTagline1: '一個大腦，一個家。',
   whyEngoTagline2: '一個大腦，整個家都聽話。',
   whyEngoBenefit1: '✓ 跨品牌整合',
   whyEngoBenefit2: '✓ 一鍵情境自動化',

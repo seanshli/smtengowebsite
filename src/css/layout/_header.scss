@@ -37,7 +37,7 @@
     border: 1px solid transparent;
     border-radius: 9999px;
     padding: 6px 28px 6px 12px;
-    min-height: 32px;
+    min-height: 44px;
     field-sizing: content; // size to the chosen language, not the longest option (Chromium; others ignore it)
     cursor: pointer;
     transition: border-color 0.2s, color 0.2s;
@@ -56,7 +56,9 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     width: 80px;
+    min-height: 44px;
     transition: transform 0.3s;
 
     &:hover {
@@ -96,42 +98,64 @@ nav a {
 .collapsible-menu-container {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     position: fixed;
-    top: 0px;
-    right: 0px;
-    background: white;
+    top: 0;
+    right: 0;
+    background: #fff;
     height: 100%;
     height: 100dvh;
-    // The menu is longer than a phone screen: scroll inside the drawer, never the page behind it.
-    overflow-y: auto;
+    width: min(320px, 86vw);
+    // The list scrolls inside the drawer (.collapsible-menu-nav); the CTA stays pinned below it.
+    overflow: hidden;
     overscroll-behavior: contain;
-    padding: 20px 20px calc(40px + env(safe-area-inset-bottom)) 40px;
     border-left: 1px solid $hairline;
     transition: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     z-index: 150;
 
     @media (max-width: 1024px) and (min-width: 769px) {
-        width: 30%;
+        width: min(360px, 40vw);
+    }
+}
+
+// Dim the page behind the open drawer; a tap on it closes the drawer.
+.menu-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 149;
+    background: rgba(11, 18, 28, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s;
+
+    &.is-open {
+        opacity: 1;
+        visibility: visible;
     }
 
-    // Phones: wide enough that 我們的使命 or 店家與通路 stay on one line.
-    @media (max-width: 768px) {
-        width: min(300px, 84vw);
-        padding-left: 28px;
+    @media (min-width: 1025px) {
+        display: none;
     }
+}
 
-    .sublink {
-        list-style-type: disc;
-        display: list-item;
+html.menu-open {
+    overflow: hidden;
+}
 
-        @media (max-width: 1024px) and (min-width: 769px) {
-            margin: 0 5%;
-        }
+.drawer-top {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 8px 8px 20px;
+    border-bottom: 1px solid $hairline;
 
-        @media (max-width: 768px) {
-            margin: 0 0 0 22px;
-        }
+    .language-dropdown {
+        margin: 0;
+        min-height: 44px;
+        font-size: 16px;
+        border-color: $hairline;
     }
 }
 
@@ -143,6 +167,9 @@ nav a {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
     padding: 10px;
     transition: transform 0.3s;
 
@@ -157,21 +184,30 @@ nav a {
 }
 
 .collapsible-menu-nav {
-    margin-top: 40px;
-    width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px 8px 16px 20px;
 }
 
 .close-menu {
-    align-self: flex-end;
-    width: 30px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
     outline: none;
     background: none;
     border: none;
+    border-radius: 50%;
     cursor: pointer;
-    transition: transform 0.3s;
+    transition: transform 0.3s, background 0.2s;
 
     &:hover {
         transform: rotate(90deg);
+        background: $parchment;
     }
 
     &:focus-visible {
@@ -181,7 +217,8 @@ nav a {
 }
 
 .close-menu-icon {
-    width: 100%;
+    width: 24px;
+    height: 24px;
 }
 
 .bar {
@@ -194,6 +231,8 @@ nav a {
     transition: all 0.3s;
 }
 
+// Drawer rows: 48px tall, 16px type, one marker style. Top-level rows are 600 and unmarked;
+// every nested row (.sublink) carries the same small dot.
 .menu {
     padding: 0;
     margin: 0;
@@ -201,19 +240,111 @@ nav a {
     flex-direction: column;
     align-items: stretch;
     width: 100%;
-    gap: 20px;
+    gap: 0;
+
+    a,
+    .menu-disclosure {
+        display: flex;
+        align-items: center;
+        min-height: 48px;
+        margin: 0;
+        padding: 6px 12px 6px 0;
+        font: inherit;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.35;
+        letter-spacing: -0.01em;
+        color: $ink;
+        text-align: left;
+        text-decoration: none;
+        background: none;
+        border: 0;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    a.router-link-exact-active:not(.sublink) {
+        color: $brand-orange-text;
+    }
+
+    .sublink {
+        position: relative;
+        padding-left: 22px;
+        font-weight: 400;
+        color: $ink-80;
+
+        &::before {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 50%;
+            width: 5px;
+            height: 5px;
+            margin-top: -2.5px;
+            border-radius: 50%;
+            background: $ink-48;
+        }
+    }
+
+    .menu-disclosure {
+        justify-content: space-between;
+        width: 100%;
+
+        &:focus-visible {
+            outline: 2px solid $brand-orange-text;
+            outline-offset: -2px;
+        }
+
+        .menu-chevron {
+            flex: none;
+            margin-right: 6px;
+            transition: transform 0.25s ease;
+        }
+
+        &[aria-expanded='true'] .menu-chevron {
+            transform: rotate(180deg);
+        }
+    }
+
+    .menu-group {
+        display: flex;
+        flex-direction: column;
+
+        &[hidden] {
+            display: none;
+        }
+    }
 }
 
-.menu li {
-    margin: 5px 0;
+.drawer-cta {
+    flex: none;
+    padding: 12px 20px calc(16px + env(safe-area-inset-bottom));
+    background: #fff;
+    border-top: 1px solid $hairline;
+}
 
-    a {
-        transition: padding-left 0.3s, color 0.3s;
+.drawer-cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin: 0;
+    padding: 0 22px;
+    border-radius: 9999px;
+    background: $brand-orange-text;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
 
-        &:hover {
-            padding-left: 8px;
-            color: $brand-orange-text;
-        }
+    &:hover {
+        background: darken($brand-orange-text, 6%);
+        color: #fff;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $ink;
+        outline-offset: 3px;
     }
 }
 
@@ -277,6 +408,9 @@ html.menu-open .chatbot-container {
     display: block;
     cursor: pointer;
     transition: color 0.2s, background 0.2s;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
     font-size: 14px;
     letter-spacing: -0.016em;
 
@@ -291,6 +425,21 @@ html.menu-open .chatbot-container {
 }
 
 @media (min-width: 1025px) {
+    // 44px targets on every nav link; the bar keeps its height by giving up the same padding.
+    header.header,
+    header.header.scrolled {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .menu-container a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        min-width: 44px;
+    }
+
     // One row, one gap. Dropdown wrappers are flex too, so their labels sit on the same
     // baseline as plain links (they were 1.8px lower, review 2026-11-05).
     .menu-container {

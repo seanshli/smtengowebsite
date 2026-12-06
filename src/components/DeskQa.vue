@@ -74,22 +74,22 @@ const onToggle = (e: Event, it: any) => {
 $ink: #1e2a25;
 $muted: #4a5650;
 $paper: #fbf8f2;
-$grille: #2f4a3e;
+$band: #e6e0d5;
 $glow: #ffd2a6;
 $light: #f26b21;
 $action: #c94f12;
 
-.qa { background: $paper; color: $ink; padding: clamp(64px, 9vw, 120px) clamp(20px, 6vw, 96px); }
+.qa { background: $paper; color: $ink; padding: clamp(48px, 9vw, 120px) clamp(20px, 6vw, 96px); }
 .qa.is-scoped { padding-top: 0; }
 .qa-inner { max-width: 1248px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
 .qa-side { position: sticky; top: 96px; }
-.qa-title { margin: 0; color: inherit; font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 700; line-height: 1.25; text-wrap: balance; }
-.is-scoped .qa-title { font-size: 1.35rem; }
+.qa-title { margin: 0; color: inherit; font-size: var(--fs-h2); font-weight: 600; line-height: 1.2; text-wrap: balance; }
+.is-scoped .qa-title { font-size: var(--fs-h3); }
 
 .qa-areas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 .qa-chip {
-  font: inherit; font-size: .9rem; font-weight: 500; color: $ink; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px;
+  font: inherit; font-size: .9375rem; font-weight: 500; color: $ink; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 16px;
   border-radius: 999px; border: 1px solid rgba($ink, .4); background: none;
   transition: background-color .2s, color .2s;
   &[aria-pressed='true'] { background: $ink; color: $paper; border-color: $ink; }
@@ -97,17 +97,18 @@ $action: #c94f12;
   &:focus-visible { outline: 2px solid $action; outline-offset: 2px; }
 }
 
-.qa-more { margin-top: 28px; padding: 22px; border-radius: 16px; background: $grille; color: $paper; }
+// Neutral band, not a second green panel: the grille-green panel is the page's one closing ask (design fix 2026-12-06).
+.qa-more { margin-top: 28px; padding: 22px; border-radius: 16px; background: $band; color: $ink; }
 .qa-more-title { margin: 0; font-weight: 700; font-size: 1.05rem; }
-.qa-more-lede { margin: 6px 0 16px; line-height: 1.7; color: rgba($paper, .88); }
+.qa-more-lede { margin: 6px 0 16px; line-height: 1.7; color: $muted; }
 .qa-more-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .qa-btn {
   font: inherit; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 20px;
   border-radius: 999px; background: $action; color: #fff; text-decoration: none;
   &:hover { background: #b3460f; }
-  &:focus-visible { outline: 2px solid $glow; outline-offset: 3px; }
+  &:focus-visible { outline: 2px solid $ink; outline-offset: 3px; }
 }
-.qa-btn-ghost { background: none; border: 1.5px solid $glow; color: $glow; &:hover { background: rgba($glow, .12); } }
+.qa-btn-ghost { background: none; border: 1.5px solid $ink; color: $ink; &:hover { background: $ink; color: $paper; } }
 
 .qa-list { border-top: 1px solid rgba($ink, .16); }
 .qa-item { border-bottom: 1px solid rgba($ink, .16); }
@@ -122,6 +123,8 @@ $action: #c94f12;
 .qa-item[open] .qa-mark { transform: rotate(45deg); }
 .qa-a { margin: 0; padding: 0 4px 22px 32px; max-width: 64ch; font-size: 1rem; line-height: 1.85; color: $ink; }
 
+// One marker colour on every question row, whichever area it belongs to; the area colours live on the filter chips only.
+.qa-q .qa-swatch { width: 8px; height: 8px; border-radius: 50%; justify-self: center; background: $muted; border: 0; }
 .qa-swatch { flex: none; display: inline-block; width: 14px; height: 14px; border-radius: 3px; align-self: center; }
 .tone-mint { background: #7fb7a4; } .tone-butter { background: #f2d37a; } .tone-salmon { background: #e7a596; } .tone-terrazzo { background: #cfc7b8; } .tone-iron { background: #2f4a3e; }
 .tone-general { background: none; border: 2px solid $light; border-radius: 50%; }

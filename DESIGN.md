@@ -36,30 +36,31 @@ colors:
   legacy-accent-on-dark: "#FE8B05"
 
 typography:
-  # ── Building world: Noto Sans TC, headings 700, labels 500-700
+  # ── Building world: Noto Sans TC. One type scale site-wide (design fix 2026-12-06): H1 32 / H2 28 / H3 20 px at 375,
+  # exposed as --fs-h1 / --fs-h2 / --fs-h3 in src/css/base/_typography.scss. Display weight is 600 everywhere.
   world-display:
     fontFamily: "Noto Sans TC, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
     fontSize: "clamp(2rem, 4vw, 3.75rem)"
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.14
     letterSpacing: "-0.02em"
   world-heading:
     fontFamily: "Noto Sans TC, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
     fontSize: "clamp(1.75rem, 3vw, 2.5rem)"
-    fontWeight: 700
-    lineHeight: 1.25
+    fontWeight: 600
+    lineHeight: 1.2
     letterSpacing: "-0.022em"
   world-room-title:
     fontFamily: "Noto Sans TC, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
     fontSize: "clamp(1.6rem, 2.6vw, 2.35rem)"
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.25
     letterSpacing: "-0.022em"
   world-section-title:
     fontFamily: "Noto Sans TC, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
-    fontSize: "1.35rem"
-    fontWeight: 700
-    lineHeight: 1.1
+    fontSize: "clamp(1.25rem, 1.7vw, 1.5rem)"
+    fontWeight: 600
+    lineHeight: 1.25
     letterSpacing: "-0.02em"
   world-lede:
     fontFamily: "Noto Sans TC, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
@@ -81,13 +82,13 @@ typography:
     letterSpacing: "-0.022em"
   world-status:
     fontFamily: "Noto Sans TC, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
-    fontSize: "0.75rem"
+    fontSize: "0.8125rem"
     fontWeight: 700
     lineHeight: 1.6
     letterSpacing: "-0.022em"
   world-caption:
     fontFamily: "Noto Sans TC, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
-    fontSize: "0.75rem"
+    fontSize: "0.8125rem"
     fontWeight: 400
     lineHeight: 1.47
     letterSpacing: "-0.022em"
@@ -276,7 +277,7 @@ The palette is the photograph plus two neutrals: dusk and window light above, te
 - **Window Glow** (#ffd2a6, `{colors.window-glow}`): text on the dusk ground and on grille green: role names, the hint line, status pills on dark, ghost button outline (13.44:1 on dusk ink, 6.92:1 on grille green).
 
 ### Secondary
-- **Grille Green** (#2f4a3e, `{colors.grille-green}`): the 鐵窗花 colour. The ask panel on solution pages and the "iron" role swatch. Paper text on it is 9.13:1.
+- **Grille Green** (#2f4a3e, `{colors.grille-green}`): the 鐵窗花 colour. The closing ask panel on solution pages (and the contact desk) is its only panel use; a page carries one green panel, the Q&A "more" box is a terrazzo band. Also the "iron" role swatch. Paper text on it is 9.13:1.
 
 ### Tertiary (role swatches, from the mosaic tiles)
 - **Tile Mint** (#7fb7a4, `{colors.tile-mint}`): 住戶 / home swatch, and the fill of the 已在用 (in use) pill.
@@ -296,29 +297,32 @@ The palette is the photograph plus two neutrals: dusk and window light above, te
 ### Named Rules
 **The Sampled Colour Rule.** A colour enters the world only if it can be found in the photograph (sky, window, tile, terrazzo, grille) or is ink on paper. New hues need a photographic source.
 
+**The One Marker Rule.** Question rows, bullets and list markers take one colour (Wall Muted, or Window Light on dark). Role colours (mint, butter, salmon, terrazzo, iron) appear only as swatches beside a role name or on a filter chip, never as the marker of a row.
+
 **The One Action Rule.** #c94f12 fills one primary action per surface and always carries a white label. Orange text on paper uses #b3460f. #f26b21 is light, not ink: it marks windows and bullets on dark grounds and is never set behind or as text.
 
 ## Typography
 
 **Display, Body, Label Font:** Noto Sans TC (variable 300 to 700 from Google Fonts; fallback system-ui, -apple-system, BlinkMacSystemFont, sans-serif). One family only; set in `src/css/base/_typography.scss`, body 17px at 1.47 with -0.022em tracking.
 
-**Character:** Heavy, close-set headlines (700, -0.02em) over a calm 400 body at generous line height (1.6 to 1.75). The weight contrast comes from 700 against 400 to 500, not from a second face.
+**Character:** Close-set headlines (600, -0.02em) over a calm 400 body at generous line height (1.6 to 1.75). The weight contrast comes from 700 against 400 to 500, not from a second face.
 
 ### Hierarchy
-- **Display** (700, `clamp(2rem, 4vw, 3.75rem)`, 1.14): hero headline, left over the dark sky, max 34vw wide (520px cap); solution page title uses `clamp(2rem, 4.4vw, 3.75rem)` at 1.16. Line breaks come from the data (`white-space: pre-line`), balanced with `text-wrap: balance`.
-- **Heading** (700, `clamp(1.75rem, 3vw, 2.5rem)`, 1.25): the rooms section title.
-- **Room title** (700, `clamp(1.6rem, 2.6vw, 2.35rem)`, 1.25): each room's headline beside its photo.
-- **Section title** (700, 1.35rem): sub-heads on solution pages (points, products, ask, other solutions).
+- **Display / H1** (600, `var(--fs-h1)` = `clamp(2rem, 4vw, 3.75rem)`, 1.14): hero headline, left over the dark sky, max 34vw wide (520px cap); the solution page title, the contact title and the legal title use the same token (32px at 375). Line breaks come from the data (`white-space: pre-line`), balanced with `text-wrap: balance`.
+- **Heading / H2** (600, `var(--fs-h2)` = `clamp(1.75rem, 3vw, 2.5rem)`, 1.2): every page-level section title: the rooms, the home tiles, the news board, the Q&A, the solution-page points and other-areas lists. 28px at 375, never 32 or 35.
+- **Room title** (600, `var(--fs-h3)`, 1.3): each room's headline beside its photo (20px at 375, 24px wide).
+- **Section title / H3** (600, `var(--fs-h3)` = `clamp(1.25rem, 1.7vw, 1.5rem)`, 1.25): sub-heads inside a section (solution-page products and ask panel, scoped Q&A). 20px at 375.
 - **Lede** (400, `clamp(1rem, 1.25vw, 1.15rem)`, 1.75): hero and solution-page intro, max about 30 to 40em, 86 to 90% white on photo.
 - **Point** (500, 1.05rem, 1.6): room and solution bullets.
 - **Role** (700, 0.88rem): role name on a window label, in Window Glow.
-- **Status** (700, 0.75rem): pill text; see Components.
-- **Caption** (400, 0.75rem): the 示意圖 label on photographs, solid white on a 55% black pill.
+- **Status** (700, 0.8125rem): pill text; see Components.
+- **Caption** (400, 0.8125rem): the 示意圖 label on photographs, solid white on a 55% black pill, bottom-left of the photo.
+- **Floor:** no text on the site is smaller than 13px (0.8125rem); CJK glyphs below that lose their strokes.
 
 ### Named Rules
 **The Inherit Rule.** Global `h1` to `h6` carry `color: #1d1d1f` (`_typography.scss`), which would make headings vanish on dusk and green. Every heading in a world component therefore sets `color: inherit`. Do the same for any new world heading.
 
-**The No Kicker Rule.** No eyebrow, label or counter sits above a heading. The role-and-product line (`sr-who`) sits beneath the room title. The breadcrumb on solution pages is navigation and keeps its small size; it is not a kicker and must not take caps, tracking or accent colour.
+**The No Kicker Rule.** No eyebrow, label or counter sits above a heading. The role-and-product line (`sr-who`) sits beneath the room title. The breadcrumb on solution pages is navigation, 15px solid white with a 44px hit area; it is not a kicker and must not take caps, tracking or accent colour.
 
 ## Layout
 
@@ -327,7 +331,7 @@ The home page opens on a **stage**: a 16:9 photograph at full width, never cropp
 Responsive behaviour is a restructure, not a shrink:
 - **1280px and up:** the desk card sits at street level, bottom right (left 68%, 380px max).
 - **901 to 1279px:** the stage is short, so the desk moves to the quiet street under the headline and the headline moves to the top.
-- **900px and below:** the stage dissolves (`display: contents`): the photo recropped to 4:3, words, desk (inside the first screen), a hint line, then the floors as a list of 44px-minimum rows with a 14px dot and a 76px right gutter that clears the floating chat button. Window labels and the scrim are hidden; the 示意圖 label sits at the photo's bottom right, below the fixed header. Rooms and solution bodies become one column, photo first. The photo's scroll-driven animation is disabled.
+- **900px and below:** the stage dissolves (`display: contents`): the photo recropped to 4:3, words, desk (inside the first screen), a hint line, then the floors as a list of 44px-minimum rows with a 14px dot and a 76px right gutter that clears the floating chat button. Window labels and the scrim are hidden; the 示意圖 label sits at the photo's bottom left (the chat button owns the right), below the fixed header. **Header (≤1024px):** the hamburger opens a 320px drawer: dimmed scrim (tap closes), 44px close button, language select, 48px rows at 16px, 解決方案 as a disclosure, nested rows marked by one small dot, and one pinned orange 開始諮詢 button; Esc closes, Tab stays inside, focus returns to the hamburger. Rooms and solution bodies become one column, photo first. The photo's scroll-driven animation is disabled.
 - **Header:** the global header is legacy chrome (white frosted bar). The 解決方案 dropdown lists the five areas as "area · product" plus a 產品與設備 link, using the legacy dropdown (white, 8px radius, hairline border, 14px text).
 
 Spacing is generous and rhythmic: 12px between bullets, 14px to 18px inside stacked label content, 24px inside the ask panel. Content gutter is `clamp(20px, 6vw, 96px)`. Touch targets are 44px minimum on every action.
@@ -341,7 +345,7 @@ Hybrid: tonal ground change plus soft shadows beneath surfaces that rest on a ph
 - **Label glass** (`box-shadow: 0 12px 30px rgba(0,0,0,.3)`, `backdrop-filter: blur(12px)`): window labels.
 - **Desk card** (`box-shadow: 0 18px 44px rgba(0,0,0,.38)`): the 管理室 card resting on the street.
 - **Room photo** (`box-shadow: 0 24px 48px -18px rgba(30,42,37,.45)`): the photo resting on paper.
-- **Scrim** (linear gradient from dusk ink at .82 to 0 across the left 52% of the hero; bottom-up .05 to .82 on solution heroes): a legibility layer over photography only, never a background fill.
+- **Scrim** (linear gradient from dusk ink at .82 to 0 across the left 52% of the hero; on solution heroes top-down .30 / .62 at 34% / .88 at 70% / .94, so the white breadcrumb and title clear 4.5:1 over any photo): a legibility layer over photography only, never a background fill.
 
 ### Named Rules
 **The Resting Surface Rule.** A shadow belongs only to a surface that sits on a photograph or paper (dot, label, desk, room photo). Flat rows, pills and bands carry none.
@@ -364,16 +368,16 @@ Terrazzo Paper card, 14px radius, ink text: bold title, a radio-group of area ch
 - **Ghost on green:** transparent, 1.5px Window Glow stroke and label; hover adds a 12% Window Glow wash.
 
 ### Status Pills (honesty convention)
-Outlined, no fill, 1px stroke in the text colour, full pill, 0.75rem 700, no wrap. Colour is Wall Muted on paper and Window Glow on dark. They label **接受試點** (pilot), **開發中** (in development) and **依專案洽詢** (project-based). The exception is **已在用** (in use) on solution pages: a Tile Mint fill, Floor Ink text, no outline. In the room rows an in-use point carries no pill at all, so absence reads as "available now". Every other state must be visible in the pill, never softened by colour alone. Labels are localised in `solutions.json` (`statusLabel`).
+Outlined, no fill, 1px stroke in the text colour, full pill, 0.8125rem 700, no wrap. Colour is Wall Muted on paper and Window Glow on dark. They label **接受試點** (pilot), **開發中** (in development) and **依專案洽詢** (project-based). The exception is **已在用** (in use) on solution pages: a Tile Mint fill, Floor Ink text, no outline. In the room rows an in-use point carries no pill at all, so absence reads as "available now". Every other state must be visible in the pill, never softened by colour alone. Labels are localised in `solutions.json` (`statusLabel`).
 
 ### Room Row
-Photo (20px radius, resting shadow, 示意圖 caption pill bottom right, `loading="lazy"`), beside the room title, the role-and-product line with its swatch, up to three points each led by an 8px Window Light dot, and the outline room link. Rows alternate sides; on phones the photo leads.
+Photo (20px radius, resting shadow, 示意圖 caption pill bottom left, `loading="lazy"`), beside the room title, the role-and-product line with its swatch, up to three points each led by an 8px Window Light dot, and the outline room link. Rows alternate sides; on phones the photo leads.
 
 ### Solution Page
 Photo hero (系統整合, which has no floor of its own, uses the whole dusk facade) with breadcrumb, title, lede and a product-and-status line, then a points list ruled by 14% ink hairlines with a status pill per point, a product-link list (burnt-orange underlined links), the grille-green ask panel with the primary button and a LINE ghost button, and the terrazzo band of other areas, each led by its swatch.
 
 ### Honest Image Label (示意圖)
-Every generated photograph carries the label 示意圖 (localised: Illustrative image, イメージ図, and so on) at 0.75rem, solid white on a rgba(0,0,0,.55) pill, in a corner of the photo, and the same words are appended to the image's alt text. Each shipped raster in `public/images/building/` has a `.webp.json` provenance sidecar recording the prompt and date. When a real photograph replaces a generated one, remove the label and the sidecar for that image.
+Every generated photograph carries the label 示意圖 (localised: Illustrative image, イメージ図, and so on) at 0.8125rem, solid white on a rgba(0,0,0,.55) pill, bottom-left of the photo (never bottom-right: the 56px chat button sits there), and the same words are appended to the image's alt text. Each shipped raster in `public/images/building/` has a `.webp.json` provenance sidecar recording the prompt and date. When a real photograph replaces a generated one, remove the label and the sidecar for that image.
 
 ### Navigation
 The 解決方案 dropdown (see Layout) is the main entry into the world. The header itself is legacy chrome.
@@ -399,7 +403,7 @@ The 解決方案 dropdown (see Layout) is the main entry into the world. The hea
 
 ### Defects the build carries (recorded, not canonized)
 These exist in the code and are not rules for new surfaces:
-- Status-pill sizes differ across surfaces (0.72rem 500 on hero labels, 0.75rem 700 in rooms, 0.8rem 700 on the solution hero). One size (0.75rem 700) is the token.
+- Status-pill weights still differ across surfaces (500 on hero labels, 700 in rooms and on the solution hero); size is now one token, 0.8125rem.
 - The entry animation `bh-light` and the dot and label hover transitions animate `box-shadow` and `background-color`, not only `transform` and `opacity`.
 
 ## Legacy Layer: Apple profile (pending migration)

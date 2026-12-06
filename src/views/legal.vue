@@ -248,10 +248,10 @@ const T = computed(() => COPY[locale.value] ?? COPY.en)
 .lg-tile-parchment { background: $parchment; }
 .lg-tile-dark { background: $tile-dark; color: #fff; .lg-h2, .lg-h3 { color: #fff; } .lg-sub, .lg-body { color: $on-dark-muted; } }
 
-.lg-title { font-weight: 600; letter-spacing: -.03em; line-height: 1.05; font-size: clamp(2.6rem, 6.4vw, 5rem); margin: 0; color: inherit; }
+.lg-title { font-weight: 600; letter-spacing: -.03em; line-height: 1.1; font-size: var(--fs-h1); margin: 0; color: inherit; }
 .lg-lead { font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-weight: 300; line-height: 1.4; max-width: 34em; margin: 18px auto 0; }
-.lg-h2 { font-weight: 600; letter-spacing: -.02em; line-height: 1.1; font-size: clamp(2rem, 3.6vw, 3rem); margin: 0; color: inherit; }
-.lg-h3 { font-weight: 600; letter-spacing: -.01em; font-size: 1.3125rem; line-height: 1.25; margin: 0; color: inherit; }
+.lg-h2 { font-weight: 600; letter-spacing: -.02em; line-height: 1.2; font-size: var(--fs-h2); margin: 0; color: inherit; }
+.lg-h3 { font-weight: 600; letter-spacing: -.01em; font-size: var(--fs-h3); line-height: 1.25; margin: 0; color: inherit; }
 .lg-sub { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.4; margin: 12px auto 0; max-width: 40em; }
 .lg-head { margin-bottom: clamp(32px, 4vw, 56px); }
 .lg-body { font-size: 1.0625rem; line-height: 1.47; letter-spacing: -.022em; margin: 10px 0 0; color: $ink-80; }
