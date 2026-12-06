@@ -26,7 +26,7 @@ describe('商城使用手冊 on /tutorial', () => {
   })
 
   it('carries file name, version and month/year on every manual', () => {
-    for (const m of manuals) expect(m.docMeta, m.id).toMatch(/^智管家商城_使用手冊_\S+ · v\d+\.\d+ · \d{4} 年 \d{1,2} 月$/)
+    for (const m of manuals) expect(m.docMeta, m.id).toMatch(/^enGo安購商城_使用手冊_\S+ · v\d+\.\d+ · \d{4} 年 \d{1,2} 月$/)
   })
 
   it('finds the November topics in the right manual', () => {

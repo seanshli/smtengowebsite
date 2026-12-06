@@ -537,11 +537,13 @@ describe('shop detail questions ask the Shop KB first', () => {
     expect(expandQuery(normalizeQuery('使用手冊在哪裡下載'))).not.toContain('google play')
   })
 
-  it('tells visitors about the Android enGo Shop app without claiming an iPhone listing', () => {
-    const zh = (kb as any).general.find((i: any) => i.id === 'shop-platform').answer.zh as string
-    expect(zh).toContain('play.google.com/store/apps/details?id=com.smtengo.engo.shop')
-    expect(zh).toContain('iPhone 版即將推出')
-    expect(zh).not.toContain('apps.apple.com')
+  it('links both store listings of the enGo Shop app and makes no subscription-plan claim', () => {
+    const answer = (kb as any).general.find((i: any) => i.id === 'shop-platform').answer as Record<string, string>
+    for (const [locale, text] of Object.entries(answer)) {
+      expect(text, locale).toContain('play.google.com/store/apps/details?id=com.smtengo.engo.shop')
+      expect(text, locale).toContain('apps.apple.com/tw/app/id6774808445')
+      expect(text, locale).not.toMatch(/即將推出|即将推出|coming|bientôt|pronto|近日公開|銀卡|银卡|Silver|Argent|Plata|シルバー/)
+    }
   })
 })
 

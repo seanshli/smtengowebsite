@@ -414,12 +414,12 @@
       "points": [
         {
           "status": "live",
-          "zh": "多商家商城與訂閱方案",
-          "zhCN": "多商家商城与订阅方案",
-          "en": "Multi-merchant store and subscriptions",
-          "ja": "複数加盟店対応のストアと定期購入プラン",
-          "fr": "Boutique multi-marchands et abonnements",
-          "es": "Tienda multicomercio y suscripciones"
+          "zh": "多商家商城",
+          "zhCN": "多商家商城",
+          "en": "Multi-merchant store",
+          "ja": "複数加盟店対応のストア",
+          "fr": "Boutique multi-marchands",
+          "es": "Tienda multicomercio"
         },
         {
           "status": "live",
@@ -981,12 +981,12 @@
           "es": "¿Qué es enGo Shop?"
         },
         "a": {
-          "zh": "多商家的線上商城（shoph5.smtengo.com），提供商品與會員訂閱方案，支援信用卡付款與電子發票，也有鄰里團購與優惠券。",
-          "zhCN": "多商家的在线商城（shoph5.smtengo.com），提供商品与会员订阅方案，支持信用卡付款与电子发票，也有邻里团购与优惠券。",
-          "en": "A multi-merchant online store (shoph5.smtengo.com) with products and membership subscriptions, card payment with e-invoices, neighbourhood group buying and coupons.",
-          "ja": "複数の店舗が出店できるオンラインストア（shoph5.smtengo.com）です。商品と会員サブスクリプションプランを提供し、クレジットカード決済と電子インボイスに対応しています。近隣での共同購入やクーポンもご利用いただけます。",
-          "fr": "Une boutique en ligne multi-commerçants (shoph5.smtengo.com) proposant des produits et des abonnements de membre, avec paiement par carte et factures électroniques, ainsi que des achats groupés de voisinage et des coupons.",
-          "es": "Una tienda en línea con varios comerciantes (shoph5.smtengo.com) que ofrece productos y planes de suscripción para miembros, con pago con tarjeta y facturas electrónicas, además de compras grupales entre vecinos y cupones."
+          "zh": "多商家的線上商城（shoph5.smtengo.com），可選購各商家的商品，支援信用卡付款與電子發票，也有鄰里團購與優惠券。",
+          "zhCN": "多商家的在线商城（shoph5.smtengo.com），可选购各商家的商品，支持信用卡付款与电子发票，也有邻里团购与优惠券。",
+          "en": "A multi-merchant online store (shoph5.smtengo.com) selling products from many merchants, with card payment and e-invoices, neighbourhood group buying and coupons.",
+          "ja": "複数の店舗が出店できるオンラインストア（shoph5.smtengo.com）です。各店舗の商品を購入でき、クレジットカード決済と電子インボイスに対応しています。近隣での共同購入やクーポンもご利用いただけます。",
+          "fr": "Une boutique en ligne multi-commerçants (shoph5.smtengo.com) proposant les produits de nombreux commerçants, avec paiement par carte et factures électroniques, ainsi que des achats groupés de voisinage et des coupons.",
+          "es": "Una tienda en línea con varios comerciantes (shoph5.smtengo.com) que ofrece productos de distintos comercios, con pago con tarjeta y facturas electrónicas, además de compras grupales entre vecinos y cupones."
         }
       },
       {
