@@ -18,7 +18,7 @@
 // in seo.* of src/locale/zh.ts, the zhCN strings in src/locale/zhCN.ts and the en strings in src/locale/en.ts, because
 // seo.ts sets document.title from those after hydration; src/utils/seoParity.test.ts
 // fails when the two drift. Edit here first, then copy into the locale files.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { shellContentFor } from './shell-content.mjs'
@@ -151,7 +151,7 @@ const orgBlock = (L) => ({
   '@context': 'https://schema.org', '@type': 'Organization', '@id': `${BASE}/#organization`,
   name: 'enGo',
   legalName: '智管家科技股份有限公司',
-  alternateName: ['enGo智管家', 'SmtenGo', 'enGo Smart Home', 'Smart enGo Home Technology Corp.'],
+  alternateName: ['enGo智管家', 'SmtenGo', 'Smart enGo Home Technology Corp.'],
   url: BASE,
   logo: { '@type': 'ImageObject', url: `${BASE}/logo.png`, width: 200, height: 200 },
   image: DEFAULT_OG_IMAGE,
@@ -379,7 +379,30 @@ function hreflangBlock(route) {
 
 export const ogImageFor = (route) => (route.startsWith('/solutions/') ? `${BASE}/images/og/solution-${route.slice('/solutions/'.length)}.jpg` : DEFAULT_OG_IMAGE)
 
-export function buildHtml(template, route, lang) {
+/**
+ * The hero photo is the LCP element on the home page and on every solution page, and Vue only requests it after the
+ * bundle has run (resource load delay 0.55 s of an 11 s LCP in the local mobile trace). Preloading it from the shell
+ * with the same srcset / sizes as the <picture> in BuildingHero.vue / solution.vue makes the browser fetch the same
+ * candidate immediately.
+ */
+export function heroPreloadFor(route) {
+  let image = null
+  if (route === '/') image = readJson('src/data/solutions.json').hero.image
+  else if (route.startsWith('/solutions/')) {
+    const s = SOLUTIONS.find((x) => `/solutions/${x.id}` === route)
+    image = (s && s.image) || readJson('src/data/solutions.json').hero.image
+  }
+  if (!image) return ''
+  const dir = '/images/building'
+  return `  <link rel="preload" as="image" type="image/webp" imagesrcset="${dir}/${image}-900.webp 900w, ${dir}/${image}-1600.webp 1600w" imagesizes="100vw" fetchpriority="high" data-prerender />`
+}
+
+/**
+ * /en and /zh-cn load their messages as a separate chunk (src/i18n.ts). Without a hint the browser finds out only after
+ * the entry script has run, which adds a request round trip to every English / Simplified Chinese first view.
+ * @param {string} [localeChunk] file name under /assets/ of this language's chunk, if the build produced one.
+ */
+export function buildHtml(template, route, lang, localeChunk = '') {
   const [title, desc] = ROUTES[route][lang]
   const url = urlFor(route, lang)
 
@@ -421,7 +444,11 @@ export function buildHtml(template, route, lang) {
   // pass reads dist/index.html, which already carries the home shell's block.
   html = html.replace(/<!--prerender:fallback-->[\s\S]*?<!--\/prerender:fallback-->/g, '')
   html = html.replace(/[ \t]*<style data-prerender>[\s\S]*?<\/style>\n?/g, '')
-  html = html.replace('</head>', `${PF_STYLE}\n</head>`)
+  html = html.replace(/[ \t]*<link rel="preload" as="image"[^>]*data-prerender[^>]*>\n?/g, '')
+  html = html.replace(/[ \t]*<link rel="modulepreload"[^>]*data-prerender[^>]*>\n?/g, '')
+  const preload = heroPreloadFor(route)
+  const modulePreload = localeChunk ? `  <link rel="modulepreload" href="/assets/${localeChunk}" data-prerender />\n` : ''
+  html = html.replace('</head>', `${modulePreload}${preload ? preload + '\n' : ''}${PF_STYLE}\n</head>`)
   html = html.replace(/<div id="app">\s*<\/div>/, () => `<div id="app">${fallbackBlock(route, lang)}</div>`)
   return html
 }
@@ -457,6 +484,7 @@ export function build404Html(template) {
   html = html.replace(/[ \t]*<link rel="canonical"[^>]*>\n?/g, '')
   html = html.replace(/[ \t]*<link rel="alternate" hreflang="[^"]*"[^>]*>\n?/g, '')
   html = html.replace(/[ \t]*<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\n?/g, '')
+  html = html.replace(/[ \t]*<link rel="preload" as="image"[^>]*>\n?/g, '')
   html = html.replace(/<meta name="robots"[^>]*\/>/, '<meta name="robots" content="noindex, follow" />')
   const blocks = lines.map((l) => `<p lang="${l.lang}">${esc(l.text)}</p><ul>${l.links.map(([h, t]) => `<li><a href="${esc(h)}">${esc(t)}</a></li>`).join('')}</ul>`).join('')
   const body = `<!--prerender:fallback--><main class="pf" lang="zh-Hant"><h1>${esc(h1)}</h1>${blocks}<p class="pf-contact">404</p></main><!--/prerender:fallback-->`
@@ -473,9 +501,13 @@ export function generatePrerenderShells(distDir) {
   const template = readFileSync(indexPath, 'utf-8')
   let n = 0
 
+  // The messages chunk of each non-default language (src/i18n.ts), hashed by the build: en-<hash>.js, zhCN-<hash>.js.
+  const assets = existsSync(join(distDir, 'assets')) ? readdirSync(join(distDir, 'assets')) : []
+  const chunkFor = (lang) => (lang === 'zh' ? '' : assets.find((f) => new RegExp(`^${lang}-[\\w-]+\\.js$`).test(f)) || '')
+
   for (const route of Object.keys(ROUTES)) {
     for (const lang of LANGS) {
-      const html = buildHtml(template, route, lang)
+      const html = buildHtml(template, route, lang, chunkFor(lang))
       // zh "/" is dist/index.html itself; everything else gets its own folder.
       const rel = PREFIXES[lang] + (route === '/' && PREFIXES[lang] ? '' : route)
       const outDir = join(distDir, rel)

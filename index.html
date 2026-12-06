@@ -18,9 +18,12 @@
        (review 2026-11-23). The variable axis is 35 kB gzipped. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Loaded without blocking first paint (media=print swapped to all on load; noscript keeps it for no-JS
+       visitors). display=swap already meant text painted in the system font first. -->
   <link
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300..700&display=swap"
-    rel="stylesheet" />
+    rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300..700&display=swap" rel="stylesheet" /></noscript>
   <title>enGo - 住家與社區合一的智慧生活系統</title>
   <meta name="description" content="enGo 是住家與社區合一的智慧生活系統：牆掛平板、手機 App 與雲端服務，管理家中照明、空調、窗簾與感測器，以及社區公告、報修、公設預約；enGo 安購商城提供社區訂閱與鄰里市集。" />
   <meta name="keywords"
@@ -73,9 +76,14 @@
       });
     })();
   </script>
-  <!-- Google Tag Manager. Not loaded for internal/automated sessions (navigator.webdriver,
-       localStorage smtengo_qa=1 via ?qa=1, cleared with ?qa=0) so our own QA runs never
-       reach GA4 / Ads / Meta. Mirrors src/utils/siteTracking.ts isInternalTraffic(). -->
+  <!-- Google Tag Manager, loaded late: on the visitor's first interaction (pointer, key, scroll, touch) or, if
+       there is none, once the page has loaded and the browser is idle (at most ~4 s after load). Fetching and
+       running gtm.js plus the tags behind it during load cost ~1.4 s of main-thread blocking on a mid-range
+       phone (Lighthouse mobile TBT, 2026-12-06 audit). Events pushed to dataLayer before it loads are queued
+       by the array and replayed by GTM, and Consent Mode defaults above are already in place.
+       Not loaded for internal/automated sessions (navigator.webdriver, localStorage smtengo_qa=1 via ?qa=1,
+       cleared with ?qa=0) so our own QA runs never reach GA4 / Ads / Meta. Mirrors src/utils/siteTracking.ts
+       isInternalTraffic(). -->
   <script>(function (w, d, s, l, i) {
       try {
         var qa = new URLSearchParams(w.location.search).get('qa');
@@ -84,12 +92,22 @@
         if (qa === '1' || localStorage.getItem('smtengo_qa') === '1') return;
       } catch (e) { /* storage blocked: only the webdriver signal applies */ }
       if (w.navigator && w.navigator.webdriver === true) return;
-      w[l] = w[l] || []; w[l].push({
-        'gtm.start':
-          new Date().getTime(), event: 'gtm.js'
-      }); var f = d.getElementsByTagName(s)[0],
-        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
-          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+      var started = false;
+      var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+      function start() {
+        if (started) return;
+        started = true;
+        for (var n = 0; n < events.length; n++) w.removeEventListener(events[n], start);
+        w[l] = w[l] || []; w[l].push({
+          'gtm.start':
+            new Date().getTime(), event: 'gtm.js'
+        }); var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+            'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+      }
+      for (var k = 0; k < events.length; k++) w.addEventListener(events[k], start, { passive: true });
+      function later() { if (w.requestIdleCallback) w.requestIdleCallback(start, { timeout: 4000 }); else setTimeout(start, 4000); }
+      if (d.readyState === 'complete') later(); else w.addEventListener('load', later);
     })(window, document, 'script', 'dataLayer', 'GTM-PBH3CKR5');</script>
   <!-- End Google Tag Manager -->
   <!-- Structured Data (JSON-LD) -->

@@ -25,6 +25,45 @@ function knowledgeBase() {
   }
 }
 
+// The spacing / type utility classes the SCSS generates but nothing uses are 85% of the main stylesheet.
+// Removed from the emitted CSS only, with a fail-safe: see scripts/purge-utility-css.mjs.
+function purgeUtilityCss() {
+  return {
+    name: 'engo-purge-utility-css',
+    apply: 'build' as const,
+    enforce: 'post' as const,
+    async generateBundle(_: unknown, bundle: Record<string, any>) {
+      const { purgeUtilityCss: purge, tokensOf, hasDynamicUtilityNames } = await import('./scripts/purge-utility-css.mjs')
+      const { readdirSync, readFileSync, statSync } = await import('node:fs')
+      const { join, extname } = await import('node:path')
+      const texts: string[] = [readFileSync('index.html', 'utf-8')]
+      const walk = (dir: string) => {
+        for (const n of readdirSync(dir)) {
+          const f = join(dir, n)
+          if (statSync(f).isDirectory()) walk(f)
+          else if (['.vue', '.ts', '.js', '.html', '.json'].includes(extname(f))) texts.push(readFileSync(f, 'utf-8'))
+        }
+      }
+      walk('src')
+      for (const chunk of Object.values(bundle)) if (chunk.type === 'chunk') texts.push(chunk.code)
+      if (hasDynamicUtilityNames(texts)) {
+        console.warn('[purge-css] a utility class name is built at runtime; leaving the stylesheet untouched')
+        return
+      }
+      const used = tokensOf(texts.join('\n'))
+      for (const asset of Object.values(bundle)) {
+        if (asset.type !== 'asset' || !String(asset.fileName).endsWith('.css')) continue
+        const before = String(asset.source)
+        const { css, removed } = purge(before, used)
+        if (removed) {
+          asset.source = css
+          console.log(`[purge-css] ${asset.fileName}: ${removed} unused utility rules removed, ${(before.length / 1024).toFixed(0)} kB -> ${(css.length / 1024).toFixed(0)} kB`)
+        }
+      }
+    }
+  }
+}
+
 // sitemap.xml is generated here, not hand-edited: <lastmod> comes from git (scripts/sitemap.mjs).
 function sitemap() {
   return {
@@ -51,7 +90,7 @@ function prerenderMeta() {
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [vue(), knowledgeBase(), prerenderMeta(), sitemap()],
+  plugins: [vue(), knowledgeBase(), purgeUtilityCss(), prerenderMeta(), sitemap()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   css: { modules: { localsConvention: 'camelCase' } },
   // host: true binds IPv4 + IPv6 + LAN. Without it Vite sometimes binds

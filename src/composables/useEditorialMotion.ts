@@ -1,8 +1,5 @@
 import { onMounted, onUnmounted, type Ref } from 'vue'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
+type Gsap = typeof import('gsap')['gsap']
 
 /**
  * Editorial motion for content pages — one vocabulary, declared in markup:
@@ -19,14 +16,21 @@ gsap.registerPlugin(ScrollTrigger)
  * Everything animates transform/opacity only and is torn down on unmount.
  */
 export function useEditorialMotion(root: Ref<HTMLElement | null>) {
-  let ctx: gsap.Context | null = null
+  let ctx: ReturnType<Gsap['context']> | null = null
   const cleanups: Array<() => void> = []
 
-  onMounted(() => {
+  let gone = false
+
+  onMounted(async () => {
     const el = root.value
     if (!el) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+
+    // gsap + ScrollTrigger load on demand so they stay out of the entry bundle.
+    const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')])
+    if (gone) return
+    gsap.registerPlugin(ScrollTrigger)
 
     ctx = gsap.context(() => {
       const q = gsap.utils.selector(el)
@@ -107,6 +111,7 @@ export function useEditorialMotion(root: Ref<HTMLElement | null>) {
   })
 
   onUnmounted(() => {
+    gone = true
     cleanups.forEach((fn) => fn())
     ctx?.revert()
   })
