@@ -21,6 +21,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { shellContentFor } from './shell-content.mjs'
 
 const BASE = 'https://www.smtengo.com'
 const EN_PREFIX = '/en'
@@ -234,16 +235,36 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 // hydration with no runtime code. Deliberately NOT display:none: hidden duplicate
 // text can be read as cloaking.
 const shortTitle = (t) => t.split(/ [|-] /)[0].trim()
-const PF_STYLE = `  <style data-prerender>.pf{max-width:60ch;margin:0 auto;padding:24px;font-family:'Noto Sans TC',system-ui,sans-serif;color:#152939}.pf ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px}</style>`
+const PF_STYLE = `  <style data-prerender>.pf{max-width:60ch;margin:0 auto;padding:24px;font-family:'Noto Sans TC',system-ui,sans-serif;color:#152939}.pf h1{white-space:pre-line}.pf ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px}.pf .pf-list{display:block}.pf .pf-list li{margin:0 0 8px}</style>`
 const PF_LINKS = {
   zhCN: { nav: '网站导览', app: 'enGo智慧管家 App', shop: 'enGo 商城', phone: '电话 02-27510218，周一至周五 09:00-18:00', kb: '知识库' },
   zh: { nav: '網站導覽', app: 'enGo智慧管家 App', shop: 'enGo 商城', phone: '電話 02-27510218，週一至週五 09:00-18:00', kb: '知識庫' },
   en: { nav: 'Site navigation', app: 'enGo智慧管家 App', shop: 'enGo Shop', phone: 'Phone 02-27510218, Mon to Fri 09:00-18:00', kb: 'Knowledge base' }
 }
 
+const sectionHtml = (sec) => {
+  const parts = [`<h2>${esc(sec.h2)}</h2>`]
+  if (sec.items && sec.items.length) parts.push(`<ul class="pf-list">${sec.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`)
+  if (sec.qa) parts.push(sec.qa.map((x) => `<h3>${esc(x.q)}</h3><p>${esc(x.a)}</p>`).join(''))
+  return `<section>${parts.join('')}</section>`
+}
+
+/** The visible body of a shell: the page's own H1, lede, section headings and Q&A (see shell-content.mjs). */
+export function shellBodyHtml(route, lang) {
+  const c = shellContentFor(route, lang)
+  const crumb = c.crumb ? `<nav aria-label="breadcrumb">${esc(c.crumb.join(' / '))}</nav>` : ''
+  return [
+    crumb,
+    `<h1>${esc(c.h1)}</h1>`,
+    c.lede ? `<p>${esc(c.lede)}</p>` : '',
+    c.meta ? `<p>${esc(c.meta)}</p>` : '',
+    c.note ? `<p>${esc(c.note)}</p>` : '',
+    ...c.sections.map(sectionHtml)
+  ].join('')
+}
+
 function fallbackBlock(route, lang) {
   const t = PF_LINKS[lang]
-  const [title, desc] = ROUTES[route][lang]
   const prefix = PREFIXES[lang]
   const href = (r) => (r === '/' ? prefix || '/' : prefix + r)
   const items = Object.keys(ROUTES).map((r) => `<li><a href="${esc(href(r))}">${esc(shortTitle(ROUTES[r][lang][0]))}</a></li>`)
@@ -252,7 +273,7 @@ function fallbackBlock(route, lang) {
     `<li><a href="https://play.google.com/store/apps/details?id=tw.smtengo.engohome.android">${esc(t.app)} (Google Play)</a></li>`,
     `<li><a href="https://shoph5.smtengo.com/">${esc(t.shop)}</a></li>`
   )
-  return `<!--prerender:fallback--><main class="pf" lang="${HTML_LANG[lang]}"><h1>${esc(shortTitle(title))}</h1><p>${esc(desc)}</p><nav aria-label="${esc(t.nav)}"><ul>${items.join('')}</ul></nav><p class="pf-contact">${esc(t.phone)} <a href="/knowledge-base.md">${esc(t.kb)}</a></p></main><!--/prerender:fallback-->`
+  return `<!--prerender:fallback--><main class="pf" lang="${HTML_LANG[lang]}">${shellBodyHtml(route, lang)}<nav aria-label="${esc(t.nav)}"><ul>${items.join('')}</ul></nav><p class="pf-contact">${esc(t.phone)} <a href="/knowledge-base.md">${esc(t.kb)}</a></p></main><!--/prerender:fallback-->`
 }
 
 /** Real alternates: three distinct URLs, which is what makes hreflang valid. */
