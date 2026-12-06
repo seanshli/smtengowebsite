@@ -37,37 +37,37 @@ export const ROUTES = {
   '/': {
     zh: ['enGo - 住家與社區合一的智慧生活系統', 'enGo 是住家與社區合一的智慧生活系統：牆掛平板、手機 App 與雲端服務，管理家中照明、空調、窗簾與感測器，以及社區公告、報修、公設預約；enGo 安購商城提供社區訂閱與鄰里市集。'],
     zhCN: ['enGo - 住家与社区合一的智慧生活系统', 'enGo 是住家与社区合一的智慧生活系统：墙挂平板、手机 App 与云端服务，管理家中照明、空调、窗帘与传感器，以及社区公告、报修、公设预约；enGo 安购商城提供社区订阅与邻里市集。'],
-    en: ['enGo: AI for Sunlight, Air, Water & Food', 'enGo integrates sunlight, air, water and food with AI, connecting your whole home through one intelligent hub.']
+    en: ['enGo | Easier days, hidden in what you already have', 'enGo is a smart-living system for the home and the community: wall tablet, phone app and cloud service for lights, air conditioning, curtains and sensors, plus community notices, repairs and facility booking.']
   },
   '/core': {
-    zh: ['核心價值 | enGo 的設計理念', 'enGo 以 AI 整合陽光、空氣、水與食物，從健康、安心到便利，打造智慧生活的核心價值。'],
-    zhCN: ['核心价值 | enGo 的设计理念', 'enGo 以 AI 整合阳光、空气、水与食物，从健康、安心到便利，打造智慧生活的核心价值。'],
+    zh: ['核心價值 | enGo 的設計理念', 'enGo 以 AI 整合陽光、空氣、水與食物，從健康、安心到便利，打造智慧生活的核心價值。看看我們的設計理念，預約展示間親自體驗。'],
+    zhCN: ['核心价值 | enGo 的设计理念', 'enGo 以 AI 整合阳光、空气、水与食物，从健康、安心到便利，打造智慧生活的核心价值。看看我们的设计理念，预约展示间亲自体验。'],
     en: ['Core Values | The enGo Design Philosophy', 'enGo brings sunlight, air, water and food together with AI, with health, safety and ease as the core of smart living.']
   },
   '/brand': {
-    zh: ['品牌故事 | enGo 的起源', '了解 enGo 的創立初衷與品牌故事，我們如何用科技讓每個家庭享有高品質的智慧生活。'],
-    zhCN: ['品牌故事 | enGo 的起源', '了解 enGo 的创立初衷与品牌故事，我们如何用科技让每个家庭享有高品质的智慧生活。'],
+    zh: ['品牌故事 | enGo 的創立初衷與起源', '了解 enGo 的創立初衷與品牌故事：我們如何用科技讓每個家庭享有高品質的智慧生活。看完故事，歡迎預約展示間，親自感受。'],
+    zhCN: ['品牌故事 | enGo 的创立初衷与起源', '了解 enGo 的创立初衷与品牌故事：我们如何用科技让每个家庭享有高品质的智慧生活。看完故事，欢迎预约展示间，亲自感受。'],
     en: ['Brand Story | The Origin of enGo', 'How enGo began, and why we build technology that gives every household a genuinely better everyday life.']
   },
   '/mission': {
-    zh: ['我們的使命 | enGo', 'enGo 的使命：運用 AIoT 技術，讓智慧居家成為人人都能負擔的生活必需品。'],
-    zhCN: ['我们的使命 | enGo', 'enGo 的使命：运用 AIoT 技术，让智慧居家成为人人都能负担的生活必需品。'],
-    en: ['Our Mission | enGo', 'Using AIoT to make the smart home an affordable necessity rather than a luxury.']
+    zh: ['我們的使命 | enGo 智慧居家的初衷', 'enGo 的使命：運用 AIoT 技術，讓智慧居家成為人人都能負擔的生活必需品。了解我們為何而做，也歡迎與團隊聊聊您的家。'],
+    zhCN: ['我们的使命 | enGo 智慧居家的初衷', 'enGo 的使命：运用 AIoT 技术，让智慧居家成为人人都能负担的生活必需品。了解我们为何而做，也欢迎与团队聊聊您的家。'],
+    en: ['Our Mission | enGo: The Smart Home as an Affordable Necessity', 'Using AIoT to make the smart home an affordable necessity rather than a luxury. Learn why enGo exists, and talk to our team about your own home.']
   },
   '/team': {
-    zh: ['經營團隊 | enGo', '認識 enGo 的創始團隊與董事顧問：跨越 AI、營運、設計與技術戰略的四位掌舵者。'],
-    zhCN: ['经营团队 | enGo', '认识 enGo 的创始团队与董事顾问：跨越 AI、运营、设计与技术战略的四位掌舵者。'],
-    en: ['Leadership Team | enGo', 'Meet the founders and board advisor behind enGo, spanning AI, operations, design and technology strategy.']
+    zh: ['經營團隊 | enGo 創始團隊與董事顧問', '認識 enGo 的創始團隊與董事顧問：跨越 AI、營運、設計與技術戰略的四位掌舵者。了解是誰在打造 enGo，並歡迎與我們聯繫。'],
+    zhCN: ['经营团队 | enGo 创始团队与董事顾问', '认识 enGo 的创始团队与董事顾问：跨越 AI、运营、设计与技术战略的四位掌舵者。了解是谁在打造 enGo，并欢迎与我们联系。'],
+    en: ['Leadership Team | enGo Founders and Board Advisor', 'Meet the founders and board advisor behind enGo, spanning AI, operations, design and technology strategy.']
   },
   '/enviro': {
-    zh: ['智慧環控 | enGo', '整合陽光、空氣、水與智慧廚房的全方位環控方案：動態控溫、空氣淨化監測、智慧水務與廚房安全。'],
-    zhCN: ['智慧环控 | enGo', '整合阳光、空气、水与智慧厨房的全方位环控方案：动态控温、空气净化监测、智慧水务与厨房安全，一套系统全部联动。'],
-    en: ['Environmental Control | enGo', 'One system for sunlight and temperature, air quality, water management and kitchen safety.']
+    zh: ['智慧環控 | enGo 陽光、空氣、水與廚房', '整合陽光、空氣、水與智慧廚房的全方位環控方案：動態控溫、空氣淨化監測、智慧水務與廚房安全。預約展示間，看整套系統如何連動。'],
+    zhCN: ['智慧环控 | enGo 阳光、空气、水与厨房', '整合阳光、空气、水与智慧厨房的全方位环控方案：动态控温、空气净化监测、智慧水务与厨房安全。预约展示间，看整套系统如何联动。'],
+    en: ['Environmental Control | enGo for Sunlight, Air, Water & Kitchen', 'One system for sunlight and temperature, air quality, water management and kitchen safety. Book a showroom visit to see how it all works together.']
   },
   '/vision': {
-    zh: ['未來願景 | enGo', 'enGo 的願景：整合雲端倉儲、聯網設備與生活採購，打造定義未來的一站式智慧生活平台。'],
-    zhCN: ['未来愿景 | enGo', 'enGo 的愿景：整合云端仓储、联网设备与生活采购，打造定义未来的一站式智慧生活平台。'],
-    en: ['Our Vision | enGo', 'Cloud storage, connected devices and everyday purchasing on a single platform for the smart home.']
+    zh: ['未來願景 | enGo 一站式智慧生活平台', 'enGo 的願景：整合雲端倉儲、聯網設備與生活採購，打造定義未來的一站式智慧生活平台。了解我們的下一步，歡迎與團隊聯繫。'],
+    zhCN: ['未来愿景 | enGo 一站式智慧生活平台', 'enGo 的愿景：整合云端仓储、联网设备与生活采购，打造定义未来的一站式智慧生活平台。了解我们的下一步，欢迎与团队联系。'],
+    en: ['Our Vision | enGo: One Platform for the Smart Home', 'Cloud storage, connected devices and everyday purchasing on a single platform for the smart home. See where enGo is heading, and get in touch with the team.']
   },
   '/ecosystem': {
     zh: ['智慧生態系 | enGo AIoT 整合平台', '探索 enGo 智慧生態系：牆掛平板、手機 App 與 enGo 商城三個入口，五條產品線與合作夥伴，串連家中每一個智慧裝置。'],
@@ -75,34 +75,34 @@ export const ROUTES = {
     en: ['Smart Ecosystem | The enGo AIoT Platform', 'The wall tablet, the phone app and enGo Shop as three doors into one system, five product lines, and the partners behind them.']
   },
   '/product': {
-    zh: ['產品介紹 | enGo AI智慧中控系統、淨水系統與 enGo 商城', '探索 enGo AI智慧中控平板、水維氧智慧淨水系統與智慧環控，以及 enGo 安購商城的社區訂閱與鄰里市集。'],
-    zhCN: ['产品介绍 | enGo AI智慧中控系统、净水系统与 enGo 商城', '探索 enGo AI智慧中控平板、水维氧智慧净水系统与智慧环控，以及 enGo 安购商城的社区订阅与邻里市集。'],
+    zh: ['產品介紹 | enGo AI智慧中控系統、淨水系統與 enGo 商城', '探索 enGo AI智慧中控平板、水維氧智慧淨水系統與智慧環控，以及 enGo 安購商城的社區訂閱與鄰里市集。預約展示間，親自體驗。'],
+    zhCN: ['产品介绍 | enGo AI智慧中控系统、净水系统与 enGo 商城', '探索 enGo AI智慧中控平板、水维氧智慧净水系统与智慧环控，以及 enGo 安购商城的社区订阅与邻里市集。预约展示间，亲自体验。'],
     en: ['Products | enGo AI Hub, Water System & enGo Shop', 'The enGo AI control tablet, the Shui Wei Yang smart water system, environmental control, and enGo Shop for community subscriptions and a neighbourhood marketplace.']
   },
   '/packages': {
-    zh: ['套裝方案 | enGo', '挑選最適合您的智慧家庭套裝方案，提升家居舒適度與安全性。'],
-    zhCN: ['套装方案 | enGo', '挑选最适合您的智慧家庭套装方案，提升家居舒适度与安全性。'],
-    en: ['Packages | enGo', 'Choose the smart home package that fits your space, your budget and how you actually live.']
+    zh: ['智慧家居套裝方案 | enGo 基礎版、進階版與豪華版', '依居住空間挑選 enGo 智慧家居套裝：基礎版、進階版與豪華版，列出各版本的功能、情境與設備清單。想了解細節，歡迎預約諮詢。'],
+    zhCN: ['智慧家居套装方案 | enGo 基础版、高级版与豪华版', '依居住空间挑选 enGo 智慧家居套装：基础版、高级版与豪华版，列出各版本的功能、情境与设备清单。想了解细节，欢迎预约咨询。'],
+    en: ['Smart Home Packages | enGo Basic, Advanced & Luxury Editions', 'Choose the smart home package that fits your space: Basic, Advanced and Luxury editions, with the functions, scenes and equipment list of each. Ask us for details.']
   },
   '/tutorial': {
-    zh: ['使用教學 | 開啟您的智慧生活', '詳細的 enGo 產品使用教學與影音指南，幫助您輕鬆上手智慧家庭系統。'],
-    zhCN: ['使用教学 | 开启您的智慧生活', '详细的 enGo 产品使用教学与影音指南，帮助您轻松上手智慧家庭系统。'],
-    en: ['Tutorials | Getting Started with enGo', 'Step-by-step guides and videos for setting up and living with your enGo system.']
+    zh: ['使用教學 | enGo 操作指南與影音教學，開啟智慧生活', '詳細的 enGo 產品使用教學與影音指南，依功能模組說明家電控制、情境與設備數據，幫助您輕鬆上手智慧家庭系統。有疑問可用 LINE 問我們。'],
+    zhCN: ['使用教学 | enGo 操作指南与影音教学，开启智慧生活', '详细的 enGo 产品使用教学与影音指南，依功能模块说明家电控制、情境与设备数据，帮助您轻松上手智慧家庭系统。有疑问可用 LINE 问我们。'],
+    en: ['Tutorials | Getting Started with enGo', 'Step-by-step guides and videos for setting up and living with your enGo system, organised by feature: device control, scenes, device data and more.']
   },
   '/cases': {
-    zh: ['案例分享 | 智慧家居實作紀錄', '查看我們在住宅、辦公室及各式建築中的智慧家居實作案例，見證生活品質的提升。'],
-    zhCN: ['案例分享 | 智慧家居实作纪录', '查看我们在住宅、办公室及各式建筑中的智慧家居实作案例，见证生活品质的提升。'],
-    en: ['Case Studies | enGo Installations', 'Real homes, offices and developments running enGo, what was installed and what changed.']
+    zh: ['案例分享 | enGo 智慧家居實作紀錄與建案導入', '查看 enGo 在住宅、辦公室及各式建築中的智慧家居實作案例：裝了什麼、怎麼設定，見證生活品質的提升。想看實景，歡迎預約展示間。'],
+    zhCN: ['案例分享 | enGo 智慧家居实作记录与建案导入', '查看 enGo 在住宅、办公室及各式建筑中的智慧家居实作案例：装了什么、怎么设置，见证生活品质的提升。想看实景，欢迎预约展示间。'],
+    en: ['Case Studies | enGo Installations in Homes and Developments', 'Real homes, offices and developments running enGo: what was installed, how it was set up and what changed. Book a showroom visit to see it in person.']
   },
   '/legal': {
-    zh: ['法務文件中心 | 服務條款、隱私權政策、退貨與保固政策', '商城買家、住戶、建案與社區、合作夥伴適用的全部法律文件，繁體中文與英文版本，並可留下審閱確認。'],
-    zhCN: ['法务文件中心 | 服务条款、隐私权政策、退货与保固政策', '商城买家、住户、建案与社区、合作伙伴适用的全部法律文件，繁体中文与英文版本，并可留下审阅确认。'],
+    zh: ['法務文件中心 | 服務條款、隱私權政策、退貨與保固政策', '商城買家、住戶、建案與社區、合作夥伴適用的全部法律文件，繁體中文與英文版本。依身分找到適用文件，看完即可在線上留下審閱確認，由專人跟進。'],
+    zhCN: ['法务文件中心 | 服务条款、隐私权政策、退货与保固政策', '商城买家、住户、建案与社区、合作伙伴适用的全部法律文件，繁体中文与英文版本。依身份找到适用文件，看完即可在线上留下审阅确认，由专人跟进。'],
     en: ['Legal Center | Terms, Privacy, Returns & Warranty', 'Every legal document for store customers, households, developments and partners, in Traditional Chinese and English, with a review acknowledgement form.']
   },
   '/contact': {
-    zh: ['聯絡我們 | 諮詢 enGo 智慧家居解決方案', '對我們的產品有興趣？立即填寫表單或透過 LINE 聯繫我們，專人將竭誠為您服務。'],
-    zhCN: ['联络我们 | 咨询 enGo 智慧家居解决方案', '对我们的产品有兴趣？立即填写表单或透过 LINE 联系我们，专人将竭诚为您服务。'],
-    en: ['Contact Us | Talk to enGo', 'Interested in enGo? Send us a message or reach us on LINE and a specialist will get back to you.']
+    zh: ['聯絡我們 | 諮詢 enGo 智慧家居解決方案', '想了解 enGo 的住家、社區、照護與店家解決方案？填寫表單或用 LINE 聯繫，專人將依您的情況回覆，並安排展示間體驗與規劃建議。'],
+    zhCN: ['联络我们 | 咨询 enGo 智慧家居解决方案', '想了解 enGo 的住家、社区、照护与店家解决方案？填写表单或用 LINE 联系，专人将依您的情况回复，并安排展示间体验与规划建议。'],
+    en: ['Contact Us | Talk to enGo about Home, Building, Care or Shop', 'Interested in enGo? Send us a message or reach us on LINE, and a specialist will get back to you and arrange a showroom visit and planning advice.']
   }
 }
 
@@ -113,10 +113,13 @@ const plain = (s) => String(s || '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').rep
 const pickL = (o, L) => (o && (o[L] ?? o.zh ?? o.en)) || ''
 
 // Solution pages (facelift 2026-11-24): one shell per solution and locale, titled exactly as
-// src/utils/seo.ts titles them at runtime ("<area> · <product> | enGo"), described by the lede.
+// src/utils/seo.ts titles them at runtime ("<area> · <product> | enGo <Solutions>"), described by the lede.
 export const SOLUTIONS = readJson('src/data/solutions.json').solutions
 export const QA_ITEMS = readJson('src/data/solutions.json').qa.items
-export const solutionTitle = (s, L) => `${pickL(s.area, L)}${s.product ? ' · ' + s.product : ''} | enGo`
+const SOLUTIONS_CRUMB = readJson('src/data/solutions.json').page.crumb
+// "<area> · <product> | enGo <Solutions>": the suffix keeps zh and zhCN titles apart where the area is the
+// same characters in both scripts (住家), and takes a short title (系統整合 | enGo) past 15 characters.
+export const solutionTitle = (s, L) => `${pickL(s.area, L)}${s.product ? ' · ' + s.product : ''} | enGo ${pickL(SOLUTIONS_CRUMB, L)}`
 for (const s of SOLUTIONS) {
   ROUTES[`/solutions/${s.id}`] = Object.fromEntries(LANGS.map((L) => [L, [solutionTitle(s, L), plain(pickL(s.lede, L))]]))
 }

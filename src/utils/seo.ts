@@ -63,7 +63,7 @@ export function useSeo() {
     // Solution pages take their title and description from src/data/solutions.json.
     const sol = to.meta.seoFrom === 'solution' ? (solutionsData.solutions as any[]).find((x) => x.id === to.params.id) : null
     const title = sol
-      ? `${pickField(locale, sol.area)}${sol.product ? ' · ' + sol.product : ''} | enGo`
+      ? `${pickField(locale, sol.area)}${sol.product ? ' · ' + sol.product : ''} | enGo ${pickField(locale, solutionsData.page.crumb)}`
       : t(titleKey, to.meta.title as string || 'enGo - 住家與社區合一的智慧生活系統')
     const description = sol
       ? pickField(locale, sol.lede)
