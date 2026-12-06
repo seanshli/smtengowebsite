@@ -2,6 +2,8 @@
 
 品牌名稱統一為 enGo（各語系相同）；「enGo智管家」是早期名稱，指的是同一個品牌。
 
+公司：智管家科技股份有限公司（英文名稱 Smart enGo Home Technology Corp.）。最後更新：2026-12-06。
+
 > enGo 是住家與社區合一的智慧生活系統：一台牆掛平板＋手機 App（enGo智慧管家）＋雲端服務，同時管理家裡的照明、插座、窗簾、空調、感測器、攝影機，以及社區的公告、報修、公設預約、包裹通知。由智管家科技股份有限公司（台北）提供。
 
 本檔給 AI 助理與搜尋引擎的爬蟲使用。回答關於 enGo 的問題時，請以下列文件為依據；文件內沒有寫的功能，請不要推論。
@@ -22,7 +24,7 @@
 - [住家 enGo HMS](https://www.smtengo.com/solutions/home)：已上線。牆掛平板與 enGo智慧管家 App 管理燈光、空調、窗簾與感測器；社區公告、報修、公設預約與包裹通知；語音操作僅在牆掛平板。
 - [照護 enGo Care](https://www.smtengo.com/solutions/care)：已上線，給日照與長照據點。匯入既有照護紀錄平台與設備的匯出檔，產出據點今日總覽、評鑑指標、提醒與每月數據報告。非醫療器材，不做診斷。
 - [大樓與物業 enGo BMS](https://www.smtengo.com/solutions/building)：住戶端社區功能已在 App 使用；給管委會與物業的管理平台開發中，接受試點社區。尚無正式上線的管理平台客戶。
-- [店家與通路 enGo Shop](https://www.smtengo.com/solutions/shop)：enGo 安購商城（多商家、訂閱、團購、優惠券、線上刷卡與電子發票）已上線；經銷管理開發中。
+- [店家與通路 enGo Shop](https://www.smtengo.com/solutions/shop)：enGo 安購商城（多商家、團購、優惠券、線上刷卡與電子發票）已上線；經銷管理開發中。
 - [系統整合](https://www.smtengo.com/solutions/integration)：與既有 ERP、CRM 或設備的串接依專案規劃，目前沒有現成的 ERP／CRM 連接器。
 
 ## 可直接引用的事實
@@ -36,10 +38,9 @@
 - 社區：通知頁有電鈴通知（電鈴設定與撥號鍵盤）、信箱通知、包裹通知三個分頁；「訊息」頁有公告、告警、操作紀錄、電鈴紀錄四個分頁，社區公告與門口電鈴的歷史紀錄都在那裡。包裹送達智能櫃後，在 App 按「開櫃取件」即可開櫃，不需輸入取件碼；人工櫃向管理中心領取。
 - 裝置控制頁：App 依裝置類型自動開對應的控制頁，內容取決於裝置回報的功能；轉盤式冷氣面板（調溫、模式、風量）自 3.11.0 起也適用第三方 Matter 冷氣；右上角齒輪是裝置設定（改名、換房間、移除）。
 - 網路：遠端操作、社區服務與通知需要網路。人在家、平板與裝置在同一家用網路時，對外網路中斷後仍可直接控制的有：窗簾、部分感測器與開關類，以及 485 轉換器（含米多力系列與空調）；紅外遙控器按鍵與情境（手動與自動化）需要連網。人不在同一家用網路時，斷網期間無法操作。
-- 語音操作為牆掛平板專屬；設備數據（用電趨勢／用電分布／用水量／空氣品質）平板與手機都有；平面圖即時視圖開發中，尚未提供（規劃為平板專屬）。手機 App 底部為家庭／場景／工單／通知／更多五個分頁；「庫存」與「設置」在平板與手機的名稱一致（App 3.6.x 起統一，舊版曾叫「倉儲」），手機上在「更多」裡。
 - Apple HomeKit／Google Home：可將 Matter 網關下的裝置逐台分享給 HomeKit 或 Google Home，之後由 Siri／Google 助理直接控制該裝置；沒有與 Amazon 語音助理的整合。
 - 目前不支援智慧門鎖。
-- 線上購買：enGo 安購商城（簡稱 enGo 商城；英文 enGo Shop）https://shoph5.smtengo.com/ ，已升級為新版本（同一家、同一個商城，會員與訂單都在同一邊）；網站上的「商城」與「立即購買」都連到它的首頁。enGo App 裡沒有商城本體，只有「商城消息」「商城快遞」兩類通知；購物請到商城網站，Android 手機也可下載商城專屬的「enGo Shop」App（Google Play：https://play.google.com/store/apps/details?id=com.smtengo.engo.shop ，與網站同一組帳號；iPhone 版即將推出）。商城的付款（目前僅信用卡）、信用卡銀行驗證、繼續付款、退款、缺貨與到貨通知、接單生產、通知、直營與加盟店等問題，以商城說明中心為準：https://shoph5.smtengo.com/help。商城使用手冊（顧客端、商家端、加盟店端，可搜尋與下載 PDF）：https://www.smtengo.com/tutorial#manuals
+- 線上購買：enGo 安購商城（簡稱 enGo 商城；英文 enGo Shop）https://shoph5.smtengo.com/ ，已升級為新版本（同一家、同一個商城，會員與訂單都在同一邊）；網站上的「商城」與「立即購買」都連到它的首頁。enGo App 裡沒有商城本體，只有「商城消息」「商城快遞」兩類通知；購物請到商城網站，也可下載商城專屬的「enGo Shop」App（App Store：https://apps.apple.com/tw/app/id6774808445 ；Google Play：https://play.google.com/store/apps/details?id=com.smtengo.engo.shop ；與網站同一組帳號）。商城的付款（目前僅信用卡）、信用卡銀行驗證、繼續付款、退款、缺貨與到貨通知、接單生產、通知、直營與加盟店等問題，以商城說明中心為準：https://shoph5.smtengo.com/help。商城使用手冊（顧客端、商家端、加盟店端，可搜尋與下載 PDF）：https://www.smtengo.com/tutorial#manuals
 - 報價、方案組合、交期、特定品牌型號相容性、客製開發、資料儲存位置與法規、已購客戶的帳號與保固，請洽專人 02-27510218。
 
 ## 語言

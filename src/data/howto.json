@@ -1219,12 +1219,12 @@
         "es": "Shop: compras, pago y reanudación del pago"
       },
       "summary": {
-        "zh": "在 enGo 商城（網站或 Android 的 enGo Shop App）選購、結帳，以信用卡付款；付款中斷時用「繼續付款」完成。",
-        "zhCN": "在 enGo 商城（网站或 Android 的 enGo Shop App）选购、结帐，以信用卡付款；付款中断时用「继续付款」完成。",
-        "en": "Shop on the enGo Shop (website or the enGo Shop app for Android), check out, and pay by credit card. If payment is interrupted, finish it with 繼續付款 (resume payment).",
-        "ja": "enGo Shop（ウェブサイトまたは Android 版の enGo Shop アプリ）で商品を選んで購入手続きをし、クレジットカードでお支払いいただきます。支払いが中断された場合は、「繼續付款」（支払いを再開）で完了できます。",
-        "fr": "Achetez sur enGo Shop (site web ou application enGo Shop pour Android), passez à la caisse et payez par carte bancaire. Si le paiement est interrompu, terminez-le avec 繼續付款 (reprendre le paiement).",
-        "es": "Compra en enGo Shop (sitio web o la app enGo Shop para Android), finaliza la compra y paga con tarjeta de crédito. Si el pago se interrumpe, termínalo con 繼續付款 (reanudar el pago)."
+        "zh": "在 enGo 商城（網站或 iPhone／Android 的 enGo Shop App）選購、結帳，以信用卡付款；付款中斷時用「繼續付款」完成。",
+        "zhCN": "在 enGo 商城（网站或 iPhone／Android 的 enGo Shop App）选购、结帐，以信用卡付款；付款中断时用「继续付款」完成。",
+        "en": "Shop on the enGo Shop (website or the enGo Shop app for iPhone and Android), check out, and pay by credit card. If payment is interrupted, finish it with 繼續付款 (resume payment).",
+        "ja": "enGo Shop（ウェブサイトまたは iPhone／Android 版の enGo Shop アプリ）で商品を選んで購入手続きをし、クレジットカードでお支払いいただきます。支払いが中断された場合は、「繼續付款」（支払いを再開）で完了できます。",
+        "fr": "Achetez sur enGo Shop (site web ou application enGo Shop pour iPhone et Android), passez à la caisse et payez par carte bancaire. Si le paiement est interrompu, terminez-le avec 繼續付款 (reprendre le paiement).",
+        "es": "Compra en enGo Shop (sitio web o la app enGo Shop para iPhone y Android), finaliza la compra y paga con tarjeta de crédito. Si el pago se interrumpe, termínalo con 繼續付款 (reanudar el pago)."
       },
       "steps": [
         {
@@ -1255,12 +1255,12 @@
             "es": "Pagar con tarjeta de crédito"
           },
           "body": {
-            "zh": "目前付款方式為信用卡，由綠界 ECPay 處理，網站與 App 相同；ATM 轉帳與超商代碼暫不提供。訂閱方案同樣以信用卡定期扣款。",
-            "zhCN": "目前付款方式为信用卡，由绿界 ECPay 处理，网站与 App 相同；ATM 转帐与超商代码暂不提供。订阅方案同样以信用卡定期扣款。",
-            "en": "Payment is by credit card, processed by ECPay, on both the website and the app. ATM transfer and convenience-store payment are not offered at present. Subscription plans renew on the same card.",
-            "ja": "お支払いはクレジットカードで、ECPay が処理します。ウェブサイトでもアプリでも同じです。ATM 振込とコンビニ払いは現在ご利用いただけません。サブスクリプションプランも、同じカードで更新されます。",
-            "fr": "Le paiement s’effectue par carte bancaire, traité par ECPay, sur le site web comme dans l’application. Le virement ATM et le paiement en magasin de proximité ne sont pas proposés actuellement. Les abonnements sont renouvelés sur la même carte.",
-            "es": "El pago es con tarjeta de crédito, procesado por ECPay, tanto en el sitio web como en la app. Por el momento no se ofrecen transferencia por cajero automático ni pago en tiendas de conveniencia. Los planes de suscripción se renuevan con la misma tarjeta."
+            "zh": "目前付款方式為信用卡，由綠界 ECPay 處理，網站與 App 相同；ATM 轉帳與超商代碼暫不提供。",
+            "zhCN": "目前付款方式为信用卡，由绿界 ECPay 处理，网站与 App 相同；ATM 转帐与超商代码暂不提供。",
+            "en": "Payment is by credit card, processed by ECPay, on both the website and the app. ATM transfer and convenience-store payment are not offered at present.",
+            "ja": "お支払いはクレジットカードで、ECPay が処理します。ウェブサイトでもアプリでも同じです。ATM 振込とコンビニ払いは現在ご利用いただけません。",
+            "fr": "Le paiement s’effectue par carte bancaire, traité par ECPay, sur le site web comme dans l’application. Le virement ATM et le paiement en magasin de proximité ne sont pas proposés actuellement.",
+            "es": "El pago es con tarjeta de crédito, procesado por ECPay, tanto en el sitio web como en la app. Por el momento no se ofrecen transferencia por cajero automático ni pago en tiendas de conveniencia."
           }
         },
         {
