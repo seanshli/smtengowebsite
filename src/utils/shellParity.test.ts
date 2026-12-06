@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createMemoryHistory, createRouter, RouterView } from 'vue-router'
 import { defineComponent, h } from 'vue'
-import { i18n } from '@/i18n'
+import { i18n, changeLocale } from '@/i18n'
 import { routes } from '@/router/routes'
 // @ts-expect-error -- plain .mjs build script
 import { ROUTES, PREFIXES, LANGS, shellBodyHtml } from '../../scripts/prerender-meta.mjs'
@@ -34,7 +34,7 @@ const shellDoc = (route: string, lang: string) => {
 
 const LOCALE_OF: Record<string, string> = { zh: 'zh', zhCN: 'zhCN', en: 'en' }
 async function mountAt(path: string, locale: string) {
-  i18n.global.locale.value = LOCALE_OF[locale] as any
+  await changeLocale(LOCALE_OF[locale] as any)
   const router = createRouter({ history: createMemoryHistory(), routes })
   router.push(path)
   await router.isReady()
