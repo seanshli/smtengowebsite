@@ -23,6 +23,12 @@ describe('sitemap lastmod comes from the files that feed each route, not a const
     expect(asked.some((f) => f.includes('src/views/solution.vue'))).toBe(true)
   })
 
+  it('omits <lastmod> when git cannot date a route instead of writing the build date', () => {
+    const xml = buildSitemap(() => null)
+    expect(xml).not.toContain('<lastmod>')
+    expect(xml.split('<url>').length - 1).toBeGreaterThan(50)
+  })
+
   it('every route has source files that exist in the repo (a renamed view cannot silently fall back)', () => {
     for (const route of Object.keys(ROUTES)) {
       const files = sourcesFor(route) as string[]
