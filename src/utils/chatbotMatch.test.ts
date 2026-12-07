@@ -114,6 +114,51 @@ describe('no §0.2 claim survives in the KB or the /tutorial FAQ', () => {
       }
     })
   }
+  it('2026-12-07: door locks are supported (installer-added enGo-compatible locks), with no remote unlock and no vendor name', () => {
+    const ids = rules.map((r: any) => r.id)
+    expect(ids).not.toContain('smart-lock')
+    expect(ids).not.toContain('smart-lock-roadmap')
+    const dl = (kb as any).general.find((e: any) => e.id === 'door-lock')
+    for (const loc of ['zh', 'zhCN', 'en', 'ja', 'fr', 'es']) {
+      expect(dl.answer[loc], loc).not.toMatch(/不在 enGo 支援|不在.*支援的装置|not currently within|ne font pas partie|no están actualmente|含まれていません/)
+      expect(dl.answer[loc], loc).toContain('1')
+    }
+    expect(dl.answer.zh).toMatch(/enGo 相容門鎖/)
+    expect(dl.answer.zh).toMatch(/臨時密碼/)
+    expect(dl.answer.zh).toMatch(/App 不提供遠端開鎖/)
+    expect(dl.answer.en).toMatch(/Remote unlocking is not available/)
+    const faq34 = (faqs as any[]).find((f) => f.id === 34).answer.zh as string
+    expect(faq34).toMatch(/enGo 相容門鎖/)
+    expect(faq34).not.toMatch(/不在 enGo 支援/)
+    const faq2 = (faqs as any[]).find((f) => f.id === 2).answer.zh as string
+    expect(faq2).toMatch(/門鎖/)
+    expect(faq2).not.toMatch(/門鎖目前不在支援範圍內/)
+    const llms = readFileSync(resolve(process.cwd(), 'public/llms.txt'), 'utf-8')
+    expect(llms).not.toMatch(/不支援智慧門鎖/)
+    expect(llms).toMatch(/App 不提供遠端開鎖/)
+    // no lock vendor or platform name on the customer-facing text
+    expect(JSON.stringify(dl)).not.toMatch(/Tuya|塗鴉|涂鸦|Aqara|Yale|Samsung|Gateman|Kaadas/i)
+  })
+  it('the remote-unlock rule fires on an un-denied mention and passes a denied one; the any-brand rule bans blanket claims', () => {
+    const rule = rules.find((r: any) => r.id === 'smart-lock-remote-unlock')
+    expect(rule.kind).toBe('requires_denial')
+    const mention = new RegExp(rule.mention, 'i')
+    const deny = new RegExp(rule.deny, 'i')
+    const violates = (t: string) => mention.test(t) && !deny.test(t)
+    expect(violates('用 App 就能遠端開鎖，人在外面也能開門')).toBe(true)
+    expect(violates('Open the door with remote unlock from anywhere')).toBe(true)
+    expect(violates('Remotely unlock your door from the app')).toBe(true)
+    expect(violates('App 不提供遠端開鎖')).toBe(false)
+    expect(violates('Remote unlocking is not available in the App.')).toBe(false)
+    expect(violates('門鎖頁可查看上鎖狀態與電量')).toBe(false)
+    const anyBrand = rules.find((r: any) => r.id === 'smart-lock-any-brand')
+    expect(anyBrand.kind).toBe('banned_phrase')
+    for (const p of ['支援所有門鎖', '任何門鎖都能', 'supports any door lock', 'all smart locks']) expect(anyBrand.phrases).toContain(p)
+    const retired = rules.find((r: any) => r.id === 'retired-features')
+    expect(retired.phrases).toEqual(expect.arrayContaining(['食譜', '音響系統']))
+    expect(retired.phrases).not.toContain('門鎖及')
+    expect(retired.phrases).not.toContain('locks, and water')
+  })
   it('the offline answer follows KB-001 A.10 (2026-09-22 product test): 485 converter now works on the same home network, IR remote keys and scenes do not, and the at-home premise is stated', () => {
     const zh = (kb as any).general.find((e: any) => e.id === 'network-required').answer.zh as string
     expect(zh).toMatch(/窗簾、部分感測器與開關類/)
