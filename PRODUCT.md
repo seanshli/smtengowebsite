@@ -59,7 +59,7 @@ Status per line is recorded in `文件-網站回饋/2026-11-24_產品事實表/`
 - **"AI":** claim it only where a sheet shows a live AI feature. Sean's positioning does not rest on AI.
 - **Standing rules** (memory: engo-website-content-rulings):
   - no vendor names;
-  - no door locks;
+  - door locks: only 「由安裝人員加入的 enGo 相容門鎖」 (App door-lock page, since 3.13.6; ruling 2026-12-07); never claim remote unlock or "any lock"; no lock vendor/platform names;
   - no Alexa;
   - no standby photo wall;
   - voice only on the wall tablet;
