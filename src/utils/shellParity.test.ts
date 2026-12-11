@@ -1,0 +1,80 @@
+import { beforeAll, describe, expect, it, vi } from 'vitest'
+import { flushPromises, mount } from '@vue/test-utils'
+import { createMemoryHistory, createRouter, RouterView } from 'vue-router'
+import { defineComponent, h } from 'vue'
+import { i18n, changeLocale } from '@/i18n'
+import { routes } from '@/router/routes'
+// @ts-expect-error -- plain .mjs build script
+import { ROUTES, PREFIXES, LANGS, shellBodyHtml } from '../../scripts/prerender-meta.mjs'
+
+// The UMD build of the count-up widget needs a global Vue; the headline does not.
+vi.mock('vue-countup-v3', () => ({ default: { name: 'CountUp', render: () => null } }))
+
+// The prerendered shell is what visitors and crawlers see before Vue mounts. Its <h1> must be the
+// page's own <h1>, otherwise the headline visibly changes a few seconds into the visit (design
+// finding 2026-12-06). This mounts the real views and compares headline and lede with the shell.
+beforeAll(() => {
+  const w = window as any
+  w.matchMedia = w.matchMedia || ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }))
+  class IO { observe() {} unobserve() {} disconnect() {} takeRecords() { return [] } }
+  w.IntersectionObserver = w.IntersectionObserver || IO
+  w.ResizeObserver = w.ResizeObserver || IO
+  w.scrollTo = () => {}
+  ;(w.SVGElement.prototype as any).getTotalLength = () => 100
+  ;(w.SVGElement.prototype as any).getPointAtLength = () => ({ x: 0, y: 0 })
+  ;(HTMLElement.prototype as any).scrollIntoView = () => {}
+})
+
+const text = (el: Element | null) => (el?.textContent ?? '').replace(/\s+/g, ' ').trim()
+const shellDoc = (route: string, lang: string) => {
+  const d = document.implementation.createHTMLDocument('')
+  d.body.innerHTML = shellBodyHtml(route, lang)
+  return d
+}
+
+const LOCALE_OF: Record<string, string> = { zh: 'zh', zhCN: 'zhCN', en: 'en' }
+async function mountAt(path: string, locale: string) {
+  await changeLocale(LOCALE_OF[locale] as any)
+  const router = createRouter({ history: createMemoryHistory(), routes })
+  router.push(path)
+  await router.isReady()
+  const wrapper = mount(defineComponent({ render: () => h(RouterView) }), { global: { plugins: [router, i18n] } })
+  await flushPromises()
+  await new Promise((r) => setTimeout(r, 30))
+  await flushPromises()
+  return wrapper
+}
+
+const ROUTE_LIST = Object.keys(ROUTES) as string[]
+
+describe('prerendered shell content equals the hydrated page', () => {
+  it.each(ROUTE_LIST.flatMap((r) => (LANGS as string[]).map((l) => [r, l])))('%s [%s]: same <h1> and a lede that the page shows', async (route: string, lang: string) => {
+    const prefix = (PREFIXES as Record<string, string>)[lang]
+    const path = `${prefix}${route === '/' ? '' : route}` || '/'
+    const w = await mountAt(path, lang)
+    const pageH1 = w.element.querySelector('h1')
+    expect(pageH1, `no <h1> rendered on ${path}`).not.toBeNull()
+    const doc = shellDoc(route, lang)
+    const shellH1s = doc.querySelectorAll('h1')
+    expect(shellH1s.length).toBe(1)
+    expect(text(shellH1s[0])).toBe(text(pageH1))
+    // Lede: the first paragraph of the shell appears verbatim in the page.
+    const lede = text(doc.querySelector('h1 + p'))
+    if (lede) expect(text(w.element)).toContain(lede)
+    w.unmount()
+  })
+})
+
+describe('shell content is real and substantial', () => {
+  it('home and solution shells carry the section headings and the visible Q&A', () => {
+    const home = shellDoc('/', 'zh')
+    expect(home.querySelectorAll('h2').length).toBeGreaterThanOrEqual(7)
+    expect(home.querySelectorAll('h3').length).toBeGreaterThanOrEqual(10)
+    const care = shellDoc('/solutions/care', 'en')
+    expect(care.querySelectorAll('h3').length).toBeGreaterThanOrEqual(2)
+    expect(text(care.body)).not.toMatch(/hospital|diagnos(?!is\b)/i)
+  })
+  it.each(['zh', 'zhCN', 'en'])('[%s] home shell has well over the 340 characters it shipped with', (lang) => {
+    expect(text(shellDoc('/', lang).body).length).toBeGreaterThan(900)
+  })
+})

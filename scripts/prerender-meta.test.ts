@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { buildHtml, jsonLdFor } from './prerender-meta.mjs'
+import { buildSitemap } from './sitemap.mjs'
 // @ts-expect-error -- plain .mjs build script, no type declarations for these exports
 import { ROUTES, PREFIXES, LANGS } from './prerender-meta.mjs'
 import { LOCALE_PREFIXES } from '../src/utils/localePaths'
@@ -33,7 +34,7 @@ describe('prerender crawlable fallback content', () => {
   it('zh /product shell has exactly one h1 and a nav to every route', () => {
     const html = buildHtml(TEMPLATE, '/product', 'zh')
     expect(count(html, /<h1>/g)).toBe(1)
-    expect(html).toContain('<h1>產品介紹</h1>')
+    expect(html).toContain('<h1>AI 智慧家居全能管家</h1>')
     expect(html).toContain('href="/tutorial"')
     expect(html).toContain('<div id="app"><!--prerender:fallback-->')
     expect(html).toContain('href="https://apps.apple.com/tw/app/id6680188565"')
@@ -45,7 +46,7 @@ describe('prerender crawlable fallback content', () => {
     expect(html).toContain('href="/en/tutorial"')
     expect(html).toContain('<a href="/en">')
     expect(html).not.toContain('href="/tutorial"')
-    expect(html).toContain('<h1>Products</h1>')
+    expect(html).toContain('<h1>The All-in-One AI Home Manager</h1>')
   })
   it('is idempotent: a second pass over a generated shell leaves one fallback block and one style', () => {
     const first = buildHtml(TEMPLATE, '/product', 'zh')
@@ -54,7 +55,7 @@ describe('prerender crawlable fallback content', () => {
     expect(count(second, /<!--\/prerender:fallback-->/g)).toBe(1)
     expect(count(second, /<style data-prerender>/g)).toBe(1)
     expect(count(second, /<h1>/g)).toBe(1)
-    expect(second).toContain('<h1>Contact Us</h1>')
+    expect(second).toContain('<h1>Tell us what you need</h1>')
     expect(second).not.toContain('<h1>產品介紹</h1>')
   })
   it('never mentions Tuya, 塗鴉 or Alexa', () => {
@@ -70,7 +71,8 @@ describe('prerender crawlable fallback content', () => {
 describe('prerender structured data (AI-SEO)', () => {
   it('/tutorial shells carry a FAQPage and a HowTo list, in the shell language', () => {
     const zh = buildHtml(TEMPLATE, '/tutorial', 'zh')
-    expect(count(zh, /<script[^>]*data-prerender/g)).toBe(2)
+    // Organization + WebSite + FAQPage + ItemList(HowTo) + BreadcrumbList
+    expect(count(zh, /<script[^>]*data-prerender/g)).toBe(5)
     expect(zh).toContain('"@type":"FAQPage"')
     expect(zh).toContain('"@type":"HowTo"')
     expect(zh).toContain('#howto-device')
@@ -86,7 +88,7 @@ describe('prerender structured data (AI-SEO)', () => {
       expect(app.name).toBe('enGo智慧管家')
       expect(app.installUrl).toEqual(expect.arrayContaining(['https://apps.apple.com/tw/app/id6680188565', 'https://play.google.com/store/apps/details?id=tw.smtengo.engohome.android']))
     }
-    expect(jsonLdFor('/cases', 'zh')).toEqual([])
+    expect(jsonLdFor('/cases', 'zh').map((b: any) => b['@type'])).toEqual(['Organization', 'WebSite', 'CollectionPage', 'BreadcrumbList'])
   })
   it('enGo 安購商城 appears as an OnlineStore on / and /product (own site, owned by the company), and the product meta names it', () => {
     for (const route of ['/', '/product']) for (const lang of ['zh', 'en']) {
@@ -104,8 +106,8 @@ describe('prerender structured data (AI-SEO)', () => {
   it('the postbuild pass does not duplicate structured data', () => {
     const first = buildHtml(TEMPLATE, '/tutorial', 'zh')
     const second = buildHtml(first, '/', 'zh')
-    // only the home page's MobileApplication + OnlineStore + prospect-Q&A FAQPage; the tutorial's FAQ is gone
-    expect(count(second, /<script[^>]*data-prerender/g)).toBe(3)
+    // Organization + WebSite + the home page's MobileApplication + OnlineStore + prospect-Q&A FAQPage; the tutorial's FAQ is gone
+    expect(count(second, /<script[^>]*data-prerender/g)).toBe(5)
     expect(count(second, /"FAQPage"/g)).toBe(1)
     expect(second).not.toContain('如何新增裝置')
   })
@@ -196,7 +198,7 @@ describe('/zh-cn shells', () => {
   it('fallback content is Simplified and links stay inside /zh-cn', () => {
     const html = buildHtml(TEMPLATE, '/product', 'zhCN')
     expect(count(html, /<h1>/g)).toBe(1)
-    expect(html).toContain('<h1>产品介绍</h1>')
+    expect(html).toContain('<h1>AI 智慧家居全能管家</h1>')
     expect(html).toContain('href="/zh-cn/tutorial"')
     expect(html).toContain('<a href="/zh-cn">')
     expect(html).not.toContain('href="/tutorial"')
@@ -238,7 +240,8 @@ describe('/zh-cn shells', () => {
 })
 
 describe('sitemap.xml lists /zh-cn', () => {
-  const xml = readFileSync(resolve(__dirname, '../public/sitemap.xml'), 'utf-8')
+  // Generated at build (scripts/sitemap.mjs); lastmod is covered in scripts/sitemap.test.ts.
+  const xml = buildSitemap(() => '2026-01-01')
   const entries = xml.split('<url>').slice(1).map((b) => ({
     loc: /<loc>(.*?)<\/loc>/.exec(b)![1],
     alts: [...b.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g)].map((m) => [m[1], m[2]])
@@ -306,6 +309,80 @@ describe('share images (2026-11-24)', () => {
     expect(buildHtml(html, '/', 'zh')).toContain('<meta property="og:image" content="https://www.smtengo.com/og-image-1200x630.jpg" />')
     for (const id of ['home', 'care', 'building', 'shop', 'integration']) {
       expect(readFileSync(resolve(__dirname, `../public/images/og/solution-${id}.jpg`)).subarray(0, 2).toString('hex')).toBe('ffd8')
+    }
+  })
+})
+
+// ---- structured data per locale, breadcrumbs and page types (audit 2026-12-06) -------------------------
+describe('Organization / WebSite structured data is localized per shell', () => {
+  const blockOf = (route: string, lang: string, type: string) => (jsonLdFor(route, lang) as any[]).find((b) => b['@type'] === type)
+  it('/en, /zh-cn and / carry different descriptions, each in its own language, and the legal name stays Chinese', () => {
+    const org = (l: string) => blockOf('/', l, 'Organization')
+    expect(org('en').description).toBe((ROUTES as any)['/'].en[1])
+    expect(org('zhCN').description).toBe((ROUTES as any)['/'].zhCN[1])
+    expect(org('zh').description).toBe((ROUTES as any)['/'].zh[1])
+    expect(new Set(['zh', 'zhCN', 'en'].map((l) => org(l).description)).size).toBe(3)
+    expect(org('en').description).not.toMatch(/[一-鿿]/)
+    for (const l of ['zh', 'zhCN', 'en']) {
+      expect(org(l).legalName).toBe('智管家科技股份有限公司')
+      expect(org(l).alternateName).toContain('Smart enGo Home Technology Corp.')
+    }
+    expect(traditionalIn(JSON.stringify(jsonLdFor('/', 'zhCN')))).toEqual([])
+  })
+  it('WebSite and OnlineStore declare the shell language', () => {
+    expect(blockOf('/', 'en', 'WebSite').inLanguage).toBe('en')
+    expect(blockOf('/', 'zhCN', 'WebSite').inLanguage).toBe('zh-Hans')
+    expect(blockOf('/', 'zh', 'WebSite').inLanguage).toBe('zh-Hant')
+    expect(blockOf('/', 'en', 'WebSite').url).toBe(`${BASE}/en`)
+    expect(blockOf('/product', 'en', 'OnlineStore').inLanguage).toBe('en')
+    expect(blockOf('/product', 'zhCN', 'OnlineStore').inLanguage).toBe('zh-Hans')
+  })
+  it('the static Chinese Organization / WebSite in index.html is replaced, never duplicated, on every shell', () => {
+    const template = TEMPLATE.replace('</head>', '<script type="application/ld+json">{"@type":"Organization","description":"中文"}</script>\n<script type="application/ld+json">{"@type":"WebSite"}</script>\n</head>')
+    for (const lang of ['zh', 'zhCN', 'en']) {
+      const html = buildHtml(template, '/contact', lang)
+      expect(count(html, /"@type":"Organization"[^}]*"@id"/g)).toBeGreaterThanOrEqual(1)
+      expect(count(html, /<script type="application\/ld\+json">/g)).toBe(0) // only data-prerender blocks remain
+      expect(count(html, /"@type":"WebSite"/g)).toBe(1)
+    }
+    const twice = buildHtml(buildHtml(template, '/contact', 'en'), '/cases', 'zhCN')
+    expect(count(twice, /"@type":"WebSite"/g)).toBe(1)
+  })
+})
+
+describe('BreadcrumbList, CollectionPage and ContactPage', () => {
+  const find = (route: string, lang: string, type: string) => (jsonLdFor(route, lang) as any[]).find((b) => b['@type'] === type)
+  it('solution pages: enGo / Solutions / <area>, the same three crumbs solution.vue prints', () => {
+    const c = find('/solutions/care', 'en', 'BreadcrumbList')
+    expect(c.itemListElement.map((i: any) => i.name)).toEqual(['enGo', 'Solutions', 'Care'])
+    expect(c.itemListElement.map((i: any) => i.item)).toEqual([`${BASE}/en`, `${BASE}/en/solutions/home`, `${BASE}/en/solutions/care`])
+    expect(c.itemListElement.map((i: any) => i.position)).toEqual([1, 2, 3])
+    expect(find('/solutions/shop', 'zhCN', 'BreadcrumbList').itemListElement[1].name).toBe('解决方案')
+  })
+  it('other nested pages get enGo > page; the home page has none', () => {
+    expect(find('/', 'zh', 'BreadcrumbList')).toBeUndefined()
+    for (const r of ['/tutorial', '/legal', '/cases', '/contact', '/packages', '/product']) {
+      const c = find(r, 'zh', 'BreadcrumbList')
+      expect(c.itemListElement).toHaveLength(2)
+      expect(c.itemListElement[1].item).toBe(`${BASE}${r}`)
+    }
+  })
+  it('/cases is a CollectionPage and /contact a ContactPage, with the published phone and hours only', () => {
+    const cases = find('/cases', 'en', 'CollectionPage')
+    expect(cases.url).toBe(`${BASE}/en/cases`)
+    expect(cases.inLanguage).toBe('en')
+    expect(cases.description).toBe((ROUTES as any)['/cases'].en[1])
+    const contact = find('/contact', 'zhCN', 'ContactPage')
+    expect(contact.url).toBe(`${BASE}/zh-cn/contact`)
+    const cp = contact.mainEntity.contactPoint
+    expect(cp.telephone).toBe('+886-2-27510218')
+    expect(cp.hoursAvailable).toMatchObject({ opens: '09:00', closes: '18:00', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'] })
+    expect(JSON.stringify(contact)).not.toMatch(/@smtengo\.com/)
+  })
+  it('every shell prints each block as valid JSON with no stray "<"', () => {
+    for (const route of routes) for (const lang of ['zh', 'zhCN', 'en']) {
+      const html = buildHtml(TEMPLATE, route, lang)
+      for (const m of html.matchAll(/<script type="application\/ld\+json" data-prerender>([\s\S]*?)<\/script>/g)) expect(() => JSON.parse(m[1])).not.toThrow()
     }
   })
 })
