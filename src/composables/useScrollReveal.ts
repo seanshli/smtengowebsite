@@ -38,7 +38,7 @@ export function useScrollReveal(selector = '.scroll-reveal', revealedClass = 're
             }
           })
         },
-        { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+        { threshold: 0.01, rootMargin: '0px 0px -24px 0px' }
       )
     }
 

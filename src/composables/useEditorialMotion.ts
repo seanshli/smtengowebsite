@@ -15,7 +15,11 @@ gsap.registerPlugin(ScrollTrigger)
  *   data-tilt           direct children tilt toward the pointer (hover + fine pointer only)
  *   .interfaces-table   rows cascade in, the ● markers pop
  *
- * Honors prefers-reduced-motion: nothing moves, everything is simply visible.
+ * Honors prefers-reduced-motion: nothing moves, everything is simply visible. Reveals are also
+ * forgiving (design fix 2026-12-06): they start early (the element's top edge at 96% of the
+ * viewport), never fall below 40% opacity, finish in 0.6 s, and a fail-safe settles anything still
+ * pending shortly after load or after the visitor stops scrolling. Without IntersectionObserver
+ * or JS the markup is simply visible, because nothing is hidden until this code runs.
  * Everything animates transform/opacity only and is torn down on unmount.
  */
 export function useEditorialMotion(root: Ref<HTMLElement | null>) {
@@ -36,20 +40,21 @@ export function useEditorialMotion(root: Ref<HTMLElement | null>) {
         return
       }
 
-      const rise = { y: 28, opacity: 0, duration: 0.9, ease: 'power3.out' }
+      // Never hide content outright: a reveal starts from 40% opacity and a short rise.
+      const rise = { y: 20, opacity: 0.4, duration: 0.6, ease: 'power3.out' }
 
       q('[data-reveal]').forEach((node) => {
-        gsap.from(node, { ...rise, scrollTrigger: { trigger: node, start: 'top 86%', once: true } })
+        gsap.from(node, { ...rise, scrollTrigger: { trigger: node, start: 'top 96%', once: true } })
       })
 
       q('[data-reveal-group]').forEach((group) => {
         const kids = Array.from(group.children)
         if (!kids.length) return
-        gsap.from(kids, { ...rise, y: 24, stagger: 0.09, scrollTrigger: { trigger: group, start: 'top 84%', once: true } })
+        gsap.from(kids, { ...rise, y: 18, stagger: 0.06, scrollTrigger: { trigger: group, start: 'top 96%', once: true } })
       })
 
       q('[data-tag]').forEach((tag) => {
-        ScrollTrigger.create({ trigger: tag, start: 'top 88%', once: true, onEnter: () => tag.classList.add('is-in') })
+        ScrollTrigger.create({ trigger: tag, start: 'top 96%', once: true, onEnter: () => tag.classList.add('is-in') })
       })
 
       q('[data-parallax]').forEach((node) => {
@@ -77,8 +82,8 @@ export function useEditorialMotion(root: Ref<HTMLElement | null>) {
       q('.interfaces-table').forEach((table) => {
         const rows = table.querySelectorAll('tbody tr')
         const marks = table.querySelectorAll('.if-yes')
-        gsap.from(rows, { opacity: 0, y: 14, duration: 0.6, stagger: 0.1, ease: 'power2.out', scrollTrigger: { trigger: table, start: 'top 80%', once: true } })
-        gsap.from(marks, { scale: 0.3, opacity: 0, duration: 0.5, stagger: 0.04, ease: 'back.out(2)', transformOrigin: '50% 50%', scrollTrigger: { trigger: table, start: 'top 80%', once: true } })
+        gsap.from(rows, { opacity: 0.4, y: 12, duration: 0.5, stagger: 0.06, ease: 'power2.out', scrollTrigger: { trigger: table, start: 'top 94%', once: true } })
+        gsap.from(marks, { scale: 0.5, opacity: 0.4, duration: 0.4, stagger: 0.03, ease: 'back.out(2)', transformOrigin: '50% 50%', scrollTrigger: { trigger: table, start: 'top 94%', once: true } })
       })
 
       if (finePointer) {
@@ -99,6 +104,22 @@ export function useEditorialMotion(root: Ref<HTMLElement | null>) {
         })
       }
     }, el)
+
+    // Fail-safe: whatever has not revealed itself 2.4 s after load, or 1.2 s after scrolling stops
+    // (full-page captures, fast flings, a skipped trigger), is settled to its final state.
+    const settle = () => {
+      // Only what is on screen or above it: reveals further down still get their moment.
+      q0('[data-reveal], [data-reveal-group] > *').forEach((n) => {
+        if (n.getBoundingClientRect().top > window.innerHeight) return
+        if (Number(getComputedStyle(n).opacity) < 0.99) gsap.to(n, { opacity: 1, y: 0, duration: 0.3, overwrite: 'auto' })
+      })
+    }
+    const q0 = gsap.utils.selector(el)
+    let idle: number | undefined
+    const onScroll = () => { window.clearTimeout(idle); idle = window.setTimeout(settle, 1200) }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    const boot = window.setTimeout(settle, 2400)
+    cleanups.push(() => { window.removeEventListener('scroll', onScroll); window.clearTimeout(idle); window.clearTimeout(boot) })
 
     // Layout settles after images decode; make sure trigger positions are right.
     const refresh = () => ScrollTrigger.refresh()

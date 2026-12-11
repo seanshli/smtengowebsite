@@ -152,7 +152,7 @@ export const jaLocale = {
 
     // WHY enGo section
     whyEngoTitle: 'enGoを選ぶ理由',
-    whyEngoTagline1: 'One Brain. One Home.',
+    whyEngoTagline1: '一つの頭脳、一つの家。',
     whyEngoTagline2: '一つの頭脳で、家全体をスマートに。',
     whyEngoBenefit1: '✓ マルチブランド統合',
     whyEngoBenefit2: '✓ ワンタッチ・シーン自動化',

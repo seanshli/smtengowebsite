@@ -620,7 +620,7 @@ onUnmounted(() => {
   font-size: clamp(2.6rem, 6.4vw, 5rem);
 }
 .tt-lede { font-size: clamp(1.2rem, 1.9vw, 1.6rem); font-weight: 300; line-height: 1.4; color: $ink; max-width: 30em; margin: 18px auto 0; }
-.tt-h2 { font-family: $display-font; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; margin: 0; color: inherit; font-size: clamp(2rem, 3.6vw, 3rem); }
+.tt-h2 { font-family: $display-font; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; margin: 0; color: inherit; font-size: var(--fs-h2); }
 .tt-lead { font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-weight: 400; line-height: 1.4; letter-spacing: -.005em; color: $ink; margin: 14px auto 0; max-width: 34em; }
 .tt-head-block { margin-bottom: clamp(28px, 4vw, 48px); }
 
@@ -692,7 +692,7 @@ onUnmounted(() => {
 .manual-card { display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 18px; background: #fff; border: 1px solid $hairline; }
 .manual-card-title { font-size: 1.25rem; font-weight: 600; color: $ink; margin: 0; }
 .manual-card-desc { color: $ink-80; line-height: 1.47; margin: 0; flex: 1; }
-.manual-card-meta { font-size: .75rem; color: $ink-80; margin: 0; overflow-wrap: anywhere; }
+.manual-card-meta { font-size: .8125rem; color: $ink-80; margin: 0; overflow-wrap: anywhere; }
 .manual-card-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .manual-zh-note { text-align: center; color: $ink-80; font-size: .875rem; margin-top: 16px; }
 
@@ -706,7 +706,7 @@ onUnmounted(() => {
 .howto-module-title { font-size: 1.5rem; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; color: $ink; }
 .howto-module-summary { color: $ink-80; line-height: 1.47; font-size: 1.0625rem; letter-spacing: -.022em; }
 .howto-module-meta { display: flex; align-items: center; gap: 14px; flex-shrink: 0; color: $ink-80; font-size: .875rem; }
-.howto-chevron { display: inline-block; font-size: 12px; color: $brand-orange-text; transition: transform .25s; }
+.howto-chevron { display: inline-block; font-size: .8125rem; color: $brand-orange-text; transition: transform .25s; }
 .howto-module.open .howto-chevron { transform: rotate(180deg); }
 .howto-module-body { padding: 4px 0 40px; animation: howtoIn .28s ease-out; }
 @keyframes howtoIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
@@ -758,7 +758,7 @@ onUnmounted(() => {
 .faq-group-title { font-family: $display-font; font-weight: 600; font-size: 1.5rem; letter-spacing: -.02em; color: $ink; }
 .faq-group-meta { display: flex; align-items: center; gap: 12px; color: $ink-80; font-size: .875rem; }
 .faq-group-count { min-width: 28px; height: 28px; padding: 0 8px; display: inline-grid; place-items: center; border-radius: 9999px; background: $parchment; font-weight: 600; color: $ink; }
-.faq-group-chevron { font-size: 12px; color: $brand-orange-text; transition: transform .25s; }
+.faq-group-chevron { font-size: .8125rem; color: $brand-orange-text; transition: transform .25s; }
 .faq-group.open .faq-group-chevron { transform: rotate(180deg); }
 .faq-group .faq-container { padding: 4px 0 20px; }
 @media (prefers-reduced-motion: reduce) { .faq-group-chevron { transition: none; } }
@@ -768,7 +768,7 @@ onUnmounted(() => {
   .faq-header {
     display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; gap: 16px;
     .question { color: $ink; font-size: 1.0625rem; font-weight: 600; letter-spacing: -.022em; line-height: 1.47; margin: 0; flex: 1; }
-    .faq-toggle { color: $ink-80; font-size: .75rem; transition: transform .3s; flex-shrink: 0; &.rotated { transform: rotate(180deg); color: $brand-orange-text; } }
+    .faq-toggle { color: $ink-80; font-size: .8125rem; transition: transform .3s; flex-shrink: 0; &.rotated { transform: rotate(180deg); color: $brand-orange-text; } }
   }
   .faq-body {
     padding: 0 24px 22px;
