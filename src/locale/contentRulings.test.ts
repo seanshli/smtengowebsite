@@ -29,12 +29,12 @@ for (const f of [...walk('src/views'), ...walk('src/components'), ...walk('src/l
 for (const f of ['public/llms.txt', 'scripts/prerender-meta.mjs', 'index.html']) COPY[f] = read(f)
 
 describe('content rulings 2026-11-10', () => {
-  it('no Shop subscription plans are offered: no plan tiers, plan headings or plan links (Shop: 尚未開放, 2026-12-11)', () => {
-    const banned = /銀卡|银卡|白金卡|訂閱方案|订阅方案|Subscription plans|Silver, Gold and Platinum|Formules d\\'abonnement|Planes de suscripción|サブスクプラン|SHOP_URL \+ 'subscriptions'/
+  it('Shop subscription plans are only 接受試點: no plan tiers and no plans link (Sean 2026-12-20)', () => {
+    const banned = /銀卡|银卡|白金卡|Silver, Gold and Platinum|SHOP_URL \+ 'subscriptions'/
     for (const [f, text] of Object.entries(COPY)) expect(banned.test(text), f).toBe(false)
-    // The Shop tagline no longer leads with subscriptions. The controlled legal text (legal.json) keeps its wording until its next revision.
+    // The Shop tagline no longer leads with subscriptions.
     const tagline = /社區訂閱|社区订阅|[Cc]ommunity subscriptions?|コミュニティ向けサブスク|[Aa]bonnements de résidence|[Ss]uscripciones comunitarias/
-    for (const [f, text] of Object.entries(COPY)) if (f !== 'src/data/legal.json') expect(tagline.test(text), f).toBe(false)
+    for (const [f, text] of Object.entries(COPY)) expect(tagline.test(text), f).toBe(false)
   })
 
   it('安購 / 安购 appears only inside the store full name 「enGo 安購商城」 / 「enGo 安购商城」', () => {

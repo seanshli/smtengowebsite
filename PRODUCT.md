@@ -32,15 +32,15 @@ The offer is a solution per area, each combining management software, apps and c
 - **Home:** the enGo wall tablet, the enGo智慧管家 app (iOS / Android) and devices on a Matter gateway, MQTT, RS-485 and IR.
 - **Community services in the app:** announcements, repair requests, facility booking, parcel notices and doorbell.
 - **Care:** staff use enGo Care in the browser (care.smtengo.com). It imports export files from existing care-record systems, exercise devices and entry logs, and turns them into daily dashboards, alerts, evaluation indicators and a monthly evidence PDF.
-- **Shop:** enGo 安購商城 (shoph5.smtengo.com) is a multi-merchant marketplace with the 「enGo 幣」 points. Subscription plans are NOT offered (Shop: 尚未開放, 2026-12-11).
+- **Shop:** enGo 安購商城 (shoph5.smtengo.com) is a multi-merchant marketplace with the 「enGo 幣」 points. Subscription plans and dealer management are built but have no customers yet: the site says 接受試點 (Sean, 2026-12-20). No plan tiers, no plans link.
 - **Sales path:** contact form, LINE, phone, two showrooms.
 
 ## Capabilities and Constraints
 
-Status per line is recorded in `文件-網站回饋/2026-11-24_產品事實表/` (BMS.md, Care.md, Shop.md, ERP-CRM整合.md). Website copy may only claim what those sheets mark 已上線.
+Status per line is recorded in `文件-網站回饋/2026-11-24_產品事實表/` (BMS.md, Care.md, Shop.md, ERP-CRM整合.md). Website copy may only claim what those sheets mark 已上線. `文件-網站回饋/2026-12-20_產品狀態裁示.md` overrides them where they differ (Shop subscriptions and dealers 接受試點, Care in customer trial).
 
 - **enGo HMS:** live. Facts come from KB-001 and UM-001, with the content rulings below.
-- **enGo Care:** live at care.smtengo.com for staff: login with mandatory two-factor authentication, encrypted personal data, an audit log, file imports, dashboards, evaluation indicators, alerts, goals and the monthly evidence pack.
+- **enGo Care:** in customer trial (日照管理, 接受試點 — Sean 2026-12-20); runs at care.smtengo.com for staff: login with mandatory two-factor authentication, encrypted personal data, an audit log, file imports, dashboards, evaluation indicators, alerts, goals and the monthly evidence pack.
   - There is **no AI in Care**.
   - It has no integration with HMS, BMS or ERP/CRM.
   - It has no hospital features.

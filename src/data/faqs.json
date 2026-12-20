@@ -818,5 +818,25 @@
       "ja": "**はい。同じ会社の、同じストアの新しいバージョンです。** アプリが enGo1 から enGo3 になったのと同じで、ストアも [shoph5.smtengo.com](https://shoph5.smtengo.com/) に移りました。\n\n別会社でも別店舗でもなく、会員情報とこれまでのご注文はそのままです。旧アドレスは現在の入口ではありません。\n\nご注文・返品・配送については、ストアのサポートへ直接お問い合わせください。",
       "es": "**Sí: la misma empresa y la misma tienda, solo una versión más reciente.** Igual que la app pasó de enGo1 a enGo3, la tienda se trasladó a [shoph5.smtengo.com](https://shoph5.smtengo.com/).\n\nNo es otra empresa ni otra tienda: su cuenta y sus pedidos siguen siendo los mismos. La dirección antigua ya no es el acceso.\n\nPara pedidos, devoluciones y envíos, contacte con el soporte de la tienda."
     }
+  },
+  {
+    "id": 56,
+    "category": "features",
+    "question": {
+      "zh": "App 可以付款預約公設、管理門禁磁扣嗎？",
+      "zhCN": "App 可以付款预约公设、管理门禁磁扣吗？",
+      "en": "Can I pay for facility bookings and manage door access cards in the app?",
+      "ja": "アプリで施設予約の支払いや入館カードの管理はできますか？",
+      "fr": "Puis-je payer mes réservations et gérer mes badges d’accès dans l’appli ?",
+      "es": "¿Puedo pagar reservas y gestionar mis tarjetas de acceso en la app?"
+    },
+    "answer": {
+      "zh": "預約付款：社區或飯店開通線上刷卡後，可在 enGo智慧管家 App 內付款。下單時先保留時段，需在時限內完成付款，逾時會自動釋放；預約紀錄會顯示門口通行 QR Code。\n\n門禁磁扣（App 3.16 版起，依社區門禁系統開通）：在 App 的「社區」頁查看本戶磁扣、申請新增或刪除，管理中心更新卡機後生效；一張磁扣也可經授權進出多戶樓層。Android 手機可感應磁扣確認卡片，iPhone 無法讀取 Mifare Classic 磁扣。\n\n是否開通請洽社區管理中心；社區導入請洽 02-27510218。\n\n延伸閱讀：[住家 enGo HMS](/solutions/home)",
+      "zhCN": "预约付款：社区或饭店开通线上刷卡后，可在 enGo智慧管家 App 内付款。下单时先保留时段，需在时限内完成付款，逾时会自动释放；预约纪录会显示门口通行 QR Code。\n\n门禁磁扣（App 3.16 版起，依社区门禁系统开通）：在 App 的「社区」页查看本户磁扣、申请新增或删除，管理中心更新卡机后生效；一张磁扣也可经授权进出多户楼层。Android 手机可感应磁扣确认卡片，iPhone 无法读取 Mifare Classic 磁扣。\n\n是否开通请洽社区管理中心；社区导入请洽 02-27510218。\n\n延伸阅读：[住家 enGo HMS](/solutions/home)",
+      "en": "Booking payment: once your community or hotel turns on online card payment, you can pay inside the enGo智慧管家 app. Your slot is held when you book; pay within the time limit or the slot is released. Your booking record shows a QR code for the door.\n\nDoor access cards (app 3.16 and later, where the community’s access system is connected): on the app’s 社區 (Community) page you can see your household’s cards and request a new card or a removal, which takes effect once the management office updates the readers. With authorisation, one card can open more than one household’s floor. Android phones can read a card by tapping it; iPhones cannot read Mifare Classic cards.\n\nAsk your management office whether these are turned on; communities can contact us on 02-27510218.\n\nSee also: [Home: enGo HMS](/solutions/home)",
+      "ja": "予約の支払い：コミュニティやホテルがオンラインカード決済を有効にすると、enGo智慧管家 アプリ内で支払えます。予約時に時間枠が確保され、期限内に支払わないと自動的に解放されます。予約履歴には入口用の QR コードが表示されます。\n\n入館カード（アプリ 3.16 以降、コミュニティの入退館システム連携時）：アプリの「社區（コミュニティ）」ページで自宅のカードを確認し、追加や削除を申請できます。管理室がカードリーダーを更新すると反映されます。許可があれば 1 枚のカードで複数世帯のフロアに入れます。Android ではカードをかざして確認できますが、iPhone は Mifare Classic カードを読み取れません。\n\n有効かどうかは管理室にご確認ください。コミュニティでの導入は 02-27510218 へ。\n\n関連：[住まい enGo HMS](/solutions/home)",
+      "fr": "Paiement des réservations : lorsque votre résidence ou votre hôtel active le paiement par carte en ligne, vous payez dans l’appli enGo智慧管家. Le créneau est retenu à la réservation ; payez dans le délai, sinon il est libéré. Votre historique affiche un QR code pour la porte.\n\nBadges d’accès (appli 3.16 et suivantes, si le contrôle d’accès de la résidence est relié) : sur la page 社區 (Communauté) de l’appli, consultez les badges du foyer et demandez un ajout ou une suppression, effectif dès que la gestion met à jour les lecteurs. Avec autorisation, un badge peut ouvrir l’étage de plusieurs foyers. Les téléphones Android lisent un badge par simple contact ; les iPhone ne lisent pas les badges Mifare Classic.\n\nDemandez à la gestion si ces fonctions sont activées ; pour équiper une résidence : 02-27510218.\n\nVoir aussi : [Maison : enGo HMS](/solutions/home)",
+      "es": "Pago de reservas: cuando su comunidad u hotel activa el pago con tarjeta en línea, puede pagar dentro de la app enGo智慧管家. La franja queda reservada al hacer la reserva; pague dentro del plazo o se liberará. Su historial muestra un código QR para la puerta.\n\nTarjetas de acceso (app 3.16 y posteriores, donde el control de acceso de la comunidad esté conectado): en la página 社區 (Comunidad) de la app puede ver las tarjetas de su hogar y solicitar altas o bajas, que se aplican cuando la administración actualiza los lectores. Con autorización, una tarjeta puede abrir la planta de varios hogares. Los teléfonos Android leen la tarjeta al acercarla; los iPhone no pueden leer tarjetas Mifare Classic.\n\nConsulte a la administración si están activadas; para equipar una comunidad: 02-27510218.\n\nVer también: [Hogar: enGo HMS](/solutions/home)"
+    }
   }
 ]

@@ -178,6 +178,7 @@ const ENGLISH_NAMES = ['enGo智慧管家', 'enGo 智慧管家', 'enGo AI智慧�
 // next to its English gloss, e.g. 「Inventory (庫存)」. Only these exact labels are tolerated, and only in
 // howto.json / faqs.json / knowledge_base.json; any other CJK in an English value fails.
 const SCREEN_LABELS = [
+    '社區', // app 3.16 Community tab (door access cards)
     '加盟主資料與銀行帳戶', '退款處理中，款項將退回原付款方式', '不追蹤庫存（接單生產）', '另有 N 件保留給未付款訂單', '缺貨／待補貨', '全部標為已讀',
     '已登記到貨通知', '查看分機資訊', '價格與庫存', '庫存數量', '庫存不足', '加盟店財務', '結算撥款', '設定庫存', '到貨通知我', '加入購物車', '前往付款',
     '電鈴通知', '電鈴紀錄', '操作紀錄', '查看攝影機', '繼續付款', '申請退貨', '申請退款', '取消訂單', '送出申請', '已送達大廳', '帳號註銷', '銀行驗證',
