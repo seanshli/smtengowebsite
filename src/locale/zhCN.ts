@@ -60,7 +60,7 @@ export const zhCNLocale = {
     },
     product: {
       title: '产品介绍 | enGo AI智慧中控系统、净水系统与 enGo 商城',
-      description: '探索 enGo AI智慧中控平板、水维氧智慧净水系统与智慧环控，以及 enGo 安购商城的社区订阅与邻里市集。预约展示间，亲自体验。'
+      description: '探索 enGo AI智慧中控平板、水维氧智慧净水系统与智慧环控，以及 enGo 安购商城的社区邻里市集。预约展示间，亲自体验。'
     },
     cases: {
       title: '案例分享 | enGo 智慧家居实作记录与建案导入',

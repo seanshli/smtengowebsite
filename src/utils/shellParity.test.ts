@@ -62,7 +62,7 @@ describe('prerendered shell content equals the hydrated page', () => {
     const lede = text(doc.querySelector('h1 + p'))
     if (lede) expect(text(w.element)).toContain(lede)
     w.unmount()
-  })
+  }, 30_000) // mounting a full route cold (home pulls in every section) can exceed the 5 s default on a busy machine
 })
 
 describe('shell content is real and substantial', () => {

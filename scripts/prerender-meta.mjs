@@ -36,8 +36,8 @@ const urlFor = (route, lang) => BASE + PREFIXES[lang] + (route === '/' && PREFIX
 // route -> { zh: [title, desc], zhCN: [title, desc], en: [title, desc] }
 export const ROUTES = {
   '/': {
-    zh: ['enGo - 住家與社區合一的智慧生活系統', 'enGo 是住家與社區合一的智慧生活系統：牆掛平板、手機 App 與雲端服務，管理家中照明、空調、窗簾與感測器，以及社區公告、報修、公設預約；enGo 安購商城提供社區訂閱與鄰里市集。'],
-    zhCN: ['enGo - 住家与社区合一的智慧生活系统', 'enGo 是住家与社区合一的智慧生活系统：墙挂平板、手机 App 与云端服务，管理家中照明、空调、窗帘与传感器，以及社区公告、报修、公设预约；enGo 安购商城提供社区订阅与邻里市集。'],
+    zh: ['enGo - 住家與社區合一的智慧生活系統', 'enGo 是住家與社區合一的智慧生活系統：牆掛平板、手機 App 與雲端服務，管理家中照明、空調、窗簾與感測器，以及社區公告、報修、公設預約；enGo 安購商城提供社區鄰里市集。'],
+    zhCN: ['enGo - 住家与社区合一的智慧生活系统', 'enGo 是住家与社区合一的智慧生活系统：墙挂平板、手机 App 与云端服务，管理家中照明、空调、窗帘与传感器，以及社区公告、报修、公设预约；enGo 安购商城提供社区邻里市集。'],
     en: ['enGo | Easier days, hidden in what you already have', 'enGo is a smart-living system for the home and the community: wall tablet, phone app and cloud service for lights, air conditioning, curtains and sensors, plus community notices, repairs and facility booking.']
   },
   '/core': {
@@ -76,9 +76,9 @@ export const ROUTES = {
     en: ['Smart Ecosystem | The enGo AIoT Platform', 'The wall tablet, the phone app and enGo Shop as three doors into one system, five product lines, and the partners behind them.']
   },
   '/product': {
-    zh: ['產品介紹 | enGo AI智慧中控系統、淨水系統與 enGo 商城', '探索 enGo AI智慧中控平板、水維氧智慧淨水系統與智慧環控，以及 enGo 安購商城的社區訂閱與鄰里市集。預約展示間，親自體驗。'],
-    zhCN: ['产品介绍 | enGo AI智慧中控系统、净水系统与 enGo 商城', '探索 enGo AI智慧中控平板、水维氧智慧净水系统与智慧环控，以及 enGo 安购商城的社区订阅与邻里市集。预约展示间，亲自体验。'],
-    en: ['Products | enGo AI Hub, Water System & enGo Shop', 'The enGo AI control tablet, the Shui Wei Yang smart water system, environmental control, and enGo Shop for community subscriptions and a neighbourhood marketplace.']
+    zh: ['產品介紹 | enGo AI智慧中控系統、淨水系統與 enGo 商城', '探索 enGo AI智慧中控平板、水維氧智慧淨水系統與智慧環控，以及 enGo 安購商城的社區鄰里市集。預約展示間，親自體驗。'],
+    zhCN: ['产品介绍 | enGo AI智慧中控系统、净水系统与 enGo 商城', '探索 enGo AI智慧中控平板、水维氧智慧净水系统与智慧环控，以及 enGo 安购商城的社区邻里市集。预约展示间，亲自体验。'],
+    en: ['Products | enGo AI Hub, Water System & enGo Shop', 'The enGo AI control tablet, the Shui Wei Yang smart water system, environmental control, and enGo Shop for a neighbourhood marketplace.']
   },
   '/packages': {
     zh: ['智慧家居套裝方案 | enGo 基礎版、進階版與豪華版', '依居住空間挑選 enGo 智慧家居套裝：基礎版、進階版與豪華版，列出各版本的功能、情境與設備清單。想了解細節，歡迎預約諮詢。'],
@@ -221,8 +221,8 @@ export function jsonLdFor(route, lang) {
       description: L === 'en'
         ? 'A neighbourhood marketplace for enGo residents: fresh food, daily essentials and smart-home add-ons, delivered to the community lobby.'
         : L === 'zhCN'
-          ? '给 enGo 社区住户的社区订阅与邻里市集：生鲜、日用与智慧家居配件，送到社区大厅。'
-          : '給 enGo 社區住戶的社區訂閱與鄰里市集：生鮮、日用與智慧家居配件，送到社區大廳。',
+          ? '给 enGo 社区住户的社区邻里市集：生鲜、日用与智慧家居配件，送到社区大厅。'
+          : '給 enGo 社區住戶的社區鄰里市集：生鮮、日用與智慧家居配件，送到社區大廳。',
       areaServed: 'TW', inLanguage: HTML_LANG[L],
       parentOrganization: { '@type': 'Organization', name: LEGAL_NAME, url: BASE },
       sameAs: [`${BASE}${prefix}/product#shop`],
