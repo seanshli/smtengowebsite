@@ -25,6 +25,10 @@ html {
   --fs-h2: clamp(1.75rem, 3vw, 2.5rem);
   --fs-h3: clamp(1.25rem, 1.7vw, 1.5rem);
   --fw-display: 600;
+  // World grid (critique F2, 2026-12-20): one content width and one gutter for every section,
+  // so left edges stop jumping 96 → 164 → 96 px down a page.
+  --w-max: 1248px;
+  --w-gutter: clamp(20px, 6vw, 96px);
 }
 
 // ─── Heading Styles ───

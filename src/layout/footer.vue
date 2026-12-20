@@ -1,24 +1,26 @@
 <template>
-  <!-- ed-footer: Apple dense-link footer on parchment. Plain-text columns,
-       the vector wordmark with a living eye (FooterMark), text social links, no rules. -->
+  <!-- Building-world footer (critique F5, 2026-12-20): terrazzo band, the site's own tagline,
+       the five solution areas first, then products, about and help. -->
   <footer class="ed-footer">
     <div class="ft-inner">
       <div class="ft-top">
         <div class="ft-brand">
           <FooterMark :label="tx('enGo 首頁', 'enGo 首页', 'enGo home', { ja: 'enGo ホーム', fr: 'Accueil enGo', es: 'Inicio de enGo' })" />
-          <p class="ft-tag">
-            {{ tx('把智慧生活，寫進每一天。', '把智慧生活，写进每一天。', 'Smart living, written into every day.', { ja: 'スマートな暮らしを、毎日に刻む。', fr: 'Une vie connectée, écrite dans chaque journée.', es: 'La vida inteligente, escrita en cada día.' }) }}
-          </p>
+          <p class="ft-tag">{{ tagline }}</p>
         </div>
 
         <nav class="ft-cols" aria-label="footer navigation">
           <div class="ft-col">
+            <p class="ft-col-title">{{ lt(sol.nav.title) }}</p>
+            <router-link v-for="s in sol.solutions" :key="'ft-' + s.id" :to="`/solutions/${s.id}`">{{ lt(s.area) }}</router-link>
+          </div>
+
+          <div class="ft-col">
             <p class="ft-col-title">{{ $t('footer.product') }}</p>
-            <router-link to="/product">{{ $t('footer.firstLink') }}</router-link>
-            <span class="ft-link" @click="jumpToProduct">{{ $t('footer.secondLink') }}</span>
+            <router-link to="/product">{{ lt(sol.nav.products) }}</router-link>
             <router-link to="/enviro">{{ $t('enviroTitle') }}</router-link>
-            <router-link to="/product#shop">{{ $t('product.shop.title') }}</router-link>
             <router-link to="/packages">{{ $t('product.packages.tag') }}</router-link>
+            <a :href="shopUrl" target="_blank" rel="noopener" data-track="footer:mall">{{ $t('mallTitle') }} <IconArrow external /></a>
           </div>
 
           <div class="ft-col">
@@ -27,16 +29,13 @@
             <router-link to="/core">{{ $t('coreValueTitle') }}</router-link>
             <router-link to="/team">{{ $t('teamTitle') }}</router-link>
             <router-link to="/ecosystem">{{ $t('ecosystemTitle') }}</router-link>
+            <router-link :to="{ path: '/', hash: '#news' }">{{ $t('newsTitle') }}</router-link>
           </div>
 
           <div class="ft-col">
-            <p class="ft-col-title">{{ $t('contactTitle') }}</p>
-            <!-- 最新消息 is a home-page section, so it sits with 首頁 -->
-            <router-link to="/">{{ $t('homeTitle') }}</router-link>
-            <!-- directly under 首頁: 最新消息 is a section of the home page -->
-            <router-link :to="{ path: '/', hash: '#news' }">{{ $t('newsTitle') }}</router-link>
+            <!-- was titled 聯絡我們 while holding navigation (critique heuristic 6) -->
+            <p class="ft-col-title">{{ tx('服務與支援', '服务与支持', 'Help', { ja: 'サポート', fr: 'Aide', es: 'Ayuda' }) }}</p>
             <router-link to="/tutorial">{{ $t('tutorialTitle') }}</router-link>
-            <!-- 常見問題 is a section of 使用教學 -->
             <router-link :to="{ path: '/tutorial', hash: '#faq' }">{{ $t('faqTitle') }}</router-link>
             <router-link to="/cases">{{ $t('casesTitle') }}</router-link>
             <router-link to="/contact">{{ $t('footer.contactUs') }}</router-link>
@@ -79,16 +78,23 @@
 import { computed, defineComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useLocaleText } from '../composables/useLocaleText'
-import { useRouter } from 'vue-router'
 import FooterMark from '../components/FooterMark.vue'
+import IconArrow from '../components/IconArrow.vue'
+import solutionsData from '@/data/solutions.json'
+import { SHOP_URL } from '@/utils/shopUrl'
 
 export default defineComponent({
   name: 'Footer',
-  components: { FooterMark },
+  components: { FooterMark, IconArrow },
   setup() {
-    const { t } = useI18n()
-    const { isZh, tx } = useLocaleText()
-    const router = useRouter()
+    const { t, locale } = useI18n()
+    const { isZh, tx, lt } = useLocaleText()
+    const sol = solutionsData as any
+    // The site's one tagline is the hero line; the footer repeats it on one line.
+    const tagline = computed(() => {
+      const spaced = ['en', 'fr', 'es'].includes(String(locale.value))
+      return lt(sol.hero.title).replace(/\n/g, spaced ? ' ' : '')
+    })
 
 
     // The legal documents are static pages, not routes, and exist in two
@@ -102,99 +108,95 @@ export default defineComponent({
       String(t('footer.copyright')).replace(/20\d{2}/, String(new Date().getFullYear()))
     )
 
-    const jumpToProduct = () => {
-      router.push({ name: 'product', query: { jump: 'oxygen' } })
-    }
-    const jumpToProduct1 = () => {
-      router.push({ name: 'product', query: { jump: 'oxygen1' } })
-    }
-
-    return { isZh, tx, copyright, jumpToProduct, jumpToProduct1, legalDoc }
+    return { isZh, tx, lt, sol, tagline, shopUrl: SHOP_URL, copyright, legalDoc }
   }
 })
 </script>
 
 <style scoped lang="scss">
-@import '../css/utils/variables';
+// Building world (DESIGN.md): terrazzo band, world ink and muted, action-hover for hovered links.
+$ink: #1e2a25;
+$muted: #4a5650;
+$band: #e6e0d5;
+$link-hover: #b3460f;
 
 .ed-footer {
-  background: $parchment;
-  color: $ink-80;
-  padding: 72px 5vw 40px;
+  background: $band;
+  color: $muted;
+  padding: clamp(48px, 7vw, 80px) var(--w-gutter) 40px;
 }
 
 .ft-inner {
-  max-width: 1100px;
+  max-width: var(--w-max);
   margin: 0 auto;
 }
 
 .ft-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 48px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: 40px clamp(32px, 5vw, 72px);
+  align-items: start;
 }
 
 .ft-tag {
-  margin-top: 18px;
-  font-weight: 400;
-  font-size: 17px;
-  line-height: 1.47;
-  color: $ink-80;
+  margin: 18px 0 0;
+  max-width: 20em;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: $ink;
+  text-wrap: balance;
 }
 
 .ft-cols {
-  display: flex;
-  gap: clamp(32px, 6vw, 80px);
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px clamp(20px, 3vw, 48px);
 }
 
 .ft-col {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 
-  a,
-  .ft-link {
+  a {
     margin: 0; // a global rule gives <a> side margins; keep column edges flush
-    color: $ink-80;
-    font-size: 17px;
-    font-weight: 400;
     display: flex;
     align-items: center;
-    min-height: 44px;
+    gap: 4px;
+    min-height: 40px;
+    color: $muted;
+    font-size: 0.9375rem;
     line-height: 1.4;
     text-decoration: none;
-    cursor: pointer;
     transition: color 0.2s ease;
 
-    &:hover,
-    &:focus-visible {
-      color: $brand-orange-text;
-    }
+    &:hover { color: $link-hover; text-decoration: underline; text-underline-offset: 4px; }
+    &:focus-visible { outline: 2px solid #c94f12; outline-offset: 2px; }
   }
 }
 
 .ft-col-title {
-  font-weight: 600;
-  font-size: 14px;
+  margin: 0 0 6px;
+  font-size: 0.9375rem;
+  font-weight: 700;
   line-height: 1.43;
   color: $ink;
-  margin-bottom: 8px;
 }
 
 .ft-bottom {
-  margin-top: 56px;
-  padding-top: 22px;
+  margin-top: clamp(40px, 5vw, 56px);
+  padding-top: 20px;
+  border-top: 1px solid rgba($ink, 0.18);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
 .ft-social {
   display: flex;
   flex-wrap: wrap;
-  gap: 26px;
+  gap: 4px 24px;
 
   a {
     margin: 0;
@@ -202,26 +204,23 @@ export default defineComponent({
     align-items: center;
     min-height: 44px;
     min-width: 44px;
-    font-weight: 600;
-    font-size: 14px;
+    font-weight: 700;
+    font-size: 0.875rem;
     color: $ink;
     text-decoration: none;
-    transition: color 0.2s ease;
 
-    &:hover,
-    &:focus-visible {
-      color: $brand-orange-text;
-    }
+    &:hover { color: $link-hover; text-decoration: underline; text-underline-offset: 4px; }
+    &:focus-visible { outline: 2px solid #c94f12; outline-offset: 2px; }
   }
 }
 
 .ft-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 20px;
-  font-size: 13px;
+  gap: 4px 20px;
+  font-size: 0.8125rem;
   line-height: 1.5;
-  color: $ink-80;
+  color: $muted;
 
   a {
     margin: 0;
@@ -230,11 +229,9 @@ export default defineComponent({
     min-height: 44px;
     color: inherit;
     text-decoration: none;
-    transition: color 0.2s ease;
 
-    &:hover {
-      color: $brand-orange-text;
-    }
+    &:hover { color: $link-hover; text-decoration: underline; text-underline-offset: 3px; }
+    &:focus-visible { outline: 2px solid #c94f12; outline-offset: 2px; }
   }
 }
 
@@ -247,24 +244,18 @@ export default defineComponent({
 .ft-legal i {
   font-style: normal;
   margin: 0 6px;
-  color: $ink-80;
 }
 
-@media (max-width: 768px) {
-  .ed-footer {
-    // extra room for the floating LINE/chat button
-    padding: 56px 7vw 96px;
-  }
+@media (max-width: 1024px) {
+  .ft-top { grid-template-columns: 1fr; }
+}
 
-  .ft-top {
-    flex-direction: column;
-    gap: 36px;
-  }
+@media (max-width: 640px) {
+  .ed-footer { padding-bottom: 104px; } // room for the chat launcher and the consent bar
+  .ft-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
-  .ft-cols {
-    width: 100%;
-    justify-content: space-between;
-    gap: 28px;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .ft-col a { transition: none; }
 }
 </style>

@@ -254,19 +254,24 @@ export default defineComponent({
 
 <style scoped lang="scss">
 @import '../css/utils/variables';
+// Building-world palette (critique F2, 2026-12-20): terrazzo band, world ink, action for the hub.
+$parchment: #e6e0d5;
+$ink: #1e2a25;
+$ink-80: #4a5650;
+$brand-orange-text: #c94f12;
 
 .living-lines {
   background: $parchment;
-  padding: 110px 24px 90px;
+  padding: clamp(56px, 8vw, 110px) var(--w-gutter) clamp(48px, 7vw, 90px);
   overflow: hidden;
 
   @media (max-width: 768px) {
-    padding: 70px 20px 56px; // 16px+ gutter: text sat 12px from the phone edge
+    padding-top: 70px; padding-bottom: 56px;
   }
 }
 
 .ll-head {
-  max-width: 1100px;
+  max-width: var(--w-max);
   margin: 0 auto 8px;
   text-align: left;
 }
@@ -288,7 +293,7 @@ export default defineComponent({
 
 .ll-scene {
   display: block;
-  width: min(1100px, 100%);
+  width: min(var(--w-max), 100%);
   margin: 0 auto;
   height: auto;
 }

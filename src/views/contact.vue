@@ -271,7 +271,7 @@ $glow: #ffd2a6;
 $action: #c94f12;
 
 .cx { background: $paper; color: $ink; }
-.cx-wrap { max-width: 1248px; margin: 0 auto; padding-left: clamp(20px, 6vw, 96px); padding-right: clamp(20px, 6vw, 96px); }
+.cx-wrap { max-width: calc(var(--w-max) + 2 * var(--w-gutter)); margin: 0 auto; padding-inline: var(--w-gutter); }
 .cx-head { padding-top: clamp(112px, 12vw, 160px); padding-bottom: clamp(28px, 4vw, 48px); }
 .cx-title { margin: 0; color: inherit; font-size: var(--fs-h1); font-weight: 600; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
 .cx-lede { margin: 14px 0 0; max-width: 40em; font-size: clamp(1rem, 1.3vw, 1.125rem); line-height: 1.75; color: $muted; }
@@ -306,7 +306,8 @@ fieldset > legend.cx-h ~ * { clear: both; }
 .tone-mint { background: #7fb7a4; } .tone-butter { background: #f2d37a; } .tone-salmon { background: #e7a596; } .tone-terrazzo { background: #cfc7b8; } .tone-iron { background: #2f4a3e; }
 .cx-chip:has(input:checked) .tone-iron { box-shadow: 0 0 0 1px rgba($paper, .7); }
 
-.cx-field { display: grid; gap: 6px; margin-top: 14px; min-width: 0;
+// align-content: start keeps the label and input rows from stretching when the neighbour in a pair has a hint (F13, 2026-12-20)
+.cx-field { display: grid; gap: 6px; align-content: start; margin-top: 14px; min-width: 0;
   label { font-weight: 600; font-size: .95rem; }
   input, select, textarea {
     font: inherit; font-size: 1rem; color: $ink; width: 100%; min-height: 48px; padding: 10px 14px;
@@ -351,7 +352,8 @@ fieldset > legend.cx-h ~ * { clear: both; }
 @media (prefers-reduced-motion: reduce) { .cx-chip { transition: none; } }
 @media (max-width: 900px) {
   .cx-body { grid-template-columns: 1fr; }
-  .cx-desk { position: static; }
+  // phones: the phone number, LINE and showrooms come before the long form (F16, 2026-12-20)
+  .cx-desk { position: static; order: -1; }
   .cx-pair, .cx-pair-city, .cx-block.cx-pair { grid-template-columns: 1fr; }
   .cx-submit { width: 100%; justify-self: stretch; }
 }

@@ -106,15 +106,20 @@ describe('page templates carry no template tells', () => {
         expect(templateOf('product.vue')).not.toMatch(/class="tag[ "]/)
         expect(templateOf('vision.vue')).not.toMatch(/business-model-icon|b2b2c\.svg/)
     })
-    it('browser surfaces are themed and the consent card stays a card', () => {
+    it('browser surfaces are themed and consent is a thin bottom bar', () => {
         const surfaces = readFileSync(resolve(process.cwd(), 'src/css/base/_surfaces.scss'), 'utf-8')
         expect(surfaces).toMatch(/::selection/)
         expect(surfaces).toMatch(/caret-color/)
         expect(surfaces).toMatch(/:focus-visible/)
         expect(readFileSync(resolve(process.cwd(), 'src/css/main.scss'), 'utf-8')).toMatch(/base\/surfaces/)
         const cookie = readFileSync(resolve(process.cwd(), 'src/css/components/_cookie.scss'), 'utf-8')
-        expect(cookie).toMatch(/width: min\(440px/)
-        expect(cookie).not.toMatch(/80vw/)
+        // Critique F1 (2026-12-20): a strip along the bottom edge, one line of text on desktop,
+        // its right end left clear for the chat launcher, never a card over the hero.
+        expect(cookie).toMatch(/bottom: 0;/)
+        expect(cookie).toMatch(/left: 0;[\s\S]*right: 0;/)
+        expect(cookie).toMatch(/white-space: nowrap/)
+        expect(cookie).toMatch(/padding: 10px 104px/)
+        expect(cookie).not.toMatch(/80vw|width: min\(440px/)
     })
     it('the contact form labels every field (no placeholder-as-label)', () => {
         const tpl = templateOf('contact.vue')
@@ -143,9 +148,9 @@ describe('page templates carry no template tells', () => {
         expect(tpl).toContain('id="shop"')
         expect(tpl).toContain('/images/screens/13-shop-home.jpg')
         expect(tpl).toContain(':href="SHOP_URL"')
-        // The footer links the product section; the header's 解決方案 menu lists every solution
-        // from src/data/solutions.json (facelift 2026-11-24), enGo Shop included.
-        expect(readFileSync(resolve(__dirname, '../layout', 'footer.vue'), 'utf-8')).toContain('to="/product#shop"')
+        // The header's 解決方案 menu and the footer's first column (critique F5, 2026-12-20) both list
+        // every solution from src/data/solutions.json (facelift 2026-11-24), enGo Shop included.
+        expect(readFileSync(resolve(__dirname, '../layout', 'footer.vue'), 'utf-8')).toContain('v-for="s in sol.solutions"')
         expect(readFileSync(resolve(__dirname, '../layout', 'header.vue'), 'utf-8')).toContain('v-for="s in sol.solutions"')
         expect(JSON.parse(readFileSync(resolve(__dirname, '../data/solutions.json'), 'utf-8')).solutions.map((s: any) => s.id)).toContain('shop')
         expect(existsSync(resolve(process.cwd(), 'public/images/screens/13-shop-home.jpg'))).toBe(true)

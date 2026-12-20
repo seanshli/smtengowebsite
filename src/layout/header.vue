@@ -42,7 +42,6 @@
         </div>
       </div>
       <router-link to="/cases" data-track="nav:cases">{{ $t('casesTitle') }}</router-link>
-      <router-link to="/contact" data-track="nav:contact">{{ $t('contactTitle') }}</router-link>
       <select
         v-model="selectedLanguage"
         @change="changeLanguage"
@@ -53,11 +52,15 @@
         <option v-for="l in languages" :key="l.value" :value="l.value" :lang="l.lang">{{ l.label }}</option>
       </select>
     </nav>
+    <!-- One action, visible at every width (critique F4/F16, 2026-12-20): the drawer and the footer keep their own links. -->
+    <div class="header-actions">
+      <router-link to="/contact" class="header-cta" data-track="nav:contact">{{ $t('contactTitle') }}</router-link>
     <button ref="menuBtn" class="menu-icon" type="button" aria-label="Menu" aria-controls="mobile-menu" :aria-expanded="open" @click="toggleMenu()">
       <div class="bar"></div>
       <div class="bar"></div>
       <div class="bar"></div>
     </button>
+    </div>
   </header>
   <div class="menu-scrim" :class="{ 'is-open': open }" aria-hidden="true" @click="closeMenu()"></div>
   <div

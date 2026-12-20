@@ -5,11 +5,11 @@
         <img src="/images/scroll-top.png" alt="scroll to top" />
       </div>
 
-      <!-- ─── HERO TILE (white): one headline, one tagline, the product ─────────
-           Apple-profile grammar, same as the homepage: centered stack, the device is
-           the only thing on the page that carries a shadow. -->
+      <!-- ─── HERO (paper): copy left on the world grid, the product right (critique F7,
+           2026-12-20). The device is the only thing on the page that carries a shadow. -->
       <section id="hero" class="pd-tile pd-white pd-hero">
-        <div data-reveal-group class="pd-wrap pd-center">
+        <div class="pd-wrap pd-hero-grid">
+        <div data-reveal-group class="pd-hero-copy">
           <h1 class="pd-title">{{ $t('product.tablet_intro.title') }}</h1>
           <!-- A tagline, not a section heading. -->
           <p class="pd-tagline">{{ $t('product.tablet_intro.tagline') }}</p>
@@ -21,6 +21,7 @@
         <!-- ENGO-WEB-001 §3.2 shot #1 composited onto the enGo tablet render (screen
              pixels untouched, cover-fit into the 1755×1054 panel). -->
         <img data-reveal class="pd-hero-device" src="/images/screens/01-home-tablet-device.png" :alt="$t('product.tablet_intro.title')" width="1920" height="1236" loading="eager" fetchpriority="high" />
+        </div>
       </section>
 
       <!-- ─── INTRO TILE (parchment): ENGO-WEB-001 §2.2. One copy for every breakpoint. -->
@@ -152,9 +153,7 @@
               </tbody>
             </table>
           </div>
-          <!-- Phones see one platform column at a time; the second column peeks in
-               and this line says the rest is a swipe away. -->
-          <p class="interfaces-hint pd-mob">{{ $t('product.interfaces.scrollHint') }}</p>
+          <!-- F22 (2026-12-20): the table fits a 375px phone with fixed columns, so there is no swipe hint. -->
           <p data-reveal class="interfaces-note">{{ $t('product.interfaces.footnote') }}</p>
           <!-- Official store badges. Apple: badge API SVG, zh-TW for the Chinese locales,
                en-US otherwise. Google: generic English badge (no zh-TW asset is published).
@@ -230,12 +229,12 @@
         <div class="pd-wrap">
           <header class="pd-head pd-center" data-reveal>
             <!-- 兩機一體 -->
-            <p class="pd-lead pd-two">{{ $t('product.engo_products.two') }}{{ locale.startsWith('zh') ? '' : ' ' }}{{ $t('product.engo_products.twoMachines') }}</p>
             <h2 class="pd-h2">
               <!-- 水維氧AI智慧淨水系統 + -->
               <span class="pd-h2-line">{{ $t('product.engo_products.title01') }}</span>
               <span class="pd-h2-line"><span class="pd-amp">&amp;</span> {{ $t('product.engo_products.title02') }}</span>
             </h2>
+            <p class="pd-lead pd-two">{{ $t('product.engo_products.two') }}{{ locale.startsWith('zh') ? '' : ' ' }}{{ $t('product.engo_products.twoMachines') }}</p>
             <!-- 從進水到出水層層把關，濾芯狀態看得見 -->
             <p class="pd-lead">{{ $t('product.engo_products.info') }}</p>
           </header>
@@ -792,7 +791,22 @@ const targetExpand = ref(false)
 <style scoped lang="scss">
 @import '../css/utils/variables';
 
-// ─── Apple-profile page grammar (DESIGN.md + src/views/index.vue) ─────────
+// ─── Building-world tokens (DESIGN.md; critique F7, 2026-12-20) ───────────
+// Same mapping as the home page: the old Apple tiles (white / #f5f5f7 / #272729) become
+// terrazzo paper / band / grille green, links and fills take the action colour.
+$ink: #1e2a25;
+$ink-80: #4a5650;
+$paper: #fbf8f2;
+$parchment: #e6e0d5;
+$tile-dark: #2f4a3e;
+$tile-dark-2: #26402f;
+$hairline: rgba(30, 42, 37, .14);
+$on-dark-muted: rgba(251, 248, 242, .86);
+$orange2: #ffd2a6;
+$brand-orange-text: #b3460f;
+$brand-orange: #c94f12;
+
+// ─── page grammar (was the Apple profile, see git history) ─────────────────
 // Tokens ($ink, $ink-80, $parchment, $tile-dark, $tile-dark-2, $hairline, $on-dark-muted,
 // $product-shadow, $display-font) come from utils/variables. Tiles run edge to edge and
 // alternate white / parchment / dark; the colour change is the divider.
@@ -801,57 +815,58 @@ const targetExpand = ref(false)
 // filter P · strength W · types P · levels D · strontium W · baby P · advantages D ·
 // competitor W · price P · shop W.
 
-.pd { background: #fff; color: $ink; font-family: $display-font; }
+.pd { background: $paper; color: $ink; font-family: $display-font; }
 .pd a:focus-visible, .pd button:focus-visible { outline: 2px solid $brand-orange-text; outline-offset: 3px; }
 .pd-dark a:focus-visible, .pd-dark button:focus-visible { outline-color: $orange2; }
-.pd-wrap { max-width: 1240px; margin: 0 auto; padding-inline: clamp(20px, 5vw, 64px); }
-.pd-center { text-align: center; }
+.pd-wrap { max-width: calc(var(--w-max) + 2 * var(--w-gutter)); margin: 0 auto; padding-inline: var(--w-gutter); }
+// Headings sit on the left edge of the world grid like every other page (no centred stacks).
+.pd-center { text-align: left; }
 
 .pd-tile { padding: clamp(64px, 9vw, 112px) 0; overflow-x: clip; }
-.pd-white { background: #fff; color: $ink; }
+.pd-white { background: $paper; color: $ink; }
 .pd-parchment { background: $parchment; color: $ink; }
 .pd-dark {
-  background: $tile-dark; color: #fff;
-  .pd-h2, .pd-h3 { color: #fff; }
+  background: $tile-dark; color: $paper;
+  .pd-h2, .pd-h3 { color: $paper; }
   .pd-lead, .pd-body { color: $on-dark-muted; }
 }
 
 // ─── type: 600 display with negative tracking, 400 body 17px / 1.47 / -.022em ──
 .pd-title {
-  font-family: $display-font; font-weight: 600; letter-spacing: -.03em; line-height: 1.05; color: $ink; margin: 0;
-  font-size: clamp(2.1rem, 8.7vw, 5rem); // 10 CJK glyphs fit one line at 390px, no orphan
+  font-family: $display-font; font-weight: 600; letter-spacing: -.02em; line-height: 1.16; color: $ink; margin: 0;
+  font-size: var(--fs-h1); text-wrap: balance;
 }
 .pd-tagline {
-  font-size: clamp(1.2rem, 1.9vw, 1.75rem); font-weight: 300; line-height: 1.4; letter-spacing: -.005em;
-  color: $ink; max-width: 30em; margin: 18px auto 0; text-wrap: balance;
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem); font-weight: 600; line-height: 1.5; letter-spacing: -.01em;
+  color: $ink; max-width: 30em; margin: 16px 0 0; text-wrap: balance;
 }
 .pd-sub {
-  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px;
-  margin: 20px 0 0; font-size: 1.0625rem; line-height: 1.47; letter-spacing: -.022em; color: $ink-80;
+  display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 10px;
+  margin: 16px 0 0; max-width: 40em; font-size: 1rem; line-height: 1.75; color: $ink-80;
 }
 .pd-mark { height: 22px; width: auto; }
 .pd-h2 {
-  font-family: $display-font; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; margin: 0; color: inherit;
-  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-family: $display-font; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; margin: 0; color: inherit;
+  font-size: var(--fs-h2); text-wrap: balance;
 }
 .pd-h2-logo { height: .9em; width: auto; vertical-align: -.08em; margin-right: .2em; }
 .pd-h2-line { display: block; }
 .pd-amp { font-weight: 400; }
 .pd-h3 {
-  font-family: $display-font; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; margin: 0 0 14px; color: $ink;
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-family: $display-font; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; margin: 0 0 14px; color: $ink;
+  font-size: var(--fs-h3);
 }
 .pd-lead {
-  font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-weight: 400; line-height: 1.4; letter-spacing: -.005em;
-  color: $ink; margin: 14px auto 0; max-width: 34em;
+  font-size: clamp(1rem, 1.25vw, 1.15rem); font-weight: 400; line-height: 1.75; letter-spacing: 0;
+  color: $ink-80; margin: 14px 0 0; max-width: 40em;
 }
 .pd-lead-left { margin-left: 0; margin-right: 0; }
-.pd-body { margin: 14px 0 0; font-size: 1.0625rem; line-height: 1.47; letter-spacing: -.022em; color: $ink; }
+.pd-body { margin: 14px 0 0; max-width: 40em; font-size: 1rem; line-height: 1.75; color: $ink; }
 .pd-head { margin-bottom: clamp(36px, 5vw, 64px); }
-.pd-head .pd-lead + .pd-h2, .pd-two { margin-top: 0; }
-.pd-head .pd-two { margin-bottom: 10px; }
+// 「兩機一體」 follows its heading (no eyebrows, DESIGN.md)
+.pd-head .pd-two { margin-bottom: 0; font-weight: 600; color: $ink; }
 .pd-head .pd-h2 + .pd-lead { margin-top: 14px; }
-.pd-inline-link { color: $brand-orange-text; text-decoration: none; &:hover { text-decoration: underline; } }
+.pd-inline-link { color: $brand-orange-text; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .pd-dark .pd-inline-link { color: $orange2; }
 
 // ─── the one accent: pills and links ──────────────────────────────────────
@@ -860,7 +875,7 @@ const targetExpand = ref(false)
   font-family: inherit; font-size: 1.0625rem; font-weight: 400; letter-spacing: -.022em; padding: 11px 22px; min-height: 44px; border-radius: 9999px; border: 1px solid transparent;
   transition: transform .15s ease, background .2s ease; &:active { transform: scale(.95); }
 }
-.pd-pill-primary { background: $brand-orange-text; color: #fff; &:hover { background: darken($brand-orange-text, 6%); color: #fff; } }
+.pd-pill-primary { background: $brand-orange; color: #fff; font-weight: 700; &:hover { background: $brand-orange-text; color: #fff; } }
 .pd-pill-ghost-dark { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .55); &:hover { background: rgba(255, 255, 255, .08); } }
 .pd-btn-arrow { width: 17px; height: 17px; filter: brightness(0) invert(1); }
 .pd-link { color: $brand-orange-text; text-decoration: none; font-size: 1.0625rem; letter-spacing: -.022em; &:hover { text-decoration: underline; } }
@@ -903,8 +918,12 @@ const targetExpand = ref(false)
 
 // ─── hero ─────────────────────────────────────────────────────────────────
 .pd-hero { padding-top: clamp(96px, 10vw, 120px); padding-bottom: clamp(48px, 7vw, 88px); }
+.pd-hero-grid {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 56px); align-items: center;
+  @media (max-width: 1024px) { grid-template-columns: 1fr; }
+}
 .pd-hero-device {
-  display: block; width: min(960px, 92vw); height: auto; margin: clamp(28px, 5vw, 56px) auto 0;
+  display: block; width: 100%; max-width: 860px; height: auto; margin: 0;
   // the device PNG is transparent around the body, so the product shadow follows its outline
   filter: drop-shadow(rgba(0, 0, 0, .22) 3px 5px 30px);
 }
@@ -914,14 +933,14 @@ const targetExpand = ref(false)
   display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 5vw, 72px); align-items: start;
   @media (max-width: 834px) { grid-template-columns: 1fr; }
 }
-.pd-intro-img img { display: block; width: 100%; height: auto; border-radius: 18px; }
+.pd-intro-img img { display: block; width: 100%; height: auto; border-radius: 16px; }
 .pd-intro-copy {
   .pd-h3 { margin-top: 0; }
   .pd-lead { margin-top: 0; }
   .intro-label { font-weight: 600; margin-right: .5em; }
   .intro-figure {
     margin: 24px 0 8px; max-width: 440px;
-    img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid $hairline; }
+    img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid $hairline; }
     figcaption { margin-top: 10px; font-size: .875rem; line-height: 1.43; color: $ink-80; }
   }
 }
@@ -952,22 +971,23 @@ const targetExpand = ref(false)
     width: 100%; min-width: 640px; border-collapse: collapse; font-size: 1.0625rem; line-height: 1.47; letter-spacing: -.022em;
     th, td { padding: 18px 16px; border-bottom: 1px solid rgba(255, 255, 255, .18); text-align: center; vertical-align: middle; }
     thead th, thead td { border-bottom: 1px solid rgba(255, 255, 255, .5); }
-    thead th { font-family: $display-font; font-weight: 600; font-size: 1.3125rem; color: #fff; letter-spacing: -.01em; }
-    tbody th { text-align: left; font-weight: 400; width: 34%; color: #fff; }
+    thead th { font-family: $display-font; font-weight: 600; font-size: 1.125rem; color: $paper; letter-spacing: -.01em; }
+    tbody th { text-align: left; font-weight: 400; width: 34%; color: $paper; }
     @media (max-width: 768px) {
-      // 480 in a ~330px box leaves the second column half visible: that is the cue the table scrolls.
-      font-size: .9375rem; min-width: 480px;
-      th, td { padding: 14px 10px; }
-      thead th { font-size: 1rem; }
+      // F22 (2026-12-20): fixed columns fit a 375px phone, nothing clips or scrolls sideways.
+      font-size: .9375rem; min-width: 0; table-layout: fixed;
+      th, td { padding: 12px 4px; }
+      thead th { font-size: .875rem; }
+      tbody th { width: 40%; padding-left: 0; }
     }
   }
   .if-yes { color: #fff; font-size: 1.1em; }
   .if-no { color: $on-dark-muted; opacity: .6; }
   .if-only { display: block; margin-top: 4px; font-size: .8125rem; line-height: 1.3; color: $on-dark-muted; }
   &-hint { margin: 10px 0 0; font-size: .875rem; color: $on-dark-muted; }
-  &-note { max-width: 42em; margin: 28px auto 0; text-align: center; font-size: 1.0625rem; line-height: 1.47; color: $on-dark-muted; }
+  &-note { max-width: 42em; margin: 28px 0 0; text-align: left; font-size: 1.0625rem; line-height: 1.47; color: $on-dark-muted; }
   &-stores {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 20px 0 0;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 12px; margin: 20px 0 0;
     a { display: inline-flex; flex: none; line-height: 0; border: 0; padding: 0; background: none; transition: transform .15s ease; &:active { transform: scale(.95); } }
     img { display: block; width: auto; max-width: none; }
     .badge-apple { height: 40px; }
@@ -976,7 +996,7 @@ const targetExpand = ref(false)
     .badge-google { height: 60px; margin: -10px -14px; }
   }
   &-figures {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; margin-top: clamp(36px, 5vw, 56px);
+    display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 32px; margin-top: clamp(36px, 5vw, 56px);
     figure { margin: 0; flex: 0 1 240px; }
     figcaption { margin-top: 14px; text-align: center; font-size: .875rem; color: $on-dark-muted; }
   }
@@ -988,7 +1008,7 @@ const targetExpand = ref(false)
   @media (max-width: 768px) { grid-template-columns: 1fr; }
 }
 .tf-card {
-  background: #fff; border: 1px solid $hairline; border-radius: 18px; padding: 32px; color: $ink;
+  background: #fff; border: 1px solid $hairline; border-radius: 16px; padding: 32px; color: $ink;
   h3 { margin: 0 0 12px; font-size: 1.5rem; line-height: 1.25; font-weight: 600; letter-spacing: -.02em; color: $ink; }
   p { margin: 0; font-size: 1.0625rem; line-height: 1.47; letter-spacing: -.022em; color: $ink-80; }
   .tf-note { margin-top: 14px; padding-top: 12px; border-top: 1px solid $hairline; font-weight: 600; color: $ink; }
@@ -1003,17 +1023,17 @@ const targetExpand = ref(false)
 }
 
 // ─── 水維氧 ───────────────────────────────────────────────────────────────
-.pd-oxygen-photo { display: block; width: 100%; max-width: 1100px; height: auto; margin: 0 auto; border-radius: 18px; box-shadow: $product-shadow; }
+.pd-oxygen-photo { display: block; width: 100%; max-width: 1100px; height: auto; margin: 0 auto; border-radius: 16px; box-shadow: $product-shadow; }
 .pd-two-machines {
   position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 24px;
-  .pd-m01 { width: 22%; max-width: 123px; height: auto; border-radius: 18px; }
-  .pd-m02 { width: 70%; max-width: 498px; height: auto; border-radius: 18px; box-shadow: $product-shadow; }
+  .pd-m01 { width: 22%; max-width: 123px; height: auto; border-radius: 16px; }
+  .pd-m02 { width: 70%; max-width: 498px; height: auto; border-radius: 16px; box-shadow: $product-shadow; }
 }
 .pd-water .pd-head { margin-bottom: clamp(28px, 4vw, 48px); }
 
 // dark stages for renders whose callouts are white text baked into the PNG
 .pd-stage {
-  position: relative; background: $tile-dark; border-radius: 18px; padding: clamp(24px, 4vw, 56px); margin: 0 auto; max-width: 1100px;
+  position: relative; background: $tile-dark; border-radius: 16px; padding: clamp(24px, 4vw, 56px); margin: 0 auto; max-width: 1100px;
   img { display: block; width: 100%; height: auto; margin: 0 auto; }
 }
 .filter-core img.pd-desk { max-width: 720px; }
@@ -1031,18 +1051,18 @@ const targetExpand = ref(false)
 }
 .pd-swipe {
   max-width: 420px; margin: 0 auto;
-  img { display: block; width: 100%; height: auto; border-radius: 18px; }
+  img { display: block; width: 100%; height: auto; border-radius: 16px; }
   :deep(.swiper-button-prev), :deep(.swiper-button-next) { width: 30px !important; height: 30px !important; border: 1px solid $hairline; border-radius: 9999px; background: #fff; }
 }
 .pd-water .pd-stage.pd-desk img[src$='filter_types.png'] { max-width: 1000px; }
 
 // 進口RO
-.pd-levels-img { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; border-radius: 18px; }
+.pd-levels-img { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; border-radius: 16px; }
 .filter_levels_mob {
   max-width: 360px; margin: 24px auto 0; max-height: 0; overflow: hidden; transition: max-height .4s ease;
   &.expand { max-height: 9999px; }
   &.close { max-height: 0; }
-  img { display: block; width: 100%; height: auto; border-radius: 18px; }
+  img { display: block; width: 100%; height: auto; border-radius: 16px; }
   @media (prefers-reduced-motion: reduce) { transition: none; }
 }
 .close_img_btn { margin-top: 20px; min-width: 44px; padding: 11px; }
@@ -1053,7 +1073,7 @@ const targetExpand = ref(false)
   display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center;
   @media (max-width: 834px) { grid-template-columns: 1fr; }
 }
-.pd-baby-img { display: block; width: 100%; height: auto; border-radius: 18px; }
+.pd-baby-img { display: block; width: 100%; height: auto; border-radius: 16px; }
 
 // 產品優勢
 .pd-adv-grid {
@@ -1061,7 +1081,7 @@ const targetExpand = ref(false)
   @media (max-width: 768px) { grid-template-columns: 1fr; }
 }
 .filter_list {
-  background: $tile-dark-2; border: 1px solid rgba(255, 255, 255, .18); border-radius: 18px; padding: 32px; color: #fff;
+  background: $tile-dark-2; border: 1px solid rgba(255, 255, 255, .18); border-radius: 16px; padding: 32px; color: #fff;
   h3 { margin: 14px 0 10px; font-size: 1.5rem; line-height: 1.25; font-weight: 600; letter-spacing: -.02em; color: #fff; }
   p, li { margin: 0; font-size: 1.0625rem; line-height: 1.47; letter-spacing: -.022em; color: $on-dark-muted; }
   ul { margin: 0; padding-left: 1.2em; li { margin-top: 6px; } }
@@ -1075,8 +1095,8 @@ const targetExpand = ref(false)
 
 // ─── 價格 ─────────────────────────────────────────────────────────────────
 .wf-price-card {
-  display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 520px; margin: 0 auto; padding: 40px;
-  background: #fff; border: 1px solid $hairline; border-radius: 18px; color: $ink; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 520px; margin: 0; padding: 40px;
+  background: #fff; border: 1px solid $hairline; border-radius: 16px; color: $ink; text-align: center;
   @media (max-width: 560px) { padding: 28px 20px; }
 }
 .wf-price-flag { font-size: 1.0625rem; font-weight: 600; letter-spacing: -.022em; color: $ink-80; }
@@ -1095,18 +1115,18 @@ const targetExpand = ref(false)
   figcaption { margin-top: 18px; text-align: center; font-size: .875rem; line-height: 1.43; color: $ink-80; }
 }
 .shop-line-frame {
-  border-radius: 18px; overflow: hidden; background: #fff; box-shadow: $product-shadow;
+  border-radius: 16px; overflow: hidden; background: #fff; box-shadow: $product-shadow;
   img { display: block; width: 100%; height: auto; }
 }
 .shop-line-points {
   list-style: none; padding: 0; margin: clamp(36px, 5vw, 64px) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
   @media (max-width: 834px) { grid-template-columns: 1fr; }
-  li { display: flex; flex-direction: column; gap: 8px; padding: 28px; background: $parchment; border: 1px solid $hairline; border-radius: 18px; }
+  li { display: flex; flex-direction: column; gap: 8px; padding: 28px; background: $parchment; border: 1px solid $hairline; border-radius: 16px; }
   strong { font-size: 1.3125rem; font-weight: 600; letter-spacing: -.01em; color: $ink; }
   span { font-size: 1.0625rem; line-height: 1.47; letter-spacing: -.022em; color: $ink-80; }
 }
-.shop-line-note { max-width: 42em; margin: 32px auto 0; text-align: center; font-size: 1.0625rem; line-height: 1.47; color: $ink-80; }
-.shop-line-ctas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 28px; margin-top: 28px; }
+.shop-line-note { max-width: 42em; margin: 32px 0 0; text-align: left; font-size: 1.0625rem; line-height: 1.47; color: $ink-80; }
+.shop-line-ctas { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 14px 28px; margin-top: 28px; }
 
 @media (prefers-reduced-motion: reduce) {
   .pd-pill, .scroll-top-btn, .interfaces-stores a { transition: none; }
