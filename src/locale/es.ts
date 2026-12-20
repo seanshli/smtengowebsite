@@ -467,7 +467,7 @@ export const esLocale = {
     },
     shop: {
       title: 'enGo Shop',
-      lede: 'Suscripciones comunitarias y un mercado vecinal, entregados en tu puerta. Pide productos frescos, artículos de uso diario y accesorios de hogar inteligente a comercios en los que confía tu comunidad; cuando el paquete llegue al vestíbulo, el sistema te avisa para que lo recojas.',
+      lede: 'Un mercado vecinal, entregados en tu puerta. Pide productos frescos, artículos de uso diario y accesorios de hogar inteligente a comercios en los que confía tu comunidad; cuando el paquete llegue al vestíbulo, el sistema te avisa para que lo recojas.',
       points: {
         p1: {
           title: 'Mercado vecinal',

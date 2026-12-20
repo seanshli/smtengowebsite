@@ -59,7 +59,7 @@ export const enLocale = {
     },
     product: {
       title: 'Products | enGo AI Hub, Water System & enGo Shop',
-      description: 'The enGo AI control tablet, the Shui Wei Yang smart water system, environmental control, and enGo Shop for community subscriptions and a neighbourhood marketplace.'
+      description: 'The enGo AI control tablet, the Shui Wei Yang smart water system, environmental control, and enGo Shop for a neighbourhood marketplace.'
     },
     cases: {
       title: 'Case Studies | enGo Installations in Homes and Developments',
@@ -417,7 +417,7 @@ export const enLocale = {
     },
     shop: {
       title: 'enGo Shop',
-      lede: 'Community subscriptions and a neighbourhood marketplace, delivered to your door. Order fresh food, daily essentials and smart-home add-ons from merchants your community trusts; when the parcel reaches the lobby, the system tells you to pick it up.',
+      lede: 'A neighbourhood marketplace, delivered to your door. Order fresh food, daily essentials and smart-home add-ons from merchants your community trusts; when the parcel reaches the lobby, the system tells you to pick it up.',
       points: {
         p1: { title: 'Neighbourhood marketplace', body: 'Merchants trusted by your community list fresh produce, household goods, health foods and smart-home accessories; search or browse, add to cart, check out, delivered within the community.' },
         p2: { title: 'Group buying and coupons', body: 'Neighbourhood group buys and merchant coupons; pay by credit card, with an e-invoice.' },

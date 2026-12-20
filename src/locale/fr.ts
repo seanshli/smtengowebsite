@@ -469,7 +469,7 @@ export const frLocale = {
     },
     shop: {
       title: 'enGo Shop',
-      lede: 'Abonnements de résidence et marché de quartier, livrés à votre porte. Commandez produits frais, articles du quotidien et accessoires de maison intelligente auprès de commerçants en qui votre résidence a confiance ; lorsque le colis arrive dans le hall, le système vous prévient de venir le récupérer.',
+      lede: 'Marché de quartier, livrés à votre porte. Commandez produits frais, articles du quotidien et accessoires de maison intelligente auprès de commerçants en qui votre résidence a confiance ; lorsque le colis arrive dans le hall, le système vous prévient de venir le récupérer.',
       points: {
         p1: {
           title: 'Marché de quartier',
