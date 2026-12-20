@@ -20,23 +20,27 @@
 
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
-import gsap from 'gsap'
+type Gsap = typeof import('gsap')['gsap']
 defineProps<{ label: string }>()
 
 const root = ref<{ $el: HTMLElement } | null>(null)
-let ctx: gsap.Context | null = null
+let ctx: ReturnType<Gsap['context']> | null = null
+let gone = false
 const cleanups: Array<() => void> = []
 
 // How far the pupil may travel inside the iris, in viewBox units.
 const REACH_X = 3.6
 const REACH_Y = 4.2
 
-onMounted(() => {
+onMounted(async () => {
   const el = root.value?.$el
   if (!el) return
   // Reduced motion: the static mark, full stop. Pointer-following is motion too.
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+  // gsap is loaded on demand so it stays out of the entry bundle.
+  const { default: gsap } = await import('gsap')
+  if (gone) return
 
   ctx = gsap.context(() => {
     const q = gsap.utils.selector(el)
@@ -50,7 +54,7 @@ onMounted(() => {
         .to(pupil, { scaleY: 1, duration: 0.16, ease: 'power2.out' })
 
     // Idle blinks at a human, irregular rhythm, only while the mark is on screen.
-    let blinkTimer: gsap.core.Tween | null = null
+    let blinkTimer: ReturnType<Gsap['delayedCall']> | null = null
     const scheduleBlink = () => {
       blinkTimer = gsap.delayedCall(gsap.utils.random(3.2, 6.5), () => {
         if (visible) blink()
@@ -115,6 +119,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  gone = true
   cleanups.splice(0).forEach((fn) => fn())
   ctx?.revert()
   ctx = null

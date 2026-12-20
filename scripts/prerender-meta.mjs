@@ -18,11 +18,13 @@
 // in seo.* of src/locale/zh.ts, the zhCN strings in src/locale/zhCN.ts and the en strings in src/locale/en.ts, because
 // seo.ts sets document.title from those after hydration; src/utils/seoParity.test.ts
 // fails when the two drift. Edit here first, then copy into the locale files.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { shellContentFor } from './shell-content.mjs'
 
 const BASE = 'https://www.smtengo.com'
+export const DEFAULT_OG_IMAGE = `${BASE}/og-image-1200x630.jpg`
 const EN_PREFIX = '/en'
 // Keep in step with LOCALE_PREFIXES in src/utils/localePaths.ts (a test compares them).
 export const PREFIXES = { zh: '', zhCN: '/zh-cn', en: EN_PREFIX }
@@ -36,37 +38,37 @@ export const ROUTES = {
   '/': {
     zh: ['enGo - 住家與社區合一的智慧生活系統', 'enGo 是住家與社區合一的智慧生活系統：牆掛平板、手機 App 與雲端服務，管理家中照明、空調、窗簾與感測器，以及社區公告、報修、公設預約；enGo 安購商城提供社區訂閱與鄰里市集。'],
     zhCN: ['enGo - 住家与社区合一的智慧生活系统', 'enGo 是住家与社区合一的智慧生活系统：墙挂平板、手机 App 与云端服务，管理家中照明、空调、窗帘与传感器，以及社区公告、报修、公设预约；enGo 安购商城提供社区订阅与邻里市集。'],
-    en: ['enGo: AI for Sunlight, Air, Water & Food', 'enGo integrates sunlight, air, water and food with AI, connecting your whole home through one intelligent hub.']
+    en: ['enGo | Easier days, hidden in what you already have', 'enGo is a smart-living system for the home and the community: wall tablet, phone app and cloud service for lights, air conditioning, curtains and sensors, plus community notices, repairs and facility booking.']
   },
   '/core': {
-    zh: ['核心價值 | enGo 的設計理念', 'enGo 以 AI 整合陽光、空氣、水與食物，從健康、安心到便利，打造智慧生活的核心價值。'],
-    zhCN: ['核心价值 | enGo 的设计理念', 'enGo 以 AI 整合阳光、空气、水与食物，从健康、安心到便利，打造智慧生活的核心价值。'],
+    zh: ['核心價值 | enGo 的設計理念', 'enGo 以 AI 整合陽光、空氣、水與食物，從健康、安心到便利，打造智慧生活的核心價值。看看我們的設計理念，預約展示間親自體驗。'],
+    zhCN: ['核心价值 | enGo 的设计理念', 'enGo 以 AI 整合阳光、空气、水与食物，从健康、安心到便利，打造智慧生活的核心价值。看看我们的设计理念，预约展示间亲自体验。'],
     en: ['Core Values | The enGo Design Philosophy', 'enGo brings sunlight, air, water and food together with AI, with health, safety and ease as the core of smart living.']
   },
   '/brand': {
-    zh: ['品牌故事 | enGo 的起源', '了解 enGo 的創立初衷與品牌故事，我們如何用科技讓每個家庭享有高品質的智慧生活。'],
-    zhCN: ['品牌故事 | enGo 的起源', '了解 enGo 的创立初衷与品牌故事，我们如何用科技让每个家庭享有高品质的智慧生活。'],
+    zh: ['品牌故事 | enGo 的創立初衷與起源', '了解 enGo 的創立初衷與品牌故事：我們如何用科技讓每個家庭享有高品質的智慧生活。看完故事，歡迎預約展示間，親自感受。'],
+    zhCN: ['品牌故事 | enGo 的创立初衷与起源', '了解 enGo 的创立初衷与品牌故事：我们如何用科技让每个家庭享有高品质的智慧生活。看完故事，欢迎预约展示间，亲自感受。'],
     en: ['Brand Story | The Origin of enGo', 'How enGo began, and why we build technology that gives every household a genuinely better everyday life.']
   },
   '/mission': {
-    zh: ['我們的使命 | enGo', 'enGo 的使命：運用 AIoT 技術，讓智慧居家成為人人都能負擔的生活必需品。'],
-    zhCN: ['我们的使命 | enGo', 'enGo 的使命：运用 AIoT 技术，让智慧居家成为人人都能负担的生活必需品。'],
-    en: ['Our Mission | enGo', 'Using AIoT to make the smart home an affordable necessity rather than a luxury.']
+    zh: ['我們的使命 | enGo 智慧居家的初衷', 'enGo 的使命：運用 AIoT 技術，讓智慧居家成為人人都能負擔的生活必需品。了解我們為何而做，也歡迎與團隊聊聊您的家。'],
+    zhCN: ['我们的使命 | enGo 智慧居家的初衷', 'enGo 的使命：运用 AIoT 技术，让智慧居家成为人人都能负担的生活必需品。了解我们为何而做，也欢迎与团队聊聊您的家。'],
+    en: ['Our Mission | enGo: The Smart Home as an Affordable Necessity', 'Using AIoT to make the smart home an affordable necessity rather than a luxury. Learn why enGo exists, and talk to our team about your own home.']
   },
   '/team': {
-    zh: ['經營團隊 | enGo', '認識 enGo 的創始團隊與董事顧問：跨越 AI、營運、設計與技術戰略的四位掌舵者。'],
-    zhCN: ['经营团队 | enGo', '认识 enGo 的创始团队与董事顾问：跨越 AI、运营、设计与技术战略的四位掌舵者。'],
-    en: ['Leadership Team | enGo', 'Meet the founders and board advisor behind enGo, spanning AI, operations, design and technology strategy.']
+    zh: ['經營團隊 | enGo 創始團隊與董事顧問', '認識 enGo 的創始團隊與董事顧問：跨越 AI、營運、設計與技術戰略的四位掌舵者。了解是誰在打造 enGo，並歡迎與我們聯繫。'],
+    zhCN: ['经营团队 | enGo 创始团队与董事顾问', '认识 enGo 的创始团队与董事顾问：跨越 AI、运营、设计与技术战略的四位掌舵者。了解是谁在打造 enGo，并欢迎与我们联系。'],
+    en: ['Leadership Team | enGo Founders and Board Advisor', 'Meet the founders and board advisor behind enGo, spanning AI, operations, design and technology strategy.']
   },
   '/enviro': {
-    zh: ['智慧環控 | enGo', '整合陽光、空氣、水與智慧廚房的全方位環控方案：動態控溫、空氣淨化監測、智慧水務與廚房安全。'],
-    zhCN: ['智慧环控 | enGo', '整合阳光、空气、水与智慧厨房的全方位环控方案：动态控温、空气净化监测、智慧水务与厨房安全，一套系统全部联动。'],
-    en: ['Environmental Control | enGo', 'One system for sunlight and temperature, air quality, water management and kitchen safety.']
+    zh: ['智慧環控 | enGo 陽光、空氣、水與廚房', '整合陽光、空氣、水與智慧廚房的全方位環控方案：動態控溫、空氣淨化監測、智慧水務與廚房安全。預約展示間，看整套系統如何連動。'],
+    zhCN: ['智慧环控 | enGo 阳光、空气、水与厨房', '整合阳光、空气、水与智慧厨房的全方位环控方案：动态控温、空气净化监测、智慧水务与厨房安全。预约展示间，看整套系统如何联动。'],
+    en: ['Environmental Control | enGo for Sunlight, Air, Water & Kitchen', 'One system for sunlight and temperature, air quality, water management and kitchen safety. Book a showroom visit to see how it all works together.']
   },
   '/vision': {
-    zh: ['未來願景 | enGo', 'enGo 的願景：整合雲端倉儲、聯網設備與生活採購，打造定義未來的一站式智慧生活平台。'],
-    zhCN: ['未来愿景 | enGo', 'enGo 的愿景：整合云端仓储、联网设备与生活采购，打造定义未来的一站式智慧生活平台。'],
-    en: ['Our Vision | enGo', 'Cloud storage, connected devices and everyday purchasing on a single platform for the smart home.']
+    zh: ['未來願景 | enGo 一站式智慧生活平台', 'enGo 的願景：整合雲端倉儲、聯網設備與生活採購，打造定義未來的一站式智慧生活平台。了解我們的下一步，歡迎與團隊聯繫。'],
+    zhCN: ['未来愿景 | enGo 一站式智慧生活平台', 'enGo 的愿景：整合云端仓储、联网设备与生活采购，打造定义未来的一站式智慧生活平台。了解我们的下一步，欢迎与团队联系。'],
+    en: ['Our Vision | enGo: One Platform for the Smart Home', 'Cloud storage, connected devices and everyday purchasing on a single platform for the smart home. See where enGo is heading, and get in touch with the team.']
   },
   '/ecosystem': {
     zh: ['智慧生態系 | enGo AIoT 整合平台', '探索 enGo 智慧生態系：牆掛平板、手機 App 與 enGo 商城三個入口，五條產品線與合作夥伴，串連家中每一個智慧裝置。'],
@@ -74,34 +76,34 @@ export const ROUTES = {
     en: ['Smart Ecosystem | The enGo AIoT Platform', 'The wall tablet, the phone app and enGo Shop as three doors into one system, five product lines, and the partners behind them.']
   },
   '/product': {
-    zh: ['產品介紹 | enGo AI智慧中控系統、淨水系統與 enGo 商城', '探索 enGo AI智慧中控平板、水維氧智慧淨水系統與智慧環控，以及 enGo 安購商城的社區訂閱與鄰里市集。'],
-    zhCN: ['产品介绍 | enGo AI智慧中控系统、净水系统与 enGo 商城', '探索 enGo AI智慧中控平板、水维氧智慧净水系统与智慧环控，以及 enGo 安购商城的社区订阅与邻里市集。'],
+    zh: ['產品介紹 | enGo AI智慧中控系統、淨水系統與 enGo 商城', '探索 enGo AI智慧中控平板、水維氧智慧淨水系統與智慧環控，以及 enGo 安購商城的社區訂閱與鄰里市集。預約展示間，親自體驗。'],
+    zhCN: ['产品介绍 | enGo AI智慧中控系统、净水系统与 enGo 商城', '探索 enGo AI智慧中控平板、水维氧智慧净水系统与智慧环控，以及 enGo 安购商城的社区订阅与邻里市集。预约展示间，亲自体验。'],
     en: ['Products | enGo AI Hub, Water System & enGo Shop', 'The enGo AI control tablet, the Shui Wei Yang smart water system, environmental control, and enGo Shop for community subscriptions and a neighbourhood marketplace.']
   },
   '/packages': {
-    zh: ['套裝方案 | enGo', '挑選最適合您的智慧家庭套裝方案，提升家居舒適度與安全性。'],
-    zhCN: ['套装方案 | enGo', '挑选最适合您的智慧家庭套装方案，提升家居舒适度与安全性。'],
-    en: ['Packages | enGo', 'Choose the smart home package that fits your space, your budget and how you actually live.']
+    zh: ['智慧家居套裝方案 | enGo 基礎版、進階版與豪華版', '依居住空間挑選 enGo 智慧家居套裝：基礎版、進階版與豪華版，列出各版本的功能、情境與設備清單。想了解細節，歡迎預約諮詢。'],
+    zhCN: ['智慧家居套装方案 | enGo 基础版、高级版与豪华版', '依居住空间挑选 enGo 智慧家居套装：基础版、高级版与豪华版，列出各版本的功能、情境与设备清单。想了解细节，欢迎预约咨询。'],
+    en: ['Smart Home Packages | enGo Basic, Advanced & Luxury Editions', 'Choose the smart home package that fits your space: Basic, Advanced and Luxury editions, with the functions, scenes and equipment list of each. Ask us for details.']
   },
   '/tutorial': {
-    zh: ['使用教學 | 開啟您的智慧生活', '詳細的 enGo 產品使用教學與影音指南，幫助您輕鬆上手智慧家庭系統。'],
-    zhCN: ['使用教学 | 开启您的智慧生活', '详细的 enGo 产品使用教学与影音指南，帮助您轻松上手智慧家庭系统。'],
-    en: ['Tutorials | Getting Started with enGo', 'Step-by-step guides and videos for setting up and living with your enGo system.']
+    zh: ['使用教學 | enGo 操作指南與影音教學，開啟智慧生活', '詳細的 enGo 產品使用教學與影音指南，依功能模組說明家電控制、情境與設備數據，幫助您輕鬆上手智慧家庭系統。有疑問可用 LINE 問我們。'],
+    zhCN: ['使用教学 | enGo 操作指南与影音教学，开启智慧生活', '详细的 enGo 产品使用教学与影音指南，依功能模块说明家电控制、情境与设备数据，帮助您轻松上手智慧家庭系统。有疑问可用 LINE 问我们。'],
+    en: ['Tutorials | Getting Started with enGo', 'Step-by-step guides and videos for setting up and living with your enGo system, organised by feature: device control, scenes, device data and more.']
   },
   '/cases': {
-    zh: ['案例分享 | 智慧家居實作紀錄', '查看我們在住宅、辦公室及各式建築中的智慧家居實作案例，見證生活品質的提升。'],
-    zhCN: ['案例分享 | 智慧家居实作纪录', '查看我们在住宅、办公室及各式建筑中的智慧家居实作案例，见证生活品质的提升。'],
-    en: ['Case Studies | enGo Installations', 'Real homes, offices and developments running enGo, what was installed and what changed.']
+    zh: ['案例分享 | enGo 智慧家居實作紀錄與建案導入', '查看 enGo 在住宅、辦公室及各式建築中的智慧家居實作案例：裝了什麼、怎麼設定，見證生活品質的提升。想看實景，歡迎預約展示間。'],
+    zhCN: ['案例分享 | enGo 智慧家居实作记录与建案导入', '查看 enGo 在住宅、办公室及各式建筑中的智慧家居实作案例：装了什么、怎么设置，见证生活品质的提升。想看实景，欢迎预约展示间。'],
+    en: ['Case Studies | enGo Installations in Homes and Developments', 'Real homes, offices and developments running enGo: what was installed, how it was set up and what changed. Book a showroom visit to see it in person.']
   },
   '/legal': {
-    zh: ['法務文件中心 | 服務條款、隱私權政策、退貨與保固政策', '商城買家、住戶、建案與社區、合作夥伴適用的全部法律文件，繁體中文與英文版本，並可留下審閱確認。'],
-    zhCN: ['法务文件中心 | 服务条款、隐私权政策、退货与保固政策', '商城买家、住户、建案与社区、合作伙伴适用的全部法律文件，繁体中文与英文版本，并可留下审阅确认。'],
+    zh: ['法務文件中心 | 服務條款、隱私權政策、退貨與保固政策', '商城買家、住戶、建案與社區、合作夥伴適用的全部法律文件，繁體中文與英文版本。依身分找到適用文件，看完即可在線上留下審閱確認，由專人跟進。'],
+    zhCN: ['法务文件中心 | 服务条款、隐私权政策、退货与保固政策', '商城买家、住户、建案与社区、合作伙伴适用的全部法律文件，繁体中文与英文版本。依身份找到适用文件，看完即可在线上留下审阅确认，由专人跟进。'],
     en: ['Legal Center | Terms, Privacy, Returns & Warranty', 'Every legal document for store customers, households, developments and partners, in Traditional Chinese and English, with a review acknowledgement form.']
   },
   '/contact': {
-    zh: ['聯絡我們 | 諮詢 enGo 智慧家居解決方案', '對我們的產品有興趣？立即填寫表單或透過 LINE 聯繫我們，專人將竭誠為您服務。'],
-    zhCN: ['联络我们 | 咨询 enGo 智慧家居解决方案', '对我们的产品有兴趣？立即填写表单或透过 LINE 联系我们，专人将竭诚为您服务。'],
-    en: ['Contact Us | Talk to enGo', 'Interested in enGo? Send us a message or reach us on LINE and a specialist will get back to you.']
+    zh: ['聯絡我們 | 諮詢 enGo 智慧家居解決方案', '想了解 enGo 的住家、社區、照護與店家解決方案？填寫表單或用 LINE 聯繫，專人將依您的情況回覆，並安排展示間體驗與規劃建議。'],
+    zhCN: ['联络我们 | 咨询 enGo 智慧家居解决方案', '想了解 enGo 的住家、社区、照护与店家解决方案？填写表单或用 LINE 联系，专人将依您的情况回复，并安排展示间体验与规划建议。'],
+    en: ['Contact Us | Talk to enGo about Home, Building, Care or Shop', 'Interested in enGo? Send us a message or reach us on LINE, and a specialist will get back to you and arrange a showroom visit and planning advice.']
   }
 }
 
@@ -112,12 +114,77 @@ const plain = (s) => String(s || '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').rep
 const pickL = (o, L) => (o && (o[L] ?? o.zh ?? o.en)) || ''
 
 // Solution pages (facelift 2026-11-24): one shell per solution and locale, titled exactly as
-// src/utils/seo.ts titles them at runtime ("<area> · <product> | enGo"), described by the lede.
+// src/utils/seo.ts titles them at runtime ("<area> · <product> | enGo <Solutions>"), described by the lede.
 export const SOLUTIONS = readJson('src/data/solutions.json').solutions
 export const QA_ITEMS = readJson('src/data/solutions.json').qa.items
-export const solutionTitle = (s, L) => `${pickL(s.area, L)}${s.product ? ' · ' + s.product : ''} | enGo`
+const SOLUTIONS_CRUMB = readJson('src/data/solutions.json').page.crumb
+// "<area> · <product> | enGo <Solutions>": the suffix keeps zh and zhCN titles apart where the area is the
+// same characters in both scripts (住家), and takes a short title (系統整合 | enGo) past 15 characters.
+export const solutionTitle = (s, L) => `${pickL(s.area, L)}${s.product ? ' · ' + s.product : ''} | enGo ${pickL(SOLUTIONS_CRUMB, L)}`
 for (const s of SOLUTIONS) {
   ROUTES[`/solutions/${s.id}`] = Object.fromEntries(LANGS.map((L) => [L, [solutionTitle(s, L), plain(pickL(s.lede, L))]]))
+}
+
+
+const shortTitle = (t) => t.split(/ [|-] /)[0].trim()
+
+// ---- site-level and page-type structured data -----------------------------------------------------
+// Organization and WebSite used to be one static copy in index.html, so /en and /zh-cn shipped the Chinese
+// description and no language. They are now built per locale here and the static copy is stripped from every
+// shell (buildHtml). Legal name stays the Chinese one; the English name is an alternateName.
+const ORG_ADDRESS = {
+  zh: { streetAddress: '八德路二段325號3樓', addressLocality: '台北市中山區' },
+  zhCN: { streetAddress: '八德路二段325号3楼', addressLocality: '台北市中山区' },
+  // Same address as the Chinese one, in the usual English order.
+  en: { streetAddress: '3F, No. 325, Sec. 2, Bade Rd.', addressLocality: 'Zhongshan District, Taipei City' }
+}
+const SAME_AS = [
+  'https://www.facebook.com/smtengo',
+  'https://www.instagram.com/engo_smtengo',
+  'https://www.youtube.com/@enGo%E6%99%BA%E6%85%A7%E7%AE%A1%E5%AE%B6',
+  'https://lin.ee/THIUSjW'
+]
+const HOURS = { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' }
+const CONTACT_POINT = { telephone: '+886-2-27510218', contactType: 'customer service', areaServed: 'TW', availableLanguage: ['zh-TW', 'en'] }
+
+const orgBlock = (L) => ({
+  '@context': 'https://schema.org', '@type': 'Organization', '@id': `${BASE}/#organization`,
+  name: 'enGo',
+  legalName: '智管家科技股份有限公司',
+  alternateName: ['enGo智管家', 'SmtenGo', 'Smart enGo Home Technology Corp.'],
+  url: BASE,
+  logo: { '@type': 'ImageObject', url: `${BASE}/logo.png`, width: 200, height: 200 },
+  image: DEFAULT_OG_IMAGE,
+  description: ROUTES['/'][L][1],
+  address: { '@type': 'PostalAddress', ...ORG_ADDRESS[L], addressRegion: 'Taipei', postalCode: '10491', addressCountry: 'TW' },
+  contactPoint: { '@type': 'ContactPoint', telephone: CONTACT_POINT.telephone, email: 'service@smtengo.com', contactType: CONTACT_POINT.contactType, areaServed: 'TW', availableLanguage: CONTACT_POINT.availableLanguage },
+  sameAs: SAME_AS
+})
+const websiteBlock = (L) => ({
+  '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${BASE}${PREFIXES[L]}/#website`,
+  name: 'enGo', url: urlFor('/', L), inLanguage: HTML_LANG[L],
+  description: ROUTES['/'][L][1],
+  publisher: { '@id': `${BASE}/#organization` }
+})
+
+/**
+ * BreadcrumbList. Solution pages carry a visible breadcrumb ("enGo / Solutions / <area>", solution.vue); the
+ * middle crumb has no page of its own, so it points where the site's own "Solutions" menu item points
+ * (header.vue: /solutions/home). Other pages have no visible breadcrumb: two levels, home then the page.
+ */
+export function breadcrumbFor(route, L) {
+  if (route === '/') return null
+  const items = [['enGo', urlFor('/', L)]]
+  if (route.startsWith('/solutions/')) {
+    const s = SOLUTIONS.find((x) => `/solutions/${x.id}` === route)
+    items.push([pickL(SOLUTIONS_CRUMB, L), urlFor('/solutions/home', L)], [pickL(s.area, L), urlFor(route, L)])
+  } else {
+    items.push([shortTitle(ROUTES[route][L][0]), urlFor(route, L)])
+  }
+  return {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item }))
+  }
 }
 
 /**
@@ -130,7 +197,7 @@ export function jsonLdFor(route, lang) {
   // Legal name: Chinese on the Chinese shells (same characters in both scripts), the English name on /en.
   const LEGAL_NAME = L === 'en' ? 'Smart enGo Home Technology Corp.' : '智管家科技股份有限公司'
   const prefix = PREFIXES[L]
-  const blocks = []
+  const blocks = [orgBlock(L), websiteBlock(L)]
   if (route === '/' || route === '/product') {
     blocks.push({
       '@context': 'https://schema.org', '@type': 'MobileApplication',
@@ -156,7 +223,7 @@ export function jsonLdFor(route, lang) {
         : L === 'zhCN'
           ? '给 enGo 社区住户的社区订阅与邻里市集：生鲜、日用与智慧家居配件，送到社区大厅。'
           : '給 enGo 社區住戶的社區訂閱與鄰里市集：生鮮、日用與智慧家居配件，送到社區大廳。',
-      areaServed: 'TW', inLanguage: 'zh-Hant',
+      areaServed: 'TW', inLanguage: HTML_LANG[L],
       parentOrganization: { '@type': 'Organization', name: LEGAL_NAME, url: BASE },
       sameAs: [`${BASE}${prefix}/product#shop`],
     })
@@ -186,6 +253,29 @@ export function jsonLdFor(route, lang) {
         '@type': 'Question', name: plain(pickL(q.q, L)),
         acceptedAnswer: { '@type': 'Answer', text: plain(pickL(q.a, L)) },
       })),
+    })
+  }
+  if (route === '/cases') {
+    // The case list itself is rendered by the page; this types the page without restating any case.
+    blocks.push({
+      '@context': 'https://schema.org', '@type': 'CollectionPage',
+      name: shortTitle(ROUTES[route][L][0]), description: ROUTES[route][L][1],
+      url: urlFor(route, L), inLanguage: HTML_LANG[L],
+      isPartOf: { '@id': `${BASE}${prefix}/#website` },
+      publisher: { '@id': `${BASE}/#organization` }
+    })
+  }
+  if (route === '/contact') {
+    // Phone and hours are the ones already published (PF_LINKS / the Organization contactPoint).
+    blocks.push({
+      '@context': 'https://schema.org', '@type': 'ContactPage',
+      name: shortTitle(ROUTES[route][L][0]), description: ROUTES[route][L][1],
+      url: urlFor(route, L), inLanguage: HTML_LANG[L],
+      isPartOf: { '@id': `${BASE}${prefix}/#website` },
+      mainEntity: {
+        '@type': 'Organization', '@id': `${BASE}/#organization`, name: 'enGo',
+        contactPoint: { '@type': 'ContactPoint', ...CONTACT_POINT, hoursAvailable: HOURS }
+      }
     })
   }
   if (route === '/tutorial') {
@@ -218,6 +308,8 @@ export function jsonLdFor(route, lang) {
       }),
     })
   }
+  const crumbs = breadcrumbFor(route, L)
+  if (crumbs) blocks.push(crumbs)
   return blocks
 }
 
@@ -233,17 +325,36 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 // #app; Vue's app.mount('#app') clears the container, so it is replaced on
 // hydration with no runtime code. Deliberately NOT display:none: hidden duplicate
 // text can be read as cloaking.
-const shortTitle = (t) => t.split(/ [|-] /)[0].trim()
-const PF_STYLE = `  <style data-prerender>.pf{max-width:60ch;margin:0 auto;padding:24px;font-family:'Noto Sans TC',system-ui,sans-serif;color:#152939}.pf ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px}</style>`
+const PF_STYLE = `  <style data-prerender>.pf{max-width:60ch;margin:0 auto;padding:24px;font-family:'Noto Sans TC',system-ui,sans-serif;color:#152939}.pf h1{white-space:pre-line}.pf ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px}.pf .pf-list{display:block}.pf .pf-list li{margin:0 0 8px}</style>`
 const PF_LINKS = {
   zhCN: { nav: '网站导览', app: 'enGo智慧管家 App', shop: 'enGo 商城', phone: '电话 02-27510218，周一至周五 09:00-18:00', kb: '知识库' },
   zh: { nav: '網站導覽', app: 'enGo智慧管家 App', shop: 'enGo 商城', phone: '電話 02-27510218，週一至週五 09:00-18:00', kb: '知識庫' },
   en: { nav: 'Site navigation', app: 'enGo智慧管家 App', shop: 'enGo Shop', phone: 'Phone 02-27510218, Mon to Fri 09:00-18:00', kb: 'Knowledge base' }
 }
 
+const sectionHtml = (sec) => {
+  const parts = [`<h2>${esc(sec.h2)}</h2>`]
+  if (sec.items && sec.items.length) parts.push(`<ul class="pf-list">${sec.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`)
+  if (sec.qa) parts.push(sec.qa.map((x) => `<h3>${esc(x.q)}</h3><p>${esc(x.a)}</p>`).join(''))
+  return `<section>${parts.join('')}</section>`
+}
+
+/** The visible body of a shell: the page's own H1, lede, section headings and Q&A (see shell-content.mjs). */
+export function shellBodyHtml(route, lang) {
+  const c = shellContentFor(route, lang)
+  const crumb = c.crumb ? `<nav aria-label="breadcrumb">${esc(c.crumb.join(' / '))}</nav>` : ''
+  return [
+    crumb,
+    `<h1>${esc(c.h1)}</h1>`,
+    c.lede ? `<p>${esc(c.lede)}</p>` : '',
+    c.meta ? `<p>${esc(c.meta)}</p>` : '',
+    c.note ? `<p>${esc(c.note)}</p>` : '',
+    ...c.sections.map(sectionHtml)
+  ].join('')
+}
+
 function fallbackBlock(route, lang) {
   const t = PF_LINKS[lang]
-  const [title, desc] = ROUTES[route][lang]
   const prefix = PREFIXES[lang]
   const href = (r) => (r === '/' ? prefix || '/' : prefix + r)
   const items = Object.keys(ROUTES).map((r) => `<li><a href="${esc(href(r))}">${esc(shortTitle(ROUTES[r][lang][0]))}</a></li>`)
@@ -252,7 +363,7 @@ function fallbackBlock(route, lang) {
     `<li><a href="https://play.google.com/store/apps/details?id=tw.smtengo.engohome.android">${esc(t.app)} (Google Play)</a></li>`,
     `<li><a href="https://shoph5.smtengo.com/">${esc(t.shop)}</a></li>`
   )
-  return `<!--prerender:fallback--><main class="pf" lang="${HTML_LANG[lang]}"><h1>${esc(shortTitle(title))}</h1><p>${esc(desc)}</p><nav aria-label="${esc(t.nav)}"><ul>${items.join('')}</ul></nav><p class="pf-contact">${esc(t.phone)} <a href="/knowledge-base.md">${esc(t.kb)}</a></p></main><!--/prerender:fallback-->`
+  return `<!--prerender:fallback--><main class="pf" lang="${HTML_LANG[lang]}">${shellBodyHtml(route, lang)}<nav aria-label="${esc(t.nav)}"><ul>${items.join('')}</ul></nav><p class="pf-contact">${esc(t.phone)} <a href="/knowledge-base.md">${esc(t.kb)}</a></p></main><!--/prerender:fallback-->`
 }
 
 /** Real alternates: three distinct URLs, which is what makes hreflang valid. */
@@ -266,10 +377,32 @@ function hreflangBlock(route) {
   ].join('\n')
 }
 
-export const DEFAULT_OG_IMAGE = `${BASE}/og-image-1200x630.jpg`
 export const ogImageFor = (route) => (route.startsWith('/solutions/') ? `${BASE}/images/og/solution-${route.slice('/solutions/'.length)}.jpg` : DEFAULT_OG_IMAGE)
 
-export function buildHtml(template, route, lang) {
+/**
+ * The hero photo is the LCP element on the home page and on every solution page, and Vue only requests it after the
+ * bundle has run (resource load delay 0.55 s of an 11 s LCP in the local mobile trace). Preloading it from the shell
+ * with the same srcset / sizes as the <picture> in BuildingHero.vue / solution.vue makes the browser fetch the same
+ * candidate immediately.
+ */
+export function heroPreloadFor(route) {
+  let image = null
+  if (route === '/') image = readJson('src/data/solutions.json').hero.image
+  else if (route.startsWith('/solutions/')) {
+    const s = SOLUTIONS.find((x) => `/solutions/${x.id}` === route)
+    image = (s && s.image) || readJson('src/data/solutions.json').hero.image
+  }
+  if (!image) return ''
+  const dir = '/images/building'
+  return `  <link rel="preload" as="image" type="image/webp" imagesrcset="${dir}/${image}-900.webp 900w, ${dir}/${image}-1600.webp 1600w" imagesizes="100vw" fetchpriority="high" data-prerender />`
+}
+
+/**
+ * /en and /zh-cn load their messages as a separate chunk (src/i18n.ts). Without a hint the browser finds out only after
+ * the entry script has run, which adds a request round trip to every English / Simplified Chinese first view.
+ * @param {string} [localeChunk] file name under /assets/ of this language's chunk, if the build produced one.
+ */
+export function buildHtml(template, route, lang, localeChunk = '') {
   const [title, desc] = ROUTES[route][lang]
   const url = urlFor(route, lang)
 
@@ -302,14 +435,60 @@ export function buildHtml(template, route, lang) {
   // Structured data: strip what a previous pass injected (idempotency, same reason
   // as the alternates above), then add this route's blocks right before </head>.
   html = html.replace(/[ \t]*<script type="application\/ld\+json" data-prerender>[\s\S]*?<\/script>\n?/g, '')
+  // index.html's own Organization / WebSite copy is Traditional Chinese only; every shell gets the per-locale
+  // pair from jsonLdFor instead (otherwise /en and /zh-cn would carry the Chinese one twice).
+  html = html.replace(/[ \t]*<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '')
   const ld = ldScripts(route, lang)
   if (ld) html = html.replace('</head>', `${ld}\n</head>`)
   // Crawlable fallback content (see fallbackBlock). Strip first: the postbuild
   // pass reads dist/index.html, which already carries the home shell's block.
   html = html.replace(/<!--prerender:fallback-->[\s\S]*?<!--\/prerender:fallback-->/g, '')
   html = html.replace(/[ \t]*<style data-prerender>[\s\S]*?<\/style>\n?/g, '')
-  html = html.replace('</head>', `${PF_STYLE}\n</head>`)
+  html = html.replace(/[ \t]*<link rel="preload" as="image"[^>]*data-prerender[^>]*>\n?/g, '')
+  html = html.replace(/[ \t]*<link rel="modulepreload"[^>]*data-prerender[^>]*>\n?/g, '')
+  const preload = heroPreloadFor(route)
+  const modulePreload = localeChunk ? `  <link rel="modulepreload" href="/assets/${localeChunk}" data-prerender />\n` : ''
+  html = html.replace('</head>', `${modulePreload}${preload ? preload + '\n' : ''}${PF_STYLE}\n</head>`)
   html = html.replace(/<div id="app">\s*<\/div>/, () => `<div id="app">${fallbackBlock(route, lang)}</div>`)
+  return html
+}
+
+// ---- 404 page --------------------------------------------------------------------
+// Vercel serves dist/404.html with a real HTTP 404 for every path that is neither a file
+// nor an explicit rewrite (vercel.json no longer has a catch-all to index.html, which used
+// to answer 200 + the home page for any URL: a soft 404 for every bad link). The page
+// cannot know which language the bad URL was in, so it is Traditional Chinese first with the
+// English and Simplified lines under it; once the SPA bundle loads, NotFound.vue replaces it
+// with the visitor's own language. noindex, no canonical, no hreflang, no structured data.
+const NOT_FOUND = {
+  title: '找不到頁面 | enGo',
+  desc: '這個連結可能已經變更或失效。回到首頁，或前往產品介紹、案例分享與聯絡我們。',
+  h1: '這個頁面不存在。',
+  lines: [
+    { lang: 'zh-Hant', text: '連結可能已經變更或失效。以下是幾個常去的地方：', links: [['/', '首頁'], ['/solutions/home', '解決方案'], ['/contact', '聯絡我們']] },
+    { lang: 'zh-Hans', text: '链接可能已经变更或失效。', links: [['/zh-cn', '首页'], ['/zh-cn/solutions/home', '解决方案'], ['/zh-cn/contact', '联系我们']] },
+    { lang: 'en', text: 'This page does not exist. The link may have changed or expired.', links: [['/en', 'Home'], ['/en/solutions/home', 'Solutions'], ['/en/contact', 'Contact us']] }
+  ]
+}
+
+export function build404Html(template) {
+  let html = buildHtml(template, '/', 'zh')
+  const { title, desc, h1, lines } = NOT_FOUND
+  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
+  html = html.replace(/<meta name="description"[\s\S]*?\/>/, `<meta name="description" content="${esc(desc)}" />`)
+  html = html.replace(/<meta property="og:title"[\s\S]*?\/>/, `<meta property="og:title" content="${esc(title)}" />`)
+  html = html.replace(/<meta property="og:description"[\s\S]*?\/>/, `<meta property="og:description" content="${esc(desc)}" />`)
+  html = html.replace(/<meta name="twitter:title"[\s\S]*?\/>/, `<meta name="twitter:title" content="${esc(title)}" />`)
+  html = html.replace(/[ \t]*<meta name="twitter:description"[^>]*\/>\n?/g, '')
+  html = html.replace(/[ \t]*<meta property="og:url"[^>]*\/>\n?/g, '')
+  html = html.replace(/[ \t]*<link rel="canonical"[^>]*>\n?/g, '')
+  html = html.replace(/[ \t]*<link rel="alternate" hreflang="[^"]*"[^>]*>\n?/g, '')
+  html = html.replace(/[ \t]*<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\n?/g, '')
+  html = html.replace(/[ \t]*<link rel="preload" as="image"[^>]*>\n?/g, '')
+  html = html.replace(/<meta name="robots"[^>]*\/>/, '<meta name="robots" content="noindex, follow" />')
+  const blocks = lines.map((l) => `<p lang="${l.lang}">${esc(l.text)}</p><ul>${l.links.map(([h, t]) => `<li><a href="${esc(h)}">${esc(t)}</a></li>`).join('')}</ul>`).join('')
+  const body = `<!--prerender:fallback--><main class="pf" lang="zh-Hant"><h1>${esc(h1)}</h1>${blocks}<p class="pf-contact">404</p></main><!--/prerender:fallback-->`
+  html = html.replace(/<!--prerender:fallback-->[\s\S]*?<!--\/prerender:fallback-->/, () => body)
   return html
 }
 
@@ -322,9 +501,13 @@ export function generatePrerenderShells(distDir) {
   const template = readFileSync(indexPath, 'utf-8')
   let n = 0
 
+  // The messages chunk of each non-default language (src/i18n.ts), hashed by the build: en-<hash>.js, zhCN-<hash>.js.
+  const assets = existsSync(join(distDir, 'assets')) ? readdirSync(join(distDir, 'assets')) : []
+  const chunkFor = (lang) => (lang === 'zh' ? '' : assets.find((f) => new RegExp(`^${lang}-[\\w-]+\\.js$`).test(f)) || '')
+
   for (const route of Object.keys(ROUTES)) {
     for (const lang of LANGS) {
-      const html = buildHtml(template, route, lang)
+      const html = buildHtml(template, route, lang, chunkFor(lang))
       // zh "/" is dist/index.html itself; everything else gets its own folder.
       const rel = PREFIXES[lang] + (route === '/' && PREFIXES[lang] ? '' : route)
       const outDir = join(distDir, rel)
@@ -335,6 +518,8 @@ export function generatePrerenderShells(distDir) {
     }
   }
 
+  writeFileSync(join(distDir, '404.html'), build404Html(template), 'utf-8')
+  console.log('[prerender] 404.html written (served with HTTP 404 by Vercel)')
   console.log(`[prerender] ${n} route shells written to ${distDir}`)
   return n
 }

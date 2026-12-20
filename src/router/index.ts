@@ -123,7 +123,7 @@ const isExpired = (token: string): boolean => {
   }
 }
 
-router.beforeEach((to, from, next) => {
+router.beforeEach(async (to, from, next) => {
   // /zh-CN and /zh-hans are aliases (vue-router matches case-insensitively, so
   // /zh-CN/product would otherwise render under a second, non-canonical URL).
   const alias = canonicalZhCnPath(to.path)
@@ -133,14 +133,14 @@ router.beforeEach((to, from, next) => {
   // so /en/team and /zh-cn/team render English / Simplified for a crawler, and
   // for anyone opening the link, without a click on the switcher first.
   const urlLocale = localeFromPath(to.path)
-  const current = i18n.global.locale.value
+  const current: string = i18n.global.locale.value
   if (urlLocale !== 'zh') {
-    if (current !== urlLocale) changeLocale(urlLocale)
+    if (current !== urlLocale) await changeLocale(urlLocale)
   } else if (current === 'en' || current === 'zhCN') {
     // Leaving a prefixed URL: fall back to the default rather than staying in
     // that language on a Traditional URL, which would contradict that page's
     // own hreflang. (ja / fr / es have no URL, so they are left alone.)
-    changeLocale('zh')
+    await changeLocale('zh')
   }
 
   updateMeta(to)
