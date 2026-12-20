@@ -81,7 +81,7 @@ $action: #c94f12;
 
 .qa { background: $paper; color: $ink; padding: clamp(48px, 9vw, 120px) clamp(20px, 6vw, 96px); }
 .qa.is-scoped { padding-top: 0; }
-.qa-inner { max-width: 1248px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.qa-inner { max-width: var(--w-max); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
 .qa-side { position: sticky; top: 96px; }
 .qa-title { margin: 0; color: inherit; font-size: var(--fs-h2); font-weight: 600; line-height: 1.2; text-wrap: balance; }
 .is-scoped .qa-title { font-size: var(--fs-h3); }

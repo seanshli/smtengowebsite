@@ -23,6 +23,33 @@
     display: none;
 }
 
+// The header's one action. action (#c94f12) under white text is 4.9:1 (DESIGN.md: never window-light under white).
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+}
+
+.header-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: #c94f12;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background 0.2s ease;
+
+    &:hover { background: #b3460f; color: #fff; }
+    &:focus-visible { outline: 2px solid #c94f12; outline-offset: 3px; }
+    &.router-link-exact-active { background: #2f4a3e; }
+}
+
 .language-dropdown {
     // A quiet text control with a chevron, not a boxed OS select (review 2026-11-05).
     // Still a native <select>: keyboard and screen-reader behaviour are unchanged.
@@ -446,6 +473,7 @@ html.menu-open .chatbot-container {
         display: flex;
         align-items: center;
         gap: clamp(16px, 1.6vw, 26px);
+        margin-left: auto;
 
         > a,
         > .dropdown > a {
@@ -461,11 +489,16 @@ html.menu-open .chatbot-container {
     .menu-icon {
         display: none;
     }
+
+    .header-actions {
+        margin-left: clamp(8px, 1vw, 16px);
+    }
 }
 
 @media (min-width: 768px) {
+    // the logo sits on the world grid's left edge, like every section below it
     .header {
-        padding: 16px 100px;
+        padding: 16px var(--w-gutter);
     }
 
     .language-dropdown {

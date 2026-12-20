@@ -1,0 +1,20 @@
+// Building-world tokens (DESIGN.md "enGo Building World"). Sampled from the dusk photograph:
+// every colour here can be found in the sky, a lit window, the tile, the terrazzo or the grille.
+// Import this instead of re-typing hex values in a page.
+$w-ink: #1e2a25;          // world-ink: headings and body on paper
+$w-muted: #4a5650;        // world-muted: secondary text, 7.6:1 on paper
+$w-paper: #fbf8f2;        // terrazzo-paper: page ground
+$w-band: #e6e0d5;         // terrazzo-band: alternate band
+$w-white: #ffffff;        // panel on paper
+$w-rule: rgba(30, 42, 37, .14);   // hairline between rows
+$w-edge: rgba(30, 42, 37, .18);   // panel and chip outline
+$w-green: #2f4a3e;        // grille-green: selected state, ask panels, the one dark band
+$w-mint: #7fb7a4;         // tile-mint: "in use" and check marks on green
+$w-glow: #ffd2a6;         // window-glow: text and focus on green or on photos
+$w-action: #c94f12;       // action: filled buttons (white text 4.9:1)
+$w-action-hover: #b3460f; // action-hover, and link text on paper (5.6:1)
+$w-sky: #0b121c;          // sky-ink
+
+@mixin w-focus($on-dark: false) {
+  outline: 2px solid if($on-dark, $w-glow, $w-action); outline-offset: 3px;
+}

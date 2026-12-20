@@ -11,7 +11,7 @@
         <p class="so-lede">{{ lt(s.lede) }}</p>
         <p class="so-meta">
           <span v-if="s.product" class="so-prod">{{ s.product }}</span>
-          <span v-if="s.status" class="so-status">{{ lt(statusLabel[s.status]) }}</span>
+          <span v-if="pageStatus" class="so-status">{{ lt(statusLabel[pageStatus]) }}</span>
         </p>
         <span class="so-sample">{{ lt(data.hero.sample) }}</span>
       </div>
@@ -23,7 +23,7 @@
         <ul>
           <li v-for="(p, k) in s.points" :key="k">
             <span class="so-point">{{ lt(p) }}</span>
-            <span class="so-tag" :class="'is-' + p.status">{{ lt(statusLabel[p.status]) }}</span>
+            <span v-if="p.status !== pageStatus" class="so-tag" :class="'is-' + p.status">{{ lt(statusLabel[p.status]) }}</span>
           </li>
         </ul>
         <template v-if="s.products && s.products.length">
@@ -79,6 +79,15 @@ const { lt } = useLocaleText()
 const { trackEvent } = useAnalytics()
 const statusLabel = data.statusLabel as Record<string, any>
 const s = computed(() => (data.solutions as any[]).find((x) => x.id === route.params.id))
+// The page's status is stated once, in the hero; a line carries its own pill only when it
+// differs (critique F10, 2026-12-20: 「接受試點」 on all five Care lines read as noise).
+// Pages without a status of their own take the one their lines share, so 已在用 still shows.
+const pageStatus = computed<string | null>(() => {
+  if (!s.value) return null
+  if (s.value.status) return s.value.status
+  const all = new Set((s.value.points || []).map((p: any) => p.status))
+  return all.size === 1 ? [...all][0] as string : null
+})
 // Integration has no floor of its own: it is the whole building, so it uses the facade.
 const photo = computed(() => (s.value && s.value.image) || 'hero-building-dusk')
 const others = computed(() => (data.solutions as any[]).filter((x) => x.id !== route.params.id))
@@ -104,7 +113,7 @@ $sky: #0b121c;
 .so-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .so-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba($sky, .30) 0%, rgba($sky, .62) 34%, rgba($sky, .88) 70%, rgba($sky, .94) 100%); }
 // No position here: the 示意圖 chip anchors to the hero itself (bottom-left), clear of the chat button.
-.so-hero-inner { width: 100%; max-width: 1248px; margin: 0 auto; padding: clamp(28px, 5vw, 72px) clamp(20px, 6vw, 96px) clamp(56px, 6vw, 88px); }
+.so-hero-inner { width: 100%; max-width: calc(var(--w-max) + 2 * var(--w-gutter)); margin: 0 auto; padding: clamp(28px, 5vw, 72px) var(--w-gutter) clamp(56px, 6vw, 88px); }
 .so-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .4em; min-height: 44px; font-size: .9375rem; color: #fff; a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; padding: 0; margin: 0; } }
 .so-title { margin: 12px 0 0; color: inherit; font-size: var(--fs-h1); font-weight: 600; line-height: 1.16; letter-spacing: -.02em; white-space: pre-line; text-wrap: balance; }
 .so-lede { margin: 18px 0 0; max-width: 40em; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.75; color: rgba(#fff, .9); }
@@ -113,7 +122,7 @@ $sky: #0b121c;
 .so-status { font-size: .8125rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; border: 1px solid #ffd2a6; color: #ffd2a6; }
 .so-sample { position: absolute; left: 12px; bottom: 10px; padding: 2px 8px; border-radius: 999px; background: rgba(0, 0, 0, .55); font-size: .8125rem; color: #fff; }
 
-.so-body { max-width: 1248px; margin: 0 auto; padding: clamp(48px, 7vw, 96px) clamp(20px, 6vw, 96px); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.so-body { max-width: calc(var(--w-max) + 2 * var(--w-gutter)); margin: 0 auto; padding: clamp(48px, 7vw, 96px) var(--w-gutter); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
 .so-h2 { margin: 0 0 18px; color: inherit; font-size: var(--fs-h2); font-weight: 600; line-height: 1.2; }
 .so-h2-sub { margin-top: 36px; font-size: var(--fs-h3); line-height: 1.25; }
 .so-points ul { list-style: none; margin: 0; padding: 0; }
@@ -135,7 +144,7 @@ $sky: #0b121c;
 .so-btn-ghost { background: none; border: 1.5px solid #ffd2a6; color: #ffd2a6; &:hover { background: rgba(#ffd2a6, .12); } }
 
 .so-others { background: $terrazzo; padding: clamp(40px, 6vw, 72px) clamp(20px, 6vw, 96px);
-  > * { max-width: 1248px; margin-left: auto; margin-right: auto; }
+  > * { max-width: var(--w-max); margin-left: auto; margin-right: auto; }
   ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 32px; }
 }
 .so-other { display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; border-top: 1px solid rgba($ink, .18); color: $ink; text-decoration: none;

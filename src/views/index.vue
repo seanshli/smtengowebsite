@@ -370,32 +370,36 @@ const T = computed(() => COPY[locale.value] ?? COPY.en)
 <style scoped lang="scss">
 @import '../css/utils/variables';
 
-// ─── Apple-profile tokens (design-md/apple, copied, not recalled) ───────────
-// ink #1d1d1f · parchment #f5f5f7 · dark tile #272729 / #2a2a2c · hairline #e0e0e0
-// body-muted-on-dark #cccccc · ink-muted-48 #7a7a7a · product shadow rgba(0,0,0,.22) 3px 5px 30px
-// Accent is enGo orange ($brand-orange / $brand-orange-text), the one interactive colour.
-$ink: #1d1d1f;
-$ink-48: #7a7a7a; // profile: disabled / micro legal only
-$ink-80: #333333; // profile: ink-muted-80, AA on white and parchment
-$parchment: #f5f5f7;
-$tile-dark: #272729;
-$tile-dark-2: #2a2a2c;
-$hairline: #e0e0e0;
-$on-dark-muted: #cccccc;
+// ─── Building-world tokens (DESIGN.md; critique F2/F8, 2026-12-20) ─────────
+// The home middle used the old Apple profile (white / #f5f5f7 / #272729). It now takes the
+// same palette as the hero and the solution rooms: terrazzo paper and band, world ink,
+// one grille-green band, window-glow on green, action for fills and links.
+$ink: #1e2a25;
+$ink-48: #4a5650;
+$ink-80: #4a5650;
+$paper: #fbf8f2;
+$parchment: #e6e0d5;
+$tile-dark: #2f4a3e;
+$tile-dark-2: #26402f;
+$hairline: rgba(30, 42, 37, .14);
+$on-dark-muted: rgba(251, 248, 242, .86);
+$orange2: #ffd2a6;
+$brand-orange-text: #b3460f;
+$brand-orange: #c94f12;
 $product-shadow: rgba(0, 0, 0, .22) 3px 5px 30px 0;
 $display: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
 
-.hm { background: #fff; color: $ink; font-family: $display; }
+.hm { background: $paper; color: $ink; font-family: $display; }
 .hm a:focus-visible { outline: 2px solid $brand-orange-text; outline-offset: 3px; }
 .hm-tile-dark a:focus-visible { outline-color: $orange2; }
-.hm-wrap { max-width: 1240px; margin: 0 auto; padding-inline: clamp(20px, 5vw, 64px); }
+.hm-wrap { max-width: calc(var(--w-max) + 2 * var(--w-gutter)); margin: 0 auto; padding-inline: var(--w-gutter); }
 .hm-center { text-align: center; }
 
 // Tiles: edge to edge, 0 gap, the colour change is the divider.
 .hm-tile { padding: clamp(48px, 9vw, 112px) 0; }
-.hm-tile-white { background: #fff; color: $ink; }
+.hm-tile-white { background: $paper; color: $ink; }
 .hm-tile-parchment { background: $parchment; color: $ink; }
-.hm-tile-dark { background: $tile-dark; color: #fff; .hm-h2 { color: #fff; } .hm-lead, .hm-moment-body { color: $on-dark-muted; } }
+.hm-tile-dark { background: $tile-dark; color: $paper; .hm-h2 { color: #fff; } .hm-lead, .hm-moment-body { color: $on-dark-muted; } }
 
 // ─── type ladder: 600 / 400 / 300, negative tracking at display sizes ─────
 .hm-h2 {
@@ -421,7 +425,7 @@ $display: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
   transition: transform .15s ease, background .2s ease; &:active { transform: scale(.95); }
 }
 // $brand-orange-text as the fill: white label reaches 5.27:1 (AA); $brand-orange itself is only 3.7:1.
-.hm-pill-primary { background: $brand-orange-text; color: #fff; &:hover { background: darken($brand-orange-text, 6%); } }
+.hm-pill-primary { background: $brand-orange; color: #fff; &:hover { background: $brand-orange-text; } }
 .hm-pill-ghost { color: $brand-orange-text; border: 1px solid $brand-orange-text; &:hover { background: rgba($brand-orange, .06); } }
 .hm-pill-ghost-dark { color: #fff; border-color: rgba(255, 255, 255, .55); &:hover { background: rgba(255, 255, 255, .08); } }
 .hm-link { display: inline-flex; align-items: center; min-height: 44px; color: $brand-orange-text; text-decoration: none; font-size: 1.0625rem; letter-spacing: -.022em; &:hover { text-decoration: underline; } }

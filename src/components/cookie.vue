@@ -1,22 +1,15 @@
 <template>
-  <div class="cookie-container" v-if="isShowCookie">
-    <div class="title">{{ $t('cookie.title') }}</div>
-    <div class="content" :class="{ 'is-see-all': isSeeMore }">
-      {{ $t('cookie.content') }}
-    </div>
-    <div class="see-more" v-if="!isSeeMore">
-      <u @click="seeMore">{{ $t('cookie.seeMore') }}</u>
+  <!-- A thin bar along the bottom edge (critique F1, 2026-12-20): the corner card sat on the
+       管理室 desk and the chat button on every first visit. Refusing stays as easy as accepting. -->
+  <div class="cookie-container" v-if="isShowCookie" role="region" :aria-label="$t('cookie.title')">
+    <div class="cookie-text">
+      <span class="title">{{ $t('cookie.title') }}</span>
+      <span class="content" :class="{ 'is-see-all': isSeeMore }">{{ $t('cookie.content') }}</span>
+      <button v-if="!isSeeMore" type="button" class="see-more" @click="seeMore">{{ $t('cookie.seeMore') }}</button>
     </div>
     <div class="btn-container">
-      <div class="inner">
-        <button type="button" class="btn accept" @click="closeCookie">
-          <span>{{ $t('cookie.accpet') }}</span>
-        </button>
-        <!-- Refusing has to be exactly as easy as accepting. -->
-        <button type="button" class="btn check" @click="rejectCookie">
-          <span>{{ $t('cookie.reject') }}</span>
-        </button>
-      </div>
+      <button type="button" class="btn accept" @click="closeCookie">{{ $t('cookie.accpet') }}</button>
+      <button type="button" class="btn check" @click="rejectCookie">{{ $t('cookie.reject') }}</button>
     </div>
   </div>
 </template>

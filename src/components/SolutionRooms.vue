@@ -44,10 +44,10 @@ $paper: #fbf8f2;
 $light: #f26b21;
 
 .sr { background: $paper; color: $ink; padding: clamp(48px, 9vw, 120px) clamp(20px, 6vw, 96px); }
-.sr-title { color: inherit; margin: 0 auto clamp(40px, 6vw, 72px); max-width: 1248px; font-size: var(--fs-h2); font-weight: 600; line-height: 1.2; text-wrap: balance; }
+.sr-title { color: inherit; margin: 0 auto clamp(40px, 6vw, 72px); max-width: var(--w-max); font-size: var(--fs-h2); font-weight: 600; line-height: 1.2; text-wrap: balance; }
 .sr-room {
   display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px);
-  align-items: center; max-width: 1248px; margin: 0 auto;
+  align-items: center; max-width: var(--w-max); margin: 0 auto;
   & + & { margin-top: clamp(40px, 8vw, 112px); }
   &.is-flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); .sr-photo { order: 2; } }
 }
