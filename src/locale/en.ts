@@ -420,12 +420,11 @@ export const enLocale = {
       lede: 'Community subscriptions and a neighbourhood marketplace, delivered to your door. Order fresh food, daily essentials and smart-home add-ons from merchants your community trusts; when the parcel reaches the lobby, the system tells you to pick it up.',
       points: {
         p1: { title: 'Neighbourhood marketplace', body: 'Merchants trusted by your community list fresh produce, household goods, health foods and smart-home accessories; search or browse, add to cart, check out, delivered within the community.' },
-        p2: { title: 'Subscription plans', body: 'Silver, Gold and Platinum: weekly fresh produce, monthly household essentials and store-wide discounts. Pause or change any time, no lock-in.' },
+        p2: { title: 'Group buying and coupons', body: 'Neighbourhood group buys and merchant coupons; pay by credit card, with an e-invoice.' },
         p3: { title: 'Shop on the store site', body: 'Shopping itself happens on the store site.' }
       },
       note: 'enGo Shop has moved to a new version: the same shop, on a new platform. For orders, returns and delivery, contact the store\'s own support.',
       cta: 'Open enGo Shop',
-      ctaPlans: 'See the plans',
       alt: 'enGo Shop home page',
       caption: 'shoph5.smtengo.com, the new storefront launched in September 2026.'
     },
