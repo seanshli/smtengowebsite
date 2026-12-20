@@ -11,7 +11,9 @@
         <h1 id="bh-title" class="bh-title">{{ lt(hero.title) }}</h1>
         <p class="bh-lede">{{ lt(hero.lede) }}</p>
         <p class="bh-hint">{{ lt(hero.hint) }}</p>
+        <p v-if="festive" class="bh-season">{{ lt(greeting) }}</p>
       </div>
+      <SeasonLights />
 
       <!-- Lit windows: each one is a door into that floor's solution. -->
       <router-link
@@ -63,10 +65,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import data from '@/data/solutions.json'
 import IconArrow from '@/components/IconArrow.vue'
+import SeasonLights from '@/components/SeasonLights.vue'
+import { greeting, inSeason } from '@/utils/season'
 import { useLocaleText } from '@/composables/useLocaleText'
 import { useAnalytics } from '@/utils/analytics'
 
@@ -79,6 +83,9 @@ const statusLabel = data.statusLabel as Record<string, any>
 const solutions = data.solutions as any[]
 const floors = computed(() => solutions.filter((s) => s.hotspot))
 const area = ref<string>('home')
+// Christmas greeting (utils/season.ts); set after mount so prerendered shells stay season-free.
+const festive = ref(false)
+onMounted(() => { festive.value = inSeason(Date.now()) })
 
 const ask = () => {
   trackEvent('cta_click', { location: 'home:counter', area: area.value })
@@ -125,6 +132,7 @@ $ink: #1e2a25;
 }
 .bh-lede { margin: 1.4rem 0 0; font-size: clamp(1rem, 1.25vw, 1.15rem); line-height: 1.75; color: rgba(#fff, .86); max-width: 30em; }
 .bh-hint { margin: 1.1rem 0 0; font-weight: 600; font-size: .95rem; color: $glow; }
+.bh-season { margin: .5rem 0 0; font-size: .95rem; line-height: 1.6; color: rgba(#fff, .86); }
 
 // ── lit windows
 .bh-spot {
