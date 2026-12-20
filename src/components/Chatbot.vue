@@ -387,7 +387,8 @@ const getImageUrl = (name: string) => {
 
 .chatbot-container {
   position: fixed;
-  bottom: 24px;
+  // Sits clear of the home indicator; the 示意圖 chips live bottom-left, so the button never covers a label.
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
   right: 24px;
   z-index: 9999;
 
@@ -448,7 +449,7 @@ const getImageUrl = (name: string) => {
 
     h3 { margin: 0; font-size: 1.1rem; font-weight: 700; letter-spacing: 0.02em; }
     .chat-header-status {
-      font-size: 0.75rem;
+      font-size: .8125rem;
       opacity: 0.85;
       display: flex;
       align-items: center;
@@ -536,7 +537,7 @@ const getImageUrl = (name: string) => {
           .spec-row {
             display: flex;
             justify-content: space-between;
-            font-size: 0.8rem;
+            font-size: .8125rem;
             padding: 5px 0;
             border-bottom: 1px solid $hairline;
 
@@ -675,7 +676,7 @@ const getImageUrl = (name: string) => {
         background: transparent;
         color: $brand-orange-text;
         border-radius: 20px;
-        font-size: 0.78rem;
+        font-size: .8125rem;
         font-weight: 500;
         cursor: pointer;
         transition: background 0.2s ease, color 0.2s ease;
@@ -706,7 +707,7 @@ const getImageUrl = (name: string) => {
 // Mobile responsive
 @media (max-width: 480px) {
   .chatbot-container {
-    bottom: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     right: 12px;
 
     .chat-window {

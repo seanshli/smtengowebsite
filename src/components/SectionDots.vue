@@ -92,7 +92,7 @@ onUnmounted(() => observer?.disconnect())
   }
 
   &-label {
-    font-size: 12px;
+    font-size: .8125rem;
     padding: 4px 10px;
     color: #fff;
     background: $ink;
