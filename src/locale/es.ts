@@ -467,15 +467,15 @@ export const esLocale = {
     },
     shop: {
       title: 'enGo Shop',
-      lede: 'Suscripciones comunitarias y un mercado vecinal, entregados en tu puerta. Pide productos frescos, artículos de uso diario y accesorios de hogar inteligente a comercios en los que confía tu comunidad; cuando el paquete llegue al vestíbulo, el sistema te avisa para que lo recojas.',
+      lede: 'Un mercado vecinal, entregados en tu puerta. Pide productos frescos, artículos de uso diario y accesorios de hogar inteligente a comercios en los que confía tu comunidad; cuando el paquete llegue al vestíbulo, el sistema te avisa para que lo recojas.',
       points: {
         p1: {
           title: 'Mercado vecinal',
           body: 'Comercios de confianza de tu comunidad publican productos frescos, artículos para el hogar, alimentos saludables y accesorios de hogar inteligente; busca o explora, agrega al carrito, paga y recibe la entrega dentro de la comunidad.'
         },
         p2: {
-          title: 'Planes de suscripción',
-          body: 'Plata, Oro y Platino: productos frescos cada semana, artículos de uso diario cada mes y descuentos en toda la tienda. Pausa o cambia cuando quieras, sin plazo forzoso.'
+          title: 'Compras grupales y cupones',
+          body: 'Compras grupales entre vecinos y cupones de los comercios; pago con tarjeta de crédito y factura electrónica.'
         },
         p3: {
           title: 'Compra en el sitio de la tienda',
@@ -484,7 +484,6 @@ export const esLocale = {
       },
       note: 'enGo Shop pasó a una nueva versión: la misma tienda, en una nueva plataforma. Para pedidos, devoluciones y entregas, comunícate con el soporte de la propia tienda.',
       cta: 'Abrir enGo Shop',
-      ctaPlans: 'Ver los planes',
       alt: 'Página de inicio de enGo Shop',
       caption: 'shoph5.smtengo.com, la nueva tienda lanzada en septiembre de 2026.'
     },

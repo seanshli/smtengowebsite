@@ -232,7 +232,7 @@
       },
       "points": [
         {
-          "status": "live",
+          "status": "pilot",
           "zh": "據點今日總覽：到園、運動與量測、需要注意的長輩",
           "zhCN": "据点今日总览：到园、运动与量测、需要注意的长辈",
           "en": "Today's overview: attendance, exercise and measurements, who needs attention",
@@ -241,7 +241,7 @@
           "es": "Resumen del día del centro: asistencia, ejercicio y mediciones, y quiénes requieren atención"
         },
         {
-          "status": "live",
+          "status": "pilot",
           "zh": "評鑑指標：出席、運動參與、意外事件、家屬滿意度，附 6 個月趨勢",
           "zhCN": "评鉴指针：出席、运动参与、意外事件、家属满意度，附 6 个月趋势",
           "en": "Evaluation indicators: attendance, exercise participation, incidents and family satisfaction, with six-month trends",
@@ -250,7 +250,7 @@
           "es": "Indicadores de evaluación: asistencia, participación en ejercicio, incidentes y satisfacción de las familias, con tendencias de seis meses"
         },
         {
-          "status": "live",
+          "status": "pilot",
           "zh": "每月數據報告自動產出",
           "zhCN": "每月数据报告自动产出",
           "en": "Monthly data report produced automatically",
@@ -259,7 +259,7 @@
           "es": "Reporte mensual de datos generado automáticamente"
         },
         {
-          "status": "live",
+          "status": "pilot",
           "zh": "設備沒資料，或與長輩自身近期紀錄差異達門檻時，提醒人員查看",
           "zhCN": "设备没数据，或与长辈自身近期纪录差异达门槛时，提醒人员查看",
           "en": "Reminds staff to check when a device stops sending data, or when a reading differs from the person's own recent record by more than a set threshold",
@@ -268,7 +268,7 @@
           "es": "Avisa al personal para que revise cuando un dispositivo deja de enviar datos o cuando una lectura difiere del registro reciente de la persona más allá de un umbral definido"
         },
         {
-          "status": "live",
+          "status": "pilot",
           "zh": "工作人員登入需雙重驗證，個資加密保存",
           "zhCN": "工作人员登录需双重验证，个资加密保存",
           "en": "Two-factor sign-in for staff, personal data stored encrypted",
@@ -278,7 +278,8 @@
         }
       ],
       "products": [],
-      "interest": "care"
+      "interest": "care",
+      "status": "pilot"
     },
     {
       "id": "building",
@@ -404,12 +405,12 @@
         "es": "Un buen panel administrativo,\nincluso para una tienda pequeña."
       },
       "lede": {
-        "zh": "enGo 安購商城讓社區店家與品牌在同一個平台上架、接單、收款、做促銷；經銷管理正在開發。",
-        "zhCN": "enGo 安购商城让社区店家与品牌在同一个平台上架、接单、收款、做促销；经销管理正在开发。",
-        "en": "enGo Shop lets neighbourhood stores and brands list products, take orders, get paid and run promotions on one platform. Dealer management is in development.",
-        "ja": "enGo Shop では、地域の店舗やブランドが、ひとつのプラットフォーム上で商品の掲載、受注、決済、プロモーションを行えます。販売代理店管理は開発中です。",
-        "fr": "enGo Shop permet aux commerces de quartier et aux marques de référencer leurs produits, de prendre des commandes, d’être payés et de lancer des promotions sur une seule plateforme. La gestion des distributeurs est en développement.",
-        "es": "enGo Shop permite a las tiendas de barrio y a las marcas publicar productos, recibir pedidos, cobrar y realizar promociones en una sola plataforma. La administración de distribuidores está en desarrollo."
+        "zh": "enGo 安購商城讓社區店家與品牌在同一個平台上架、接單、收款、做促銷；經銷管理與訂閱方案已完成開發，接受試點。",
+        "zhCN": "enGo 安购商城让社区店家与品牌在同一个平台上架、接单、收款、做促销；经销管理与订阅方案已完成开发，接受试点。",
+        "en": "enGo Shop lets neighbourhood stores and brands list products, take orders, get paid and run promotions on one platform. Dealer management and subscription plans are built and taking pilots.",
+        "ja": "enGo Shop では、地域の店舗やブランドが、ひとつのプラットフォーム上で商品の掲載、受注、決済、プロモーションを行えます。販売代理店管理とサブスクリプションプランは開発済みで、パイロット導入を受け付けています。",
+        "fr": "enGo Shop permet aux commerces de quartier et aux marques de référencer leurs produits, de prendre des commandes, d’être payés et de lancer des promotions sur une seule plateforme. La gestion des distributeurs et les formules d’abonnement sont prêtes et ouvertes aux pilotes.",
+        "es": "enGo Shop permite a las tiendas de barrio y a las marcas publicar productos, recibir pedidos, cobrar y realizar promociones en una sola plataforma. La administración de distribuidores y los planes de suscripción ya están desarrollados y abiertos a pilotos."
       },
       "points": [
         {
@@ -440,13 +441,13 @@
           "es": "Pago con tarjeta en línea y facturas electrónicas"
         },
         {
-          "status": "dev",
-          "zh": "經銷管理：開發中",
-          "zhCN": "经销管理：开发中",
-          "en": "Dealer management: in development",
-          "ja": "販売代理店管理：開発中",
-          "fr": "Gestion des distributeurs : en développement",
-          "es": "Administración de distribuidores: en desarrollo"
+          "status": "pilot",
+          "zh": "經銷管理與訂閱方案",
+          "zhCN": "经销管理与订阅方案",
+          "en": "Dealer management and subscription plans",
+          "ja": "販売代理店管理とサブスクリプションプラン",
+          "fr": "Gestion des distributeurs et formules d’abonnement",
+          "es": "Administración de distribuidores y planes de suscripción"
         }
       ],
       "products": [
@@ -1001,12 +1002,12 @@
           "es": "¿Puede una tienda o una marca con varias sucursales usarlo para administrar sus ventas?"
         },
         "a": {
-          "zh": "可以。商城已支援多商家販售、直營與加盟的連鎖多店、訂單與退款、促銷版位、優惠券與營運分析。經銷商網路功能正在開發，歡迎先與我們聯繫。",
-          "zhCN": "可以。商城已支持多商家贩售、直营与加盟的连锁多店、订单与退款、促销版位、优惠券与营运分析。经销商网络功能正在开发，欢迎先与我们联系。",
-          "en": "Yes. The store already supports multiple merchants, chains of company-owned and franchise stores, orders and refunds, promotion slots, coupons and sales analytics. Dealer-network features are in development; please contact us in the meantime.",
-          "ja": "はい。ストアはすでに、複数店舗の出店、直営店とフランチャイズによる複数店舗展開、注文と返金、プロモーション枠、クーポン、販売分析に対応しています。販売代理店ネットワーク向けの機能は開発中です。それまでの間は、お気軽にご連絡ください。",
-          "fr": "Oui. La boutique prend déjà en charge plusieurs commerçants, les chaînes de magasins en propre et en franchise, les commandes et les remboursements, les espaces promotionnels, les coupons et l’analyse des ventes. Les fonctions pour réseaux de revendeurs sont en cours de développement ; n’hésitez pas à nous contacter dans l’intervalle.",
-          "es": "Sí. La tienda ya admite varios comerciantes, cadenas de tiendas propias y franquicias, pedidos y reembolsos, espacios promocionales, cupones y análisis de ventas. Las funciones para redes de distribuidores están en desarrollo; mientras tanto, le invitamos a ponerse en contacto con nosotros."
+          "zh": "可以。商城已支援多商家販售、直營與加盟的連鎖多店、訂單與退款、促銷版位、優惠券與營運分析。經銷商網路與訂閱方案已完成開發，目前接受試點，歡迎與我們聯繫。",
+          "zhCN": "可以。商城已支持多商家贩售、直营与加盟的连锁多店、订单与退款、促销版位、优惠券与营运分析。经销商网络与订阅方案已完成开发，目前接受试点，欢迎与我们联系。",
+          "en": "Yes. The store already supports multiple merchants, chains of company-owned and franchise stores, orders and refunds, promotion slots, coupons and sales analytics. Dealer-network features and subscription plans are built and taking pilots; please contact us.",
+          "ja": "はい。ストアはすでに、複数店舗の出店、直営店とフランチャイズによる複数店舗展開、注文と返金、プロモーション枠、クーポン、販売分析に対応しています。販売代理店ネットワーク向けの機能とサブスクリプションプランは開発済みで、パイロット導入を受け付けています。お気軽にご連絡ください。",
+          "fr": "Oui. La boutique prend déjà en charge plusieurs commerçants, les chaînes de magasins en propre et en franchise, les commandes et les remboursements, les espaces promotionnels, les coupons et l’analyse des ventes. Les fonctions pour réseaux de revendeurs et les formules d’abonnement sont prêtes et ouvertes aux pilotes ; n’hésitez pas à nous contacter.",
+          "es": "Sí. La tienda ya admite varios comerciantes, cadenas de tiendas propias y franquicias, pedidos y reembolsos, espacios promocionales, cupones y análisis de ventas. Las funciones para redes de distribuidores y los planes de suscripción ya están desarrollados y abiertos a pilotos; le invitamos a ponerse en contacto con nosotros."
         }
       },
       {

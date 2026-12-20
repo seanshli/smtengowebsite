@@ -29,6 +29,14 @@ for (const f of [...walk('src/views'), ...walk('src/components'), ...walk('src/l
 for (const f of ['public/llms.txt', 'scripts/prerender-meta.mjs', 'index.html']) COPY[f] = read(f)
 
 describe('content rulings 2026-11-10', () => {
+  it('Shop subscription plans are only 接受試點: no plan tiers and no plans link (Sean 2026-12-20)', () => {
+    const banned = /銀卡|银卡|白金卡|Silver, Gold and Platinum|SHOP_URL \+ 'subscriptions'/
+    for (const [f, text] of Object.entries(COPY)) expect(banned.test(text), f).toBe(false)
+    // The Shop tagline no longer leads with subscriptions.
+    const tagline = /社區訂閱|社区订阅|[Cc]ommunity subscriptions?|コミュニティ向けサブスク|[Aa]bonnements de résidence|[Ss]uscripciones comunitarias/
+    for (const [f, text] of Object.entries(COPY)) expect(tagline.test(text), f).toBe(false)
+  })
+
   it('安購 / 安购 appears only inside the store full name 「enGo 安購商城」 / 「enGo 安购商城」', () => {
     for (const [f, text] of Object.entries(COPY)) {
       // Sole exception: the Simplified Chinese homepage slogan 「安购理家！什么都不要怕！」 (Sean 2026-11-11).

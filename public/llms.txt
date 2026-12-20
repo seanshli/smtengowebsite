@@ -2,7 +2,7 @@
 
 品牌名稱統一為 enGo（各語系相同）；「enGo智管家」是早期名稱，指的是同一個品牌。
 
-公司：智管家科技股份有限公司（英文名稱 Smart enGo Home Technology Corp.）。最後更新：2026-12-06。
+公司：智管家科技股份有限公司（英文名稱 Smart enGo Home Technology Corp.）。最後更新：2026-12-20。
 
 > enGo 是住家與社區合一的智慧生活系統：一台牆掛平板＋手機 App（enGo智慧管家）＋雲端服務，同時管理家裡的照明、插座、窗簾、空調、感測器、攝影機，以及社區的公告、報修、公設預約、包裹通知。由智管家科技股份有限公司（台北）提供。
 
@@ -21,10 +21,10 @@
 
 ## 解決方案（2026-11 起網站主選單；狀態依產品事實表）
 
-- [住家 enGo HMS](https://www.smtengo.com/solutions/home)：已上線。牆掛平板與 enGo智慧管家 App 管理燈光、空調、窗簾與感測器；社區公告、報修、公設預約與包裹通知；語音操作僅在牆掛平板。
-- [照護 enGo Care](https://www.smtengo.com/solutions/care)：已上線，給日照與長照據點。匯入既有照護紀錄平台與設備的匯出檔，產出據點今日總覽、評鑑指標、提醒與每月數據報告。非醫療器材，不做診斷。
+- [住家 enGo HMS](https://www.smtengo.com/solutions/home)：已上線。牆掛平板與 enGo智慧管家 App 管理燈光、空調、窗簾與感測器；社區公告、報修、公設預約與包裹通知；語音操作僅在牆掛平板。公設與飯店預約可在 App 線上刷卡付款（依社區開通）；門禁磁扣管理自 App 3.16 版起提供（依社區門禁系統開通）。
+- [照護 enGo Care](https://www.smtengo.com/solutions/care)：客戶試用中，接受試點；給日照與長照據點。匯入既有照護紀錄平台與設備的匯出檔，產出據點今日總覽、評鑑指標、提醒與每月數據報告。非醫療器材，不做診斷。
 - [大樓與物業 enGo BMS](https://www.smtengo.com/solutions/building)：住戶端社區功能已在 App 使用；給管委會與物業的管理平台開發中，接受試點社區。尚無正式上線的管理平台客戶。
-- [店家與通路 enGo Shop](https://www.smtengo.com/solutions/shop)：enGo 安購商城（多商家、團購、優惠券、線上刷卡與電子發票）已上線；經銷管理開發中。
+- [店家與通路 enGo Shop](https://www.smtengo.com/solutions/shop)：enGo 安購商城（多商家、團購、優惠券、線上刷卡與電子發票）已上線；經銷管理與訂閱方案已完成開發，接受試點（尚無正式客戶）。
 - [系統整合](https://www.smtengo.com/solutions/integration)：與既有 ERP、CRM 或設備的串接依專案規劃，目前沒有現成的 ERP／CRM 連接器。
 
 ## 可直接引用的事實

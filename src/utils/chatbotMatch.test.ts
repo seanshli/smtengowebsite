@@ -440,7 +440,7 @@ describe('no §0.2 claim survives in the KB or the /tutorial FAQ', () => {
   })
   it('every FAQ has six locales, a known category, and well-formed links to real routes or our YouTube channel', () => {
     const cats = ['setup', 'features', 'products', 'services', 'safety', 'energy', 'maintenance', 'warranty', 'compatibility', 'tutorials', 'showroom']
-    const routes = ['/product', '/product?jump=oxygen', '/product?jump=packages', '/tutorial', '/contact', '/packages', '/enviro', '/ecosystem', '/brandStory', '/cases', '/cases/23', '/cases/24']
+    const routes = ['/product', '/product?jump=oxygen', '/product?jump=packages', '/tutorial', '/contact', '/packages', '/enviro', '/ecosystem', '/brandStory', '/cases', '/cases/23', '/cases/24', '/solutions/home']
     const ids = new Set<number>()
     for (const f of faqs as any[]) {
       expect(ids.has(f.id), `duplicate id ${f.id}`).toBe(false); ids.add(f.id)

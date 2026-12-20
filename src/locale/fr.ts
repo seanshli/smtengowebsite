@@ -469,15 +469,15 @@ export const frLocale = {
     },
     shop: {
       title: 'enGo Shop',
-      lede: 'Abonnements de résidence et marché de quartier, livrés à votre porte. Commandez produits frais, articles du quotidien et accessoires de maison intelligente auprès de commerçants en qui votre résidence a confiance ; lorsque le colis arrive dans le hall, le système vous prévient de venir le récupérer.',
+      lede: 'Marché de quartier, livrés à votre porte. Commandez produits frais, articles du quotidien et accessoires de maison intelligente auprès de commerçants en qui votre résidence a confiance ; lorsque le colis arrive dans le hall, le système vous prévient de venir le récupérer.',
       points: {
         p1: {
           title: 'Marché de quartier',
           body: 'Des commerçants de confiance de votre résidence proposent produits frais, articles ménagers, produits de santé et accessoires de maison intelligente ; recherchez ou parcourez, ajoutez au panier, payez, et recevez la livraison au sein de la résidence.'
         },
         p2: {
-          title: 'Formules d\'abonnement',
-          body: 'Argent, Or et Platine : produits frais chaque semaine, produits du quotidien chaque mois et remises sur toute la boutique. Pause ou modification à tout moment, sans engagement.'
+          title: 'Achats groupés et coupons',
+          body: 'Achats groupés entre voisins et coupons des commerçants ; paiement par carte bancaire, avec facture électronique.'
         },
         p3: {
           title: 'Achetez sur le site de la boutique',
@@ -486,7 +486,6 @@ export const frLocale = {
       },
       note: 'enGo Shop est passé à une nouvelle version : la même boutique, sur une nouvelle plateforme. Pour les commandes, les retours et la livraison, contactez le support de la boutique.',
       cta: 'Ouvrir enGo Shop',
-      ctaPlans: 'Voir les formules',
       alt: 'Page d\'accueil d\'enGo Shop',
       caption: 'shoph5.smtengo.com, la nouvelle boutique lancée en septembre 2026.'
     },

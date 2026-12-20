@@ -545,7 +545,6 @@
           <p class="shop-line-note">{{ $t('product.shop.note') }}</p>
           <div class="shop-line-ctas">
             <a :href="SHOP_URL" target="_blank" rel="noopener" class="pd-pill pd-pill-primary shop-line-btn" data-track="product:shop">{{ $t('product.shop.cta') }}</a>
-            <a :href="SHOP_URL + 'subscriptions'" target="_blank" rel="noopener" class="pd-link shop-line-link" data-track="product:shop-plans">{{ $t('product.shop.ctaPlans') }}<span class="pd-chev" aria-hidden="true">›</span></a>
           </div>
         </div>
       </section>

@@ -220,12 +220,12 @@
         "es": "Clientes de la tienda"
       },
       "who": {
-        "zh": "在 enGo 安購商城購買商品、訂閱社區服務的消費者。",
-        "zhCN": "在 enGo 安购商城购买商品、订阅社区服务的消费者。",
-        "en": "Consumers buying goods or community subscriptions in enGo Shop.",
-        "ja": "enGo Shop で商品を購入、またはコミュニティサービスを定期利用される消費者の方。",
-        "fr": "Consommateurs achetant des produits ou des abonnements communautaires dans enGo Shop.",
-        "es": "Consumidores que compran productos o suscripciones de la comunidad en enGo Shop."
+        "zh": "在 enGo 安購商城購買商品的消費者。",
+        "zhCN": "在 enGo 安购商城购买商品的消费者。",
+        "en": "Consumers buying goods in enGo Shop.",
+        "ja": "enGo Shop で商品を購入される消費者の方。",
+        "fr": "Consommateurs achetant des produits dans enGo Shop.",
+        "es": "Consumidores que compran productos en enGo Shop."
       },
       "documents": [
         "terms",
