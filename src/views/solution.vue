@@ -99,8 +99,8 @@ const ask = () => {
 </script>
 
 <style scoped lang="scss">
-$ink: #1e2a25;
-$muted: #4a5650;
+$ink: #1c2430;
+$muted: #4a525c;
 $paper: #fbf8f2;
 $terrazzo: #e6e0d5;
 $light: #f26b21;
@@ -128,11 +128,11 @@ $sky: #0b121c;
 .so-points ul { list-style: none; margin: 0; padding: 0; }
 .so-points li { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 16px 0; border-top: 1px solid rgba($ink, .14); font-size: 1.05rem; line-height: 1.6; font-weight: 500; }
 .so-tag { flex: none; font-size: .8125rem; font-weight: 700; padding: 1px 9px; border-radius: 999px; border: 1px solid $muted; color: $muted; white-space: nowrap;
-  &.is-live { background: #7fb7a4; border-color: #7fb7a4; color: $ink; }
+  &.is-live { background: #ffd2a6; border-color: #ffd2a6; color: $ink; }
 }
 .so-products { display: flex; flex-wrap: wrap; gap: 18px; margin: 0; }
 .so-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #b3460f; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-.so-ask { padding: 24px; border-radius: 16px; background: #2f4a3e; color: $paper;
+.so-ask { padding: 24px; border-radius: 16px; background: #0b121c; color: $paper;
   p { margin: 0 0 18px; line-height: 1.7; color: rgba($paper, .88); }
 }
 .so-h2-ask { color: $paper; font-size: var(--fs-h3); line-height: 1.25; }
@@ -152,7 +152,7 @@ $sky: #0b121c;
   &:hover strong { text-decoration: underline; text-underline-offset: 4px; }
 }
 .so-swatch { flex: none; width: 14px; height: 14px; border-radius: 3px; margin-top: 5px; }
-.sw-mint { background: #7fb7a4; } .sw-butter { background: #f2d37a; } .sw-salmon { background: #e7a596; } .sw-terrazzo { background: #cfc7b8; } .sw-iron { background: #2f4a3e; }
+.sw-mint { background: #ffd2a6; } .sw-butter { background: #f2d37a; } .sw-salmon { background: #e7a596; } .sw-terrazzo { background: #cfc7b8; } .sw-iron { background: #0b121c; }
 
 @media (max-width: 900px) { .so-body { grid-template-columns: 1fr; } }
 </style>

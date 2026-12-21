@@ -256,8 +256,8 @@ export default defineComponent({
 @import '../css/utils/variables';
 // Building-world palette (critique F2, 2026-12-20): terrazzo band, world ink, action for the hub.
 $parchment: #e6e0d5;
-$ink: #1e2a25;
-$ink-80: #4a5650;
+$ink: #1c2430;
+$ink-80: #4a525c;
 $brand-orange-text: #c94f12;
 
 .living-lines {

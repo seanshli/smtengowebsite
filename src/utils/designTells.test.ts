@@ -23,6 +23,17 @@ describe('palette B holds (design review 2026-09-22, D2): no warm-cream or gold 
     })
 })
 
+describe('no green (Sean 2026-12-21: the green-and-cream look reads as 米多力, not enGo)', () => {
+    const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((d) =>
+        d.isDirectory() ? walk(resolve(dir, d.name)) : /\.(vue|scss|ts)$/.test(d.name) && !d.name.endsWith('.test.ts') ? [resolve(dir, d.name)] : [])
+    const files = walk(resolve(__dirname, '..'))
+    // grille-green, its card step, tile-mint and the green-tinted ink/muted, plus their rgb triplets
+    const banned = /#(2f4a3e|26402f|7fb7a4|1e2a25|4a5650)\b|rgba?\(\s*(47,\s*74,\s*62|38,\s*64,\s*47|127,\s*183,\s*164|30,\s*42,\s*37)\b/i
+    it('retired green hexes are gone', () => {
+        for (const f of files) expect(readFileSync(f, 'utf-8'), f).not.toMatch(banned)
+    })
+})
+
 describe('AI-SEO entry points exist', () => {
     const pub = resolve(__dirname, '../../public')
     it('llms.txt points AI agents at the knowledge base and the store links', () => {

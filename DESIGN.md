@@ -12,10 +12,11 @@ colors:
   action-hover: "#b3460f"
   terrazzo-paper: "#fbf8f2"
   terrazzo-band: "#e6e0d5"
-  world-ink: "#1e2a25"
-  world-muted: "#4a5650"
-  grille-green: "#2f4a3e"
-  tile-mint: "#7fb7a4"
+  world-ink: "#1c2430"
+  world-muted: "#4a525c"
+  # No green anywhere (Sean, 2026-12-21: the green-and-cream look reads as 米多力, not enGo).
+  dusk-panel: "#0b121c"
+  dusk-card: "#18222e"
   tile-butter: "#f2d37a"
   tile-salmon: "#e7a596"
   tile-terrazzo: "#cfc7b8"
@@ -205,14 +206,14 @@ components:
     typography: "{typography.world-status}"
     rounded: "{rounded.pill}"
   status-pill-live:
-    backgroundColor: "{colors.tile-mint}"
+    backgroundColor: "{colors.window-glow}"
     textColor: "{colors.world-ink}"
     typography: "{typography.world-status}"
     rounded: "{rounded.pill}"
   room-photo:
     rounded: "{rounded.photo}"
   ask-panel:
-    backgroundColor: "{colors.grille-green}"
+    backgroundColor: "{colors.dusk-panel}"
     textColor: "{colors.terrazzo-paper}"
     rounded: "{rounded.card}"
     padding: "24px"
@@ -255,15 +256,15 @@ components:
 
 **Creative North Star: "The Lit Window"**
 
-One ordinary tiled Taiwanese building at dusk holds every enGo solution, and the light behind a window is enGo. The system is photographic rather than illustrated: a full-bleed 16:9 dusk photograph with orange dots on four windows, then paper-coloured rooms that open each floor as a larger photograph beside a short list. Colour is sampled from the photograph (sky ink, window glow, mosaic tile, terrazzo, grille green) so interface and image read as one place. Type is Noto Sans TC set large, heavy at headline size and calm everywhere else.
+One ordinary tiled Taiwanese building at dusk holds every enGo solution, and the light behind a window is enGo. The system is photographic rather than illustrated: a full-bleed 16:9 dusk photograph with orange dots on four windows, then paper-coloured rooms that open each floor as a larger photograph beside a short list. Colour is sampled from the photograph (sky ink, window glow, mosaic tile, terrazzo) so interface and image read as one place. Type is Noto Sans TC set large, heavy at headline size and calm everywhere else.
 
 The mood is quiet and domestic, never glossy. There is exactly one action colour, used rarely; nearly all structure is carried by photograph, paper ground, ink text and thin outlines. Depth comes from the photograph and from soft shadows under surfaces that rest on it (the desk card, label glass, room photos).
 
 **Key Characteristics:**
 - Photograph first: the hero stage keeps the photo's exact 16:9 ratio so window hotspots (percentage coordinates in `solutions.json`) stay on their windows.
-- Dark dusk hero, warm terrazzo-paper rooms, grille-green accents; no white tile and no cool grey inside the world.
-- One action colour (enGo orange), one ink (#1e2a25), one muted ink (#4a5650).
-- Honesty is visual: every generated photo carries 示意圖; status is an outlined pill, "in use" is a mint pill.
+- Dark dusk hero, warm terrazzo-paper rooms, dusk-ink panels; no green, no white tile and no cool grey inside the world.
+- One action colour (enGo orange), one ink (#1c2430), one muted ink (#4a525c).
+- Honesty is visual: every generated photo carries 示意圖; status is an outlined pill, "in use" is a window-glow pill.
 - No text above headings. Role and product sit beneath the room title, never as a kicker.
 - Motion is one authored moment (the windows light up in sequence) plus scroll-driven depth, on transform and opacity, and off under reduced motion.
 
@@ -274,13 +275,13 @@ The palette is the photograph plus two neutrals: dusk and window light above, te
 ### Primary
 - **Window Light** (#f26b21, `{colors.window-light}`): the lit-window dot, its halo ring, the bullet before each room point. Always a non-text mark and always on a dark ground (6.17:1 on dusk ink). Never a text colour, never a fill under white text (3.04:1).
 - **Action Orange** (#c94f12, `{colors.action}`): the only fill for primary buttons (開始諮詢, 送出諮詢). White label on it measures 4.55:1. Hover is **Burnt Orange** (#b3460f, `{colors.action-hover}`, 5.53:1 with white). #b3460f is also the text-link colour on paper (5.21:1).
-- **Window Glow** (#ffd2a6, `{colors.window-glow}`): text on the dusk ground and on grille green: role names, the hint line, status pills on dark, ghost button outline (13.44:1 on dusk ink, 6.92:1 on grille green).
+- **Window Glow** (#ffd2a6, `{colors.window-glow}`): text on the dusk ground and on dusk panels: role names, the hint line, status pills on dark, ghost button outline (13.44:1 on dusk ink).
 
 ### Secondary
-- **Grille Green** (#2f4a3e, `{colors.grille-green}`): the 鐵窗花 colour. The closing ask panel on solution pages (and the contact desk) is its only panel use; a page carries one green panel, the Q&A "more" box is a terrazzo band. Also the "iron" role swatch. Paper text on it is 9.13:1.
+- **Dusk Panel** (#0b121c, `{colors.dusk-panel}`): the sky ink reused as a panel. Dark bands, the closing ask panel on solution pages, the contact desk, selected chips and the "iron" role swatch. Cards on a dusk panel use **Dusk Card** (#18222e). Paper text on it is 17.9:1. Green is not an enGo colour: it reads as the 米多力 brand (Sean, 2026-12-21).
 
 ### Tertiary (role swatches, from the mosaic tiles)
-- **Tile Mint** (#7fb7a4, `{colors.tile-mint}`): 住戶 / home swatch, and the fill of the 已在用 (in use) pill.
+- **Window Glow as status** (#ffd2a6): the 住戶 / home swatch and the fill of the 已在用 (in use) pill, with world-ink text. (Tile Mint #7fb7a4 was removed on 2026-12-21 with the rest of the green.)
 - **Tile Butter** (#f2d37a, `{colors.tile-butter}`): 照護 / care swatch.
 - **Tile Salmon** (#e7a596, `{colors.tile-salmon}`): 物業 / building swatch.
 - **Tile Terrazzo** (#cfc7b8, `{colors.tile-terrazzo}`): 店家 / shop swatch.
@@ -290,14 +291,14 @@ The palette is the photograph plus two neutrals: dusk and window light above, te
 - **Dusk Ink** (#0b121c, `{colors.sky-ink}`): hero and photo-hero ground and scrim.
 - **Terrazzo Paper** (#fbf8f2, `{colors.terrazzo-paper}`): the ground of the rooms and solution pages, and the desk card.
 - **Terrazzo Band** (#e6e0d5, `{colors.terrazzo-band}`): the "other solutions" band that closes a solution page.
-- **Floor Ink** (#1e2a25, `{colors.world-ink}`): all text on paper (14.02:1). Also the selected-chip fill and outline-button stroke.
-- **Wall Muted** (#4a5650, `{colors.world-muted}`): role lines, status-pill text and outline on paper (7.24:1).
+- **Floor Ink** (#1c2430, `{colors.world-ink}`): all text on paper (14.02:1). Also the selected-chip fill and outline-button stroke.
+- **Wall Muted** (#4a525c, `{colors.world-muted}`): role lines, status-pill text and outline on paper (7.24:1).
 - **Label Glass** (rgba(8, 13, 18, 0.74), `{colors.label-glass}`): the blurred panel behind window labels on the photograph. A legibility device over photography only.
 
 ### Named Rules
-**The Sampled Colour Rule.** A colour enters the world only if it can be found in the photograph (sky, window, tile, terrazzo, grille) or is ink on paper. New hues need a photographic source.
+**The Sampled Colour Rule.** A colour enters the world only if it can be found in the photograph (sky, window, tile, terrazzo) or is ink on paper. New hues need a photographic source.
 
-**The One Marker Rule.** Question rows, bullets and list markers take one colour (Wall Muted, or Window Light on dark). Role colours (mint, butter, salmon, terrazzo, iron) appear only as swatches beside a role name or on a filter chip, never as the marker of a row.
+**The One Marker Rule.** Question rows, bullets and list markers take one colour (Wall Muted, or Window Light on dark). Role colours (glow, butter, salmon, terrazzo, iron) appear only as swatches beside a role name or on a filter chip, never as the marker of a row.
 
 **The One Action Rule.** #c94f12 fills one primary action per surface and always carries a white label. Orange text on paper uses #b3460f. #f26b21 is light, not ink: it marks windows and bullets on dark grounds and is never set behind or as text.
 
@@ -363,7 +364,7 @@ A 22px Window Light dot with a 3px white border and halo, offset so its centre i
 Terrazzo Paper card, 14px radius, ink text: bold title, a radio-group of area chips (pill, 1px ink at 50% outline, 0.8rem; selected fills Floor Ink with paper text), and the primary button. The chips are real radios (`role="radio"`, `aria-checked`).
 
 ### Buttons
-- **Primary:** Action Orange fill, white 700 label, full pill, 44px minimum height, padding 0 22px (10px 22px in the desk). Hover Burnt Orange. Focus: 2px Floor Ink outline offset 3px on paper; 2px Window Glow offset 3px on grille green.
+- **Primary:** Action Orange fill, white 700 label, full pill, 44px minimum height, padding 0 22px (10px 22px in the desk). Hover Burnt Orange. Focus: 2px Floor Ink outline offset 3px on paper; 2px Window Glow offset 3px on dusk panels.
 - **Room link (outline):** transparent, 1.5px Floor Ink stroke, Floor Ink label, 44px, padding 0 20px, trailing arrow. Hover fills Floor Ink with paper text (0.25s).
 - **Ghost on green:** transparent, 1.5px Window Glow stroke and label; hover adds a 12% Window Glow wash.
 
@@ -374,7 +375,7 @@ Outlined, no fill, 1px stroke in the text colour, full pill, 0.8125rem 700, no w
 Photo (20px radius, resting shadow, 示意圖 caption pill bottom left, `loading="lazy"`), beside the room title, the role-and-product line with its swatch, up to three points each led by an 8px Window Light dot, and the outline room link. Rows alternate sides; on phones the photo leads.
 
 ### Solution Page
-Photo hero (系統整合, which has no floor of its own, uses the whole dusk facade) with breadcrumb, title, lede and a product-and-status line, then a points list ruled by 14% ink hairlines with a status pill per point, a product-link list (burnt-orange underlined links), the grille-green ask panel with the primary button and a LINE ghost button, and the terrazzo band of other areas, each led by its swatch.
+Photo hero (系統整合, which has no floor of its own, uses the whole dusk facade) with breadcrumb, title, lede and a product-and-status line, then a points list ruled by 14% ink hairlines with a status pill per point, a product-link list (burnt-orange underlined links), the dusk-panel ask panel with the primary button and a LINE ghost button, and the terrazzo band of other areas, each led by its swatch.
 
 ### Honest Image Label (示意圖)
 Every generated photograph carries the label 示意圖 (localised: Illustrative image, イメージ図, and so on) at 0.8125rem, solid white on a rgba(0,0,0,.55) pill, bottom-left of the photo (never bottom-right: the 56px chat button sits there), and the same words are appended to the image's alt text. Each shipped raster in `public/images/building/` has a `.webp.json` provenance sidecar recording the prompt and date. When a real photograph replaces a generated one, remove the label and the sidecar for that image.
@@ -388,7 +389,7 @@ The 解決方案 dropdown (see Layout) is the main entry into the world. The hea
 - **Do** set every world heading to `color: inherit`.
 - **Do** keep orange as one fill (#c94f12, white label) per surface and as link text only at #b3460f on paper.
 - **Do** put the 示意圖 label on every generated photograph, in its alt text and in a provenance sidecar.
-- **Do** show pilot, in-development and project-based states as outlined pills and in-use as the mint pill.
+- **Do** show pilot, in-development and project-based states as outlined pills and in-use as the window-glow pill.
 - **Do** keep entry and scroll motion on `transform` and `opacity`, wrapped in `prefers-reduced-motion: no-preference`, with scroll-driven effects inside `@supports (animation-timeline: view())`.
 - **Do** place hotspots by percentage on the exact 16:9 stage.
 - **Do** keep every action at 44px or taller.
@@ -419,7 +420,7 @@ These exist in the code and are not rules for new surfaces:
 | 3 | Headline weight | 700 | 600 (`-0.02em` to `-0.03em`) | Both are Noto Sans TC (variable 300 to 700 loaded). World 700, legacy 600, by zone. |
 | 4 | Shadows | resting-surface shadows on dot, label, desk, room photo | "the ONLY shadow" is `$product-shadow` under device imagery | World may use its vocabulary; legacy tiles may not. |
 | 5 | Gradients and glows | scrim gradient over photographs; halo ring on the dot | no gradients, no glows | Scrim and halo are world-only legibility devices; legacy bans stand elsewhere. |
-| 6 | Coloured bands | grille-green ask panel; terrazzo band | no coloured section bands | World-only. |
+| 6 | Coloured bands | dusk-panel ask panel; terrazzo band | no coloured section bands | World-only. |
 | 7 | Grounds | paper #fbf8f2, terrazzo #e6e0d5, dusk #0b121c | white #fff, parchment #f5f5f7, dark #272729 | **Unresolved seam.** The rooms (paper #fbf8f2) are immediately followed by the legacy parchment tile (#f5f5f7): two near-identical light grounds, warm then cool. The first migrated section after the rooms should break the adjacency. |
 | 8 | Header | the 解決方案 dropdown content only | white frosted bar, ink text, hairline | Header stays legacy chrome. |
 | 9 | Headings colour | `color: inherit` required | `.hm-tile-dark .hm-h2 { color: #fff }` set locally | Both work around the same global `#1d1d1f` heading rule. |

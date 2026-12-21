@@ -67,8 +67,8 @@ const pick = (id: number) => {
 
 <style scoped lang="scss">
 // Building world: terrazzo band, paper notices, ink type, window light only as a marker.
-$ink: #1e2a25;
-$muted: #4a5650;
+$ink: #1c2430;
+$muted: #4a525c;
 $paper: #fbf8f2;
 $terrazzo: #e6e0d5;
 $light: #f26b21;
@@ -80,7 +80,7 @@ $action: #c94f12;
 .nb-board { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
 
 .nb-leadbox { scroll-margin-top: 84px; }
-.nb-lead { background: $paper; border-radius: 16px; overflow: hidden; box-shadow: 0 18px 40px -22px rgba(30, 42, 37, .45); }
+.nb-lead { background: $paper; border-radius: 16px; overflow: hidden; box-shadow: 0 18px 40px -22px rgba(28, 36, 48, .45); }
 .nb-photo { position: relative; margin: 0;
   img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
   figcaption { position: absolute; left: 12px; bottom: 10px; padding: 2px 8px; border-radius: 999px; background: rgba(0, 0, 0, .55); font-size: .8125rem; color: #fff; }
@@ -109,7 +109,7 @@ $action: #c94f12;
 .nb-row-date { font-size: .85rem; font-weight: 600; color: $muted; font-variant-numeric: tabular-nums; }
 .nb-row-title { font-size: 1rem; line-height: 1.55; font-weight: 500; }
 .nb-swatch { flex: none; display: inline-block; width: 14px; height: 14px; border-radius: 3px; align-self: center; }
-.tone-mint { background: #7fb7a4; } .tone-butter { background: #f2d37a; } .tone-salmon { background: #e7a596; } .tone-terrazzo { background: #cfc7b8; } .tone-iron { background: #2f4a3e; }
+.tone-mint { background: #ffd2a6; } .tone-butter { background: #f2d37a; } .tone-salmon { background: #e7a596; } .tone-terrazzo { background: #cfc7b8; } .tone-iron { background: #0b121c; }
 
 @media (prefers-reduced-motion: no-preference) {
   .nb-lead { animation: nb-in .45s cubic-bezier(.22, 1, .36, 1) both; }

@@ -14,8 +14,8 @@
     gap: 12px 20px;
     padding: 10px 104px calc(10px + env(safe-area-inset-bottom)) clamp(20px, 6vw, 96px);
     background: #fbf8f2;
-    border-top: 1px solid rgba(30, 42, 37, 0.18);
-    color: #1e2a25;
+    border-top: 1px solid rgba(28, 36, 48, 0.18);
+    color: #1c2430;
     font-size: 14px;
     line-height: 1.5;
 
@@ -41,7 +41,7 @@
 
     .content {
         min-width: 0;
-        color: #4a5650;
+        color: #4a525c;
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
@@ -105,10 +105,10 @@
     // Same size and weight as accept: refusing must be exactly as easy.
     .check {
         background: transparent;
-        border: 1px solid #2f4a3e;
-        color: #2f4a3e;
+        border: 1px solid #0b121c;
+        color: #0b121c;
 
-        &:hover { background: rgba(47, 74, 62, 0.08); }
+        &:hover { background: rgba(11, 18, 28, 0.08); }
     }
 }
 

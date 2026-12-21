@@ -232,7 +232,7 @@
       </div>
     </section>
 
-    <!-- band 4 (grille green): video guides -->
+    <!-- band 4 (dusk ink): video guides -->
     <section class="tt-tile tt-tile-dark video-cta-section">
       <div class="tt-wrap">
         <h2 class="tt-h2">{{ $t('watchTutorials') }}</h2>
@@ -604,7 +604,7 @@ onUnmounted(() => {
 @import '../css/utils/world';
 
 // Building world (DESIGN.md): terrazzo paper and band, left-aligned on the world grid, hairline rows
-// instead of grey cards, neutral chips with a grille-green selected state, one grille-green band.
+// instead of grey cards, neutral chips with a dusk-ink selected state, one dusk-ink band.
 .tt { background: $w-paper; color: $w-ink; }
 .tt a:focus-visible, .tt button:focus-visible, .tt .tutorial-card:focus-visible, .tt input:focus-visible { @include w-focus; }
 .tt-tile-dark a:focus-visible, .tt-tile-dark button:focus-visible { @include w-focus(true); }
@@ -612,7 +612,7 @@ onUnmounted(() => {
 .tt-tile { padding: clamp(56px, 8vw, 104px) 0; }
 .tt-tile-white { background: $w-paper; color: $w-ink; }
 .tt-tile-parchment { background: $w-band; color: $w-ink; }
-.tt-tile-dark { background: $w-green; color: $w-paper; .tt-h2 { color: $w-paper; } .tt-lead { color: rgba($w-paper, .86); } }
+.tt-tile-dark { background: $w-dark; color: $w-paper; .tt-h2 { color: $w-paper; } .tt-lead { color: rgba($w-paper, .86); } }
 .tt-chev { margin-left: .3em; font-size: .85em; }
 
 // ─── type ─────────────────────────────────────────────────────────────────
@@ -653,13 +653,13 @@ onUnmounted(() => {
   .partner-name { display: inline-flex; align-items: center; color: $w-action-hover; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; word-break: break-word; }
 }
 
-// ─── chips: neutral outline, grille-green when selected ──────────────────
+// ─── chips: neutral outline, dusk-ink when selected ──────────────────
 @mixin w-chip {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px;
   border: 1px solid $w-edge; background: $w-white; color: $w-ink; font: inherit; font-size: 1rem; text-decoration: none; cursor: pointer;
   transition: background .2s ease, border-color .2s ease, color .2s ease;
-  &:hover { border-color: $w-green; }
-  &.active { background: $w-green; border-color: $w-green; color: $w-paper; font-weight: 700; }
+  &:hover { border-color: $w-dark; }
+  &.active { background: $w-dark; border-color: $w-dark; color: $w-paper; font-weight: 700; }
 }
 
 // phones: one swipeable row of chips instead of a 17-line stack
@@ -693,9 +693,9 @@ onUnmounted(() => {
 .manual-hit-link {
   display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; border-radius: 14px; background: $w-white;
   border: 1px solid $w-edge; text-decoration: none; color: inherit;
-  &:hover { border-color: $w-green; }
+  &:hover { border-color: $w-dark; }
 }
-.manual-hit-book { font-size: .875rem; font-weight: 700; color: $w-green; }
+.manual-hit-book { font-size: .875rem; font-weight: 700; color: $w-dark; }
 .manual-hit-heading { font-size: 1.1rem; font-weight: 600; color: $w-ink; }
 .manual-hit-snippet { font-size: .9375rem; line-height: 1.6; color: $w-muted; overflow-wrap: anywhere; }
 .manual-empty { color: $w-muted; padding: 8px 0; }
@@ -719,7 +719,7 @@ onUnmounted(() => {
 .howto-module-summary { color: $w-muted; font-size: 1rem; line-height: 1.7; }
 .howto-module-meta { display: flex; align-items: center; gap: 14px; flex-shrink: 0; color: $w-muted; font-size: .875rem; font-variant-numeric: tabular-nums; }
 .howto-chevron { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid $w-edge; color: $w-ink; font-size: 1rem; transition: transform .25s cubic-bezier(.22, 1, .36, 1), background .2s ease; }
-.howto-module.open .howto-chevron { transform: rotate(180deg); background: $w-green; border-color: $w-green; color: $w-paper; }
+.howto-module.open .howto-chevron { transform: rotate(180deg); background: $w-dark; border-color: $w-dark; color: $w-paper; }
 .howto-module-body { padding: 4px 0 40px; animation: howtoIn .32s cubic-bezier(.22, 1, .36, 1); }
 @keyframes howtoIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .howto-module-body { animation: none; } .howto-chevron, .howto-pill, .filter-pill { transition: none; } }
@@ -728,7 +728,7 @@ onUnmounted(() => {
 .howto-step-title {
   display: flex; align-items: baseline; gap: 12px; margin: 0 0 6px; color: $w-ink; font-size: 1.2rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.35;
   // the step number carries the sequence a reader follows on the device
-  &::before { content: counter(howto); flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: $w-green; color: $w-paper; font-size: .8125rem; font-weight: 700; font-variant-numeric: tabular-nums; transform: translateY(-2px); }
+  &::before { content: counter(howto); flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: $w-dark; color: $w-paper; font-size: .8125rem; font-weight: 700; font-variant-numeric: tabular-nums; transform: translateY(-2px); }
 }
 .howto-step-body { margin: 0; padding-left: 38px; color: $w-ink; font-size: 1rem; line-height: 1.75; }
 
@@ -778,7 +778,7 @@ onUnmounted(() => {
   .faq-header {
     display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0;
     .question { flex: 1; margin: 0; color: $w-ink; font-size: 1.05rem; font-weight: 600; line-height: 1.6; }
-    .faq-toggle { flex-shrink: 0; color: $w-muted; transition: transform .3s cubic-bezier(.22, 1, .36, 1); &.rotated { transform: rotate(180deg); color: $w-green; } }
+    .faq-toggle { flex-shrink: 0; color: $w-muted; transition: transform .3s cubic-bezier(.22, 1, .36, 1); &.rotated { transform: rotate(180deg); color: $w-dark; } }
   }
   &:hover .question { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   .faq-body {
@@ -793,7 +793,7 @@ onUnmounted(() => {
 .faq-expand-enter-active, .faq-expand-leave-active { transition: max-height .3s ease, opacity .3s ease; max-height: 600px; overflow: hidden; }
 .faq-expand-enter-from, .faq-expand-leave-to { max-height: 0; opacity: 0; }
 
-// ─── video guides (grille-green band) ─────────────────────────────────────
+// ─── video guides (dusk-ink band) ─────────────────────────────────────
 .video-grid {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; width: 100%; margin-top: clamp(28px, 4.5vw, 48px);
   @media (max-width: 1068px) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -809,7 +809,7 @@ onUnmounted(() => {
     .play-overlay {
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .2s ease;
       &::before { content: ''; width: 56px; height: 56px; background: $w-paper; border-radius: 50%; position: absolute; }
-      &::after { content: ''; width: 0; height: 0; border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-left: 15px solid $w-green; position: absolute; margin-left: 4px; }
+      &::after { content: ''; width: 0; height: 0; border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-left: 15px solid $w-dark; position: absolute; margin-left: 4px; }
     }
   }
   .video-title { font-size: 1rem; font-weight: 600; line-height: 1.5; color: $w-paper; transition: color .2s ease; }
