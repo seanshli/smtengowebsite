@@ -208,10 +208,15 @@ $ink: #1c2430;
 }
 @media (max-width: 1279px) {
   // Short stage: the desk moves to the quiet street under the words, clear of the window labels.
-  .bh-copy { top: clamp(20px, 5%, 44px); transform: none; }
+  // The words start below the fixed header (about 61-73px tall), not under it.
+  .bh-copy { top: calc(76px + clamp(4px, 1.5%, 20px)); transform: none; }
+  .bh-lede { margin-top: 1rem; }
+  .bh-hint { margin-top: .75rem; }
   .bh-counter { left: clamp(20px, 5vw, 80px); width: min(360px, 34vw); }
 }
-@media (max-width: 900px) {
+// Stacked below 1100px: phones, iPhone Pro Max and iPhone Duo (unfolded, 951x537) on their side,
+// iPad Pro 13 upright. The 16:9 stage is too short there for the words, the desk and four labels.
+@media (max-width: 1099px) {
   // Phones: photo, the words, the front desk (first screen), then the floors as a list.
   .bh { display: flex; flex-direction: column; }
   .bh-stage { display: contents; }
@@ -233,5 +238,18 @@ $ink: #1c2430;
   .bh-ask { min-height: 44px; }
   // Bottom-left of the 4:3 photo (75vw tall); the fixed header would cover the top, the chat button the right.
   .bh-sample { top: calc(75vw - 34px); bottom: auto; }
+}
+@media (max-width: 1099px) and (orientation: landscape) {
+  // Sideways a 4:3 photo is taller than the screen: crop to 16:9, at most 62% of the screen height,
+  // so the words start on the first screen.
+  .bh-photo img { aspect-ratio: auto; height: min(56.25vw, 62svh); object-fit: cover; }
+  .bh-sample { top: calc(min(56.25vw, 62svh) - 34px); }
+}
+@media (min-width: 640px) and (max-width: 1099px) {
+  // Wide but stacked (tablets, unfolded Duo): keep the reading column, desk and list at a readable width.
+  .bh-copy, .bh-list-hint { padding-left: var(--w-gutter, 20px); padding-right: var(--w-gutter, 20px); max-width: 760px; }
+  .bh-list-hint { margin-left: 0; padding-right: 0; }
+  .bh-counter { margin-left: var(--w-gutter, 20px); max-width: 560px; }
+  .bh-list { padding-left: var(--w-gutter, 20px); max-width: 760px; }
 }
 </style>
