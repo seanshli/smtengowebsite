@@ -261,12 +261,12 @@ const submitForm = async () => {
 </script>
 
 <style scoped lang="scss">
-// Building world: terrazzo paper, ink type, grille-green desk, one action colour.
-$ink: #1e2a25;
-$muted: #4a5650;
+// Building world: terrazzo paper, ink type, dusk-ink desk, one action colour.
+$ink: #1c2430;
+$muted: #4a525c;
 $paper: #fbf8f2;
 $terrazzo: #e6e0d5;
-$grille: #2f4a3e;
+$dusk: #0b121c;
 $glow: #ffd2a6;
 $action: #c94f12;
 
@@ -303,7 +303,7 @@ fieldset > legend.cx-h ~ * { clear: both; }
   &:has(input:focus-visible) { outline: 2px solid $action; outline-offset: 2px; }
 }
 .cx-swatch { flex: none; display: inline-block; width: 14px; height: 14px; border-radius: 3px; }
-.tone-mint { background: #7fb7a4; } .tone-butter { background: #f2d37a; } .tone-salmon { background: #e7a596; } .tone-terrazzo { background: #cfc7b8; } .tone-iron { background: #2f4a3e; }
+.tone-mint { background: #ffd2a6; } .tone-butter { background: #f2d37a; } .tone-salmon { background: #e7a596; } .tone-terrazzo { background: #cfc7b8; } .tone-iron { background: #0b121c; }
 .cx-chip:has(input:checked) .tone-iron { box-shadow: 0 0 0 1px rgba($paper, .7); }
 
 // align-content: start keeps the label and input rows from stretching when the neighbour in a pair has a hint (F13, 2026-12-20)
@@ -330,7 +330,7 @@ fieldset > legend.cx-h ~ * { clear: both; }
   &:disabled { opacity: .6; cursor: progress; }
 }
 
-.cx-desk { position: sticky; top: 96px; padding: 24px; border-radius: 16px; background: $grille; color: $paper; }
+.cx-desk { position: sticky; top: 96px; padding: 24px; border-radius: 16px; background: $dusk; color: $paper; }
 .cx-desk-title { margin: 0; font-weight: 700; font-size: 1.1rem; }
 .cx-desk-lede { margin: 8px 0 0; line-height: 1.7; color: rgba($paper, .88); }
 .cx-desk-block { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba($paper, .18); }

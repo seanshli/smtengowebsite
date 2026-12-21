@@ -71,8 +71,8 @@ const onToggle = (e: Event, it: any) => {
 </script>
 
 <style scoped lang="scss">
-$ink: #1e2a25;
-$muted: #4a5650;
+$ink: #1c2430;
+$muted: #4a525c;
 $paper: #fbf8f2;
 $band: #e6e0d5;
 $glow: #ffd2a6;
@@ -97,7 +97,7 @@ $action: #c94f12;
   &:focus-visible { outline: 2px solid $action; outline-offset: 2px; }
 }
 
-// Neutral band, not a second green panel: the grille-green panel is the page's one closing ask (design fix 2026-12-06).
+// Neutral band, not a second green panel: the dusk-ink panel is the page's one closing ask (design fix 2026-12-06).
 .qa-more { margin-top: 28px; padding: 22px; border-radius: 16px; background: $band; color: $ink; }
 .qa-more-title { margin: 0; font-weight: 700; font-size: 1.05rem; }
 .qa-more-lede { margin: 6px 0 16px; line-height: 1.7; color: $muted; }
@@ -126,7 +126,7 @@ $action: #c94f12;
 // One marker colour on every question row, whichever area it belongs to; the area colours live on the filter chips only.
 .qa-q .qa-swatch { width: 8px; height: 8px; border-radius: 50%; justify-self: center; background: $muted; border: 0; }
 .qa-swatch { flex: none; display: inline-block; width: 14px; height: 14px; border-radius: 3px; align-self: center; }
-.tone-mint { background: #7fb7a4; } .tone-butter { background: #f2d37a; } .tone-salmon { background: #e7a596; } .tone-terrazzo { background: #cfc7b8; } .tone-iron { background: #2f4a3e; }
+.tone-mint { background: #ffd2a6; } .tone-butter { background: #f2d37a; } .tone-salmon { background: #e7a596; } .tone-terrazzo { background: #cfc7b8; } .tone-iron { background: #0b121c; }
 .tone-general { background: none; border: 2px solid $light; border-radius: 50%; }
 .qa-chip[aria-pressed='true'] .tone-iron { box-shadow: 0 0 0 1px rgba($paper, .7); }
 

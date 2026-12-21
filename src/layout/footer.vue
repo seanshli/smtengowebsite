@@ -115,8 +115,8 @@ export default defineComponent({
 
 <style scoped lang="scss">
 // Building world (DESIGN.md): terrazzo band, world ink and muted, action-hover for hovered links.
-$ink: #1e2a25;
-$muted: #4a5650;
+$ink: #1c2430;
+$muted: #4a525c;
 $band: #e6e0d5;
 $link-hover: #b3460f;
 

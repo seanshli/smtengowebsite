@@ -24,7 +24,7 @@ onMounted(() => { active.value = inSeason(Date.now()) })
 
 const H = 220
 // Bulb colours are the building's own: window light, window glow and the mosaic tiles (DESIGN.md).
-const COLORS = ['#ffd2a6', '#f26b21', '#f2d37a', '#e7a596', '#7fb7a4']
+const COLORS = ['#ffd2a6', '#f26b21', '#f2d37a', '#e7a596']
 
 type Bulb = { x: number; y: number; color: string; delay: number; dur: number }
 

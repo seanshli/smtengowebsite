@@ -100,7 +100,7 @@ $sky: #0b121c;
 $light: #f26b21;
 $glow: #ffd2a6;
 $paper: #fbf8f2;
-$ink: #1e2a25;
+$ink: #1c2430;
 
 .bh { position: relative; background: $sky; color: #fff; }
 .bh-stage {

@@ -1,16 +1,16 @@
 // Building-world tokens (DESIGN.md "enGo Building World"). Sampled from the dusk photograph:
-// every colour here can be found in the sky, a lit window, the tile, the terrazzo or the grille.
+// every colour here can be found in the sky, a lit window, the tile or the terrazzo. No green: it reads as 米多力, not enGo.
 // Import this instead of re-typing hex values in a page.
-$w-ink: #1e2a25;          // world-ink: headings and body on paper
-$w-muted: #4a5650;        // world-muted: secondary text, 7.6:1 on paper
+$w-ink: #1c2430;          // world-ink: headings and body on paper
+$w-muted: #4a525c;        // world-muted: secondary text, 7.6:1 on paper
 $w-paper: #fbf8f2;        // terrazzo-paper: page ground
 $w-band: #e6e0d5;         // terrazzo-band: alternate band
 $w-white: #ffffff;        // panel on paper
-$w-rule: rgba(30, 42, 37, .14);   // hairline between rows
-$w-edge: rgba(30, 42, 37, .18);   // panel and chip outline
-$w-green: #2f4a3e;        // grille-green: selected state, ask panels, the one dark band
-$w-mint: #7fb7a4;         // tile-mint: "in use" and check marks on green
-$w-glow: #ffd2a6;         // window-glow: text and focus on green or on photos
+$w-rule: rgba(28, 36, 48, .14);   // hairline between rows
+$w-edge: rgba(28, 36, 48, .18);   // panel and chip outline
+$w-dark: #0b121c;         // dusk ink: selected state, ask panels, dark bands (no green since 2026-12-21: green reads as 米多力)
+$w-mint: #ffd2a6;         // "in use" pill and check marks on dark: window glow, not mint
+$w-glow: #ffd2a6;         // window-glow: text and focus on dark bands and on photos
 $w-action: #c94f12;       // action: filled buttons (white text 4.9:1)
 $w-action-hover: #b3460f; // action-hover, and link text on paper (5.6:1)
 $w-sky: #0b121c;          // sky-ink

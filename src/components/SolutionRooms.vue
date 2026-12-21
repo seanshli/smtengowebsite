@@ -38,8 +38,8 @@ const more = (data as any).roomsMore
 </script>
 
 <style scoped lang="scss">
-$ink: #1e2a25;
-$muted: #4a5650;
+$ink: #1c2430;
+$muted: #4a525c;
 $paper: #fbf8f2;
 $light: #f26b21;
 
@@ -51,14 +51,14 @@ $light: #f26b21;
   & + & { margin-top: clamp(40px, 8vw, 112px); }
   &.is-flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); .sr-photo { order: 2; } }
 }
-.sr-photo { position: relative; margin: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 24px 48px -18px rgba(30, 42, 37, .45);
+.sr-photo { position: relative; margin: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 24px 48px -18px rgba(28, 36, 48, .45);
   img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
   figcaption { position: absolute; left: 12px; bottom: 10px; padding: 2px 8px; border-radius: 999px; background: rgba(0, 0, 0, .55); font-size: .8125rem; color: #fff; }
 }
 .sr-h { margin: 0; color: inherit; font-size: var(--fs-h3); line-height: 1.3; font-weight: 600; white-space: pre-line; text-wrap: balance; }
 .sr-who { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; font-size: .95rem; font-weight: 600; color: $muted; }
 .sr-swatch { width: 14px; height: 14px; border-radius: 3px; }
-.tone-mint { background: #7fb7a4; } .tone-butter { background: #f2d37a; } .tone-salmon { background: #e7a596; } .tone-terrazzo { background: #cfc7b8; } .tone-iron { background: #2f4a3e; }
+.tone-mint { background: #ffd2a6; } .tone-butter { background: #f2d37a; } .tone-salmon { background: #e7a596; } .tone-terrazzo { background: #cfc7b8; } .tone-iron { background: #0b121c; }
 .sr-points { list-style: none; margin: 22px 0 26px; padding: 0; display: grid; gap: 12px;
   li { display: flex; gap: 12px; align-items: baseline; font-size: 1.05rem; line-height: 1.6; font-weight: 500; }
   li::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: $light; transform: translateY(-2px); }

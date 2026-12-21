@@ -207,8 +207,8 @@ export default defineComponent({
   .package-card {
     display: flex; flex-direction: column; height: 100%; padding: clamp(24px, 2.6vw, 32px);
     background: $w-white; border: 1px solid $w-edge; border-radius: 16px; color: $w-ink;
-    // the middle package is the one most homes choose: a heavier grille-green edge, no badge
-    &.featured { border: 2px solid $w-green; padding: calc(clamp(24px, 2.6vw, 32px) - 1px); }
+    // the middle package is the one most homes choose: a heavier dusk-ink edge, no badge
+    &.featured { border: 2px solid $w-dark; padding: calc(clamp(24px, 2.6vw, 32px) - 1px); }
     @media (max-width: 480px) { padding: 24px 20px; &.featured { padding: 23px 19px; } }
 
     .p-card-header {
@@ -227,7 +227,7 @@ export default defineComponent({
           list-style: none; padding: 0; margin: 0;
           li {
             position: relative; padding: 5px 0 5px 24px; color: $w-ink; font-size: 1rem; line-height: 1.6;
-            &::before { @include w-check($w-green); }
+            &::before { @include w-check($w-dark); }
           }
         }
       }
@@ -265,7 +265,7 @@ export default defineComponent({
         list-style: none; padding: 0; margin: 0; flex: 1;
         li {
           position: relative; padding: 5px 0 5px 24px; color: $w-ink; font-size: 1rem; line-height: 1.6;
-          &::before { @include w-plus($w-green); }
+          &::before { @include w-plus($w-dark); }
         }
       }
 
@@ -273,9 +273,9 @@ export default defineComponent({
         margin-top: 22px;
         .buy-addon-btn {
           width: 100%; min-height: 48px; padding: 0 22px; border-radius: 999px; cursor: pointer;
-          border: 1.5px solid $w-green; background: transparent; color: $w-green; font: inherit; font-weight: 700;
+          border: 1.5px solid $w-dark; background: transparent; color: $w-dark; font: inherit; font-weight: 700;
           transition: background .2s ease, color .2s ease;
-          &:hover { background: $w-green; color: $w-paper; }
+          &:hover { background: $w-dark; color: $w-paper; }
         }
       }
     }

@@ -793,14 +793,14 @@ const targetExpand = ref(false)
 
 // ─── Building-world tokens (DESIGN.md; critique F7, 2026-12-20) ───────────
 // Same mapping as the home page: the old Apple tiles (white / #f5f5f7 / #272729) become
-// terrazzo paper / band / grille green, links and fills take the action colour.
-$ink: #1e2a25;
-$ink-80: #4a5650;
+// terrazzo paper / band / dusk ink, links and fills take the action colour.
+$ink: #1c2430;
+$ink-80: #4a525c;
 $paper: #fbf8f2;
 $parchment: #e6e0d5;
-$tile-dark: #2f4a3e;
-$tile-dark-2: #26402f;
-$hairline: rgba(30, 42, 37, .14);
+$tile-dark: #0b121c;
+$tile-dark-2: #18222e;
+$hairline: rgba(28, 36, 48, .14);
 $on-dark-muted: rgba(251, 248, 242, .86);
 $orange2: #ffd2a6;
 $brand-orange-text: #b3460f;
