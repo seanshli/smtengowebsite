@@ -59,8 +59,13 @@ describe('GTM is deferred', () => {
     expect(INDEX.indexOf('Consent Mode v2 defaults')).toBeGreaterThan(-1)
     expect(INDEX.indexOf('Consent Mode v2 defaults')).toBeLessThan(INDEX.indexOf('GTM-PBH3CKR5'))
   })
-  it('loads Google Fonts without blocking render', () => {
-    expect(INDEX).toMatch(/fonts\.googleapis\.com[^>]*media="print" onload="this\.media='all'"/)
+  it('loads Google Fonts after the page has loaded, never in the head (about 1 MB of slices on a first visit)', () => {
+    // Only the <noscript> copy may name the stylesheet in index.html.
+    const outsideNoscript = INDEX.replace(/<noscript>[\s\S]*?<\/noscript>/g, '')
+    expect(outsideNoscript).not.toMatch(/<link[^>]*fonts\.googleapis\.com\/css2/)
+    expect(INDEX).toMatch(/<noscript><link[^>]*fonts\.googleapis\.com\/css2[^>]*rel="stylesheet"/)
+    const MAIN = readFileSync(resolve(__dirname, '../main.ts'), 'utf-8')
+    expect(MAIN).toContain("addEventListener('load', addFont")
   })
 })
 

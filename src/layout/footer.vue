@@ -75,10 +75,11 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent } from 'vue'
+import { computed, defineAsyncComponent, defineComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useLocaleText } from '../composables/useLocaleText'
-import FooterMark from '../components/FooterMark.vue'
+// Footer animation: far below the fold, so it stays out of the entry script.
+const FooterMark = defineAsyncComponent(() => import('../components/FooterMark.vue'))
 import IconArrow from '../components/IconArrow.vue'
 import solutionsData from '@/data/solutions.json'
 import { SHOP_URL } from '@/utils/shopUrl'
