@@ -43,7 +43,7 @@
          card of the real 場景 screen (10-scenes-tablet.png, crop only). It is an
          annotation, not UI. Pauses on hover/focus; with reduced motion it does not
          advance. All four texts stay in the DOM (no hidden content). -->
-    <section id="day" ref="dayRoot" class="hm-tile hm-tile-dark"
+    <section id="day" ref="dayRoot" class="hm-tile hm-tile-dark hm-day" :data-day="day"
              @mouseenter="dayHover = true" @mouseleave="dayHover = false"
              @focusin="dayHover = true" @focusout="dayHover = false">
       <div class="hm-wrap hm-day-layout">
@@ -67,10 +67,13 @@
           </p>
         </div>
         <figure class="hm-day-screen" data-reveal>
+          <!-- The room light behind the tablet follows the scene: morning wash, out when
+               you leave, warm when you are home, a low amber at night. Decoration only. -->
+          <span class="hm-day-glow" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
           <div class="hm-plate hm-day-plate">
             <span class="hm-day-shot">
               <img src="/images/screens/10-scenes-tablet.png" :alt="T.capScenes" width="2000" height="1200" loading="lazy" />
-              <span class="hm-day-ring" :style="{ left: DAY_RING[day] + '%' }" aria-hidden="true"></span>
+              <span class="hm-day-ring" :style="{ left: DAY_RING[day] + '%' }" aria-hidden="true"><span :key="'tap' + dayTick" class="hm-day-tap"></span></span>
             </span>
           </div>
           <figcaption class="hm-cap hm-cap-on-dark">{{ T.dayScreenCap }}</figcaption>
@@ -496,7 +499,23 @@ $display: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
   @media (max-width: 960px) { grid-template-columns: 1fr; }
 }
 .hm-day-list { display: flex; flex-direction: column; margin-bottom: clamp(24px, 3vw, 36px); }
-.hm-day-screen { margin: 0; }
+// clip (not hidden): keeps the glow inside the dark tile without making it a scroll
+// container, so the tablet's view() timeline still follows the page.
+.hm-day { overflow: clip; }
+.hm-day-screen { margin: 0; position: relative; isolation: isolate; }
+// Four light layers, one per scene; only the active one shows (opacity only, so it is cheap).
+.hm-day-glow {
+  position: absolute; inset: -34% -22%; z-index: -1; pointer-events: none;
+  > span { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s cubic-bezier(.22,1,.36,1); }
+  > span:nth-child(1) { background: radial-gradient(60% 56% at 24% 20%, rgba(255, 214, 160, .34), rgba(255, 214, 160, 0) 74%); }
+  > span:nth-child(2) { background: radial-gradient(40% 36% at 50% 50%, rgba(255, 210, 166, .06), rgba(255, 210, 166, 0) 70%); }
+  > span:nth-child(3) { background: radial-gradient(62% 60% at 56% 54%, rgba(242, 107, 33, .58), rgba(242, 107, 33, 0) 76%); }
+  > span:nth-child(4) { background: radial-gradient(54% 40% at 50% 84%, rgba(242, 107, 33, .22), rgba(242, 107, 33, 0) 72%); }
+}
+.hm-day[data-day="0"] .hm-day-glow > span:nth-child(1),
+.hm-day[data-day="1"] .hm-day-glow > span:nth-child(2),
+.hm-day[data-day="2"] .hm-day-glow > span:nth-child(3),
+.hm-day[data-day="3"] .hm-day-glow > span:nth-child(4) { opacity: 1; }
 .hm-day-shot { position: relative; display: block; }
 .hm-cap-on-dark { color: $on-dark-muted; }
 // Annotation ring over the active scene card. Geometry measured on the 2000×1200 PNG.
@@ -573,11 +592,27 @@ $display: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
 .hm-cta .hm-lead { margin-bottom: 0; }
 
 // ─── keyframes ────────────────────────────────────────────────────────────
+// ─── day motion: the scene card is "pressed", the time ticks in, the tablet settles ─
+@media (prefers-reduced-motion: no-preference) {
+  .hm-day-tap {
+    position: absolute; inset: -3px; border-radius: 14px; border: 2px solid $orange2;
+    animation: hmTap .9s cubic-bezier(.16,1,.3,1) .35s both;
+  }
+  .hm-moment.is-on .hm-moment-time { animation: hmTick .5s cubic-bezier(.16,1,.3,1) both; }
+  @supports (animation-timeline: view()) {
+    .hm-day-plate {
+      animation: hmSettle linear both; animation-timeline: view(); animation-range: entry 0% cover 38%;
+    }
+  }
+}
+@keyframes hmTap { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(1.22); } }
+@keyframes hmTick { from { opacity: .2; transform: translateY(.35em); } }
+@keyframes hmSettle { from { transform: perspective(1400px) rotateX(12deg) translateY(36px) scale(.95); } }
 @keyframes hmDayBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes hmRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .hm-kicker, .hm-title, .hm-lede, .hm-hero .hm-cta-row, .hm-hero .hm-link, .hm-hero-house { animation: none; }
-  .hm-day-ring, .hm-moment { transition: none; }
+  .hm-day-ring, .hm-moment, .hm-day-glow > span { transition: none; }
   .hm-pill, .hm-card { transition: none; }
 }
 </style>

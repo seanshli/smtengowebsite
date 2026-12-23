@@ -1,5 +1,5 @@
 <template>
-  <main v-if="s" class="so" :class="'tone-' + s.tone">
+  <main v-if="s" ref="motionRoot" class="so" :class="'tone-' + s.tone">
     <section class="so-hero" :class="{ 'is-whole': !s.image }" aria-labelledby="so-title">
       <picture class="so-photo">
         <source type="image/webp" :srcset="`/images/building/${photo}-900.webp 900w, /images/building/${photo}-1600.webp 1600w`" sizes="100vw" />
@@ -20,7 +20,7 @@
     <section class="so-body">
       <div class="so-points">
         <h2 class="so-h2">{{ lt(data.page.pointsTitle) }}</h2>
-        <ul>
+        <ul data-reveal-group>
           <li v-for="(p, k) in s.points" :key="k">
             <span class="so-point">{{ lt(p) }}</span>
             <span v-if="p.status !== pageStatus" class="so-tag" :class="'is-' + p.status">{{ lt(statusLabel[p.status]) }}</span>
@@ -37,7 +37,7 @@
         </template>
       </div>
 
-      <form class="so-ask" @submit.prevent="ask">
+      <form class="so-ask" data-reveal @submit.prevent="ask">
         <h2 class="so-h2 so-h2-ask">{{ lt(data.page.askTitle) }}</h2>
         <p>{{ lt(data.page.askLede) }}</p>
         <div class="so-ask-row">
@@ -51,7 +51,7 @@
 
     <nav class="so-others" :aria-label="lt(data.page.others)">
       <h2 class="so-h2">{{ lt(data.page.others) }}</h2>
-      <ul>
+      <ul data-reveal-group>
         <li v-for="o in others" :key="o.id">
           <router-link :to="`/solutions/${o.id}`" class="so-other">
             <span class="so-swatch" :class="'sw-' + o.tone" aria-hidden="true"></span>
@@ -64,19 +64,22 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import solutions from '@/data/solutions.json'
 import IconArrow from '@/components/IconArrow.vue'
 import DeskQa from '@/components/DeskQa.vue'
 import { useLocaleText } from '@/composables/useLocaleText'
 import { useAnalytics } from '@/utils/analytics'
+import { useEditorialMotion } from '@/composables/useEditorialMotion'
 
 const data = solutions as any
 const route = useRoute()
 const router = useRouter()
 const { lt } = useLocaleText()
 const { trackEvent } = useAnalytics()
+const motionRoot = ref<HTMLElement | null>(null)
+useEditorialMotion(motionRoot)
 const statusLabel = data.statusLabel as Record<string, any>
 const s = computed(() => (data.solutions as any[]).find((x) => x.id === route.params.id))
 // The page's status is stated once, in the hero; a line carries its own pill only when it
@@ -107,7 +110,7 @@ $light: #f26b21;
 $sky: #0b121c;
 
 .so { background: $paper; color: $ink; }
-.so-hero { position: relative; min-height: min(78svh, 760px); display: grid; align-items: end; color: #fff; background: $sky; overflow: hidden; isolation: isolate;
+.so-hero { position: relative; min-height: min(78svh, 760px); display: grid; align-items: end; color: #fff; background: $sky; overflow: clip; isolation: isolate;
   &.is-whole .so-photo img { object-position: 60% 40%; }
 }
 .so-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
@@ -126,7 +129,7 @@ $sky: #0b121c;
 .so-h2 { margin: 0 0 18px; color: inherit; font-size: var(--fs-h2); font-weight: 600; line-height: 1.2; }
 .so-h2-sub { margin-top: 36px; font-size: var(--fs-h3); line-height: 1.25; }
 .so-points ul { list-style: none; margin: 0; padding: 0; }
-.so-points li { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 16px 0; border-top: 1px solid rgba($ink, .14); font-size: 1.05rem; line-height: 1.6; font-weight: 500; }
+.so-points li { position: relative; display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 16px 0; border-top: 1px solid rgba($ink, .14); font-size: 1.05rem; line-height: 1.6; font-weight: 500; }
 .so-tag { flex: none; font-size: .8125rem; font-weight: 700; padding: 1px 9px; border-radius: 999px; border: 1px solid $muted; color: $muted; white-space: nowrap;
   &.is-live { background: #ffd2a6; border-color: #ffd2a6; color: $ink; }
 }
@@ -154,5 +157,33 @@ $sky: #0b121c;
 .so-swatch { flex: none; width: 14px; height: 14px; border-radius: 3px; margin-top: 5px; }
 .sw-mint { background: #ffd2a6; } .sw-butter { background: #f2d37a; } .sw-salmon { background: #e7a596; } .sw-terrazzo { background: #cfc7b8; } .sw-iron { background: #0b121c; }
 
+.so-swatch { transition: scale .3s cubic-bezier(.16,1,.3,1), box-shadow .3s; }
+.so-other:hover .so-swatch { scale: 1.35; box-shadow: 0 0 0 5px rgba($light, .16); }
+
 @media (max-width: 900px) { .so-body { grid-template-columns: 1fr; } }
+
+// ─── motion: the same "lights on at dusk" as the home hero ─────────────────────
+// The photo brightens out of dusk while the copy rises; scrolling away pushes the photo
+// back. Each point's hairline is lit once in orange as it scrolls in, then fades to the
+// normal rule. Reduced motion: none of this runs, the page is simply there.
+@media (prefers-reduced-motion: no-preference) {
+  .so-photo img { animation: so-dusk 1.6s cubic-bezier(.16,1,.3,1) both; }
+  .so-crumb, .so-title, .so-lede, .so-meta { animation: so-rise .8s cubic-bezier(.16,1,.3,1) both; }
+  .so-crumb { animation-delay: .15s; } .so-title { animation-delay: .3s; } .so-lede { animation-delay: .45s; } .so-meta { animation-delay: .6s; }
+  @supports (animation-timeline: view()) {
+    .so-photo img {
+      animation: so-dusk 1.6s cubic-bezier(.16,1,.3,1) both, so-depth linear both;
+      animation-timeline: auto, view(); animation-range: normal, exit 0% exit 100%;
+    }
+    .so-points li::before {
+      content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: $light;
+      transform-origin: left; pointer-events: none;
+      animation: so-line linear both; animation-timeline: view(); animation-range: entry 0% cover 45%;
+    }
+  }
+}
+@keyframes so-dusk { from { filter: brightness(.45) saturate(.7); scale: 1.08; } }
+@keyframes so-rise { from { opacity: 0; transform: translateY(22px); } }
+@keyframes so-depth { to { transform: translateY(16%); } }
+@keyframes so-line { 0% { transform: scaleX(0); opacity: 1; } 60% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
 </style>
