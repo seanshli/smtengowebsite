@@ -12,11 +12,15 @@
 
     <!-- tile 2 (parchment): the cover photo, then the real-scene gallery.
          The cover shares view-transition-name with the card's photo in cases.vue -->
-    <section v-if="caseItem.image || galleryItems.length > 0" class="cd-tile cd-tile-parchment">
+    <section v-if="caseItem.image || caseItem.video || galleryItems.length > 0" class="cd-tile cd-tile-parchment">
       <div class="cd-wrap">
         <figure v-if="caseItem.image" class="cd-cover" :style="{ viewTransitionName: 'case-' + caseItem.id }">
           <img :src="caseItem.image" :alt="getLocaleText(caseItem.title)" />
         </figure>
+
+        <VideoEmbed v-if="caseItem.video" class="cd-video" :id="caseItem.video.id"
+                    :title="getLocaleText(caseItem.video.title)" :caption="getLocaleText(caseItem.video.title)"
+                    :track="'case:' + caseItem.id" />
 
         <template v-if="galleryItems.length > 0">
           <h2 class="cd-h2 cd-gallery-title">{{ $t('caseRealScene') }}</h2>
@@ -107,6 +111,7 @@
 </template>
 
 <script setup lang="ts">
+import VideoEmbed from '@/components/VideoEmbed.vue'
 import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -233,6 +238,7 @@ onMounted(() => {
   margin: 0; border-radius: 18px; overflow: hidden; background: $tile-dark-2;
   img { display: block; width: 100%; max-height: 640px; object-fit: cover; }
 }
+.cd-video { margin-top: clamp(24px, 4vw, 40px); }
 .cd-h2 { margin: 0; font-family: $display-font; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; color: $ink; font-size: var(--fs-h2); }
 .cd-gallery-title { margin-top: clamp(40px, 6vw, 72px); margin-bottom: clamp(20px, 3vw, 32px); font-size: var(--fs-h2); text-align: center; }
 .cd-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; @media (max-width: 1068px) { grid-template-columns: repeat(2, minmax(0, 1fr)); } @media (max-width: 640px) { grid-template-columns: 1fr; } }

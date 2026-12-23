@@ -666,6 +666,14 @@
       "ja": "ほかのフロア",
       "fr": "Autres étages",
       "es": "Otros pisos"
+    },
+    "videoTitle": {
+      "zh": "看影片",
+      "zhCN": "看视频",
+      "en": "Watch the video",
+      "ja": "動画を見る",
+      "fr": "Voir la vidéo",
+      "es": "Ver el video"
     }
   },
   "qa": {

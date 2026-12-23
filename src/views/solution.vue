@@ -47,6 +47,11 @@
       </form>
     </section>
 
+    <section v-if="s.video" class="so-video" aria-labelledby="so-video-title">
+      <h2 id="so-video-title" class="so-h2">{{ lt(data.page.videoTitle) }}</h2>
+      <VideoEmbed :id="s.video.id" :title="lt(s.video.title)" :caption="lt(s.video.title)" :track="'solution:' + s.id" />
+    </section>
+
     <DeskQa :area="s.id" />
 
     <nav class="so-others" :aria-label="lt(data.page.others)">
@@ -69,6 +74,7 @@ import { useRoute, useRouter } from 'vue-router'
 import solutions from '@/data/solutions.json'
 import IconArrow from '@/components/IconArrow.vue'
 import DeskQa from '@/components/DeskQa.vue'
+import VideoEmbed from '@/components/VideoEmbed.vue'
 import { useLocaleText } from '@/composables/useLocaleText'
 import { useAnalytics } from '@/utils/analytics'
 
@@ -142,6 +148,10 @@ $sky: #0b121c;
   &:focus-visible { outline: 2px solid #ffd2a6; outline-offset: 3px; }
 }
 .so-btn-ghost { background: none; border: 1.5px solid #ffd2a6; color: #ffd2a6; &:hover { background: rgba(#ffd2a6, .12); } }
+
+.so-video { max-width: calc(var(--w-max) + 2 * var(--w-gutter)); margin: 0 auto; padding: 0 var(--w-gutter) clamp(48px, 7vw, 96px);
+  :deep(.ve) { max-width: 960px; }
+}
 
 .so-others { background: $terrazzo; padding: clamp(40px, 6vw, 72px) clamp(20px, 6vw, 96px);
   > * { max-width: var(--w-max); margin-left: auto; margin-right: auto; }
