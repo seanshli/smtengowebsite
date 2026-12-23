@@ -361,7 +361,18 @@
         }
       ],
       "products": [],
-      "interest": "building"
+      "interest": "building",
+      "video": {
+        "id": "3zhbB5y1XbU",
+        "title": {
+          "zh": "enGo 物業管理",
+          "zhCN": "enGo 物业管理",
+          "en": "enGo property management",
+          "ja": "enGo 不動産管理",
+          "fr": "enGo, gestion immobilière",
+          "es": "enGo, administración de inmuebles"
+        }
+      }
     },
     {
       "id": "shop",
@@ -666,6 +677,14 @@
       "ja": "ほかのフロア",
       "fr": "Autres étages",
       "es": "Otros pisos"
+    },
+    "videoTitle": {
+      "zh": "看影片",
+      "zhCN": "看视频",
+      "en": "Watch the video",
+      "ja": "動画を見る",
+      "fr": "Voir la vidéo",
+      "es": "Ver el video"
     }
   },
   "qa": {

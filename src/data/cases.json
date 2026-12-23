@@ -5395,6 +5395,17 @@
                     "Experiencia en sitio de recetas por voz y cocina inteligente"
                 ]
             }
+        },
+        "video": {
+            "id": "J6DuQWey5a8",
+            "title": {
+                "zh": "enGo 管家版 v1",
+                "zhCN": "enGo 管家版 v1",
+                "en": "enGo Butler edition v1",
+                "ja": "enGo 管家版 v1",
+                "fr": "enGo, édition Butler v1",
+                "es": "enGo, edición Butler v1"
+            }
         }
     },
     {
@@ -5439,7 +5450,18 @@
             "fr": "Hong Sheng Construction | Xizhi, Nouveau Taipei : 21 étages/3 sous-sols, 314 logements, 20 à 39 pings (1 à 3 chambres)",
             "es": "Hong Sheng Construction | Xizhi, Nuevo Taipéi: 21 pisos sobre el nivel del suelo y 3 sótanos, 314 unidades, 20-39 pings (1 a 3 recámaras)"
         },
-        "image": "/images/news/hongshengxin.jpg"
+        "image": "/images/news/hongshengxin.jpg",
+        "video": {
+            "id": "J6DuQWey5a8",
+            "title": {
+                "zh": "enGo 管家版 v1",
+                "zhCN": "enGo 管家版 v1",
+                "en": "enGo Butler edition v1",
+                "ja": "enGo 管家版 v1",
+                "fr": "enGo, édition Butler v1",
+                "es": "enGo, edición Butler v1"
+            }
+        }
     },
     {
         "id": 26,
