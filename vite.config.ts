@@ -93,6 +93,8 @@ export default defineConfig({
   plugins: [vue(), knowledgeBase(), purgeUtilityCss(), prerenderMeta(), sitemap()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   css: { modules: { localsConvention: 'camelCase' } },
+  // dist/.vite/manifest.json: scripts/prerender-meta.mjs reads it to preload the home view's chunks from the shell.
+  build: { manifest: true },
   // host: true binds IPv4 + IPv6 + LAN. Without it Vite sometimes binds
   // [::1] only, and browsers resolving localhost to 127.0.0.1 get
   // connection refused — "the dev site is down" while curl says 200.

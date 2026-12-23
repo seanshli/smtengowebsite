@@ -182,10 +182,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import casesData from '@/data/cases.json'
-import HomeLivingLines from '@/components/HomeLivingLines.vue'
+// Below the fold and heavy (GSAP + plugins, the full case list): load after first paint, not before it.
+// Both used to sit on the hero's critical path on phones (mobile trace, 2026-12-23).
+const HomeLivingLines = defineAsyncComponent(() => import('@/components/HomeLivingLines.vue'))
 import BuildingHero from '@/components/BuildingHero.vue'
 import SolutionRooms from '@/components/SolutionRooms.vue'
 import NewsBoard from '@/components/NewsBoard.vue'
@@ -204,11 +205,12 @@ const pick = (o: any) => (o ? (o[locale.value] ?? (isZh() ? o.zh : o.en) ?? o.zh
 
 // Proof uses only cases that carry a real photograph (the shared illustration
 // is `case-home.jpg`); the two showrooms are linked by name, not shown as photos.
-const cases = casesData as any[]
+const cases = shallowRef<any[]>([])
+onMounted(() => { import('@/data/cases.json').then((m) => { cases.value = m.default as any[] }) })
 const hasPhoto = (c: any) => typeof c.image === 'string' && !c.image.endsWith('case-home.jpg')
-const proofCases = computed(() => cases.filter((c) => hasPhoto(c) && c.category?.en !== 'Property Development').slice(0, 2))
-const bmsCase = computed(() => cases.find((c) => hasPhoto(c) && c.category?.en === 'Property Development') ?? null)
-const showrooms = computed(() => cases.filter((c) => c.category?.en === 'Showroom'))
+const proofCases = computed(() => cases.value.filter((c) => hasPhoto(c) && c.category?.en !== 'Property Development').slice(0, 2))
+const bmsCase = computed(() => cases.value.find((c) => hasPhoto(c) && c.category?.en === 'Property Development') ?? null)
+const showrooms = computed(() => cases.value.filter((c) => c.category?.en === 'Showroom'))
 
 const trackCta = (location: string) => trackEvent('cta_click', { location, page: 'home' })
 

@@ -2,6 +2,9 @@
   <section ref="root" class="bh" :class="{ 'is-away': away }" aria-labelledby="bh-title">
     <div class="bh-stage">
       <picture class="bh-photo">
+        <!-- Phones upright show a 4:3 crop (see the max-width: 1099px rules): ship that crop, not the 16:9 photo.
+             Same framing as object-position 58% 60% on the full photo, half the bytes. Keep in step with heroPreloadFor(). -->
+        <source media="(max-width: 767px) and (orientation: portrait)" type="image/webp" srcset="/images/building/hero-building-dusk-m-720.webp 720w, /images/building/hero-building-dusk-m-1080.webp 1080w" sizes="100vw" />
         <source type="image/webp" srcset="/images/building/hero-building-dusk-900.webp 900w, /images/building/hero-building-dusk-1600.webp 1600w" sizes="100vw" />
         <img src="/images/building/hero-building-dusk-1600.webp" :alt="lt(hero.sample)" width="1600" height="900" fetchpriority="high" />
       </picture>

@@ -394,7 +394,15 @@ export function heroPreloadFor(route) {
   }
   if (!image) return ''
   const dir = '/images/building'
-  return `  <link rel="preload" as="image" type="image/webp" imagesrcset="${dir}/${image}-900.webp 900w, ${dir}/${image}-1600.webp 1600w" imagesizes="100vw" fetchpriority="high" data-prerender />`
+  const full = `imagesrcset="${dir}/${image}-900.webp 900w, ${dir}/${image}-1600.webp 1600w" imagesizes="100vw" fetchpriority="high" data-prerender`
+  if (route !== '/') return `  <link rel="preload" as="image" type="image/webp" ${full} />`
+  // Home: phones upright get the 4:3 crop (BuildingHero.vue's first <source>); the media pair makes each device
+  // preload only the file its <picture> will pick.
+  const phone = '(max-width: 767px) and (orientation: portrait)'
+  return [
+    `  <link rel="preload" as="image" type="image/webp" media="${phone}" imagesrcset="${dir}/${image}-m-720.webp 720w, ${dir}/${image}-m-1080.webp 1080w" imagesizes="100vw" fetchpriority="high" data-prerender />`,
+    `  <link rel="preload" as="image" type="image/webp" media="not all and ${phone}" ${full} />`
+  ].join('\n')
 }
 
 /**
@@ -402,7 +410,35 @@ export function heroPreloadFor(route) {
  * the entry script has run, which adds a request round trip to every English / Simplified Chinese first view.
  * @param {string} [localeChunk] file name under /assets/ of this language's chunk, if the build produced one.
  */
-export function buildHtml(template, route, lang, localeChunk = '') {
+/**
+ * The home view is a lazy route chunk: without a hint the browser asks for it only after the entry script has run,
+ * which on a throttled phone put about 2.5 s of waiting between the downloaded hero photo and its first paint
+ * (mobile trace, 2026-12-23). Reads Vite's build manifest and returns the view's own JS and CSS plus their static
+ * imports, minus the entry chunk the page already loads.
+ * @param {string} distDir
+ * @returns {Record<string, { js: string[], css: string[] }>} route -> assets
+ */
+export function routeAssetsFrom(distDir) {
+  const p = join(distDir, '.vite', 'manifest.json')
+  if (!existsSync(p)) return {}
+  const m = JSON.parse(readFileSync(p, 'utf-8'))
+  const collect = (key) => {
+    const js = new Set(), css = new Set(), seen = new Set()
+    const walk = (k) => {
+      const c = m[k]
+      if (!c || seen.has(k) || c.isEntry) return
+      seen.add(k)
+      js.add(c.file)
+      for (const f of c.css || []) css.add(f)
+      for (const i of c.imports || []) walk(i)
+    }
+    walk(key)
+    return { js: [...js], css: [...css] }
+  }
+  return m['src/views/index.vue'] ? { '/': collect('src/views/index.vue') } : {}
+}
+
+export function buildHtml(template, route, lang, localeChunk = '', routeAssets = null) {
   const [title, desc] = ROUTES[route][lang]
   const url = urlFor(route, lang)
 
@@ -446,8 +482,13 @@ export function buildHtml(template, route, lang, localeChunk = '') {
   html = html.replace(/[ \t]*<style data-prerender>[\s\S]*?<\/style>\n?/g, '')
   html = html.replace(/[ \t]*<link rel="preload" as="image"[^>]*data-prerender[^>]*>\n?/g, '')
   html = html.replace(/[ \t]*<link rel="modulepreload"[^>]*data-prerender[^>]*>\n?/g, '')
+  html = html.replace(/[ \t]*<link rel="preload" as="style"[^>]*data-prerender[^>]*>\n?/g, '')
   const preload = heroPreloadFor(route)
-  const modulePreload = localeChunk ? `  <link rel="modulepreload" href="/assets/${localeChunk}" data-prerender />\n` : ''
+  let modulePreload = localeChunk ? `  <link rel="modulepreload" href="/assets/${localeChunk}" data-prerender />\n` : ''
+  if (routeAssets) {
+    for (const f of routeAssets.js) modulePreload += `  <link rel="modulepreload" href="/${f}" data-prerender />\n`
+    for (const f of routeAssets.css) modulePreload += `  <link rel="preload" as="style" href="/${f}" data-prerender />\n`
+  }
   html = html.replace('</head>', `${modulePreload}${preload ? preload + '\n' : ''}${PF_STYLE}\n</head>`)
   html = html.replace(/<div id="app">\s*<\/div>/, () => `<div id="app">${fallbackBlock(route, lang)}</div>`)
   return html
@@ -505,9 +546,10 @@ export function generatePrerenderShells(distDir) {
   const assets = existsSync(join(distDir, 'assets')) ? readdirSync(join(distDir, 'assets')) : []
   const chunkFor = (lang) => (lang === 'zh' ? '' : assets.find((f) => new RegExp(`^${lang}-[\\w-]+\\.js$`).test(f)) || '')
 
+  const routeAssets = routeAssetsFrom(distDir)
   for (const route of Object.keys(ROUTES)) {
     for (const lang of LANGS) {
-      const html = buildHtml(template, route, lang, chunkFor(lang))
+      const html = buildHtml(template, route, lang, chunkFor(lang), routeAssets[route] || null)
       // zh "/" is dist/index.html itself; everything else gets its own folder.
       const rel = PREFIXES[lang] + (route === '/' && PREFIXES[lang] ? '' : route)
       const outDir = join(distDir, rel)
