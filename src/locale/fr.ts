@@ -112,7 +112,7 @@ export const frLocale = {
   // WHY enGo section
   whyEngoTitle: 'POURQUOI enGo',
   whyEngoTagline1: 'Un cerveau. Une maison.',
-  whyEngoTagline2: 'Un cerveau intelligent pour toute la maison.',
+  whyEngoTagline2: 'Lumière, climatisation, rideaux et sécurité, sur un seul hub enGo.',
   whyEngoBenefit1: '✓ Intégration multi-marques',
   whyEngoBenefit2: '✓ Automatisation par scènes en un clic',
   whyEngoBenefit3: '✓ Installation & maintenance locales',

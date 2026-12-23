@@ -155,7 +155,7 @@ export const zhCNLocale = {
   // WHY enGo section
   whyEngoTitle: 'Why  enGo',
   whyEngoTagline1: '一个大脑，一个家。',
-  whyEngoTagline2: '一个大脑，整个家都听话。',
+  whyEngoTagline2: '灯光、空调、窗帘到安防，都接在同一个 enGo 中枢。',
   whyEngoBenefit1: '✓ 跨品牌整合',
   whyEngoBenefit2: '✓ 一键情境自动化',
   whyEngoBenefit3: '✓ 在地施工与维运',
