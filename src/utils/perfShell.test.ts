@@ -77,7 +77,22 @@ describe('shell performance hints', () => {
     expect(once).toContain('<link rel="modulepreload" href="/assets/en-abc123.js" data-prerender />')
     const twice = buildHtml(once, '/', 'en', 'en-abc123.js')
     expect(twice.match(/rel="modulepreload"/g)).toHaveLength(1)
-    expect(twice.match(/rel="preload" as="image"/g)).toHaveLength(1)
+    // Home carries a media pair: the 4:3 phone crop and the full photo, each exactly once after a second pass.
+    expect(twice.match(/rel="preload" as="image"/g)).toHaveLength(2)
+    expect(twice.match(/hero-building-dusk-m-1080\.webp/g)).toHaveLength(1)
+    expect(twice).toContain('media="not all and (max-width: 767px) and (orientation: portrait)"')
+    expect(buildHtml(T, '/solutions/home', 'zh', '').match(/rel="preload" as="image"/g)).toHaveLength(1)
     expect(buildHtml(T, '/', 'zh', '')).not.toContain('modulepreload')
+  })
+
+  it('preloads the home view chunks from the shell, once, and only on home', () => {
+    const assets = { js: ['assets/index-view.js', 'assets/DeskQa-x.js'], css: ['assets/index-view.css'] }
+    const once = buildHtml(T, '/', 'zh', '', assets)
+    expect(once).toContain('<link rel="modulepreload" href="/assets/index-view.js" data-prerender />')
+    expect(once).toContain('<link rel="preload" as="style" href="/assets/index-view.css" data-prerender />')
+    const twice = buildHtml(once, '/', 'zh', '', assets)
+    expect(twice.match(/rel="modulepreload"/g)).toHaveLength(2)
+    expect(twice.match(/rel="preload" as="style"/g)).toHaveLength(1)
+    expect(buildHtml(once, '/contact', 'zh', '', null)).not.toContain('index-view')
   })
 })
