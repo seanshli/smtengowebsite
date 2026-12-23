@@ -10,11 +10,11 @@ body {
   color: #1d1d1f;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip; // clip, not hidden: hidden makes <body> a scroll container that never scrolls, which freezes every view() timeline
 }
 
 html {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 // ─── Type scale tokens (design fix 2026-12-06, critique #6) ───

@@ -1,5 +1,5 @@
 <template>
-  <section class="bh" aria-labelledby="bh-title">
+  <section ref="root" class="bh" :class="{ 'is-away': away }" aria-labelledby="bh-title">
     <div class="bh-stage">
       <picture class="bh-photo">
         <source type="image/webp" srcset="/images/building/hero-building-dusk-900.webp 900w, /images/building/hero-building-dusk-1600.webp 1600w" sizes="100vw" />
@@ -23,6 +23,7 @@
         :style="{ left: s.hotspot.x + '%', top: s.hotspot.y + '%', '--i': i }"
         :data-track="'home:window:' + s.id"
       >
+        <span class="bh-glow" aria-hidden="true"></span>
         <span class="bh-dot" aria-hidden="true"></span>
         <span class="bh-label">
           <span class="bh-role">{{ lt(s.role) }}<span v-if="s.status" class="bh-status">{{ lt(statusLabel[s.status]) }}</span></span>
@@ -65,7 +66,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import data from '@/data/solutions.json'
 import IconArrow from '@/components/IconArrow.vue'
@@ -85,7 +86,18 @@ const floors = computed(() => solutions.filter((s) => s.hotspot))
 const area = ref<string>('home')
 // Christmas greeting (utils/season.ts); set after mount so prerendered shells stay season-free.
 const festive = ref(false)
-onMounted(() => { festive.value = inSeason(Date.now()) })
+// The window light keeps breathing only while the building is on screen (motion 2026-12-23).
+const root = ref<HTMLElement | null>(null)
+const away = ref(false)
+let io: IntersectionObserver | undefined
+onMounted(() => {
+  festive.value = inSeason(Date.now())
+  if (root.value && 'IntersectionObserver' in window) {
+    io = new IntersectionObserver(([e]) => { away.value = !e.isIntersecting })
+    io.observe(root.value)
+  }
+})
+onBeforeUnmount(() => io?.disconnect())
 
 const ask = () => {
   trackEvent('cta_click', { location: 'home:counter', area: area.value })
@@ -108,7 +120,7 @@ $ink: #1c2430;
   // Exactly the photo's ratio, so the window hotspots (percentages) stay on their windows.
   aspect-ratio: 16 / 9;
   margin: 0 auto;
-  overflow: hidden;
+  overflow: clip; // clip, not hidden: hidden makes a scroll container and freezes view() timelines inside
   isolation: isolate;
 }
 .bh-photo img {
@@ -139,6 +151,15 @@ $ink: #1c2430;
   position: absolute; z-index: 2; display: flex; align-items: flex-start; gap: 12px;
   transform: translate(-11px, -11px); color: #fff; text-decoration: none;
 }
+// Window light: the photo's own glow (#ffd2a6) fading into window orange, a soft haze around the
+// lit window (sampled from the photo, not a new colour). Decorative; hidden from assistive tech.
+.bh-glow {
+  position: absolute; left: 11px; top: 11px; z-index: -1; pointer-events: none;
+  width: clamp(110px, 13vw, 230px); aspect-ratio: 1; border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba($glow, .62), rgba($light, .22) 45%, rgba($light, 0));
+  transition: scale .45s cubic-bezier(.16, 1, .3, 1), filter .45s;
+}
 .bh-dot {
   flex: none; width: 22px; height: 22px; border-radius: 50%;
   background: $light; border: 3px solid #fff;
@@ -156,6 +177,7 @@ $ink: #1c2430;
 .bh-line { font-size: .95rem; line-height: 1.5; font-weight: 500; }
 .bh-prod { font-size: .8125rem; font-weight: 700; color: rgba(#fff, .82); }
 .bh-spot:hover, .bh-spot:focus-visible {
+  .bh-glow { scale: 1.3; filter: brightness(1.25); }
   outline: none;
   .bh-dot { transform: scale(1.15); box-shadow: 0 0 0 10px rgba($light, .32), 0 6px 18px rgba(0, 0, 0, .35); }
   .bh-label { background: rgba(8, 13, 18, .9); transform: translateY(-2px); }
@@ -188,16 +210,30 @@ $ink: #1c2430;
 
 // ── one authored moment: the windows light up, then the street settles as you scroll
 @media (prefers-reduced-motion: no-preference) {
+  // Lights on at dusk: the photo brightens out of dusk, then each window swells with light just
+  // before its dot arrives, then keeps a slow, offset breath while the building is on screen.
+  .bh-photo img { animation: bh-dusk 1.6s cubic-bezier(.16, 1, .3, 1) both; }
+  .bh-glow {
+    animation: bh-bloom 1.1s cubic-bezier(.16, 1, .3, 1) both, bh-breathe 4.8s ease-in-out infinite alternate;
+    animation-delay: calc(.25s + var(--i) * .22s), calc(1.6s + var(--i) * 1.1s);
+  }
+  .bh.is-away .bh-glow { animation-play-state: running, paused; }
   .bh-dot { animation: bh-light .9s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(.35s + var(--i) * .22s); }
   .bh-label { animation: bh-rise .8s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(.5s + var(--i) * .22s); }
   @supports (animation-timeline: view()) {
-    .bh-photo img { animation: bh-depth linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    .bh-photo img {
+      animation: bh-dusk 1.6s cubic-bezier(.16, 1, .3, 1) both, bh-depth linear both;
+      animation-timeline: auto, view(); animation-range: normal, exit 0% exit 100%;
+    }
     .bh-copy { animation: bh-lift linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .bh-dot, .bh-label { transition: none; }
 }
+@keyframes bh-dusk { from { filter: brightness(.5) saturate(.75); scale: 1.06; } }
+@keyframes bh-bloom { from { opacity: 0; transform: translate(-50%, -50%) scale(.3); } }
+@keyframes bh-breathe { to { opacity: .68; } }
 @keyframes bh-light { from { opacity: 0; transform: scale(.4); box-shadow: 0 0 0 0 rgba($light, 0); } }
 @keyframes bh-rise { from { opacity: 0; transform: translateY(8px); } }
 @keyframes bh-depth { to { transform: translateY(12%) scale(1.06); } }
@@ -238,6 +274,13 @@ $ink: #1c2430;
   .bh-ask { min-height: 44px; }
   // Bottom-left of the 4:3 photo (75vw tall); the fixed header would cover the top, the chat button the right.
   .bh-sample { top: calc(75vw - 34px); bottom: auto; }
+}
+@media (max-width: 1099px) and (prefers-reduced-motion: no-preference) {
+  .bh-photo img { animation: bh-dusk 1.6s cubic-bezier(.16, 1, .3, 1) both !important; }
+  .bh-list-dot { animation: bh-light .9s cubic-bezier(.16, 1, .3, 1) both; }
+  .bh-list li:nth-child(2) .bh-list-dot { animation-delay: .15s; }
+  .bh-list li:nth-child(3) .bh-list-dot { animation-delay: .3s; }
+  .bh-list li:nth-child(4) .bh-list-dot { animation-delay: .45s; }
 }
 @media (max-width: 1099px) and (orientation: landscape) {
   // Sideways a 4:3 photo is taller than the screen: crop to 16:9, at most 62% of the screen height,

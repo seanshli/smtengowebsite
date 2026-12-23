@@ -51,7 +51,10 @@ $light: #f26b21;
   & + & { margin-top: clamp(40px, 8vw, 112px); }
   &.is-flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); .sr-photo { order: 2; } }
 }
-.sr-photo { position: relative; margin: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 24px 48px -18px rgba(28, 36, 48, .45);
+.sr-photo { position: relative; margin: 0; border-radius: 20px; overflow: clip; box-shadow: 0 24px 48px -18px rgba(28, 36, 48, .45);
+  // Dusk ink behind the photo: while the room opens on scroll it reads as a dark window frame.
+  background: #0b121c;
+  picture { display: block; }
   img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
   figcaption { position: absolute; left: 12px; bottom: 10px; padding: 2px 8px; border-radius: 999px; background: rgba(0, 0, 0, .55); font-size: .8125rem; color: #fff; }
 }
@@ -71,10 +74,13 @@ $light: #f26b21;
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
+    // Open the window: the room grows out of a lit window-sized opening as it scrolls in.
+    .sr-photo picture { animation: sr-open linear both; animation-timeline: view(); animation-range: entry 5% cover 42%; }
     .sr-photo img { animation: sr-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
   }
 }
 @media (prefers-reduced-motion: reduce) { .sr-go { transition: none; } }
+@keyframes sr-open { from { clip-path: inset(30% 36% round 10px); filter: brightness(1.35); } to { clip-path: inset(0 round 0); filter: none; } }
 @keyframes sr-settle { from { transform: scale(1.08); } to { transform: scale(1); } }
 @media (max-width: 900px) {
   .sr-room, .sr-room.is-flip { grid-template-columns: 1fr; .sr-photo { order: 0; } }
