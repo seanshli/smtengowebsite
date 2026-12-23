@@ -19,3 +19,17 @@ router.isReady().then(
   () => app.mount('#app'),
   () => app.mount('#app')
 )
+
+// Noto Sans TC: about 1 MB of slices on a first visit. Fetch it after the page has loaded so it never competes with
+// the scripts and the hero photo (index.html keeps a <noscript> copy for visitors without JavaScript).
+const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300..700&display=swap'
+const addFont = () => {
+  if (document.querySelector('link[data-font]')) return
+  const l = document.createElement('link')
+  l.dataset.font = ''
+  l.rel = 'stylesheet'
+  l.href = FONT_CSS
+  document.head.appendChild(l)
+}
+if (document.readyState === 'complete') addFont()
+else window.addEventListener('load', addFont, { once: true })
