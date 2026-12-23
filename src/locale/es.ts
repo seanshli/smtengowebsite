@@ -150,7 +150,7 @@ export const esLocale = {
   // WHY enGo section
   whyEngoTitle: 'Por qué enGo',
   whyEngoTagline1: 'Un Cerebro. Un Hogar.',
-  whyEngoTagline2: 'Un cerebro controla todo el hogar.',
+  whyEngoTagline2: 'Luces, clima, cortinas y seguridad, en un solo hub enGo.',
   whyEngoBenefit1: '✓ Integración Multi-marca',
   whyEngoBenefit2: '✓ Automatización de Escenas con Un Toque',
   whyEngoBenefit3: '✓ Instalación y Mantenimiento Local',

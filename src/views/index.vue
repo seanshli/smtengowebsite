@@ -432,7 +432,7 @@ $display: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
 .hm-pill-ghost { color: $brand-orange-text; border: 1px solid $brand-orange-text; &:hover { background: rgba($brand-orange, .06); } }
 .hm-pill-ghost-dark { color: #fff; border-color: rgba(255, 255, 255, .55); &:hover { background: rgba(255, 255, 255, .08); } }
 .hm-link { display: inline-flex; align-items: center; min-height: 44px; color: $brand-orange-text; text-decoration: none; font-size: 1.0625rem; letter-spacing: -.022em; &:hover { text-decoration: underline; } }
-.hm-link-on-dark { color: $orange2; }
+.hm-link-on-dark { color: $orange2; font-size: 1.1875rem; font-weight: 600; }
 .hm-chev { margin-left: .25em; }
 .hm-cta-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 28px; }
 .hm-center .hm-cta-row + .hm-link { display: inline-flex; margin-top: 18px; }

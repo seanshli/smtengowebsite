@@ -282,6 +282,12 @@ $ink: #1c2430;
   .bh-list li:nth-child(3) .bh-list-dot { animation-delay: .3s; }
   .bh-list li:nth-child(4) .bh-list-dot { animation-delay: .45s; }
 }
+@media (max-width: 767px) and (orientation: portrait) {
+  // The fixed header (about 70px on phones) covered the top of the photo, where the lit upper floors are (F17).
+  // Start the photo below it, so the whole 4:3 frame shows.
+  .bh-photo { margin-top: 70px; }
+  .bh-sample { top: calc(70px + 75vw - 34px); }
+}
 @media (max-width: 1099px) and (orientation: landscape) {
   // Sideways a 4:3 photo is taller than the screen: crop to 16:9, at most 62% of the screen height,
   // so the words start on the first screen.

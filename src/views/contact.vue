@@ -15,7 +15,7 @@
       <form class="cx-form" novalidate @submit.prevent="submitForm">
         <!-- 1. What it is about: the five solution areas, then the everyday reasons people write in. -->
         <fieldset class="cx-block">
-          <legend id="cf-interest" class="cx-h">{{ lt(ask.areaLabel) }} <span class="cx-req">({{ $t('required') }})</span></legend>
+          <legend id="cf-interest" class="cx-h">{{ lt(ask.areaLabel) }} <span class="cx-req">({{ $t('required') }})</span><span class="cx-many">（{{ lt(ask.pickOne) }}）</span></legend>
           <p class="cx-group">{{ lt(ask.groupSolutions) }}</p>
           <div class="cx-chips">
             <label v-for="s in sols" :key="s.id" class="cx-chip">
@@ -33,7 +33,7 @@
 
         <!-- 2. A few questions for that area: each answer is one tap. -->
         <fieldset v-for="q in questions" :key="q.id" class="cx-block cx-q">
-          <legend class="cx-h cx-h-sm">{{ lt(q.label) }}<span v-if="q.multi" class="cx-many">（{{ lt(ask.pickMany) }}）</span></legend>
+          <legend class="cx-h cx-h-sm">{{ lt(q.label) }}<span class="cx-many">（{{ lt(q.multi ? ask.pickMany : ask.pickOne) }}）</span></legend>
           <div class="cx-chips">
             <label v-for="o in q.options" :key="o.id" class="cx-chip">
               <input v-if="q.multi" type="checkbox" :value="o.id" v-model="multi[q.id]" />
@@ -69,7 +69,7 @@
             <textarea id="cf-message" name="message" rows="4" maxlength="1000" aria-describedby="cf-message-hint" v-model="situation"></textarea>
           </div>
           <fieldset class="cx-q cx-q-inline">
-            <legend class="cx-h cx-h-sm">{{ lt(ask.contactTime.label) }}</legend>
+            <legend class="cx-h cx-h-sm">{{ lt(ask.contactTime.label) }}<span class="cx-many">（{{ lt(ask.pickOne) }}）</span></legend>
             <div class="cx-chips">
               <label v-for="o in ask.contactTime.options" :key="o.id" class="cx-chip">
                 <input type="radio" name="contactTime" :value="o.id" v-model="contactTime" />{{ lt(o.label) }}
@@ -300,6 +300,7 @@ fieldset > legend.cx-h ~ * { clear: both; }
   input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
   &:hover { border-color: $ink; }
   &:has(input:checked) { background: $ink; border-color: $ink; color: $paper; }
+  &:has(input[type='checkbox']:checked)::before { content: '✓'; font-weight: 700; color: $paper; }
   &:has(input:focus-visible) { outline: 2px solid $action; outline-offset: 2px; }
 }
 .cx-swatch { flex: none; display: inline-block; width: 14px; height: 14px; border-radius: 3px; }

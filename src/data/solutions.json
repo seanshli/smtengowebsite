@@ -1166,6 +1166,14 @@
         }
       }
     ],
+    "pickOne": {
+      "zh": "選一項",
+      "zhCN": "选一项",
+      "en": "Choose one",
+      "ja": "1つ選択",
+      "fr": "Un seul choix",
+      "es": "Elija una"
+    },
     "pickMany": {
       "zh": "可複選",
       "zhCN": "可复选",

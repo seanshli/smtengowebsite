@@ -153,7 +153,7 @@ export const jaLocale = {
     // WHY enGo section
     whyEngoTitle: 'enGoを選ぶ理由',
     whyEngoTagline1: '一つの頭脳、一つの家。',
-    whyEngoTagline2: '一つの頭脳で、家全体をスマートに。',
+    whyEngoTagline2: '照明、空調、カーテンからセキュリティまで、ひとつの enGo ハブに。',
     whyEngoBenefit1: '✓ マルチブランド統合',
     whyEngoBenefit2: '✓ ワンタッチ・シーン自動化',
     whyEngoBenefit3: '✓ 地元での施工・保守対応',
