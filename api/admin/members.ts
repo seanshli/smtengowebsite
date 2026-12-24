@@ -41,7 +41,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         // A member row had no way to reach the person it belonged to, so a
         // forgotten password meant deleting and recreating the account. At
         // least one contact route is required; which one is the caller's call.
-        const cleanEmail = typeof email === 'string' ? email.trim() : ''
+        const cleanEmail = typeof email === 'string' ? email.trim().toLowerCase() : ''
         const cleanPhone = typeof phone === 'string' ? phone.trim() : ''
         if (!cleanEmail && !cleanPhone) {
             return res.status(400).json({ error: 'An email address or phone number is required' })

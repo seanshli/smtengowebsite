@@ -2,9 +2,8 @@ import { createClient } from '@supabase/supabase-js'
 
 // Client for the admin endpoints only.
 //
-// RLS grants backend_members and contact_submissions to the `authenticated`
-// role. These endpoints connect as a server, not as a logged-in Supabase user,
-// so with the anon key every query returned zero rows — which surfaced as
+// RLS lets no public role read backend_members or contact_submissions. These
+// endpoints connect as a server, so with the anon key every query returned zero rows — which surfaced as
 // "Invalid username or password" for every login, whatever the password was.
 //
 // The service-role key bypasses RLS, which is correct here: this code
