@@ -114,6 +114,51 @@ describe('no §0.2 claim survives in the KB or the /tutorial FAQ', () => {
       }
     })
   }
+  it('2026-12-07: door locks are supported (installer-added enGo-compatible locks), with no remote unlock and no vendor name', () => {
+    const ids = rules.map((r: any) => r.id)
+    expect(ids).not.toContain('smart-lock')
+    expect(ids).not.toContain('smart-lock-roadmap')
+    const dl = (kb as any).general.find((e: any) => e.id === 'door-lock')
+    for (const loc of ['zh', 'zhCN', 'en', 'ja', 'fr', 'es']) {
+      expect(dl.answer[loc], loc).not.toMatch(/不在 enGo 支援|不在.*支援的装置|not currently within|ne font pas partie|no están actualmente|含まれていません/)
+      expect(dl.answer[loc], loc).toContain('1')
+    }
+    expect(dl.answer.zh).toMatch(/enGo 相容門鎖/)
+    expect(dl.answer.zh).toMatch(/臨時密碼/)
+    expect(dl.answer.zh).toMatch(/App 不提供遠端開鎖/)
+    expect(dl.answer.en).toMatch(/Remote unlocking is not available/)
+    const faq34 = (faqs as any[]).find((f) => f.id === 34).answer.zh as string
+    expect(faq34).toMatch(/enGo 相容門鎖/)
+    expect(faq34).not.toMatch(/不在 enGo 支援/)
+    const faq2 = (faqs as any[]).find((f) => f.id === 2).answer.zh as string
+    expect(faq2).toMatch(/門鎖/)
+    expect(faq2).not.toMatch(/門鎖目前不在支援範圍內/)
+    const llms = readFileSync(resolve(process.cwd(), 'public/llms.txt'), 'utf-8')
+    expect(llms).not.toMatch(/不支援智慧門鎖/)
+    expect(llms).toMatch(/App 不提供遠端開鎖/)
+    // no lock vendor or platform name on the customer-facing text
+    expect(JSON.stringify(dl)).not.toMatch(/Tuya|塗鴉|涂鸦|Aqara|Yale|Samsung|Gateman|Kaadas/i)
+  })
+  it('the remote-unlock rule fires on an un-denied mention and passes a denied one; the any-brand rule bans blanket claims', () => {
+    const rule = rules.find((r: any) => r.id === 'smart-lock-remote-unlock')
+    expect(rule.kind).toBe('requires_denial')
+    const mention = new RegExp(rule.mention, 'i')
+    const deny = new RegExp(rule.deny, 'i')
+    const violates = (t: string) => mention.test(t) && !deny.test(t)
+    expect(violates('用 App 就能遠端開鎖，人在外面也能開門')).toBe(true)
+    expect(violates('Open the door with remote unlock from anywhere')).toBe(true)
+    expect(violates('Remotely unlock your door from the app')).toBe(true)
+    expect(violates('App 不提供遠端開鎖')).toBe(false)
+    expect(violates('Remote unlocking is not available in the App.')).toBe(false)
+    expect(violates('門鎖頁可查看上鎖狀態與電量')).toBe(false)
+    const anyBrand = rules.find((r: any) => r.id === 'smart-lock-any-brand')
+    expect(anyBrand.kind).toBe('banned_phrase')
+    for (const p of ['支援所有門鎖', '任何門鎖都能', 'supports any door lock', 'all smart locks']) expect(anyBrand.phrases).toContain(p)
+    const retired = rules.find((r: any) => r.id === 'retired-features')
+    expect(retired.phrases).toEqual(expect.arrayContaining(['食譜', '音響系統']))
+    expect(retired.phrases).not.toContain('門鎖及')
+    expect(retired.phrases).not.toContain('locks, and water')
+  })
   it('the offline answer follows KB-001 A.10 (2026-09-22 product test): 485 converter now works on the same home network, IR remote keys and scenes do not, and the at-home premise is stated', () => {
     const zh = (kb as any).general.find((e: any) => e.id === 'network-required').answer.zh as string
     expect(zh).toMatch(/窗簾、部分感測器與開關類/)
@@ -348,11 +393,11 @@ describe('no §0.2 claim survives in the KB or the /tutorial FAQ', () => {
   it('the app is enGo智慧管家 on both stores (verified 2026-09-15): App Store id6680188565, Google Play tw.smtengo.engohome.android', () => {
     for (const s of [(kb as any).general.find((e: any) => e.id === 'app-download').answer.zh, (faqs as any[]).find((f) => f.id === 30).answer.zh]) {
       expect(s).toContain('enGo智慧管家')
-      expect(s).toContain('apps.apple.com/app/id6680188565')
+      expect(s).toContain('apps.apple.com/tw/app/id6680188565')
       expect(s).toContain('id=tw.smtengo.engohome.android')
     }
     const vue = readFileSync(resolve(process.cwd(), 'src/views/product.vue'), 'utf-8')
-    expect(vue).toContain('apps.apple.com/app/id6680188565')
+    expect(vue).toContain('apps.apple.com/tw/app/id6680188565')
     expect(vue).toContain('id=tw.smtengo.engohome.android')
     for (const f of ['app-store-zh-tw.svg', 'app-store-en.svg', 'google-play-en.png']) {
       expect(existsSync(resolve(process.cwd(), 'public/images/badges', f)), f).toBe(true)
@@ -395,7 +440,7 @@ describe('no §0.2 claim survives in the KB or the /tutorial FAQ', () => {
   })
   it('every FAQ has six locales, a known category, and well-formed links to real routes or our YouTube channel', () => {
     const cats = ['setup', 'features', 'products', 'services', 'safety', 'energy', 'maintenance', 'warranty', 'compatibility', 'tutorials', 'showroom']
-    const routes = ['/product', '/product?jump=oxygen', '/product?jump=packages', '/tutorial', '/contact', '/packages', '/enviro', '/ecosystem', '/brandStory', '/cases', '/cases/23', '/cases/24']
+    const routes = ['/product', '/product?jump=oxygen', '/product?jump=packages', '/tutorial', '/contact', '/packages', '/enviro', '/ecosystem', '/brandStory', '/cases', '/cases/23', '/cases/24', '/solutions/home']
     const ids = new Set<number>()
     for (const f of faqs as any[]) {
       expect(ids.has(f.id), `duplicate id ${f.id}`).toBe(false); ids.add(f.id)
@@ -537,10 +582,34 @@ describe('shop detail questions ask the Shop KB first', () => {
     expect(expandQuery(normalizeQuery('使用手冊在哪裡下載'))).not.toContain('google play')
   })
 
-  it('tells visitors about the Android enGo Shop app without claiming an iPhone listing', () => {
-    const zh = (kb as any).general.find((i: any) => i.id === 'shop-platform').answer.zh as string
-    expect(zh).toContain('play.google.com/store/apps/details?id=com.smtengo.engo.shop')
-    expect(zh).toContain('iPhone 版即將推出')
-    expect(zh).not.toContain('apps.apple.com')
+  it('links both store listings of the enGo Shop app and makes no subscription-plan claim', () => {
+    const answer = (kb as any).general.find((i: any) => i.id === 'shop-platform').answer as Record<string, string>
+    for (const [locale, text] of Object.entries(answer)) {
+      expect(text, locale).toContain('play.google.com/store/apps/details?id=com.smtengo.engo.shop')
+      expect(text, locale).toContain('apps.apple.com/tw/app/id6774808445')
+      expect(text, locale).not.toMatch(/即將推出|即将推出|coming|bientôt|pronto|近日公開|銀卡|银卡|Silver|Argent|Plata|シルバー/)
+    }
+  })
+})
+
+describe('solution questions reach the solution entries (audit 2026-11-24)', () => {
+  const top = (q: string) => rankKnowledge(kb as any, expandQuery(normalizeQuery(q)))[0]?.item?.id
+  it.each([
+    ['enGo Care 是什麼？', 'engo-care'],
+    ['日照中心可以用嗎', 'engo-care'],
+    ['What is enGo Care?', 'engo-care'],
+    ['大樓管理平台可以報修嗎？', 'engo-bms'],
+    ['管委會可以用嗎', 'engo-bms'],
+    ['可以串接ERP嗎', 'engo-integration'],
+    ['Do you integrate with our ERP?', 'engo-integration'],
+    ['你們有哪些解決方案', 'solutions-overview'],
+    ['enGo 是什麼', 'what-is-engo'],
+  ])('%s → %s', (q, id) => expect(top(q)).toBe(id))
+  it('each solution entry links to its /solutions page in every locale', () => {
+    const g = (kb as any).general
+    for (const [id, path] of [['engo-care', '/solutions/care'], ['engo-bms', '/solutions/building'], ['engo-integration', '/solutions/integration']]) {
+      const e = g.find((x: any) => x.id === id)
+      for (const l of ['zh', 'zhCN', 'en', 'ja', 'fr', 'es']) expect(e.answer[l]).toContain(`(${path})`)
+    }
   })
 })

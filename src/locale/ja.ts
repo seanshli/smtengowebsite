@@ -152,8 +152,8 @@ export const jaLocale = {
 
     // WHY enGo section
     whyEngoTitle: 'enGoを選ぶ理由',
-    whyEngoTagline1: 'One Brain. One Home.',
-    whyEngoTagline2: '一つの頭脳で、家全体をスマートに。',
+    whyEngoTagline1: '一つの頭脳、一つの家。',
+    whyEngoTagline2: '照明、空調、カーテンからセキュリティまで、ひとつの enGo ハブに。',
     whyEngoBenefit1: '✓ マルチブランド統合',
     whyEngoBenefit2: '✓ ワンタッチ・シーン自動化',
     whyEngoBenefit3: '✓ 地元での施工・保守対応',
@@ -212,31 +212,31 @@ export const jaLocale = {
     vision5: '多角化展開',
     vision6: 'enGoトークン還元システム',
     vision7: 'B2B2Cインタラクティブ・アーキテクチャ',
+    ecosystemTitle: 'enGoエコシステム',
 
-    // TODO: translate — English placeholder so nothing renders blank
     vision: {
       sun: {
-        title: 'Sunlight, living with the natural day',
-        copy: 'enGo uses AIoT daylight control so sunlight becomes a natural companion at home, brighter mornings, calmer evenings, and comfort that follows the sun.'
+        title: '太陽光、自然な一日とともに暮らす',
+        copy: 'enGoはAIoTによる採光制御で、太陽光を暮らしの自然なパートナーにします。朝はより明るく、夜はより穏やかに、太陽に寄り添う心地よさを届けます。'
       },
       air: {
-        title: 'Air, breathe without a second thought',
-        copy: 'An AI-driven air quality system keeps every room fresh and clean, filtering particulates while lowering allergen and virus risk, with air quality you can see at a glance.'
+        title: '空気、何も考えずに呼吸できる',
+        copy: 'AI搭載の空気質システムが各部屋を新鮮で清潔に保ち、微粒子を取り除いてアレルゲンやウイルスのリスクを下げます。空気の状態もひと目で確認できます。'
       },
       water: {
-        title: 'Water, protection you can see',
-        copy: 'enGo pairs high-performance filtration with precise AI monitoring to deliver genuinely pure drinking water. No more guessing when a filter is due, and no water wasted along the way. Every glass is the best it can be.'
+        title: '水、目に見える安心',
+        copy: 'enGoは高性能ろ過と精密なAIモニタリングを組み合わせ、本当に清らかな飲み水をお届けします。フィルター交換時期を推測する必要も、水の無駄もありません。一杯一杯が最高の状態です。'
       },
       food: {
-        title: 'Food safety, health you stay on top of',
-        copy: 'enGo\'s intelligent management system provides end-to-end food safety assurance, so every meal on your table is one you can trust.'
+        title: '食の安全、いつでも把握できる健康',
+        copy: 'enGoのインテリジェント管理システムが食の安全を端から端まで見守り、食卓に並ぶ一食一食を安心してお召し上がりいただけます。'
       },
       safety: {
-        title: 'Security, watching over every moment at home',
-        copy: 'Leading smart security technology protects your home around the clock, so you can enjoy family life without worry, and share in the value a connected community creates.'
+        title: 'セキュリティ、家の中のあらゆる瞬間を見守る',
+        copy: '先進のスマートセキュリティ技術が24時間ご自宅を守ります。心配なく家族の時間を楽しみ、つながるコミュニティが生み出す価値も分かち合えます。'
       },
       closing:
-        'enGo brings warmth to the home through technology: AI that saves energy, cuts carbon, and quietly takes care of the everyday. A smart housekeeper is no longer a dream. enGo is here to look after your home for the long run.'
+        'enGoはテクノロジーで家にぬくもりを届けます。省エネ・脱炭素を実現し、日々の暮らしをそっと支えるAI。スマートな家政婦はもう夢ではありません。enGoは末永くご自宅を見守ります。'
     },
 
     // product
@@ -379,29 +379,16 @@ export const jaLocale = {
             title: '先行予約割引',
             desc: '*パネル、浄水システム、3年分フィルター、設置費用込み'
         },
-        reviews: {
-            title: 'カスタマーレビュー',
-            add: 'レビューを書く',
-            sample1: {
-                name: '山田 太郎',
-                comment: 'AIハブは本当に便利です。音声操作の反応がとても良いです！'
-            },
-            sample2: {
-                name: '李 華',
-                comment: '水質が明らかに改善されました。ストロンチウム水が甘くて美味しいです。'
-            }
-        },
         shop: {
           title: 'enGo Shop',
-          lede: 'コミュニティ向けサブスクと近隣マーケット、ご自宅の玄関まで。コミュニティが信頼する店舗から生鮮・日用品・スマートホーム用品を注文でき、荷物がロビーに届くとシステムが受け取りをお知らせします。',
+          lede: '近隣マーケット、ご自宅の玄関まで。コミュニティが信頼する店舗から生鮮・日用品・スマートホーム用品を注文でき、荷物がロビーに届くとシステムが受け取りをお知らせします。',
           points: {
             p1: { title: '近隣マーケット', body: 'コミュニティが信頼する店舗が生鮮・日用品・健康食品・スマートホーム用品を出品。検索または閲覧してカートに入れ、決済すればコミュニティ内で配送されます。' },
-            p2: { title: 'サブスクプラン', body: 'シルバー・ゴールド・プラチナの 3 プラン。毎週の生鮮直送、毎月の日用品補給、全店割引。いつでも一時停止・変更でき、縛りはありません。' },
+            p2: { title: '共同購入とクーポン', body: '近隣での共同購入と店舗クーポン。お支払いはクレジットカードで、電子インボイスを発行します。' },
             p3: { title: 'ストアのサイトで買い物', body: '買い物自体はストアのサイトで行います。' }
           },
           note: 'enGo Shop は新バージョンになりました。同じストアが新しいプラットフォームで運営されています。注文・返品・配送についてはストアのサポートへ。',
           cta: 'ストアを開く',
-          ctaPlans: 'プランを見る',
           alt: 'enGo Shop のトップページ',
           caption: 'shoph5.smtengo.com、2026 年 9 月公開の新しいストア。'
         },

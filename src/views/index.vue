@@ -1,32 +1,10 @@
 <template>
   <main class="hm" ref="motionRoot">
-    <!-- ─── HERO (white): copy left, the living house right. Design pass 2026-11-05
-         ("more active, not so AI like"): the centred stack + a second copy of the
-         tablet mockup read as template. The house is enGo's own illustrated loop
-         (video/src/HeroLoop.tsx, Aug 2026): rooms light when people come home and go
-         dark when they leave, the 回家 / 離家 scenes made visible. The real tablet
-         and phone screens stay in the next tile. -->
-    <section id="home" class="hm-tile hm-tile-white hm-hero">
-      <div class="hm-wrap hm-hero-grid">
-        <div class="hm-hero-copy">
-          <h1 class="hm-title">{{ $t('pageTitle') }}</h1>
-          <p class="hm-lede">{{ locale.startsWith('zh') ? $t('paragraph1') : $t('paragraphEn') }}</p>
-          <p class="hm-kicker">{{ $t('intextLogo') }}</p>
-          <div class="hm-cta-row">
-            <router-link to="/contact" class="hm-pill hm-pill-primary" @click="trackCta('hero')">{{ T.cta }}</router-link>
-            <router-link to="/product" class="hm-pill hm-pill-ghost">{{ T.seeProduct }}</router-link>
-          </div>
-          <a href="https://lin.ee/THIUSjW" class="hm-link" target="_blank" rel="noopener" data-track="home:line" @click="trackCta('line')">{{ T.lineCta }}<span class="hm-chev" aria-hidden="true">›</span></a>
-        </div>
-        <figure class="hm-hero-house">
-          <video ref="heroVideo" class="hm-house-video" autoplay muted loop playsinline preload="metadata"
-                 poster="/images/hero-home.jpg" :aria-label="T.houseAlt" width="1080" height="1350">
-            <source src="/videos/hero-loop.mp4" type="video/mp4" />
-          </video>
-          <figcaption class="hm-cap hm-house-cap">{{ T.houseCap }}</figcaption>
-        </figure>
-      </div>
-    </section>
+    <!-- ─── HERO: the building you already live in (facelift 2026-11-24, Sean approved the
+         realistic comp). One ordinary Taiwanese mixed-use building at dusk; each lit window
+         opens a solution, the front desk by the lobby door starts the conversation. -->
+    <BuildingHero id="home" />
+    <SolutionRooms />
 
     <!-- ─── THREE INTERFACES, ONE ACCOUNT (parchment tile; copy mirrors /product §2.3) -->
     <section id="interfaces" class="hm-tile hm-tile-parchment">
@@ -37,17 +15,17 @@
         </header>
         <div class="hm-if-grid" data-reveal-group>
           <div class="hm-if-item hm-if-tablet">
-            <div class="hm-plate"><img src="/images/screens/01-home-tablet.png" :alt="T.altTablet" width="2000" height="1200" loading="lazy" /></div>
+            <div class="hm-plate"><picture class="pic-block"><source type="image/webp" srcset="/images/screens/01-home-tablet-1000.webp 1000w, /images/screens/01-home-tablet.webp 2000w" sizes="(max-width: 760px) 92vw, 640px" /><img src="/images/screens/01-home-tablet.png" :alt="T.altTablet" width="2000" height="1200" loading="lazy" /></picture></div>
             <p class="hm-cap"><strong>{{ T.ifTablet }}</strong>{{ T.ifTabletCap }}</p>
           </div>
           <!-- One phone column for both stores (review 2026-11-05): the Android column was
                an empty box holding a badge, and there is no Android screenshot to put in it. -->
           <div class="hm-if-item hm-if-phone">
-            <div class="hm-iphone"><img src="/images/screens/12-home-iphone.png" :alt="T.altPhone" width="800" height="1731" loading="lazy" /></div>
+            <div class="hm-iphone"><picture class="pic-block"><source type="image/webp" srcset="/images/screens/12-home-iphone-400.webp 400w, /images/screens/12-home-iphone.webp 800w" sizes="(max-width: 760px) 70vw, 360px" /><img src="/images/screens/12-home-iphone.png" :alt="T.altPhone" width="800" height="1731" loading="lazy" /></picture></div>
             <p class="hm-cap"><strong>iPhone / iPad</strong>{{ T.ifIosCap }}</p>
             <p class="hm-cap"><strong>{{ T.ifAndroid }}</strong>{{ T.ifAndroidCap }}</p>
             <div class="hm-if-stores">
-              <a class="hm-store" href="https://apps.apple.com/app/id6680188565" target="_blank" rel="noopener" data-track="home:app-store">
+              <a class="hm-store" href="https://apps.apple.com/tw/app/id6680188565" target="_blank" rel="noopener" data-track="home:app-store">
                 <img :src="locale.startsWith('zh') ? '/images/badges/app-store-zh-tw.svg' : '/images/badges/app-store-en.svg'" :alt="T.altAppStore" width="120" height="40" loading="lazy" />
               </a>
               <a class="hm-store hm-store-google" href="https://play.google.com/store/apps/details?id=tw.smtengo.engohome.android" target="_blank" rel="noopener" data-track="home:google-play">
@@ -65,7 +43,7 @@
          card of the real 場景 screen (10-scenes-tablet.png, crop only). It is an
          annotation, not UI. Pauses on hover/focus; with reduced motion it does not
          advance. All four texts stay in the DOM (no hidden content). -->
-    <section id="day" ref="dayRoot" class="hm-tile hm-tile-dark"
+    <section id="day" ref="dayRoot" class="hm-tile hm-tile-dark hm-day" :data-day="day"
              @mouseenter="dayHover = true" @mouseleave="dayHover = false"
              @focusin="dayHover = true" @focusout="dayHover = false">
       <div class="hm-wrap hm-day-layout">
@@ -89,10 +67,13 @@
           </p>
         </div>
         <figure class="hm-day-screen" data-reveal>
+          <!-- The room light behind the tablet follows the scene: morning wash, out when
+               you leave, warm when you are home, a low amber at night. Decoration only. -->
+          <span class="hm-day-glow" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
           <div class="hm-plate hm-day-plate">
             <span class="hm-day-shot">
               <img src="/images/screens/10-scenes-tablet.png" :alt="T.capScenes" width="2000" height="1200" loading="lazy" />
-              <span class="hm-day-ring" :style="{ left: DAY_RING[day] + '%' }" aria-hidden="true"></span>
+              <span class="hm-day-ring" :style="{ left: DAY_RING[day] + '%' }" aria-hidden="true"><span :key="'tap' + dayTick" class="hm-day-tap"></span></span>
             </span>
           </div>
           <figcaption class="hm-cap hm-cap-on-dark">{{ T.dayScreenCap }}</figcaption>
@@ -179,15 +160,11 @@
       </div>
     </section>
 
-    <!-- ─── NEWS (folio kept, parchment) ─────────────────────────────── -->
-    <section id="news" class="hm-tile hm-tile-parchment hm-news">
-      <div class="hm-wrap">
-        <header class="hm-head" data-reveal>
-          <h2 class="hm-h2">{{ $t('newsTitle') }}</h2>
-        </header>
-        <NewsFolio :items="newsItems" />
-      </div>
-    </section>
+    <!-- ─── NEWS: the lobby notice board (building world) ─────────────── -->
+    <NewsBoard />
+
+    <!-- ─── Questions asked at the desk before starting ─────────────────── -->
+    <DeskQa />
 
     <!-- ─── CTA (dark tile) ──────────────────────────────────────────── -->
     <section id="cta" class="hm-tile hm-tile-dark hm-cta">
@@ -205,18 +182,20 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import newsData from '@/data/news.json'
-import casesData from '@/data/cases.json'
-import HomeLivingLines from '@/components/HomeLivingLines.vue'
-import NewsFolio from '@/components/NewsFolio.vue'
+// Below the fold and heavy (GSAP + plugins, the full case list): load after first paint, not before it.
+// Both used to sit on the hero's critical path on phones (mobile trace, 2026-12-23).
+const HomeLivingLines = defineAsyncComponent(() => import('@/components/HomeLivingLines.vue'))
+import BuildingHero from '@/components/BuildingHero.vue'
+import SolutionRooms from '@/components/SolutionRooms.vue'
+import NewsBoard from '@/components/NewsBoard.vue'
+import DeskQa from '@/components/DeskQa.vue'
 import { useEditorialMotion } from '@/composables/useEditorialMotion'
 import { useAnalytics } from '@/utils/analytics'
 
 const { locale } = useI18n()
 const { trackEvent } = useAnalytics()
-const newsItems = ref(newsData as any)
 const motionRoot = ref<HTMLElement | null>(null)
 useEditorialMotion(motionRoot)
 
@@ -226,11 +205,12 @@ const pick = (o: any) => (o ? (o[locale.value] ?? (isZh() ? o.zh : o.en) ?? o.zh
 
 // Proof uses only cases that carry a real photograph (the shared illustration
 // is `case-home.jpg`); the two showrooms are linked by name, not shown as photos.
-const cases = casesData as any[]
+const cases = shallowRef<any[]>([])
+onMounted(() => { import('@/data/cases.json').then((m) => { cases.value = m.default as any[] }) })
 const hasPhoto = (c: any) => typeof c.image === 'string' && !c.image.endsWith('case-home.jpg')
-const proofCases = computed(() => cases.filter((c) => hasPhoto(c) && c.category?.en !== 'Property Development').slice(0, 2))
-const bmsCase = computed(() => cases.find((c) => hasPhoto(c) && c.category?.en === 'Property Development') ?? null)
-const showrooms = computed(() => cases.filter((c) => c.category?.en === 'Showroom'))
+const proofCases = computed(() => cases.value.filter((c) => hasPhoto(c) && c.category?.en !== 'Property Development').slice(0, 2))
+const bmsCase = computed(() => cases.value.find((c) => hasPhoto(c) && c.category?.en === 'Property Development') ?? null)
+const showrooms = computed(() => cases.value.filter((c) => c.category?.en === 'Showroom'))
 
 const trackCta = (location: string) => trackEvent('cta_click', { location, page: 'home' })
 
@@ -395,40 +375,44 @@ const T = computed(() => COPY[locale.value] ?? COPY.en)
 <style scoped lang="scss">
 @import '../css/utils/variables';
 
-// ─── Apple-profile tokens (design-md/apple, copied, not recalled) ───────────
-// ink #1d1d1f · parchment #f5f5f7 · dark tile #272729 / #2a2a2c · hairline #e0e0e0
-// body-muted-on-dark #cccccc · ink-muted-48 #7a7a7a · product shadow rgba(0,0,0,.22) 3px 5px 30px
-// Accent is enGo orange ($brand-orange / $brand-orange-text), the one interactive colour.
-$ink: #1d1d1f;
-$ink-48: #7a7a7a; // profile: disabled / micro legal only
-$ink-80: #333333; // profile: ink-muted-80, AA on white and parchment
-$parchment: #f5f5f7;
-$tile-dark: #272729;
-$tile-dark-2: #2a2a2c;
-$hairline: #e0e0e0;
-$on-dark-muted: #cccccc;
+// ─── Building-world tokens (DESIGN.md; critique F2/F8, 2026-12-20) ─────────
+// The home middle used the old Apple profile (white / #f5f5f7 / #272729). It now takes the
+// same palette as the hero and the solution rooms: terrazzo paper and band, world ink,
+// one dusk-ink band, window-glow on green, action for fills and links.
+$ink: #1c2430;
+$ink-48: #4a525c;
+$ink-80: #4a525c;
+$paper: #fbf8f2;
+$parchment: #e6e0d5;
+$tile-dark: #0b121c;
+$tile-dark-2: #18222e;
+$hairline: rgba(28, 36, 48, .14);
+$on-dark-muted: rgba(251, 248, 242, .86);
+$orange2: #ffd2a6;
+$brand-orange-text: #b3460f;
+$brand-orange: #c94f12;
 $product-shadow: rgba(0, 0, 0, .22) 3px 5px 30px 0;
 $display: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
 
-.hm { background: #fff; color: $ink; font-family: $display; }
+.hm { background: $paper; color: $ink; font-family: $display; }
 .hm a:focus-visible { outline: 2px solid $brand-orange-text; outline-offset: 3px; }
 .hm-tile-dark a:focus-visible { outline-color: $orange2; }
-.hm-wrap { max-width: 1240px; margin: 0 auto; padding-inline: clamp(20px, 5vw, 64px); }
+.hm-wrap { max-width: calc(var(--w-max) + 2 * var(--w-gutter)); margin: 0 auto; padding-inline: var(--w-gutter); }
 .hm-center { text-align: center; }
 
 // Tiles: edge to edge, 0 gap, the colour change is the divider.
-.hm-tile { padding: clamp(64px, 9vw, 112px) 0; }
-.hm-tile-white { background: #fff; color: $ink; }
+.hm-tile { padding: clamp(48px, 9vw, 112px) 0; }
+.hm-tile-white { background: $paper; color: $ink; }
 .hm-tile-parchment { background: $parchment; color: $ink; }
-.hm-tile-dark { background: $tile-dark; color: #fff; .hm-h2 { color: #fff; } .hm-lead, .hm-moment-body { color: $on-dark-muted; } }
+.hm-tile-dark { background: $tile-dark; color: $paper; .hm-h2 { color: #fff; } .hm-lead, .hm-moment-body { color: $on-dark-muted; } }
 
 // ─── type ladder: 600 / 400 / 300, negative tracking at display sizes ─────
 .hm-h2 {
-  font-family: $display; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; margin: 0; color: inherit;
-  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-family: $display; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; margin: 0; color: inherit;
+  font-size: var(--fs-h2);
 }
 .hm-lead { font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-weight: 400; line-height: 1.4; letter-spacing: -.005em; color: $ink; margin: 14px auto 0; max-width: 34em; }
-.hm-head { margin-bottom: clamp(36px, 5vw, 64px); }
+.hm-head { margin-bottom: clamp(28px, 5vw, 64px); }
 .hm-head-split {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px clamp(32px, 5vw, 80px); align-items: end;
   .hm-h2, .hm-lead { margin: 0; }
@@ -446,14 +430,14 @@ $display: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
   transition: transform .15s ease, background .2s ease; &:active { transform: scale(.95); }
 }
 // $brand-orange-text as the fill: white label reaches 5.27:1 (AA); $brand-orange itself is only 3.7:1.
-.hm-pill-primary { background: $brand-orange-text; color: #fff; &:hover { background: darken($brand-orange-text, 6%); } }
+.hm-pill-primary { background: $brand-orange; color: #fff; &:hover { background: $brand-orange-text; } }
 .hm-pill-ghost { color: $brand-orange-text; border: 1px solid $brand-orange-text; &:hover { background: rgba($brand-orange, .06); } }
 .hm-pill-ghost-dark { color: #fff; border-color: rgba(255, 255, 255, .55); &:hover { background: rgba(255, 255, 255, .08); } }
-.hm-link { color: $brand-orange-text; text-decoration: none; font-size: 1.0625rem; letter-spacing: -.022em; &:hover { text-decoration: underline; } }
-.hm-link-on-dark { color: $orange2; }
+.hm-link { display: inline-flex; align-items: center; min-height: 44px; color: $brand-orange-text; text-decoration: none; font-size: 1.0625rem; letter-spacing: -.022em; &:hover { text-decoration: underline; } }
+.hm-link-on-dark { color: $orange2; font-size: 1.1875rem; font-weight: 600; }
 .hm-chev { margin-left: .25em; }
 .hm-cta-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 28px; }
-.hm-center .hm-cta-row + .hm-link { display: inline-block; margin-top: 18px; }
+.hm-center .hm-cta-row + .hm-link { display: inline-flex; margin-top: 18px; }
 
 // ─── device frames: brushed titanium body (Sean 2026-09-24) + the single product shadow
 @mixin metal-frame($radius, $pad, $glass, $screen-radius) {
@@ -469,7 +453,7 @@ $display: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
 .hm-plate-land img { aspect-ratio: 2000 / 1148; object-fit: cover; object-position: top; }
 .hm-iphone { @include metal-frame(46px, 12px, 6px, 30px); img { aspect-ratio: 800 / 1731; } }
 .hm-iphone-sm { @include metal-frame(34px, 9px, 5px, 22px); }
-.hm-store { display: inline-block; flex: none; line-height: 0; margin-top: 14px; img { height: 40px; width: auto; max-width: none; } }
+.hm-store { display: inline-flex; align-items: center; min-height: 44px; flex: none; line-height: 0; margin-top: 14px; img { height: 40px; width: auto; max-width: none; } }
 .hm-store-google img { height: 58px; margin: -9px -12px; }
 
 // ─── hero ─────────────────────────────────────────────────────────────────
@@ -517,7 +501,23 @@ $display: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
   @media (max-width: 960px) { grid-template-columns: 1fr; }
 }
 .hm-day-list { display: flex; flex-direction: column; margin-bottom: clamp(24px, 3vw, 36px); }
-.hm-day-screen { margin: 0; }
+// clip (not hidden): keeps the glow inside the dark tile without making it a scroll
+// container, so the tablet's view() timeline still follows the page.
+.hm-day { overflow: clip; }
+.hm-day-screen { margin: 0; position: relative; isolation: isolate; }
+// Four light layers, one per scene; only the active one shows (opacity only, so it is cheap).
+.hm-day-glow {
+  position: absolute; inset: -34% -22%; z-index: -1; pointer-events: none;
+  > span { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s cubic-bezier(.22,1,.36,1); }
+  > span:nth-child(1) { background: radial-gradient(60% 56% at 24% 20%, rgba(255, 214, 160, .34), rgba(255, 214, 160, 0) 74%); }
+  > span:nth-child(2) { background: radial-gradient(40% 36% at 50% 50%, rgba(255, 210, 166, .06), rgba(255, 210, 166, 0) 70%); }
+  > span:nth-child(3) { background: radial-gradient(62% 60% at 56% 54%, rgba(242, 107, 33, .58), rgba(242, 107, 33, 0) 76%); }
+  > span:nth-child(4) { background: radial-gradient(54% 40% at 50% 84%, rgba(242, 107, 33, .22), rgba(242, 107, 33, 0) 72%); }
+}
+.hm-day[data-day="0"] .hm-day-glow > span:nth-child(1),
+.hm-day[data-day="1"] .hm-day-glow > span:nth-child(2),
+.hm-day[data-day="2"] .hm-day-glow > span:nth-child(3),
+.hm-day[data-day="3"] .hm-day-glow > span:nth-child(4) { opacity: 1; }
 .hm-day-shot { position: relative; display: block; }
 .hm-cap-on-dark { color: $on-dark-muted; }
 // Annotation ring over the active scene card. Geometry measured on the 2000×1200 PNG.
@@ -529,7 +529,7 @@ $display: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
 .hm-moment {
   position: relative; display: grid; grid-template-columns: auto 1fr; column-gap: 18px; row-gap: 4px; align-items: baseline;
   width: 100%; padding: 16px 0 18px; text-align: left; font: inherit; color: inherit; background: none; border: 0;
-  border-top: 1px solid rgba(255, 255, 255, .18); cursor: pointer; opacity: .5; transition: opacity .3s ease;
+  border-top: 1px solid rgba(255, 255, 255, .18); cursor: pointer; opacity: .7; transition: opacity .3s ease; // .7 keeps the dimmed body text at 5.3:1 on $tile-dark (.5 was 3.45:1, WCAG AA fail)
   &:hover, &.is-on { opacity: 1; }
   &:focus-visible { outline: 2px solid $orange2; outline-offset: 4px; opacity: 1; }
 }
@@ -586,20 +586,35 @@ $display: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
 .hm-showroom {
   border: 1px solid $hairline; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 22px;
   ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; }
-  li { display: flex; flex-direction: column; padding: 12px 0; border-top: 1px solid $hairline; a { color: $ink; font-weight: 600; text-decoration: none; letter-spacing: -.01em; &:hover { color: $brand-orange-text; } } span { font-size: .875rem; color: $ink-80; } }
+  li { display: flex; flex-direction: column; padding: 12px 0; border-top: 1px solid $hairline; a { display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; color: $ink; font-weight: 600; text-decoration: none; letter-spacing: -.01em; &:hover { color: $brand-orange-text; } } span { font-size: .875rem; color: $ink-80; } }
 }
 .hm-showroom-title { font-family: $display; font-weight: 600; font-size: 1.3125rem; letter-spacing: -.01em; line-height: 1.25; margin: 0; }
 
 // ─── news + cta ───────────────────────────────────────────────────────────
-.hm-news { padding-bottom: clamp(40px, 6vw, 72px); }
 .hm-cta .hm-lead { margin-bottom: 0; }
 
 // ─── keyframes ────────────────────────────────────────────────────────────
+// ─── day motion: the scene card is "pressed", the time ticks in, the tablet settles ─
+@media (prefers-reduced-motion: no-preference) {
+  .hm-day-tap {
+    position: absolute; inset: -3px; border-radius: 14px; border: 2px solid $orange2;
+    animation: hmTap .9s cubic-bezier(.16,1,.3,1) .35s both;
+  }
+  .hm-moment.is-on .hm-moment-time { animation: hmTick .5s cubic-bezier(.16,1,.3,1) both; }
+  @supports (animation-timeline: view()) {
+    .hm-day-plate {
+      animation: hmSettle linear both; animation-timeline: view(); animation-range: entry 0% cover 38%;
+    }
+  }
+}
+@keyframes hmTap { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(1.22); } }
+@keyframes hmTick { from { opacity: .2; transform: translateY(.35em); } }
+@keyframes hmSettle { from { transform: perspective(1400px) rotateX(12deg) translateY(36px) scale(.95); } }
 @keyframes hmDayBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes hmRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .hm-kicker, .hm-title, .hm-lede, .hm-hero .hm-cta-row, .hm-hero .hm-link, .hm-hero-house { animation: none; }
-  .hm-day-ring, .hm-moment { transition: none; }
+  .hm-day-ring, .hm-moment, .hm-day-glow > span { transition: none; }
   .hm-pill, .hm-card { transition: none; }
 }
 </style>

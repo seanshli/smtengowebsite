@@ -38,6 +38,20 @@ describe('Simplified Chinese locale covers every customer-facing zh key', () => 
     })
 })
 
+describe('Japanese, French and Spanish locales cover every customer-facing zh key', () => {
+    // paragraph1-4 and threeCoreValue1-3 are zh-only legacy keys, the same list en leaves out.
+    const ZH_ONLY = new Set(['paragraph1', 'paragraph2', 'paragraph3', 'paragraph4', 'threeCoreValue1', 'threeCoreValue2', 'threeCoreValue3'])
+    it.each([['ja', ja], ['fr', fr], ['es', es]] as const)('%s has every non-admin zh key', (_n, loc) => {
+        const keys = new Set(leaves(loc))
+        const missing = leaves(zh).filter((k) => !k.startsWith('admin.') && !ZH_ONLY.has(k) && !keys.has(k))
+        expect(missing, missing.join(', ')).toEqual([])
+    })
+    it.each([['ja', ja], ['fr', fr], ['es', es]] as const)('%s has no English placeholder in the vision block', (_n, loc) => {
+        const sun = get(loc, 'vision.sun.title')
+        expect(sun).not.toBe(get(en, 'vision.sun.title'))
+    })
+})
+
 describe('no locale renders a raw key', () => {
     it.each([
         ['zh', zh], ['zhCN', zhCN], ['en', en], ['fr', fr], ['ja', ja], ['es', es]
@@ -52,7 +66,7 @@ describe('no locale renders a raw key', () => {
 // ---- data files -------------------------------------------------------------------------------------
 const root = resolve(__dirname, '../..')
 const readJson = (f: string) => JSON.parse(readFileSync(resolve(root, 'src/data', `${f}.json`), 'utf-8'))
-const DATA = ['cases', 'packages', 'howto', 'knowledge_base', 'faqs', 'news', 'tutorials', 'legal']
+const DATA = ['cases', 'packages', 'howto', 'knowledge_base', 'faqs', 'news', 'tutorials', 'legal', 'solutions']
 // `{ zh, en }` objects in legal.json that are file hashes / per-language document URLs, not translations.
 const NOT_TRANSLATIONS = new Set(['sha256', 'href'])
 
@@ -76,6 +90,37 @@ describe('data files carry zh, zhCN and en for every localized value', () => {
         expect(hits.length).toBeGreaterThan(0)
         const bad = hits.filter((h) => !filled(h.node.zhCN) || !filled(h.node.en)).map((h) => h.path)
         expect(bad, bad.slice(0, 10).join('\n')).toEqual([])
+    })
+})
+
+describe('data files carry ja, fr and es for every localized value', () => {
+    it.each(DATA)('%s.json', (name) => {
+        const hits = localized(readJson(name))
+        const bad = hits.flatMap((h) => ['ja', 'fr', 'es'].filter((l) => !filled(h.node[l])).map((l) => `${l} ${h.path}`))
+        expect(bad, bad.slice(0, 10).join('\n')).toEqual([])
+    })
+})
+
+// A key that is present but still holds the English text passes the presence test above, so compare values too.
+describe('ja / fr / es data strings are translated, not copies of the English value', () => {
+    const FILES = ['cases', 'howto', 'knowledge_base', 'faqs', 'news']
+    // Proper nouns (project, partner and product names) that are written the same way in every language.
+    const SAME_AS_EN = new Set([
+        'Aiox AI Smart Water Purifier', 'Lihpao Life Science', 'Taya Kitchen', 'Heye Woodwork', 'Hung Sheng Construction', 'Hung Sheng Xin', 'Chang Yi Construction', 'Chang Yi Nan Qing Shan', 'Tainan: Chang Yi Nan Qing Shan', 'enGo AI Smart Hub', 'enGo Control Tablet'
+    ])
+    const englishWords = (s: string) => s.split(/\s+/).filter((w) => /[a-z]{2}/.test(w)).length
+    it.each(FILES)('%s.json', (name) => {
+        const bad: string[] = []
+        for (const h of localized(readJson(name))) {
+            const en: string[] = ([] as string[]).concat(h.node.en ?? [])
+            for (const l of ['ja', 'fr', 'es']) {
+                const val: string[] = ([] as string[]).concat(h.node[l] ?? [])
+                en.forEach((e, i) => {
+                    if (typeof e === 'string' && val[i] === e && englishWords(e) >= 3 && !SAME_AS_EN.has(e)) bad.push(`${l} ${h.path} ${e.slice(0, 40)}`)
+                })
+            }
+        }
+        expect(bad.slice(0, 10).join('\n')).toBe('')
     })
 })
 
@@ -132,6 +177,7 @@ const ENGLISH_NAMES = ['enGo智慧管家', 'enGo 智慧管家', 'enGo AI智慧�
 // next to its English gloss, e.g. 「Inventory (庫存)」. Only these exact labels are tolerated, and only in
 // howto.json / faqs.json / knowledge_base.json; any other CJK in an English value fails.
 const SCREEN_LABELS = [
+    '社區', // app 3.16 Community tab (door access cards)
     '加盟主資料與銀行帳戶', '退款處理中，款項將退回原付款方式', '不追蹤庫存（接單生產）', '另有 N 件保留給未付款訂單', '缺貨／待補貨', '全部標為已讀',
     '已登記到貨通知', '查看分機資訊', '價格與庫存', '庫存數量', '庫存不足', '加盟店財務', '結算撥款', '設定庫存', '到貨通知我', '加入購物車', '前往付款',
     '電鈴通知', '電鈴紀錄', '操作紀錄', '查看攝影機', '繼續付款', '申請退貨', '申請退款', '取消訂單', '送出申請', '已送達大廳', '帳號註銷', '銀行驗證',
@@ -165,5 +211,14 @@ describe('knowledge-base video titles are shown in the visitor\'s language', () 
             expect(v.titles.en, v.title).toBeTruthy()
             expect(ENGLISH_NAMES.reduce((a, w) => a.split(w).join(''), v.titles.en), v.title).not.toMatch(CJK)
         }
+    })
+})
+
+describe('partner names use one English spelling (2026-12-24)', () => {
+    // 大雅 spells itself Taya (tayakitchen.com.tw): 大雅全屋裝修 = Taya Full-Home Renovation, 大雅廚具 = Taya Kitchen.
+    // 合野木業 = Heye Woodwork.
+    const OLD = /Daya |He-Ye|Heye Woodworks|Whole-Home Interiors|Cuisine Taya|Bois He/
+    it.each(['src/data/faqs.json', 'src/data/news.json', 'src/data/tutorials.json', 'src/data/knowledge_base.json', 'src/data/cases.json', 'src/views/ecosystem.vue'])('%s', (file) => {
+        expect(readFileSync(resolve(__dirname, '../..', file), 'utf-8')).not.toMatch(OLD)
     })
 })

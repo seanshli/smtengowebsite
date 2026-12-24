@@ -23,17 +23,47 @@ const stripKeywords = (raw: string): string => {
 
 const COPY: Record<string, string> = {}
 for (const f of ['zh', 'zhCN', 'en', 'ja', 'fr', 'es']) COPY[`src/locale/${f}.ts`] = read(`src/locale/${f}.ts`)
-for (const f of ['cases', 'packages', 'howto', 'faqs', 'news', 'knowledge_base', 'tutorials', 'legal'])
+for (const f of ['cases', 'packages', 'howto', 'faqs', 'news', 'knowledge_base', 'tutorials', 'legal', 'solutions'])
   COPY[`src/data/${f}.json`] = stripKeywords(read(`src/data/${f}.json`))
 for (const f of [...walk('src/views'), ...walk('src/components'), ...walk('src/layout')].filter((p) => p.endsWith('.vue'))) COPY[f] = read(f)
 for (const f of ['public/llms.txt', 'scripts/prerender-meta.mjs', 'index.html']) COPY[f] = read(f)
 
 describe('content rulings 2026-11-10', () => {
+  it('Shop subscription plans are only 接受試點: no plan tiers and no plans link (Sean 2026-12-20)', () => {
+    const banned = /銀卡|银卡|白金卡|Silver, Gold and Platinum|SHOP_URL \+ 'subscriptions'/
+    for (const [f, text] of Object.entries(COPY)) expect(banned.test(text), f).toBe(false)
+    // The Shop tagline no longer leads with subscriptions.
+    const tagline = /社區訂閱|社区订阅|[Cc]ommunity subscriptions?|コミュニティ向けサブスク|[Aa]bonnements de résidence|[Ss]uscripciones comunitarias/
+    for (const [f, text] of Object.entries(COPY)) expect(tagline.test(text), f).toBe(false)
+  })
+
   it('安購 / 安购 appears only inside the store full name 「enGo 安購商城」 / 「enGo 安购商城」', () => {
     for (const [f, text] of Object.entries(COPY)) {
-      const rest = text.replace(/enGo 安購商城/g, '').replace(/enGo 安购商城/g, '')
+      // Sole exception: the Simplified Chinese homepage slogan 「安购理家！什么都不要怕！」 (Sean 2026-11-11).
+      const rest = text.replace(/enGo 安購商城/g, '').replace(/enGo 安购商城/g, '').replace(/安购理家！什么都不要怕！/g, '')
       expect(rest, f).not.toMatch(/安購|安购/)
     }
+  })
+  it('the zhCN slogan is the Mandarin line, not the Hokkien one (Sean 2026-11-11)', () => {
+    expect(read('src/locale/zhCN.ts')).toContain("intextLogo: '安购理家！什么都不要怕！'")
+    expect(read('src/locale/zhCN.ts')).not.toMatch(/虾咪|攏嘸/)
+  })
+  it('news credits partnerships to enGo, not 智管家 (Sean 2026-11-11)', () => {
+    expect(stripKeywords(read('src/data/news.json'))).not.toMatch(/智管家(?!科技)/)
+  })
+  it('legal documents use the enGo brand, keeping only the legal entity names (LG-001..003 A.3)', () => {
+    for (const f of ['terms', 'privacy', 'return-policy']) {
+      const zh = read(`public/${f}.html`)
+      const en = read(`public/${f}-en.html`)
+      expect(zh, f).not.toMatch(/ENGO 智管家|enGo ?智管家|智管家 ?APP|智管家用戶/)
+      expect(zh.replace(/智管家科技股份有限公司/g, ''), f).not.toMatch(/智管家/)
+      expect(en, f).not.toMatch(/enGo Smart Home|enGo智管家/)
+      expect(zh + en, f).not.toMatch(/安購幣|enGo Coin/) // Shop UI names the points 「engo 幣」
+    }
+  })
+  it('English pages call the brand enGo, not enGo Smart Home', () => {
+    expect(read('src/locale/en.ts')).not.toMatch(/enGo Smart Home/)
+    expect(read('scripts/prerender-meta.mjs')).not.toMatch(/enGo Smart Home/)
   })
   it('the old store name 智管家商城 is gone from customer copy', () => {
     for (const [f, text] of Object.entries(COPY)) expect(text, f).not.toMatch(/智管家商城/)
@@ -67,5 +97,28 @@ describe('content rulings 2026-11-10', () => {
     expect(all).toContain('麗寶生醫')
     expect(all).toContain('Lihpao Life Science')
     expect(all).toContain('智能富氧艙優化合作')
+  })
+  it('case records carry no vendor name and no door-lock product or requirement', () => {
+    const text = COPY['src/data/cases.json']
+    expect(text).not.toMatch(/Aqara/i)
+    // No vendor names and no retired enGo air purifier (EAP-01) in case hardware lists.
+    expect(text).not.toMatch(/Daikin|大金|ダイキン/i)
+    expect(text).not.toMatch(/空氣清淨|空气清净|Air Purifier|Purificateur d'air|Purificador de aire|空気清浄機/i)
+    expect(text).not.toMatch(/門鎖|门锁|smart locks?|door ?locks?|serrure|cerradura|スマートロック|ドアロック/i)
+  })
+})
+
+describe('benchmark review fixes (2026-11-13)', () => {
+  const tutorials = JSON.parse(read('src/data/tutorials.json'))
+  it('the tutorial voice step says wall tablet only, in every language', () => {
+    const voice = tutorials.find((c: any) => c.id === 'individual').steps.find((s: any) => /語音/.test(s.title.zh))
+    expect(voice.title.zh).toContain('牆掛平板')
+    for (const l of ['zh', 'zhCN', 'en', 'ja', 'fr', 'es']) expect(voice.content[l], l).toMatch(/牆掛平板|墙挂平板|wall tablet|tablette murale|壁掛けタブレット|tableta de pared/)
+  })
+  it('no unverified "enterprise dashboard" claim', () => {
+    expect(read('src/data/tutorials.json')).not.toMatch(/企業儀表板|企业仪表板|enterprise dashboard|tableau de bord d'entreprise|エンタープライズダッシュボード|panel empresarial/i)
+  })
+  it('no placeholder customer reviews in any locale', () => {
+    for (const f of ['zh', 'zhCN', 'en', 'ja', 'fr', 'es']) expect(read(`src/locale/${f}.ts`), f).not.toMatch(/王小明|Li Hua|reviews: \{/)
   })
 })

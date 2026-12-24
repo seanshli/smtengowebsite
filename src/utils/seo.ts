@@ -1,7 +1,11 @@
 import { nextTick } from 'vue'
 import type { RouteLocationNormalized } from 'vue-router'
-import { i18n } from '../main'
+import { i18n } from '../i18n'
 import { rawMessageIn } from './rawMessage'
+import solutionsData from '@/data/solutions.json'
+import { pickField } from '@/composables/useLocaleText'
+import casesData from '@/data/cases.json'
+import { caseMeta } from './caseMeta.mjs'
 
 const LOCALE_TO_HTML_LANG: Record<string, string> = {
   zh: 'zh-TW',
@@ -58,8 +62,19 @@ export function useSeo() {
     const descKey = to.meta.descKey as string || ''
     const keywordsKey = to.meta.keywordsKey as string || ''
 
-    const title = t(titleKey, to.meta.title as string || 'enGo - 住家與社區合一的智慧生活系統')
-    const description = t(descKey, to.meta.description as string || 'enGo 是住家與社區合一的智慧生活系統。')
+    // Solution pages take their title and description from src/data/solutions.json.
+    const sol = to.meta.seoFrom === 'solution' ? (solutionsData.solutions as any[]).find((x) => x.id === to.params.id) : null
+    // Case pages: same title and description as their prerendered shell (src/utils/caseMeta.mjs).
+    const kase = to.meta.seoFrom === 'case' ? (casesData as any[]).find((c) => String(c.id) === String(to.params.id)) : null
+    const caseMt = kase
+      ? caseMeta(kase, (o) => pickField(locale, o), t('seo.cases.title', 'enGo'), locale.startsWith('zh') || locale === 'ja' ? '、' : '; ')
+      : null
+    const title = sol
+      ? `${pickField(locale, sol.area)}${sol.product ? ' · ' + sol.product : ''} | enGo ${pickField(locale, solutionsData.page.crumb)}`
+      : caseMt ? caseMt[0] : t(titleKey, to.meta.title as string || 'enGo - 住家與社區合一的智慧生活系統')
+    const description = sol
+      ? pickField(locale, sol.lede)
+      : caseMt ? caseMt[1] : t(descKey, to.meta.description as string || 'enGo 是住家與社區合一的智慧生活系統。')
     const keywords = t(keywordsKey, '智管家, enGo, smart home, AIot, 智慧家居')
 
     // 1. Update html lang attribute
@@ -98,7 +113,12 @@ export function useSeo() {
     ensureMeta('name', 'twitter:card', 'summary_large_image')
     ensureMeta('name', 'twitter:title', title)
     ensureMeta('name', 'twitter:description', description)
-    ensureMeta('name', 'twitter:image', `${BASE_URL}/og-image-1200x630.jpg`)
+    // Same image the prerendered shell carries (scripts/prerender-meta.mjs ogImageFor).
+    const ogImage = sol
+      ? `${BASE_URL}/images/og/solution-${sol.id}.jpg`
+      : kase?.image ? BASE_URL + encodeURI(kase.image) : `${BASE_URL}/og-image-1200x630.jpg`
+    ensureMeta('property', 'og:image', ogImage)
+    ensureMeta('name', 'twitter:image', ogImage)
 
     // Canonical and hreflang are NOT touched here on purpose.
     //

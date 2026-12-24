@@ -17,7 +17,7 @@ export const enLocale = {
   // SEO
   seo: {
     notFound: {
-      title: 'Page Not Found | enGo Smart Home',
+      title: 'Page Not Found | enGo',
       description: 'This link may have changed or expired. Return to the home page, or browse our products, case studies and contact details.'
     },
     core: {
@@ -29,20 +29,20 @@ export const enLocale = {
       description: 'How enGo began, and why we build technology that gives every household a genuinely better everyday life.'
     },
     mission: {
-      title: 'Our Mission | enGo Smart Home',
-      description: 'Using AIoT to make the smart home an affordable necessity rather than a luxury.'
+      title: 'Our Mission | enGo: The Smart Home as an Affordable Necessity',
+      description: 'Using AIoT to make the smart home an affordable necessity rather than a luxury. Learn why enGo exists, and talk to our team about your own home.'
     },
     team: {
-      title: 'Leadership Team | enGo Smart Home',
+      title: 'Leadership Team | enGo Founders and Board Advisor',
       description: 'Meet the founders and board advisor behind enGo, spanning AI, operations, design and technology strategy.'
     },
     enviro: {
-      title: 'Environmental Control | enGo Smart Home',
-      description: 'One system for sunlight and temperature, air quality, water management and kitchen safety.'
+      title: 'Environmental Control | enGo for Sunlight, Air, Water & Kitchen',
+      description: 'One system for sunlight and temperature, air quality, water management and kitchen safety. Book a showroom visit to see how it all works together.'
     },
     vision: {
-      title: 'Our Vision | enGo Smart Home',
-      description: 'Cloud storage, connected devices and everyday purchasing on a single platform for the smart home.'
+      title: 'Our Vision | enGo: One Platform for the Smart Home',
+      description: 'Cloud storage, connected devices and everyday purchasing on a single platform for the smart home. See where enGo is heading, and get in touch with the team.'
     },
     ecosystem: {
       title: 'Smart Ecosystem | The enGo AIoT Platform',
@@ -54,20 +54,20 @@ export const enLocale = {
       keywords: 'enGo, Smart Home, AIot, Water Purifier, Home Automation'
     },
     home: {
-      title: 'enGo Smart Home: AI for Sunlight, Air, Water & Food',
-      description: 'enGo integrates sunlight, air, water and food with AI, connecting your whole home through one intelligent hub.'
+      title: 'enGo | Easier days, hidden in what you already have',
+      description: 'enGo is a smart-living system for the home and the community: wall tablet, phone app and cloud service for lights, air conditioning, curtains and sensors, plus community notices, repairs and facility booking.'
     },
     product: {
       title: 'Products | enGo AI Hub, Water System & enGo Shop',
-      description: 'The enGo AI control tablet, the Shui Wei Yang smart water system, environmental control, and enGo Shop for community subscriptions and a neighbourhood marketplace.'
+      description: 'The enGo AI control tablet, the Shui Wei Yang smart water system, environmental control, and enGo Shop for a neighbourhood marketplace.'
     },
     cases: {
-      title: 'Case Studies | enGo Installations',
-      description: 'Real homes, offices and developments running enGo, what was installed and what changed.'
+      title: 'Case Studies | enGo Installations in Homes and Developments',
+      description: 'Real homes, offices and developments running enGo: what was installed, how it was set up and what changed. Book a showroom visit to see it in person.'
     },
     tutorial: {
       title: 'Tutorials | Getting Started with enGo',
-      description: 'Step-by-step guides and videos for setting up and living with your enGo system.'
+      description: 'Step-by-step guides and videos for setting up and living with your enGo system, organised by feature: device control, scenes, device data and more.'
     },
     about: {
       title: 'About | Our Vision & Mission',
@@ -78,12 +78,12 @@ export const enLocale = {
       description: 'Every legal document for store customers, households, developments and partners, in Traditional Chinese and English, with a review acknowledgement form.'
     },
     contact: {
-      title: 'Contact Us | Talk to enGo',
-      description: 'Interested in enGo? Send us a message or reach us on LINE and a specialist will get back to you.'
+      title: 'Contact Us | Talk to enGo about Home, Building, Care or Shop',
+      description: 'Interested in enGo? Send us a message or reach us on LINE, and a specialist will get back to you and arrange a showroom visit and planning advice.'
     },
     packages: {
-      title: 'Packages | enGo Smart Home',
-      description: 'Choose the smart home package that fits your space, your budget and how you actually live.'
+      title: 'Smart Home Packages | enGo Basic, Advanced & Luxury Editions',
+      description: 'Choose the smart home package that fits your space: Basic, Advanced and Luxury editions, with the functions, scenes and equipment list of each. Ask us for details.'
     },
     login: {
       title: 'Login | enGo Management System',
@@ -150,7 +150,7 @@ export const enLocale = {
   // WHY enGo section
   whyEngoTitle: 'Why  enGo',
   whyEngoTagline1: 'One Brain. One Home.',
-  whyEngoTagline2: 'One brain controls the entire home.',
+  whyEngoTagline2: 'Lights, air, curtains and security, all on one enGo hub.',
   whyEngoBenefit1: '✓ Cross-brand Integration',
   whyEngoBenefit2: '✓ One-touch Scene Automation',
   whyEngoBenefit3: '✓ Local Installation & Maintenance',
@@ -249,7 +249,7 @@ export const enLocale = {
   name: 'Name',
   chatbotTitle: 'enGo Assistant',
   login: 'Log in',
-  brandName: 'enGo Smart Home',
+  brandName: 'enGo',
   reviewNamePlaceholder: 'Your name',
   reviewCommentPlaceholder: 'Your feedback...',
   reviewThanks: 'Thank you for your review!',
@@ -299,7 +299,7 @@ export const enLocale = {
   loginPage: {
     userLogin: 'User Login',
     workerLogin: 'Employee Login',
-    welcome: 'Welcome to enGo Smart Home System',
+    welcome: 'Welcome to enGo',
     username: 'Username / Email',
     password: 'Password',
     submit: 'Login',
@@ -415,29 +415,16 @@ export const enLocale = {
       desc: '*Includes the enGo AI control tablet, the Shui Wei Yang AI smart water system, three years of filter cartridges and installation',
       btn: 'Buy Now'
     },
-    reviews: {
-      title: 'User Reviews',
-      add: 'Write a Review',
-      sample1: {
-        name: 'Xiao Ming',
-        comment: 'The AI Hub is fantastic, voice control is very responsive!'
-      },
-      sample2: {
-        name: 'Li Hua',
-        comment: 'Water quality improved noticeably, the Sr water tastes sweet.'
-      }
-    },
     shop: {
       title: 'enGo Shop',
-      lede: 'Community subscriptions and a neighbourhood marketplace, delivered to your door. Order fresh food, daily essentials and smart-home add-ons from merchants your community trusts; when the parcel reaches the lobby, the system tells you to pick it up.',
+      lede: 'A neighbourhood marketplace, delivered to your door. Order fresh food, daily essentials and smart-home add-ons from merchants your community trusts; when the parcel reaches the lobby, the system tells you to pick it up.',
       points: {
         p1: { title: 'Neighbourhood marketplace', body: 'Merchants trusted by your community list fresh produce, household goods, health foods and smart-home accessories; search or browse, add to cart, check out, delivered within the community.' },
-        p2: { title: 'Subscription plans', body: 'Silver, Gold and Platinum: weekly fresh produce, monthly household essentials and store-wide discounts. Pause or change any time, no lock-in.' },
+        p2: { title: 'Group buying and coupons', body: 'Neighbourhood group buys and merchant coupons; pay by credit card, with an e-invoice.' },
         p3: { title: 'Shop on the store site', body: 'Shopping itself happens on the store site.' }
       },
       note: 'enGo Shop has moved to a new version: the same shop, on a new platform. For orders, returns and delivery, contact the store\'s own support.',
       cta: 'Open enGo Shop',
-      ctaPlans: 'See the plans',
       alt: 'enGo Shop home page',
       caption: 'shoph5.smtengo.com, the new storefront launched in September 2026.'
     },

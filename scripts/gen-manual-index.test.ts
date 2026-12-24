@@ -26,7 +26,7 @@ describe('商城使用手冊 on /tutorial', () => {
   })
 
   it('carries file name, version and month/year on every manual', () => {
-    for (const m of manuals) expect(m.docMeta, m.id).toMatch(/^智管家商城_使用手冊_\S+ · v\d+\.\d+ · \d{4} 年 \d{1,2} 月$/)
+    for (const m of manuals) expect(m.docMeta, m.id).toMatch(/^enGo安購商城_使用手冊_\S+ · v\d+\.\d+ · \d{4} 年 \d{1,2} 月$/)
   })
 
   it('finds the November topics in the right manual', () => {
@@ -34,7 +34,8 @@ describe('商城使用手冊 on /tutorial', () => {
     expect(top('到貨通知').manualId).toBe('customer')
     expect(top('繼續付款').manualId).toBe('customer')
     expect(top('接單生產')).toBeTruthy()
-    expect(top('加盟主').manualId).toBe('franchise')
+    // 商家端也有加盟章節，同分時順序不固定；加盟店端須在前兩名
+    expect(searchManuals(manuals, '加盟主').slice(0, 2).map((r) => r.manualId)).toContain('franchise')
     expect(searchManuals(manuals, 'qwertyzxcv')).toEqual([])
     expect(top('到貨通知').url).toMatch(/^\/manuals\/shop-customer\.html#/)
   })

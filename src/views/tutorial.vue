@@ -1,9 +1,9 @@
 <template>
   <div class="tt">
-    <!-- tile 1 (white): page title, lead, the three persona cards -->
+    <!-- band 1 (paper): page title, lead, the three persona panels -->
     <section class="tt-tile tt-tile-white tt-head">
       <div class="tt-wrap">
-        <header class="tt-masthead tt-center">
+        <header class="tt-masthead">
           <h1 class="tt-title">{{ $t('tutorialTitle') }}</h1>
           <p class="tt-lede">{{ $t('tutorialSubtitle') }}</p>
         </header>
@@ -25,7 +25,7 @@
                 <li v-for="(partner, pIdx) in item.partners" :key="pIdx" class="partner-item">
                   <span class="partner-category">{{ (partner.category as any)[locale] || (partner.category as any)['zh'] }}: </span>
                   <a :href="partner.url" target="_blank" rel="noopener" class="partner-name" @click.stop>
-                    {{ (partner.name as any)[locale] || (partner.name as any)['zh'] }}<span class="tt-chev" aria-hidden="true">›</span>
+                    {{ (partner.name as any)[locale] || (partner.name as any)['zh'] }}<IconArrow external class="tt-chev" />
                   </a>
                 </li>
               </ul>
@@ -40,7 +40,7 @@
          內容來自 src/data/howto.json，截圖多數為 enGo 3.2.2（489）實機擷取，庫存管理與通知頁為較新版本重拍。 -->
     <section id="howto" class="tt-tile tt-tile-parchment howto-section">
       <div class="tt-wrap">
-        <header class="tt-head-block tt-center">
+        <header class="tt-head-block">
           <h2 class="tt-h2">{{ howtoHeading }}</h2>
           <p class="tt-lead">{{ howtoSubheading }}</p>
         </header>
@@ -84,7 +84,7 @@
               </span>
               <span class="howto-module-meta">
                 <span class="howto-module-count">{{ m.steps.length }} {{ stepsLabel }}</span>
-                <span class="howto-chevron" aria-hidden="true">&#x25BC;</span>
+                <span class="howto-chevron" aria-hidden="true"><IconChevron /></span>
               </span>
             </button>
 
@@ -161,7 +161,7 @@
     <!-- anchor target for the 常見問題 links in the header and footer (tile 3, white) -->
     <section id="faq" class="tt-tile tt-tile-white faq-section">
       <div class="tt-wrap">
-        <header class="tt-head-block tt-center">
+        <header class="tt-head-block">
           <h2 class="tt-h2">{{ $t('faqTitle') }}</h2>
         </header>
 
@@ -191,13 +191,13 @@
           <section v-for="g in faqGroups" :key="g.key" class="faq-group" :class="{ open: openFaqGroups.has(g.key) }">
             <button type="button" class="faq-group-head" :aria-expanded="openFaqGroups.has(g.key) ? 'true' : 'false'" @click="toggleFaqGroup(g.key)">
               <span class="faq-group-title">{{ g.label }}</span>
-              <span class="faq-group-meta"><span class="faq-group-count">{{ g.items.length }}</span><span class="faq-group-chevron" aria-hidden="true">&#x25BC;</span></span>
+              <span class="faq-group-meta"><span class="faq-group-count">{{ g.items.length }}</span><span class="faq-group-chevron" aria-hidden="true"><IconChevron /></span></span>
             </button>
             <div v-if="openFaqGroups.has(g.key)" class="faq-container">
               <div v-for="faq in g.items" :key="faq.id" class="faq-item" :class="{ open: openFaqId === faq.id }" @click="toggleFaq(faq)">
                 <div class="faq-header">
                   <h3 class="question">Q: {{ (faq.question as any)[locale] || (faq.question as any)['zh'] }}</h3>
-                  <span class="faq-toggle" :class="{ rotated: openFaqId === faq.id }">&#x25BC;</span>
+                  <span class="faq-toggle" :class="{ rotated: openFaqId === faq.id }" aria-hidden="true"><IconChevron /></span>
                 </div>
                 <transition name="faq-expand">
                   <div v-if="openFaqId === faq.id" class="faq-body">
@@ -219,7 +219,7 @@
           >
             <div class="faq-header">
               <h3 class="question">Q: {{ (faq.question as any)[locale] || (faq.question as any)['zh'] }}</h3>
-              <span class="faq-toggle" :class="{ rotated: openFaqId === faq.id }">&#x25BC;</span>
+              <span class="faq-toggle" :class="{ rotated: openFaqId === faq.id }" aria-hidden="true"><IconChevron /></span>
             </div>
             <transition name="faq-expand">
               <div v-if="openFaqId === faq.id" class="faq-body">
@@ -232,9 +232,9 @@
       </div>
     </section>
 
-    <!-- tile 4 (dark): video guides -->
+    <!-- band 4 (dusk ink): video guides -->
     <section class="tt-tile tt-tile-dark video-cta-section">
-      <div class="tt-wrap tt-center">
+      <div class="tt-wrap">
         <h2 class="tt-h2">{{ $t('watchTutorials') }}</h2>
         <p class="tt-lead">{{ $t('videoGuideDesc') }}</p>
 
@@ -262,6 +262,8 @@
 </template>
 
 <script setup lang="ts">
+import IconChevron from '@/components/IconChevron.vue'
+import IconArrow from '@/components/IconArrow.vue'
 import tutorialsData from '@/data/tutorials.json'
 import faqsData from '@/data/faqs.json'
 import knowledgeBaseData from '@/data/knowledge_base.json'
@@ -598,125 +600,139 @@ onUnmounted(() => {
 </script>
 
 <style scoped lang="scss">
-@import '../css/utils/variables';
+@import '../css/utils/variables'; // $product-shadow for the device frames
+@import '../css/utils/world';
 
-// Apple-profile tiles (DESIGN.md enGo addendum; reference: src/views/index.vue)
-.tt { background: #fff; color: $ink; font-family: $display-font; }
-.tt a:focus-visible, .tt button:focus-visible, .tt .tutorial-card:focus-visible { outline: 2px solid $brand-orange-text; outline-offset: 3px; }
-.tt-tile-dark a:focus-visible, .tt-tile-dark button:focus-visible { outline-color: $orange2; }
-.tt-wrap { max-width: 1240px; margin: 0 auto; padding-inline: clamp(20px, 5vw, 64px); }
-.tt-center { text-align: center; }
-.tt-tile { padding: clamp(64px, 9vw, 112px) 0; }
-.tt-tile-white { background: #fff; color: $ink; }
-.tt-tile-parchment { background: $parchment; color: $ink; }
-.tt-tile-dark { background: $tile-dark; color: #fff; .tt-h2 { color: #fff; } .tt-lead { color: $on-dark-muted; } }
-.tt-chev { margin-left: .25em; }
+// Building world (DESIGN.md): terrazzo paper and band, left-aligned on the world grid, hairline rows
+// instead of grey cards, neutral chips with a dusk-ink selected state, one dusk-ink band.
+.tt { background: $w-paper; color: $w-ink; }
+.tt a:focus-visible, .tt button:focus-visible, .tt .tutorial-card:focus-visible, .tt input:focus-visible { @include w-focus; }
+.tt-tile-dark a:focus-visible, .tt-tile-dark button:focus-visible { @include w-focus(true); }
+.tt-wrap { max-width: calc(var(--w-max) + 2 * var(--w-gutter)); margin: 0 auto; padding-inline: var(--w-gutter); }
+.tt-tile { padding: clamp(56px, 8vw, 104px) 0; }
+.tt-tile-white { background: $w-paper; color: $w-ink; }
+.tt-tile-parchment { background: $w-band; color: $w-ink; }
+.tt-tile-dark { background: $w-dark; color: $w-paper; .tt-h2 { color: $w-paper; } .tt-lead { color: rgba($w-paper, .86); } }
+.tt-chev { margin-left: .3em; font-size: .85em; }
 
-// ─── type ladder ──────────────────────────────────────────────────────────
-.tt-head { padding-top: clamp(84px, 9vw, 104px); }
-.tt-masthead { margin-bottom: clamp(40px, 6vw, 72px); }
-.tt-title {
-  font-family: $display-font; font-weight: 600; letter-spacing: -.03em; line-height: 1.05; color: $ink; margin: 0;
-  font-size: clamp(2.6rem, 6.4vw, 5rem);
-}
-.tt-lede { font-size: clamp(1.2rem, 1.9vw, 1.6rem); font-weight: 300; line-height: 1.4; color: $ink; max-width: 30em; margin: 18px auto 0; }
-.tt-h2 { font-family: $display-font; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; margin: 0; color: inherit; font-size: clamp(2rem, 3.6vw, 3rem); }
-.tt-lead { font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-weight: 400; line-height: 1.4; letter-spacing: -.005em; color: $ink; margin: 14px auto 0; max-width: 34em; }
-.tt-head-block { margin-bottom: clamp(28px, 4vw, 48px); }
+// ─── type ─────────────────────────────────────────────────────────────────
+.tt-head { padding-top: clamp(104px, 11vw, 136px); }
+.tt-masthead { margin-bottom: clamp(32px, 4.5vw, 56px); max-width: 44em; }
+.tt-title { margin: 0; color: $w-ink; font-size: var(--fs-h1); font-weight: 600; line-height: 1.16; letter-spacing: -.02em; text-wrap: balance; }
+.tt-lede { margin: 16px 0 0; max-width: 40em; color: $w-muted; font-size: clamp(1rem, 1.25vw, 1.15rem); line-height: 1.75; }
+.tt-h2 { margin: 0; color: inherit; font-size: var(--fs-h2); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.tt-lead { margin: 14px 0 0; max-width: 40em; color: $w-muted; font-size: clamp(1rem, 1.25vw, 1.15rem); line-height: 1.75; }
+.tt-head-block { margin-bottom: clamp(28px, 4vw, 44px); }
 
 :deep(.step-link) {
-  color: $brand-orange-text; text-decoration: none; cursor: pointer;
-  &:hover { text-decoration: underline; }
+  color: $w-action-hover; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer;
+  &:hover { text-decoration-thickness: 2px; }
 }
 
-// ─── persona cards: parchment, hairline, radius 18, no shadow ─────────────
+// ─── persona panels: white on paper, hairline edge, no shadow ─────────────
 .tutorial-grid {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start;
-  // three personas, three weights: the owner card leads (design review 2026-09-22)
+  // three personas, three weights: the owner panel leads (design review 2026-09-22)
   @media (min-width: 1069px) { grid-template-columns: 1.35fr 1fr 1fr; }
   @media (max-width: 1068px) { grid-template-columns: 1fr 1fr; .tutorial-card:first-child { grid-column: 1 / -1; } }
   @media (max-width: 640px) { grid-template-columns: 1fr; }
 }
-.tutorial-card {
-  background: $parchment; border: 1px solid $hairline; border-radius: 18px; padding: clamp(24px, 3vw, 36px); cursor: pointer;
-}
-.tutorial-card-title { margin: 0 0 12px; font-family: $display-font; font-weight: 600; font-size: 1.75rem; line-height: 1.15; letter-spacing: -.02em; color: $ink; }
-.tutorial-card-desc { margin: 0 0 20px; font-size: 1.0625rem; line-height: 1.47; letter-spacing: -.022em; color: $ink-80; }
+.tutorial-card { background: $w-white; border: 1px solid $w-edge; border-radius: 16px; padding: clamp(22px, 2.6vw, 32px); cursor: pointer; }
+.tutorial-card-title { margin: 0 0 8px; color: $w-ink; font-size: var(--fs-h3); font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }
+.tutorial-card-desc { margin: 0 0 16px; color: $w-muted; font-size: 1rem; line-height: 1.7; }
 .steps {
   list-style: none; padding: 0; margin: 0;
-  li { padding: 12px 0; border-top: 1px solid $hairline; font-size: 1.0625rem; line-height: 1.47; letter-spacing: -.022em; color: $ink; strong { font-weight: 600; } }
+  li { padding: 12px 0; border-top: 1px solid $w-rule; color: $w-ink; font-size: 1rem; line-height: 1.7; strong { font-weight: 700; } }
 }
-.partners-section { margin-top: 24px; padding-top: 20px; border-top: 1px solid $hairline; }
-.partners-title { margin: 0 0 12px; font-family: $display-font; font-weight: 600; font-size: 1.3125rem; letter-spacing: -.01em; color: $ink; }
+.partners-section { margin-top: 20px; padding-top: 18px; border-top: 1px solid $w-rule; }
+.partners-title { margin: 0 0 8px; color: $w-ink; font-size: 1.05rem; font-weight: 700; }
 .partners-list {
   list-style: none; padding: 0; margin: 0;
-  .partner-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 8px 0; font-size: 1.0625rem; line-height: 1.47; letter-spacing: -.022em; }
-  .partner-category { color: $ink-80; white-space: nowrap; }
-  .partner-name { color: $brand-orange-text; text-decoration: none; word-break: break-all; &:hover { text-decoration: underline; } }
+  .partner-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding: 6px 0; font-size: 1rem; line-height: 1.6; }
+  .partner-category { color: $w-muted; white-space: nowrap; }
+  .partner-name { display: inline-flex; align-items: center; color: $w-action-hover; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; word-break: break-word; }
+}
+
+// ─── chips: neutral outline, dusk-ink when selected ──────────────────
+@mixin w-chip {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px;
+  border: 1px solid $w-edge; background: $w-white; color: $w-ink; font: inherit; font-size: 1rem; text-decoration: none; cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+  &:hover { border-color: $w-dark; }
+  &.active { background: $w-dark; border-color: $w-dark; color: $w-paper; font-weight: 700; }
+}
+
+// phones: one swipeable row of chips instead of a 17-line stack
+@media (max-width: 640px) {
+  .howto-nav, .faq-filters {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+    margin-inline: calc(-1 * clamp(20px, 6vw, 96px)); padding: 2px clamp(20px, 6vw, 96px);
+    &::-webkit-scrollbar { display: none; }
+  }
+  .howto-pill, .filter-pill { flex: none; white-space: nowrap; }
 }
 
 // ─── 操作指南 ─────────────────────────────────────────────────────────────
-.howto-nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: clamp(32px, 5vw, 56px); }
-.howto-pill {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 10px 20px; border: 1px solid $brand-orange-text; border-radius: 9999px;
-  font-size: 1.0625rem; letter-spacing: -.022em; color: $brand-orange-text; text-decoration: none; background: transparent;
-  transition: transform .15s ease, background .2s ease;
-  &:active { transform: scale(.95); }
-  &:hover { background: rgba($brand-orange, .06); }
-  &.active { background: $brand-orange-text; color: #fff; }
-}
-.howto-list { max-width: 980px; margin: 0 auto; }
-/* 商城使用手冊 (inside the 操作指南 tile) */
-.manuals { max-width: 980px; margin: 64px auto 0; scroll-margin-top: 96px; }
-.manuals-head { text-align: center; margin-bottom: 24px; }
-.manuals-title { font-size: 1.75rem; font-weight: 600; letter-spacing: -.02em; color: $ink; margin: 0 0 8px; }
-.manuals-sub { color: $ink-80; font-size: 1.0625rem; line-height: 1.47; margin: 0; }
-.manual-search { display: flex; flex-direction: column; gap: 8px; max-width: 640px; margin: 0 auto 16px; }
-.manual-search-label { font-size: .875rem; color: $ink-80; }
+.howto-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: clamp(28px, 4vw, 48px); }
+.howto-pill { @include w-chip; }
+.howto-list { max-width: 920px; }
+/* 商城使用手冊 (inside the 操作指南 band) */
+.manuals { max-width: 920px; margin: clamp(48px, 6vw, 72px) 0 0; scroll-margin-top: 96px; }
+.manuals-head { margin-bottom: 20px; }
+.manuals-title { margin: 0 0 8px; color: $w-ink; font-size: var(--fs-h3); font-weight: 600; letter-spacing: -.02em; }
+.manuals-sub { margin: 0; color: $w-muted; font-size: 1rem; line-height: 1.7; }
+.manual-search { display: flex; flex-direction: column; gap: 8px; max-width: 640px; margin: 0 0 16px; }
+.manual-search-label { color: $w-muted; font-size: .9375rem; }
 .manual-search-input {
-  width: 100%; min-height: 48px; padding: 12px 18px; border: 1px solid $hairline; border-radius: 9999px;
-  font: inherit; font-size: 1.0625rem; color: $ink; background: #fff;
-  &:focus { outline: 2px solid $brand-orange-text; outline-offset: 2px; }
+  width: 100%; min-height: 48px; padding: 0 18px; border: 1px solid $w-edge; border-radius: 999px;
+  font: inherit; font-size: 1rem; color: $w-ink; background: $w-white; caret-color: $w-action;
+  &::placeholder { color: $w-muted; }
+  &:focus { outline: 2px solid $w-action; outline-offset: 2px; }
 }
-.manual-results { list-style: none; max-width: 760px; margin: 0 auto 28px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.manual-results { list-style: none; max-width: 760px; margin: 0 0 28px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .manual-hit-link {
-  display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; border-radius: 18px; background: #fff;
-  border: 1px solid $hairline; text-decoration: none; color: inherit;
-  &:hover { border-color: $brand-orange-text; }
+  display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; border-radius: 14px; background: $w-white;
+  border: 1px solid $w-edge; text-decoration: none; color: inherit;
+  &:hover { border-color: $w-dark; }
 }
-.manual-hit-book { font-size: .8125rem; color: $brand-orange-text; }
-.manual-hit-heading { font-size: 1.125rem; font-weight: 600; color: $ink; }
-.manual-hit-snippet { font-size: .9375rem; line-height: 1.5; color: $ink-80; overflow-wrap: anywhere; }
-.manual-empty { text-align: center; color: $ink-80; padding: 8px 0; }
+.manual-hit-book { font-size: .875rem; font-weight: 700; color: $w-dark; }
+.manual-hit-heading { font-size: 1.1rem; font-weight: 600; color: $w-ink; }
+.manual-hit-snippet { font-size: .9375rem; line-height: 1.6; color: $w-muted; overflow-wrap: anywhere; }
+.manual-empty { color: $w-muted; padding: 8px 0; }
 .manual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-.manual-card { display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 18px; background: #fff; border: 1px solid $hairline; }
-.manual-card-title { font-size: 1.25rem; font-weight: 600; color: $ink; margin: 0; }
-.manual-card-desc { color: $ink-80; line-height: 1.47; margin: 0; flex: 1; }
-.manual-card-meta { font-size: .75rem; color: $ink-80; margin: 0; overflow-wrap: anywhere; }
-.manual-card-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.manual-zh-note { text-align: center; color: $ink-80; font-size: .875rem; margin-top: 16px; }
+.manual-card { display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 16px; background: $w-white; border: 1px solid $w-edge; }
+.manual-card-title { margin: 0; color: $w-ink; font-size: 1.2rem; font-weight: 600; }
+.manual-card-desc { margin: 0; flex: 1; color: $w-muted; line-height: 1.6; }
+.manual-card-meta { margin: 0; color: $w-muted; font-size: .875rem; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.manual-card-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; .howto-pill { min-height: 44px; } }
+.manual-zh-note { color: $w-muted; font-size: .875rem; margin-top: 16px; }
 
-.howto-module { scroll-margin-top: 96px; border-top: 1px solid $hairline; &:first-of-type { border-top: 0; } &:last-of-type { border-bottom: 1px solid $hairline; } }
+.howto-module { scroll-margin-top: 96px; border-top: 1px solid rgba($w-ink, .18); &:last-of-type { border-bottom: 1px solid rgba($w-ink, .18); } }
 .howto-module-head {
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
-  width: 100%; padding: 24px 0; background: none; border: 0; text-align: left; cursor: pointer;
-  font: inherit; color: inherit; border-radius: 18px;
+  width: 100%; padding: 22px 0; background: none; border: 0; text-align: left; cursor: pointer;
+  font: inherit; color: inherit;
+  &:hover .howto-module-title { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 }
 .howto-module-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.howto-module-title { font-size: 1.5rem; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; color: $ink; }
-.howto-module-summary { color: $ink-80; line-height: 1.47; font-size: 1.0625rem; letter-spacing: -.022em; }
-.howto-module-meta { display: flex; align-items: center; gap: 14px; flex-shrink: 0; color: $ink-80; font-size: .875rem; }
-.howto-chevron { display: inline-block; font-size: 12px; color: $brand-orange-text; transition: transform .25s; }
-.howto-module.open .howto-chevron { transform: rotate(180deg); }
-.howto-module-body { padding: 4px 0 40px; animation: howtoIn .28s ease-out; }
+.howto-module-title { color: $w-ink; font-size: var(--fs-h3); font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }
+.howto-module-summary { color: $w-muted; font-size: 1rem; line-height: 1.7; }
+.howto-module-meta { display: flex; align-items: center; gap: 14px; flex-shrink: 0; color: $w-muted; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.howto-chevron { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid $w-edge; color: $w-ink; font-size: 1rem; transition: transform .25s cubic-bezier(.22, 1, .36, 1), background .2s ease; }
+.howto-module.open .howto-chevron { transform: rotate(180deg); background: $w-dark; border-color: $w-dark; color: $w-paper; }
+.howto-module-body { padding: 4px 0 40px; animation: howtoIn .32s cubic-bezier(.22, 1, .36, 1); }
 @keyframes howtoIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .howto-module-body { animation: none; } .howto-chevron, .howto-pill, .filter-pill { transition: none; } }
 .howto-steps { list-style: none; counter-reset: howto; padding: 0; margin: 0; }
 .howto-step { counter-increment: howto; margin-bottom: clamp(32px, 5vw, 48px); }
-.howto-step-title { margin: 0 0 6px; font-family: $display-font; font-size: 1.3125rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; color: $ink; &::before { content: counter(howto) '.'; margin-right: .5em; color: $ink-80; } }
-.howto-step-body { color: $ink; font-size: 1.0625rem; line-height: 1.47; letter-spacing: -.022em; margin: 0; }
+.howto-step-title {
+  display: flex; align-items: baseline; gap: 12px; margin: 0 0 6px; color: $w-ink; font-size: 1.2rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.35;
+  // the step number carries the sequence a reader follows on the device
+  &::before { content: counter(howto); flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: $w-dark; color: $w-paper; font-size: .8125rem; font-weight: 700; font-variant-numeric: tabular-nums; transform: translateY(-2px); }
+}
+.howto-step-body { margin: 0; padding-left: 38px; color: $w-ink; font-size: 1rem; line-height: 1.75; }
 
-// device frames: brushed titanium body (same mixin as the homepage) + the single product shadow
+// device frames: the product imagery keeps its frame and the one product shadow (DESIGN.md)
 @mixin metal-frame($radius, $pad, $glass, $screen-radius) {
   position: relative; border-radius: $radius; padding: $pad;
   background:
@@ -725,81 +741,78 @@ onUnmounted(() => {
   box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(15,23,32,.28), $product-shadow;
   img { display: block; width: 100%; height: auto; border-radius: $screen-radius; box-shadow: 0 0 0 $glass #0c1219, 0 0 0 ($glass + 1px) rgba(255,255,255,.12); }
 }
-.howto-shot { margin: 18px 0 0; }
-.howto-shot-tablet { @include metal-frame(22px, 12px, 6px, 10px); max-width: 760px; img { aspect-ratio: 2000 / 1200; object-fit: cover; object-position: top; } }
+.howto-shot { margin: 18px 0 0 38px; }
+.howto-shot-tablet { @include metal-frame(22px, 12px, 6px, 10px); max-width: 720px; img { aspect-ratio: 2000 / 1200; object-fit: cover; object-position: top; } }
 .howto-shot-phone { @include metal-frame(40px, 10px, 5px, 28px); width: min(260px, 70%); img { aspect-ratio: 800 / 1731; } }
-.howto-tips { margin: 8px 0 0; padding-left: 20px; color: $ink-80; font-size: 1.0625rem; line-height: 1.47; letter-spacing: -.022em; }
-.howto-pending { margin-top: 12px; font-size: .875rem; color: $ink-80; }
+.howto-tips { margin: 8px 0 0 38px; padding-left: 20px; color: $w-muted; font-size: 1rem; line-height: 1.7; }
+.howto-pending { margin: 12px 0 0 38px; font-size: .875rem; color: $w-muted; }
 @media (max-width: 640px) {
-  .howto-module-title { font-size: 1.25rem; }
   .howto-module-head { padding: 18px 0; gap: 12px; }
   .howto-module-count { display: none; }
+  .howto-step-body, .howto-shot, .howto-tips, .howto-pending { margin-left: 0; padding-left: 0; }
+  .howto-tips { padding-left: 20px; }
 }
 
-// ─── FAQ ──────────────────────────────────────────────────────────────────
-.faq-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: clamp(28px, 4vw, 44px); }
-.filter-pill {
-  min-height: 44px; background: transparent; border: 1px solid $brand-orange-text; border-radius: 9999px; padding: 10px 20px;
-  font: inherit; font-size: 1.0625rem; letter-spacing: -.022em; color: $brand-orange-text; cursor: pointer;
-  transition: transform .15s ease, background .2s ease;
-  &:active { transform: scale(.95); }
-  &:hover { background: rgba($brand-orange, .06); }
-  &.active { background: $brand-orange-text; color: #fff; }
-}
-.faq-sort-hint { text-align: center; font-size: .875rem; color: $ink-80; .sort-icon { margin-right: 4px; } }
-.faq-container { max-width: 800px; margin: 0 auto; }
-.faq-groups { max-width: 800px; margin: 0 auto; }
-.faq-group { border-top: 1px solid $hairline; &:first-child { border-top: 0; } }
+// ─── FAQ: hairline rows, no cards ─────────────────────────────────────────
+.faq-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: clamp(24px, 3.5vw, 40px); }
+.filter-pill { @include w-chip; }
+.faq-sort-hint { font-size: .875rem; color: $w-muted; .sort-icon { margin-right: 4px; } }
+.faq-container { max-width: 860px; }
+.faq-groups { max-width: 860px; }
+.faq-group { border-top: 1px solid rgba($w-ink, .18); &:last-child { border-bottom: 1px solid rgba($w-ink, .18); } }
 .faq-group-head {
   width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px;
   padding: 20px 0; background: none; border: 0; cursor: pointer; font: inherit; color: inherit; text-align: left;
-  border-radius: 18px;
 }
-.faq-group-title { font-family: $display-font; font-weight: 600; font-size: 1.5rem; letter-spacing: -.02em; color: $ink; }
-.faq-group-meta { display: flex; align-items: center; gap: 12px; color: $ink-80; font-size: .875rem; }
-.faq-group-count { min-width: 28px; height: 28px; padding: 0 8px; display: inline-grid; place-items: center; border-radius: 9999px; background: $parchment; font-weight: 600; color: $ink; }
-.faq-group-chevron { font-size: 12px; color: $brand-orange-text; transition: transform .25s; }
+.faq-group-title { color: $w-ink; font-size: var(--fs-h3); font-weight: 600; letter-spacing: -.02em; }
+.faq-group-meta { display: flex; align-items: center; gap: 12px; color: $w-muted; font-size: .875rem; }
+.faq-group-count { min-width: 28px; height: 28px; padding: 0 8px; display: inline-grid; place-items: center; border-radius: 999px; background: $w-band; font-weight: 700; color: $w-ink; font-variant-numeric: tabular-nums; }
+.faq-group-chevron { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid $w-edge; color: $w-ink; transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
 .faq-group.open .faq-group-chevron { transform: rotate(180deg); }
-.faq-group .faq-container { padding: 4px 0 20px; }
+.faq-group .faq-container { padding: 0 0 16px; }
 @media (prefers-reduced-motion: reduce) { .faq-group-chevron { transition: none; } }
 
 .faq-item {
-  background: $parchment; border: 1px solid $hairline; border-radius: 18px; margin-bottom: 12px; cursor: pointer; overflow: hidden;
+  border-top: 1px solid $w-rule; cursor: pointer;
+  &:first-child { border-top: 0; }
   .faq-header {
-    display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; gap: 16px;
-    .question { color: $ink; font-size: 1.0625rem; font-weight: 600; letter-spacing: -.022em; line-height: 1.47; margin: 0; flex: 1; }
-    .faq-toggle { color: $ink-80; font-size: .75rem; transition: transform .3s; flex-shrink: 0; &.rotated { transform: rotate(180deg); color: $brand-orange-text; } }
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0;
+    .question { flex: 1; margin: 0; color: $w-ink; font-size: 1.05rem; font-weight: 600; line-height: 1.6; }
+    .faq-toggle { flex-shrink: 0; color: $w-muted; transition: transform .3s cubic-bezier(.22, 1, .36, 1); &.rotated { transform: rotate(180deg); color: $w-dark; } }
   }
+  &:hover .question { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   .faq-body {
-    padding: 0 24px 22px;
-    .answer { color: $ink; font-size: 1.0625rem; line-height: 1.47; letter-spacing: -.022em; margin: 0 0 8px; }
-    .faq-helpful { display: inline-block; color: $ink-80; font-size: .875rem; }
+    padding: 0 0 20px;
+    .answer { margin: 0 0 8px; max-width: 70ch; color: $w-ink; font-size: 1rem; line-height: 1.75; }
+    .faq-helpful { display: inline-block; color: $w-muted; font-size: .875rem; }
   }
 }
+// the flat (filtered) list sits straight on the paper, so give it the same rule frame
+.faq-section > .tt-wrap > .faq-container { border-top: 1px solid rgba($w-ink, .18); border-bottom: 1px solid rgba($w-ink, .18); }
 // FAQ expand transition
-.faq-expand-enter-active, .faq-expand-leave-active { transition: max-height .3s ease, opacity .3s ease; max-height: 300px; overflow: hidden; }
+.faq-expand-enter-active, .faq-expand-leave-active { transition: max-height .3s ease, opacity .3s ease; max-height: 600px; overflow: hidden; }
 .faq-expand-enter-from, .faq-expand-leave-to { max-height: 0; opacity: 0; }
 
-// ─── video guides (dark tile) ─────────────────────────────────────────────
+// ─── video guides (dusk-ink band) ─────────────────────────────────────
 .video-grid {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; width: 100%; margin-top: clamp(32px, 5vw, 56px); text-align: left;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; width: 100%; margin-top: clamp(28px, 4.5vw, 48px);
   @media (max-width: 1068px) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   @media (max-width: 834px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (max-width: 480px) { grid-template-columns: 1fr; }
 }
 .video-card {
-  text-decoration: none; display: flex; flex-direction: column; gap: 12px; color: #fff;
-  &:hover { .play-overlay { opacity: 1; } .video-title { color: $orange2; } }
+  text-decoration: none; display: flex; flex-direction: column; gap: 12px; color: $w-paper;
+  &:hover { .play-overlay { opacity: 1; } .video-title { color: $w-glow; text-decoration: underline; text-underline-offset: 4px; } }
   .thumbnail-wrapper {
-    position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden; background: $tile-dark-2;
+    position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 16px; overflow: hidden; background: rgba($w-sky, .35);
     .thumbnail { width: 100%; height: 100%; object-fit: cover; display: block; }
     .play-overlay {
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .2s ease;
-      &::before { content: ''; width: 56px; height: 56px; background: #fff; border-radius: 50%; position: absolute; }
-      &::after { content: ''; width: 0; height: 0; border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-left: 15px solid $ink; position: absolute; margin-left: 4px; }
+      &::before { content: ''; width: 56px; height: 56px; background: $w-paper; border-radius: 50%; position: absolute; }
+      &::after { content: ''; width: 0; height: 0; border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-left: 15px solid $w-dark; position: absolute; margin-left: 4px; }
     }
   }
-  .video-title { font-size: 1.0625rem; font-weight: 600; letter-spacing: -.022em; color: #fff; line-height: 1.4; transition: color .2s ease; }
+  .video-title { font-size: 1rem; font-weight: 600; line-height: 1.5; color: $w-paper; transition: color .2s ease; }
 }
 @media (prefers-reduced-motion: reduce) { .video-card .play-overlay, .video-card .video-title { transition: none; } }
 </style>

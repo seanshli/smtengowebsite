@@ -1,0 +1,20 @@
+// Building-world tokens (DESIGN.md "enGo Building World"). Sampled from the dusk photograph:
+// every colour here can be found in the sky, a lit window, the tile or the terrazzo. No green: it reads as 米多力, not enGo.
+// Import this instead of re-typing hex values in a page.
+$w-ink: #1c2430;          // world-ink: headings and body on paper
+$w-muted: #4a525c;        // world-muted: secondary text, 7.6:1 on paper
+$w-paper: #fbf8f2;        // terrazzo-paper: page ground
+$w-band: #e6e0d5;         // terrazzo-band: alternate band
+$w-white: #ffffff;        // panel on paper
+$w-rule: rgba(28, 36, 48, .14);   // hairline between rows
+$w-edge: rgba(28, 36, 48, .18);   // panel and chip outline
+$w-dark: #0b121c;         // dusk ink: selected state, ask panels, dark bands (no green since 2026-12-21: green reads as 米多力)
+$w-mint: #ffd2a6;         // "in use" pill and check marks on dark: window glow, not mint
+$w-glow: #ffd2a6;         // window-glow: text and focus on dark bands and on photos
+$w-action: #c94f12;       // action: filled buttons (white text 4.9:1)
+$w-action-hover: #b3460f; // action-hover, and link text on paper (5.6:1)
+$w-sky: #0b121c;          // sky-ink
+
+@mixin w-focus($on-dark: false) {
+  outline: 2px solid if($on-dark, $w-glow, $w-action); outline-offset: 3px;
+}

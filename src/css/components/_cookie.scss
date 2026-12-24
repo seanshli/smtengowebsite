@@ -1,109 +1,117 @@
-// Consent card: a small card in the corner, not a banner across the page.
-// Design review 2026-09-25: the old full-width banner covered ~40% of a desktop
-// viewport and sat on top of the hero on every first visit.
+// Consent bar: one thin strip along the bottom edge (critique F1, 2026-12-20).
+// History: full-width banner (covered ~40% of the viewport) → corner card (2026-09-25),
+// which still sat on the hero's 管理室 desk and next to the chat launcher. The bar keeps
+// the text to one line on desktop, two short rows on phones, and leaves the right edge
+// free for the chat launcher (56px at right/bottom 24px, Chatbot.vue).
 .cookie-container {
     position: fixed;
-    // Clear of the chat launcher (56px at right/bottom 24px, Chatbot.vue), which sits
-    // above this card: at right:16px it covered the 拒絕非必要 button (review 2026-11-05).
-    right: 96px;
-    bottom: 16px;
+    left: 0;
+    right: 0;
+    bottom: 0;
     z-index: 10;
-    width: min(440px, calc(100vw - 32px));
-    padding: 20px 22px 18px;
-    background-color: $parchment;
-    border: 1px solid $hairline;
-    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px 20px;
+    padding: 10px 104px calc(10px + env(safe-area-inset-bottom)) clamp(20px, 6vw, 96px);
+    background: #fbf8f2;
+    border-top: 1px solid rgba(28, 36, 48, 0.18);
+    color: #1c2430;
+    font-size: 14px;
+    line-height: 1.5;
 
     @media (max-width: 768px) {
-        // Design review 2026-10-27: the card covered ~40% of every phone screen until
-        // dismissed. Compact it (two-line text, one row of buttons) and keep it clear of
-        // the chat launcher, which now sits bottom-right.
-        right: 88px;
-        left: 12px;
-        bottom: 12px;
-        width: auto;
-        max-width: 480px; // tablets: keep the text under ~60 characters a line
-        padding: 14px 16px 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 10px 84px calc(10px + env(safe-area-inset-bottom)) 16px;
+    }
+
+    .cookie-text {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: baseline;
+        gap: 4px 10px;
     }
 
     .title {
-        font-size: 16px;
-        font-weight: 600;
-        color: $ink;
+        flex: none;
+        font-weight: 700;
     }
 
     .content {
-        margin-top: 6px;
-        font-size: 14px;
-        font-weight: 400;
-        line-height: 1.65;
-        color: $ink-80;
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 3;
+        min-width: 0;
+        color: #4a525c;
         overflow: hidden;
-        word-break: break-word;
-
-        @media (max-width: 768px) { -webkit-line-clamp: 2; line-height: 1.5; }
+        white-space: nowrap;
+        text-overflow: ellipsis;
 
         &.is-see-all {
-            display: block;
-            -webkit-line-clamp: unset;
-            overflow: visible;
+            white-space: normal;
         }
     }
 
     .see-more {
-        display: flex;
-        justify-content: flex-end;
-        margin: 6px 0 0;
-        font-size: 14px;
-        color: $brand-orange-text;
+        flex: none;
+        min-height: 32px;
+        padding: 0;
+        border: 0;
+        background: none;
+        font: inherit;
+        font-weight: 700;
+        color: #b3460f;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
 
-        u { cursor: pointer; }
+        &:focus-visible { outline: 2px solid #c94f12; outline-offset: 2px; }
+    }
+
+    @media (max-width: 768px) {
+        .cookie-text { flex-wrap: wrap; }
+        .content { flex-basis: 100%; order: 2; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+        .content.is-see-all { display: block; -webkit-line-clamp: unset; }
     }
 
     .btn-container {
-        margin-top: 12px;
-        @media (max-width: 768px) { margin-top: 8px; }
-
-        .inner {
-            width: 100%;
-            display: flex;
-            gap: 8px;
-        }
-
-        .btn {
-            flex: 1;
-            padding: 11px 12px;
-            font-size: 14px;
-            @media (max-width: 768px) { padding: 9px 10px; min-height: 40px; }
-            border-radius: 999px;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: background 0.2s ease, transform 0.15s ease;
-
-            &:active { transform: scale(0.95); }
-        }
-
-        .accept {
-            background-color: $brand-orange-text;
-            color: #fff;
-            font-weight: 600;
-            border: 1px solid $brand-orange-text;
-
-            &:hover { background-color: darken($brand-orange-text, 6%); border-color: darken($brand-orange-text, 6%); }
-        }
-
-        .check {
-            background: transparent;
-            color: $brand-orange-text;
-            font-weight: 600;
-            border: 1px solid $brand-orange-text;
-
-            &:hover { background: rgba($brand-orange-text, 0.06); }
-        }
+        flex: none;
+        display: flex;
+        gap: 8px;
     }
+
+    .btn {
+        flex: 1;
+        min-height: 40px;
+        padding: 0 18px;
+        border-radius: 999px;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background 0.2s ease;
+
+        &:focus-visible { outline: 2px solid #c94f12; outline-offset: 2px; }
+    }
+
+    .accept {
+        background: #c94f12;
+        border: 1px solid #c94f12;
+        color: #fff;
+
+        &:hover { background: #b3460f; border-color: #b3460f; }
+    }
+
+    // Same size and weight as accept: refusing must be exactly as easy.
+    .check {
+        background: transparent;
+        border: 1px solid #0b121c;
+        color: #0b121c;
+
+        &:hover { background: rgba(11, 18, 28, 0.08); }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cookie-container .btn { transition: none; }
 }

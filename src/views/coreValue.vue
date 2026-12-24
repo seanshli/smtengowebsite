@@ -1,10 +1,11 @@
 <template>
   <section id="core-value" class="ap-page cv-page">
-    <!-- tile 1, white: title, subtitle, the thesis -->
-    <div class="ap-tile ap-tile-first ap-white">
+    <AboutHero :chapter="chapter" :title="$t('coreValueTitle')" :lead="$t('coreValueSubtitle')" :sample-label="sampleLabel" />
+    <AboutRail />
+
+    <!-- tile 1, white: the thesis -->
+    <div class="ap-tile ap-white">
       <div class="ap-wrap ap-wrap-text">
-        <h1 class="ap-title">{{ $t('coreValueTitle') }}</h1>
-        <p class="ap-lead fade-in">{{ $t('coreValueSubtitle') }}</p>
         <div class="cv-lede ap-prose fade-in" v-html="$t('coreValueDescribe')"></div>
       </div>
     </div>
@@ -25,10 +26,12 @@
     <div class="ap-tile ap-dark">
       <div class="ap-wrap ap-wrap-text ap-center">
         <blockquote class="cv-quote fade-in">
-          <p>{{ $t('coreValueConclusion') }}</p>
+          <p class="ap-lightup">{{ $t('coreValueConclusion') }}</p>
         </blockquote>
       </div>
     </div>
+
+    <AboutNext />
   </section>
 </template>
 
@@ -36,9 +39,16 @@
 import { computed, defineComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useScrollReveal } from '../composables/useScrollReveal'
+import AboutHero from '../components/AboutHero.vue'
+import AboutRail from '../components/AboutRail.vue'
+import AboutNext from '../components/AboutNext.vue'
+import { aboutChapters } from '../data/aboutChapters'
+import solutionsData from '../data/solutions.json'
+import { pickField } from '../composables/useLocaleText'
 
 export default defineComponent({
   name: 'CoreValue',
+  components: { AboutHero, AboutRail, AboutNext },
   setup() {
     const { t, locale } = useI18n()
     useScrollReveal('.fade-in', 'visible')
@@ -51,7 +61,7 @@ export default defineComponent({
         return at > 0 ? { title: raw.slice(0, at), body: raw.slice(at + 3) } : { title: '', body: raw }
       })
     )
-    return { locale, values }
+    return { locale, values, chapter: aboutChapters[1], sampleLabel: computed(() => pickField(locale.value, (solutionsData as any).hero.sample)) }
   }
 })
 </script>

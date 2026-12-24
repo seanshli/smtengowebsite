@@ -63,6 +63,10 @@
           </button>
         </div>
         <div class="quick-replies" v-if="messages.length < 3">
+          <!-- On a solution page, that area's own questions come first (they answer from its KB entry). -->
+          <button v-for="q in areaQuestions" :key="q.id" class="quick-area" @click="sendAreaQuestion(q)">
+            {{ lt(q.q) }}
+          </button>
           <button v-for="key in quickReplyKeys" :key="key" @click="sendQuickReply(key)">
             {{ $t(key) }}
           </button>
@@ -73,12 +77,19 @@
 </template>
 
 <script setup lang="ts">
-import { ref, nextTick, onMounted } from 'vue'
+import { computed, ref, nextTick, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
+import solutionsData from '@/data/solutions.json'
+import { useLocaleText } from '@/composables/useLocaleText'
 import { useAnalytics } from '@/utils/analytics'
 import { useI18n } from 'vue-i18n'
-import knowledgeBase from '@/data/knowledge_base.json'
+// knowledge_base.json is ~285 KB: load it when the chat is first opened (or a question is sent),
+// not with every page. Keeps it out of the entry bundle.
+let knowledgeBase: any = null
+let kbLoading: Promise<any> | null = null
+const loadKb = () => (kbLoading ??= import('@/data/knowledge_base.json').then((m) => (knowledgeBase = m.default)))
 import { videoTitle } from '@/utils/videoTitle'
-import { normalizeQuery, expandQuery, rankKnowledge, prefersShopKnowledge } from '@/utils/chatbotMatch'
+import { normalizeQuery, expandQuery, rankKnowledge, prefersShopKnowledge, resolveQuestion } from '@/utils/chatbotMatch'
 import { askShopKnowledge } from '../../lib/shop-knowledge'
 
 const isOpen = ref(false)
@@ -88,6 +99,30 @@ const isTyping = ref(false)
 const { trackEvent } = useAnalytics()
 
 const { t, locale } = useI18n()
+const { lt } = useLocaleText()
+const route = useRoute()
+
+// /solutions/<id> (any locale prefix): offer that area's prospect questions as one-tap asks.
+const areaQuestions = computed(() => {
+  const m = /\/solutions\/([a-z]+)/.exec(route.path || '')
+  if (!m) return []
+  return ((solutionsData as any).qa.items as any[]).filter((q) => q.area === m[1]).slice(0, 3)
+})
+// A prospect question, asked word for word or close to it in any language, gets its
+// fact-checked Q&A answer; the same rule the LINE bot uses (resolveQuestion).
+const qaAnswerFor = (raw: string): { id: string, text: string } | null => {
+  const r = resolveQuestion(knowledgeBase as any, (solutionsData as any).qa.items, raw)
+  if (r.kind !== 'qa') return null
+  const item = r.item
+  const sol = ((solutionsData as any).solutions as any[]).find((x) => x.id === item.area)
+  const link = sol ? `\n\n🔗 [${lt(sol.area)}${sol.product ? ' · ' + sol.product : ''}](/solutions/${sol.id})` : ''
+  return { id: item.id, text: lt(item.a) + link }
+}
+const sendAreaQuestion = (q: any) => {
+  trackEvent('chatbot_area_question', { id: q.id, area: q.area })
+  userQuery.value = lt(q.q)
+  handleSearch()
+}
 
 const messages = ref<Array<{
   role: string,
@@ -175,6 +210,7 @@ const logQuery = async (keyword: string, matchFound: boolean) => {
 const toggleChat = () => {
   isOpen.value = !isOpen.value
   if (isOpen.value) {
+    loadKb()
     trackEvent('chatbot_open')
     scrollToBottom()
   }
@@ -187,7 +223,7 @@ const scrollToBottom = async () => {
   }
 }
 
-const handleSearch = () => {
+const handleSearch = async () => {
   if (!userQuery.value.trim()) return
 
   const rawQuery = userQuery.value
@@ -203,6 +239,22 @@ const handleSearch = () => {
   // Show typing indicator
   isTyping.value = true
   scrollToBottom()
+  await loadKb()
+
+  // A prospect question asked word for word (a tapped area question, or typed in any
+  // language) gets its fact-checked Q&A answer; the keyword matcher misroutes several of them.
+  const qaHit = qaAnswerFor(rawQuery)
+  if (qaHit) {
+    setTimeout(() => {
+      isTyping.value = false
+      messages.value.push({ role: 'assistant', text: qaHit.text })
+      // Same two rows the matcher path logs: what was asked, then which entry answered.
+      logQuery(normalized, true)
+      logQuery('kb:' + qaHit.id, true)
+      scrollToBottom()
+    }, 500)
+    return
+  }
 
   setTimeout(() => {
     isTyping.value = false
@@ -341,7 +393,8 @@ const getImageUrl = (name: string) => {
 
 .chatbot-container {
   position: fixed;
-  bottom: 24px;
+  // Sits clear of the home indicator; the 示意圖 chips live bottom-left, so the button never covers a label.
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
   right: 24px;
   z-index: 9999;
 
@@ -402,7 +455,7 @@ const getImageUrl = (name: string) => {
 
     h3 { margin: 0; font-size: 1.1rem; font-weight: 700; letter-spacing: 0.02em; }
     .chat-header-status {
-      font-size: 0.75rem;
+      font-size: .8125rem;
       opacity: 0.85;
       display: flex;
       align-items: center;
@@ -490,7 +543,7 @@ const getImageUrl = (name: string) => {
           .spec-row {
             display: flex;
             justify-content: space-between;
-            font-size: 0.8rem;
+            font-size: .8125rem;
             padding: 5px 0;
             border-bottom: 1px solid $hairline;
 
@@ -619,6 +672,7 @@ const getImageUrl = (name: string) => {
     }
 
     .quick-replies {
+      .quick-area { background: rgba(201, 79, 18, .1); font-weight: 600; }
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
@@ -628,7 +682,7 @@ const getImageUrl = (name: string) => {
         background: transparent;
         color: $brand-orange-text;
         border-radius: 20px;
-        font-size: 0.78rem;
+        font-size: .8125rem;
         font-weight: 500;
         cursor: pointer;
         transition: background 0.2s ease, color 0.2s ease;
@@ -659,7 +713,7 @@ const getImageUrl = (name: string) => {
 // Mobile responsive
 @media (max-width: 480px) {
   .chatbot-container {
-    bottom: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     right: 12px;
 
     .chat-window {

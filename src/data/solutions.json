@@ -1,0 +1,2485 @@
+{
+  "meta": {
+    "updated": "2026-11-24",
+    "source": "文件-網站回饋/2026-11-24_產品事實表/ (HMS: KB-001/UM-001; Care.md; BMS.md; Shop.md; ERP-CRM整合.md). status: live = 已上線; pilot = 接受試點 (in development, no production tenant); dev = 開發中; project = 依專案洽詢."
+  },
+  "hero": {
+    "image": "hero-building-dusk",
+    "title": {
+      "zh": "讓日子更輕鬆，\n就藏在您\n已經有的地方。",
+      "zhCN": "让日子更轻松，\n就藏在您\n已经有的地方。",
+      "en": "Easier days,\nhidden in what\nyou already have.",
+      "ja": "もっと楽な毎日は、\nすでにお持ちの\nものの中に。",
+      "fr": "Des journées plus simples,\ncachées dans ce que\nvous avez déjà.",
+      "es": "Días más fáciles,\nescondidos en lo que\nya tiene."
+    },
+    "lede": {
+      "zh": "enGo 在您的住家、大樓、照護據點與店面背後，把每天的小麻煩收好，讓時間留給更重要的事。",
+      "zhCN": "enGo 在您的住家、大楼、照护据点与店面背后，把每天的小麻烦收好，让时间留给更重要的事。",
+      "en": "enGo works quietly behind your home, your building, your care centre and your shop, tidying away the small daily chores so your time goes to what matters.",
+      "ja": "enGo は、お住まい、ビル、ケア拠点、店舗の裏側で、日々の小さな手間を静かに片づけ、大切なことに使う時間を生み出します。",
+      "fr": "enGo travaille discrètement en coulisses dans votre logement, votre immeuble, votre centre de soins et votre commerce : il range les petites corvées du quotidien pour que votre temps aille à l’essentiel.",
+      "es": "enGo trabaja discretamente detrás de su hogar, su edificio, su centro de cuidado y su tienda, y se encarga de las pequeñas tareas diarias para que su tiempo se dedique a lo que importa."
+    },
+    "hint": {
+      "zh": "點一扇亮著的窗，看看那一層的日常",
+      "zhCN": "点一扇亮着的窗，看看那一层的日常",
+      "en": "Tap a lit window to see that floor's day",
+      "ja": "明かりのついた窓をタップすると、そのフロアの日常をご覧いただけます",
+      "fr": "Touchez une fenêtre allumée pour voir le quotidien de cet étage",
+      "es": "Toque una ventana iluminada para ver el día a día de ese piso"
+    },
+    "counterTitle": {
+      "zh": "管理室｜告訴我們您的需求",
+      "zhCN": "管理室｜告诉我们您的需求",
+      "en": "Front desk · tell us what you need",
+      "ja": "管理室｜ご要望をお聞かせください",
+      "fr": "Accueil | Dites-nous ce dont vous avez besoin",
+      "es": "Recepción | Cuéntenos lo que necesita"
+    },
+    "counterAction": {
+      "zh": "開始諮詢",
+      "zhCN": "开始咨询",
+      "en": "Start a conversation",
+      "ja": "相談を始める",
+      "fr": "Démarrer la conversation",
+      "es": "Iniciar una conversación"
+    },
+    "sample": {
+      "zh": "示意圖",
+      "zhCN": "示意图",
+      "en": "Illustrative image",
+      "ja": "イメージ図",
+      "fr": "Image illustrative",
+      "es": "Imagen ilustrativa"
+    },
+    "roomsTitle": {
+      "zh": "亮著的窗後面，是每天的日常。",
+      "zhCN": "亮着的窗后面，是每天的日常。",
+      "en": "Behind every lit window, an ordinary day.",
+      "ja": "明かりのついた窓の向こうには、いつもの毎日があります。",
+      "fr": "Derrière chaque fenêtre allumée, une journée ordinaire.",
+      "es": "Detrás de cada ventana iluminada, un día cualquiera."
+    }
+  },
+  "solutions": [
+    {
+      "id": "home",
+      "product": "enGo HMS",
+      "tone": "mint",
+      "image": "room-home",
+      "hotspot": {
+        "x": 46.9,
+        "y": 19.1
+      },
+      "area": {
+        "zh": "住家",
+        "zhCN": "住家",
+        "en": "Home",
+        "ja": "住まい",
+        "fr": "Logement",
+        "es": "Hogar"
+      },
+      "role": {
+        "zh": "住戶",
+        "zhCN": "住户",
+        "en": "Residents",
+        "ja": "住民の方",
+        "fr": "Résidents",
+        "es": "Residentes"
+      },
+      "line": {
+        "zh": "回家前，冷氣和燈已經準備好。",
+        "zhCN": "回家前，冷气和灯已经准备好。",
+        "en": "The lights and air-con are ready before you get home.",
+        "ja": "帰宅前に、照明とエアコンの準備が整っています。",
+        "fr": "L’éclairage et la climatisation sont prêts avant votre retour.",
+        "es": "La iluminación y el aire acondicionado ya están listos antes de que llegue a casa."
+      },
+      "title": {
+        "zh": "回家前就準備好，\n出門時不用回頭檢查。",
+        "zhCN": "回家前就准备好，\n出门时不用回头检查。",
+        "en": "Ready before you're home,\nno second-guessing when you leave.",
+        "ja": "帰宅前に準備は完了。\n外出時に戻って確認する必要もありません。",
+        "fr": "Tout est prêt avant votre retour,\nplus besoin de vérifier en partant.",
+        "es": "Todo listo antes de llegar,\nsin tener que revisar al salir."
+      },
+      "lede": {
+        "zh": "一台牆掛平板、一支手機 App，管理家裡的燈、冷氣、窗簾與感測器；社區公告、報修、公設預約與包裹通知也在同一個 App。",
+        "zhCN": "一台墙挂平板、一支手机 App，管理家里的灯、冷气、窗帘与传感器；社区公告、报修、公设预约与包裹通知也在同一个 App。",
+        "en": "One wall tablet and one phone app run the lights, air-con, curtains and sensors at home, and the same app carries community notices, repair requests, facility booking and parcel alerts.",
+        "ja": "壁掛けタブレット1台とスマートフォンアプリ1つで、自宅の照明、エアコン、カーテン、センサーを管理できます。コミュニティのお知らせ、修理依頼、共用施設の予約、荷物の通知も同じアプリで確認できます。",
+        "fr": "Une tablette murale et une application mobile pilotent l’éclairage, la climatisation, les rideaux et les capteurs du logement ; la même application regroupe aussi les avis de la résidence, les demandes de réparation, la réservation des équipements communs et les alertes de colis.",
+        "es": "Una tableta de pared y una aplicación en el celular controlan las luces, el aire acondicionado, las cortinas y los sensores del hogar, y la misma aplicación reúne los avisos de la comunidad, las solicitudes de reparación, la reserva de áreas comunes y las alertas de paquetes."
+      },
+      "points": [
+        {
+          "status": "live",
+          "zh": "牆掛平板與 enGo智慧管家 App（iOS、Android），同一組帳號",
+          "zhCN": "墙挂平板与 enGo智慧管家 App（iOS、Android），同一组帐号",
+          "en": "Wall tablet plus the enGo智慧管家 app for iOS and Android, on one account",
+          "ja": "壁掛けタブレットと enGo智慧管家 アプリ（iOS、Android）を、同じアカウントで利用",
+          "fr": "Tablette murale et application enGo智慧管家 pour iOS et Android, avec un seul compte",
+          "es": "Tableta de pared y la aplicación enGo智慧管家 para iOS y Android, con una sola cuenta"
+        },
+        {
+          "status": "live",
+          "zh": "燈光、空調、窗簾與感測器；一鍵執行常用情境",
+          "zhCN": "灯光、空调、窗帘与传感器；一键运行常用情境",
+          "en": "Lights, air-con, curtains and sensors; common scenes in one tap",
+          "ja": "照明、エアコン、カーテン、センサー。よく使うシーンをワンタップで実行",
+          "fr": "Éclairage, climatisation, rideaux et capteurs ; les scènes courantes en un geste",
+          "es": "Luces, aire acondicionado, cortinas y sensores; las escenas de uso frecuente con un solo toque"
+        },
+        {
+          "status": "live",
+          "zh": "社區公告、報修、公設預約與包裹通知",
+          "zhCN": "社区公告、报修、公设预约与包裹通知",
+          "en": "Community notices, repair requests, facility booking and parcel alerts",
+          "ja": "コミュニティのお知らせ、修理依頼、共用施設の予約、荷物の通知",
+          "fr": "Avis de la résidence, demandes de réparation, réservation des équipements communs et alertes de colis",
+          "es": "Avisos de la comunidad, solicitudes de reparación, reserva de áreas comunes y alertas de paquetes"
+        },
+        {
+          "status": "live",
+          "zh": "語音操作在牆掛平板上使用",
+          "zhCN": "语音操作在墙挂平板上使用",
+          "en": "Voice control on the wall tablet",
+          "ja": "音声操作は壁掛けタブレットでご利用いただけます",
+          "fr": "Commande vocale sur la tablette murale",
+          "es": "Control por voz en la tableta de pared"
+        }
+      ],
+      "products": [
+        {
+          "zh": "enGo AI 智慧中控系統",
+          "zhCN": "enGo AI 智慧中控系统",
+          "en": "enGo AI Smart Hub",
+          "to": "/product",
+          "ja": "enGo AI Smart Hub",
+          "fr": "enGo AI Smart Hub",
+          "es": "enGo AI Smart Hub"
+        },
+        {
+          "zh": "水維氧 AI 智慧淨水系統",
+          "zhCN": "水维氧 AI 智慧净水系统",
+          "en": "Shui Wei Yang AI water system",
+          "to": "/product?jump=oxygen",
+          "ja": "Shui Wei Yang AI 浄水システム",
+          "fr": "Système d’eau AI Shui Wei Yang",
+          "es": "Sistema de agua AI Shui Wei Yang"
+        },
+        {
+          "zh": "套裝方案",
+          "zhCN": "套装方案",
+          "en": "Packages",
+          "to": "/packages",
+          "ja": "パッケージプラン",
+          "fr": "Offres packagées",
+          "es": "Paquetes"
+        }
+      ],
+      "interest": "smarthome",
+      "walk": {
+        "device": "tablet",
+        "title": {
+          "zh": "從出門到睡前",
+          "zhCN": "从出门到睡前",
+          "en": "From leaving home to bedtime",
+          "ja": "出かける前から寝る前まで",
+          "fr": "Du départ le matin au coucher",
+          "es": "De la salida al momento de dormir"
+        },
+        "lede": {
+          "zh": "牆掛平板與 App 是同一個家：以下畫面都是 enGo智慧管家的實際畫面。",
+          "zhCN": "墙挂平板与 App 是同一个家：以下画面都是 enGo智慧管家的实际画面。",
+          "en": "The wall tablet and the app show the same home. Every screen below is the real enGo app.",
+          "ja": "壁掛けタブレットとアプリは同じ家を表示します。以下はすべて enGo智慧管家 の実際の画面です。",
+          "fr": "La tablette murale et l’application montrent la même maison. Chaque écran ci-dessous est l’application enGo réelle.",
+          "es": "La tableta de pared y la app muestran el mismo hogar. Cada pantalla de abajo es la app enGo real."
+        },
+        "steps": [
+          {
+            "title": {
+              "zh": "出門前，按一下「離家模式」",
+              "zhCN": "出门前，按一下「离家模式」",
+              "en": "Leaving: one tap on the Away scene",
+              "ja": "出かける前に「外出モード」をワンタップ",
+              "fr": "En partant : un appui sur le scénario Départ",
+              "es": "Al salir: un toque en la escena Salir"
+            },
+            "body": {
+              "zh": "常用的燈光、窗簾與空調組合存成手動情境，例如回家、離家、早安、晚安。出門時在平板或手機上按一下，不必一間一間關。",
+              "zhCN": "常用的灯光、窗帘与空调组合存成手动情境，例如回家、离家、早安、晚安。出门时在平板或手机上按一下，不必一间一间关。",
+              "en": "Lights, curtains and air conditioning you use together are saved as manual scenes such as coming home, leaving, good morning and good night. One tap on the tablet or phone, instead of going room by room.",
+              "ja": "よく使う照明、カーテン、エアコンの組み合わせを、帰宅、外出、おはよう、おやすみなどの手動シーンとして保存できます。出かけるときはタブレットかスマートフォンでワンタップするだけで、部屋ごとに消して回る必要はありません。",
+              "fr": "Les lumières, rideaux et climatiseurs utilisés ensemble sont enregistrés en scénarios manuels : retour, départ, bonjour, bonne nuit. Un appui sur la tablette ou le téléphone, sans passer de pièce en pièce.",
+              "es": "Las luces, cortinas y el aire acondicionado que usa juntos se guardan como escenas manuales: llegar, salir, buenos días, buenas noches. Un toque en la tableta o el celular, sin ir cuarto por cuarto."
+            },
+            "screen": "/images/howto/scene/34-manual-list.png"
+          },
+          {
+            "title": {
+              "zh": "讓家自己動",
+              "zhCN": "让家自己动",
+              "en": "Let the home act on its own",
+              "ja": "家が自分で動く",
+              "fr": "La maison agit seule",
+              "es": "Que la casa actúe sola"
+            },
+            "body": {
+              "zh": "自動情境依時間或感測器觸發。設定只有三步：選觸發條件，選設備與動作，命名後儲存。",
+              "zhCN": "自动情境依时间或传感器触发。设定只有三步：选触发条件，选设备与动作，命名后储存。",
+              "en": "Automatic scenes run on a schedule or when a sensor is triggered. Setting one up takes three steps: pick the trigger, pick the device and action, name it and save.",
+              "ja": "自動シーンは時刻やセンサーをきっかけに動きます。設定は3ステップ：トリガーを選ぶ、機器と動作を選ぶ、名前を付けて保存。",
+              "fr": "Les scénarios automatiques se déclenchent à une heure donnée ou par un capteur. Trois étapes pour en créer un : choisir le déclencheur, choisir l’appareil et l’action, nommer et enregistrer.",
+              "es": "Las escenas automáticas se activan por horario o por un sensor. Crear una toma tres pasos: elegir el disparador, elegir el dispositivo y la acción, ponerle nombre y guardar."
+            },
+            "screen": "/images/howto/scene/30-auto-list.png"
+          },
+          {
+            "title": {
+              "zh": "人在外面，家也看得到",
+              "zhCN": "人在外面，家也看得到",
+              "en": "Away from home, still in view",
+              "ja": "外出先からも家の様子がわかる",
+              "fr": "Absent, la maison reste visible",
+              "es": "Fuera de casa, el hogar a la vista"
+            },
+            "body": {
+              "zh": "每個房間的設備是否在線一目了然；同一組帳號在手機上也能開關燈光與空調。",
+              "zhCN": "每个房间的设备是否在线一目了然；同一组帐号在手机上也能开关灯光与空调。",
+              "en": "See which devices in each room are online. With the same account, switch lights and air conditioning from your phone.",
+              "ja": "部屋ごとに機器がオンラインかどうかがひと目でわかります。同じアカウントで、スマートフォンから照明やエアコンを操作できます。",
+              "fr": "Voyez quels appareils de chaque pièce sont en ligne. Avec le même compte, allumez ou éteignez lumières et climatisation depuis le téléphone.",
+              "es": "Vea qué dispositivos de cada cuarto están en línea. Con la misma cuenta, encienda o apague luces y aire acondicionado desde el celular."
+            },
+            "screen": "/images/howto/home/01-home.png"
+          },
+          {
+            "title": {
+              "zh": "社區的事，也在同一個地方",
+              "zhCN": "社区的事，也在同一个地方",
+              "en": "Community matters, in the same place",
+              "ja": "コミュニティのことも同じ場所で",
+              "fr": "La vie de la résidence, au même endroit",
+              "es": "Los asuntos de la comunidad, en el mismo lugar"
+            },
+            "body": {
+              "zh": "社區開通後，可以看公告、送報修、預約公設、收包裹通知。付費預約與門禁磁扣依社區開通情況提供。",
+              "zhCN": "社区开通后，可以看公告、送报修、预约公设、收包裹通知。付费预约与门禁磁扣依社区开通情况提供。",
+              "en": "Once your community has switched them on: notices, repair requests, facility bookings and parcel alerts. Paid bookings and access cards depend on what your community has enabled.",
+              "ja": "コミュニティが利用を開始すると、お知らせの確認、修理依頼、共用施設の予約、荷物の通知が使えます。有料予約と入館カードは、コミュニティの導入状況によります。",
+              "fr": "Une fois activés par votre résidence : annonces, demandes de réparation, réservations d’espaces communs et avis de colis. Les réservations payantes et les badges d’accès dépendent de ce que la résidence a activé.",
+              "es": "Una vez que su comunidad los activa: avisos, reportes de reparación, reservas de áreas comunes y avisos de paquetes. Las reservas pagadas y las tarjetas de acceso dependen de lo que su comunidad haya activado."
+            },
+            "screen": "/images/howto/reservation/02-book.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": "care",
+      "product": "enGo Care",
+      "tone": "butter",
+      "image": "room-care",
+      "hotspot": {
+        "x": 54,
+        "y": 42.8
+      },
+      "area": {
+        "zh": "照護",
+        "zhCN": "照护",
+        "en": "Care",
+        "ja": "ケア",
+        "fr": "Soins",
+        "es": "Cuidado"
+      },
+      "role": {
+        "zh": "照服員",
+        "zhCN": "照服员",
+        "en": "Caregivers",
+        "ja": "介護スタッフ",
+        "fr": "Aides-soignants",
+        "es": "Cuidadores"
+      },
+      "line": {
+        "zh": "今天哪位長輩需要多一點關心，一早就看得到。",
+        "zhCN": "今天哪位长辈需要多一点关心，一早就看得到。",
+        "en": "See first thing which elders need a little more attention today.",
+        "ja": "今日、どの高齢者にもう少し気を配るべきか、朝一番でわかります。",
+        "fr": "Dès le matin, on voit quelles personnes âgées ont besoin d’un peu plus d’attention aujourd’hui.",
+        "es": "Desde temprano se ve qué adultos mayores necesitan un poco más de atención hoy."
+      },
+      "title": {
+        "zh": "時間花在長輩身上，\n不是表格上。",
+        "zhCN": "时间花在长辈身上，\n不是表格上。",
+        "en": "Time for the elders,\nnot for the forms.",
+        "ja": "時間は、書類ではなく\n高齢者のために。",
+        "fr": "Du temps pour les aînés,\npas pour les formulaires.",
+        "es": "Tiempo para los adultos mayores,\nno para los formularios."
+      },
+      "lede": {
+        "zh": "給日照與長照據點的每日管理：從您已經在用的照護紀錄與設備匯出資料，整理成今天要看的總覽、評鑑指標與每月報告。",
+        "zhCN": "给日照与长照据点的每日管理：从您已经在用的照护纪录与设备导出数据，整理成今天要看的总览、评鉴指针与每月报告。",
+        "en": "Daily management for day-care and long-term-care sites: it takes the exports from the care-record systems and devices you already use and turns them into today's overview, evaluation indicators and a monthly report.",
+        "ja": "デイケア・長期介護拠点向けの日次管理です。すでにお使いの介護記録システムや機器からエクスポートしたデータをもとに、本日の概況、評価指標、月次レポートにまとめます。",
+        "fr": "Gestion quotidienne pour les accueils de jour et les établissements de soins de longue durée : à partir des exports des systèmes de dossiers de soins et des appareils que vous utilisez déjà, elle produit la vue du jour, les indicateurs d’évaluation et un rapport mensuel.",
+        "es": "Gestión diaria para centros de día y de cuidados de largo plazo: toma las exportaciones de los sistemas de registro de cuidados y los dispositivos que ya utiliza y las convierte en el resumen del día, los indicadores de evaluación y un reporte mensual."
+      },
+      "points": [
+        {
+          "status": "trial",
+          "zh": "據點今日總覽：到園、運動與量測、需要注意的長輩",
+          "zhCN": "据点今日总览：到园、运动与量测、需要注意的长辈",
+          "en": "Today's overview: attendance, exercise and measurements, who needs attention",
+          "ja": "拠点の本日の概況：出席、運動と測定、注意が必要な高齢者",
+          "fr": "Vue du jour du site : présences, exercice et mesures, personnes nécessitant de l’attention",
+          "es": "Resumen del día del centro: asistencia, ejercicio y mediciones, y quiénes requieren atención"
+        },
+        {
+          "status": "trial",
+          "zh": "評鑑指標：出席、運動參與、意外事件、家屬滿意度，附 6 個月趨勢",
+          "zhCN": "评鉴指针：出席、运动参与、意外事件、家属满意度，附 6 个月趋势",
+          "en": "Evaluation indicators: attendance, exercise participation, incidents and family satisfaction, with six-month trends",
+          "ja": "評価指標：出席、運動参加、事故、家族満足度。6か月の推移つき",
+          "fr": "Indicateurs d’évaluation : présence, participation aux exercices, incidents et satisfaction des familles, avec tendances sur six mois",
+          "es": "Indicadores de evaluación: asistencia, participación en ejercicio, incidentes y satisfacción de las familias, con tendencias de seis meses"
+        },
+        {
+          "status": "trial",
+          "zh": "每月數據報告自動產出",
+          "zhCN": "每月数据报告自动产出",
+          "en": "Monthly data report produced automatically",
+          "ja": "月次のデータレポートを自動作成",
+          "fr": "Rapport mensuel de données produit automatiquement",
+          "es": "Reporte mensual de datos generado automáticamente"
+        },
+        {
+          "status": "trial",
+          "zh": "設備沒資料，或與長輩自身近期紀錄差異達門檻時，提醒人員查看",
+          "zhCN": "设备没数据，或与长辈自身近期纪录差异达门槛时，提醒人员查看",
+          "en": "Reminds staff to check when a device stops sending data, or when a reading differs from the person's own recent record by more than a set threshold",
+          "ja": "機器のデータが途絶えたとき、またはご本人の最近の記録との差が設定値を超えたときに、スタッフへ確認を促します",
+          "fr": "Invite le personnel à vérifier lorsqu’un appareil ne transmet plus, ou lorsqu’une mesure s’écarte de l’historique récent de la personne au-delà d’un seuil défini",
+          "es": "Avisa al personal para que revise cuando un dispositivo deja de enviar datos o cuando una lectura difiere del registro reciente de la persona más allá de un umbral definido"
+        },
+        {
+          "status": "trial",
+          "zh": "工作人員登入需雙重驗證，個資加密保存",
+          "zhCN": "工作人员登录需双重验证，个资加密保存",
+          "en": "Two-factor sign-in for staff, personal data stored encrypted",
+          "ja": "スタッフのログインは二要素認証、個人情報は暗号化して保管",
+          "fr": "Connexion à double authentification pour le personnel, données personnelles stockées chiffrées",
+          "es": "Inicio de sesión con verificación en dos pasos para el personal y datos personales almacenados cifrados"
+        }
+      ],
+      "products": [],
+      "interest": "care",
+      "status": "trial",
+      "walk": {
+        "title": {
+          "zh": "據點的一天",
+          "zhCN": "据点的一天",
+          "en": "A day at the centre",
+          "ja": "拠点の一日",
+          "fr": "Une journée au centre",
+          "es": "Un día en el centro"
+        },
+        "lede": {
+          "zh": "不必換掉現在的紀錄系統：enGo Care 從既有的匯出檔開始。",
+          "zhCN": "不必换掉现在的纪录系统：enGo Care 从既有的导出档开始。",
+          "en": "No need to replace the record system you use: enGo Care starts from its export files.",
+          "ja": "今お使いの記録システムを替える必要はありません。enGo Care は既存のエクスポートファイルから始めます。",
+          "fr": "Inutile de remplacer votre logiciel de suivi : enGo Care part de ses fichiers d’export.",
+          "es": "No hace falta cambiar su sistema de registros: enGo Care parte de sus archivos de exportación."
+        },
+        "steps": [
+          {
+            "title": {
+              "zh": "早上，匯入紀錄",
+              "zhCN": "早上，导入纪录",
+              "en": "Morning: import the records",
+              "ja": "朝、記録を取り込む",
+              "fr": "Le matin : importer les relevés",
+              "es": "Por la mañana: importar los registros"
+            },
+            "body": {
+              "zh": "把既有系統與設備的匯出檔上傳，系統自動去除重複、整理成每日數字。",
+              "zhCN": "把既有系统与设备的导出档上传，系统自动去除重复、整理成每日数字。",
+              "en": "Upload the export files from your existing systems and equipment. Duplicates are removed and the figures are totalled per day.",
+              "ja": "既存のシステムや機器のエクスポートファイルをアップロードすると、重複を自動で除き、日ごとの数値にまとめます。",
+              "fr": "Téléversez les exports de vos systèmes et équipements. Les doublons sont retirés et les chiffres totalisés par jour.",
+              "es": "Suba los archivos exportados de sus sistemas y equipos. Se eliminan los duplicados y las cifras se suman por día."
+            }
+          },
+          {
+            "title": {
+              "zh": "打開今日總覽",
+              "zhCN": "打开今日总览",
+              "en": "Open today’s overview",
+              "ja": "今日の概要を開く",
+              "fr": "Ouvrir la vue du jour",
+              "es": "Abrir el resumen del día"
+            },
+            "body": {
+              "zh": "到園人數、運動與量測次數、需要注意的長輩，一頁看完。",
+              "zhCN": "到园人数、运动与量测次数、需要注意的长辈，一页看完。",
+              "en": "Attendance, exercise and measurement counts, and the elders who need attention, on one page.",
+              "ja": "来所人数、運動と測定の回数、注意が必要な方を1ページで確認できます。",
+              "fr": "Présences, nombre d’exercices et de mesures, et les aînés à surveiller, sur une seule page.",
+              "es": "Asistencia, número de ejercicios y mediciones, y los adultos mayores que requieren atención, en una sola página."
+            }
+          },
+          {
+            "title": {
+              "zh": "處理提醒",
+              "zhCN": "处理提醒",
+              "en": "Handle the alerts",
+              "ja": "お知らせに対応する",
+              "fr": "Traiter les alertes",
+              "es": "Atender los avisos"
+            },
+            "body": {
+              "zh": "設備沒有資料，或紀錄與長輩自身近期的狀況差異達門檻時，提醒工作人員查看，確認後標記處理。",
+              "zhCN": "设备没有资料，或纪录与长辈自身近期的状况差异达门槛时，提醒工作人员查看，确认后标记处理。",
+              "en": "When a device sends no data, or a record differs from the elder’s own recent records by more than a set threshold, staff are asked to take a look and mark it handled.",
+              "ja": "機器からデータが届かないとき、または記録がその方の最近の記録と一定以上異なるとき、スタッフに確認を促し、対応済みにできます。",
+              "fr": "Si un appareil n’envoie rien, ou si un relevé s’écarte au-delà d’un seuil des relevés récents de la personne, l’équipe est invitée à vérifier puis à marquer l’alerte traitée.",
+              "es": "Si un equipo no envía datos, o un registro se aparta más de un umbral de los registros recientes de la persona, se pide al personal que lo revise y lo marque como atendido."
+            }
+          },
+          {
+            "title": {
+              "zh": "每週目標與人工登錄",
+              "zhCN": "每周目标与人工登录",
+              "en": "Weekly goals and manual entries",
+              "ja": "週の目標と手入力",
+              "fr": "Objectifs hebdomadaires et saisies",
+              "es": "Metas semanales y registros manuales"
+            },
+            "body": {
+              "zh": "為每位長輩設定每週目標；意外事件與家屬滿意度由工作人員登錄。",
+              "zhCN": "为每位长辈设定每周目标；意外事件与家属满意度由工作人员登录。",
+              "en": "Set weekly goals for each elder; staff record incidents and family satisfaction.",
+              "ja": "お一人ずつ週の目標を設定します。事故とご家族の満足度はスタッフが入力します。",
+              "fr": "Fixez des objectifs hebdomadaires pour chaque aîné ; l’équipe saisit les incidents et la satisfaction des familles.",
+              "es": "Fije metas semanales para cada adulto mayor; el personal registra incidentes y la satisfacción de las familias."
+            }
+          },
+          {
+            "title": {
+              "zh": "每月數據報告，自動產出",
+              "zhCN": "每月数据报告，自动产出",
+              "en": "The monthly data report, produced for you",
+              "ja": "月次データレポートを自動作成",
+              "fr": "Le rapport mensuel, produit automatiquement",
+              "es": "El informe mensual, generado automáticamente"
+            },
+            "body": {
+              "zh": "評鑑指標附 6 個月趨勢，每月數據報告自動產出，不必月底再整理。",
+              "zhCN": "评鉴指标附 6 个月趋势，每月数据报告自动产出，不必月底再整理。",
+              "en": "Evaluation indicators come with six-month trends, and the monthly data report is produced automatically, with no month-end compiling.",
+              "ja": "評価指標には6か月の推移が付き、月次データレポートは自動で作成されます。月末にまとめ直す必要はありません。",
+              "fr": "Les indicateurs d’évaluation s’accompagnent de tendances sur six mois, et le rapport mensuel est produit automatiquement, sans compilation en fin de mois.",
+              "es": "Los indicadores de evaluación incluyen tendencias de seis meses y el informe mensual se genera solo, sin compilar a fin de mes."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "building",
+      "product": "enGo BMS",
+      "tone": "salmon",
+      "image": "room-lobby",
+      "hotspot": {
+        "x": 79.8,
+        "y": 45.7
+      },
+      "area": {
+        "zh": "大樓與物業",
+        "zhCN": "大楼与物业",
+        "en": "Building & property",
+        "ja": "ビル・不動産管理",
+        "fr": "Immeuble et gestion immobilière",
+        "es": "Edificio y administración de propiedades"
+      },
+      "role": {
+        "zh": "物業總幹事",
+        "zhCN": "物业总干事",
+        "en": "Property managers",
+        "ja": "管理会社の責任者",
+        "fr": "Gestionnaires d’immeuble",
+        "es": "Administradores de propiedades"
+      },
+      "line": {
+        "zh": "報修、公告、公設預約，不用再一件件追。",
+        "zhCN": "报修、公告、公设预约，不用再一件件追。",
+        "en": "Repairs, notices and bookings, without chasing each one.",
+        "ja": "修理依頼、お知らせ、施設予約を、一件ずつ追いかける必要はありません。",
+        "fr": "Réparations, avis et réservations, sans avoir à courir après chacun.",
+        "es": "Reparaciones, avisos y reservas, sin tener que perseguir cada uno."
+      },
+      "title": {
+        "zh": "少跑一趟，\n多一點時間給住戶。",
+        "zhCN": "少跑一趟，\n多一点时间给住户。",
+        "en": "One less trip,\nmore time for residents.",
+        "ja": "現場への移動を1回減らし、\n住民のための時間を増やす。",
+        "fr": "Un déplacement de moins,\nplus de temps pour les résidents.",
+        "es": "Un viaje menos,\nmás tiempo para los residentes."
+      },
+      "lede": {
+        "zh": "住戶今天就在 enGo智慧管家 App 裡看公告、報修、預約公設、收包裹通知；給管委會與物業的管理平台正在開發，接受試點社區。",
+        "zhCN": "住户今天就在 enGo智慧管家 App 里看公告、报修、预约公设、收包裹通知；给管委会与物业的管理平台正在开发，接受试点社区。",
+        "en": "Residents already read notices, report repairs, book facilities and get parcel alerts in the enGo智慧管家 app. The management platform for committees and property managers is in development, and we are taking pilot communities.",
+        "ja": "住民の方は、enGo智慧管家 アプリで、お知らせの確認、修理依頼、共用施設の予約、荷物の通知の受け取りをすでにご利用いただけます。管理組合・管理会社向けの管理プラットフォームは開発中で、パイロットコミュニティを受け付けています。",
+        "fr": "Les résidents lisent déjà les avis, signalent les réparations, réservent les équipements communs et reçoivent les alertes de colis dans l’application enGo智慧管家. La plateforme de gestion destinée aux conseils syndicaux et aux gestionnaires est en développement, et nous accueillons des résidences pilotes.",
+        "es": "Los residentes ya leen avisos, reportan reparaciones, reservan áreas comunes y reciben alertas de paquetes en la aplicación enGo智慧管家. La plataforma de administración para comités y administradores está en desarrollo y estamos recibiendo comunidades piloto."
+      },
+      "status": "pilot",
+      "points": [
+        {
+          "status": "live",
+          "zh": "社區公告、報修、公設預約、包裹通知：住戶已在 App 使用",
+          "zhCN": "社区公告、报修、公设预约、包裹通知：住户已在 App 使用",
+          "en": "Notices, repairs, facility booking and parcel alerts: residents use them in the app today",
+          "ja": "お知らせ、修理依頼、共用施設の予約、荷物の通知：住民の方は現在アプリで利用中",
+          "fr": "Avis, réparations, réservation des équipements communs et alertes de colis : les résidents les utilisent dès aujourd’hui dans l’application",
+          "es": "Avisos, reparaciones, reserva de áreas comunes y alertas de paquetes: los residentes ya los usan en la aplicación"
+        },
+        {
+          "status": "pilot",
+          "zh": "管理平台：接受試點社區",
+          "zhCN": "管理平台：接受试点社区",
+          "en": "Management platform: taking pilot communities",
+          "ja": "管理プラットフォーム：パイロットコミュニティを受付中",
+          "fr": "Plateforme de gestion : accueil de résidences pilotes",
+          "es": "Plataforma de administración: recibiendo comunidades piloto"
+        },
+        {
+          "status": "project",
+          "zh": "新建案導入：依專案洽詢",
+          "zhCN": "新建案导入：依项目洽询",
+          "en": "New developments: by project",
+          "ja": "新築物件への導入：プロジェクトごとにご相談",
+          "fr": "Programmes neufs : selon le projet",
+          "es": "Desarrollos nuevos: por proyecto"
+        }
+      ],
+      "products": [],
+      "interest": "building",
+      "video": {
+        "id": "3zhbB5y1XbU",
+        "title": {
+          "zh": "enGo 物業管理",
+          "zhCN": "enGo 物业管理",
+          "en": "enGo property management",
+          "ja": "enGo 不動産管理",
+          "fr": "enGo, gestion immobilière",
+          "es": "enGo, administración de inmuebles"
+        },
+        "uploadDate": "2026-11-25T23:02:12-08:00"
+      },
+      "walk": {
+        "device": "tablet",
+        "title": {
+          "zh": "一張報修單怎麼走完",
+          "zhCN": "一张报修单怎么走完",
+          "en": "How one repair request gets done",
+          "ja": "修理依頼が完了するまで",
+          "fr": "Le parcours d’une demande de réparation",
+          "es": "Cómo se resuelve un reporte de reparación"
+        },
+        "lede": {
+          "zh": "住戶端已在 App 使用；給管委會與物業的管理平台接受試點。",
+          "zhCN": "住户端已在 App 使用；给管委会与物业的管理平台接受试点。",
+          "en": "The resident side is in use in the app; the platform for committees and property managers is taking pilot sites.",
+          "ja": "住民側はアプリで利用中です。管理組合と管理会社向けのプラットフォームはパイロットを受け付けています。",
+          "fr": "Le côté résidents est en service dans l’application ; la plateforme pour les conseils syndicaux et gestionnaires accepte des sites pilotes.",
+          "es": "El lado de los residentes ya se usa en la app; la plataforma para comités y administradores recibe sitios piloto."
+        },
+        "steps": [
+          {
+            "title": {
+              "zh": "住戶送出報修",
+              "zhCN": "住户送出报修",
+              "en": "A resident files a request",
+              "ja": "住民が修理を依頼",
+              "fr": "Un résident fait une demande",
+              "es": "Un residente envía el reporte"
+            },
+            "body": {
+              "zh": "在 App 的工單頁按＋，選維修項目、描述問題，可附照片。送出後拿到工單編號，隨時查進度。",
+              "zhCN": "在 App 的工单页按＋，选维修项目、描述问题，可附照片。送出后拿到工单编号，随时查进度。",
+              "en": "In the app’s work-order page, tap ＋, choose the item, describe the problem and add a photo if you like. Submit, get a ticket number, and follow its progress.",
+              "ja": "アプリの工事依頼ページで＋をタップし、項目を選んで内容を書き、必要なら写真を添付します。送信すると受付番号が届き、進み具合をいつでも確認できます。",
+              "fr": "Dans la page des bons de travail, appuyez sur ＋, choisissez l’élément, décrivez le problème, ajoutez une photo si besoin. Envoyez, recevez un numéro et suivez l’avancement.",
+              "es": "En la página de órdenes de trabajo, toque ＋, elija el elemento, describa el problema y, si quiere, agregue una foto. Envíe, reciba un número y siga el avance."
+            },
+            "screen": "/images/howto/service/01-workorder-list.png",
+            "status": "live"
+          },
+          {
+            "title": {
+              "zh": "物業指派、處理、結案",
+              "zhCN": "物业指派、处理、结案",
+              "en": "The office assigns, fixes, closes",
+              "ja": "管理側が割り当て、対応し、完了",
+              "fr": "Le gestionnaire attribue, traite, clôt",
+              "es": "La administración asigna, atiende y cierra"
+            },
+            "body": {
+              "zh": "在管理平台上，工單從待處理、指派、處理中到完成結案，每一步都留下紀錄，住戶端同步看到狀態。",
+              "zhCN": "在管理平台上，工单从待处理、指派、处理中到完成结案，每一步都留下纪录，住户端同步看到状态。",
+              "en": "On the management platform a ticket moves from open to assigned, in progress and closed, with a record at every step; the resident sees each change.",
+              "ja": "管理プラットフォームでは、依頼が受付、割り当て、対応中、完了へと進み、各段階が記録されます。住民側にも状態が反映されます。",
+              "fr": "Sur la plateforme de gestion, le bon passe d’ouvert à attribué, en cours puis clos, chaque étape étant tracée ; le résident voit chaque changement.",
+              "es": "En la plataforma de administración, la orden pasa de abierta a asignada, en proceso y cerrada, con registro en cada paso; el residente ve cada cambio."
+            },
+            "status": "pilot"
+          },
+          {
+            "title": {
+              "zh": "包裹到了",
+              "zhCN": "包裹到了",
+              "en": "A parcel arrives",
+              "ja": "荷物が届いたら",
+              "fr": "Un colis arrive",
+              "es": "Llega un paquete"
+            },
+            "body": {
+              "zh": "櫃台登記後，住戶在 App 收到通知；有智慧櫃的社區按「開櫃取件」，其他社區到管理室領取。",
+              "zhCN": "柜台登记后，住户在 App 收到通知；有智能柜的社区按「开柜取件」，其他社区到管理室领取。",
+              "en": "Once the front desk logs it, the resident gets an alert in the app. Where there is a smart locker, tap Open locker; otherwise collect it at the management office.",
+              "ja": "受付で登録されると、住民のアプリに通知が届きます。スマートロッカーがある場合は「ロッカーを開ける」をタップ、ない場合は管理室で受け取ります。",
+              "fr": "Une fois enregistré à l’accueil, le résident reçoit une alerte. Avec un casier connecté, appuyez sur Ouvrir le casier ; sinon, retrait au bureau de gestion.",
+              "es": "Cuando la recepción lo registra, el residente recibe un aviso en la app. Si hay casillero inteligente, toque Abrir casillero; si no, recójalo en la administración."
+            },
+            "status": "pilot"
+          },
+          {
+            "title": {
+              "zh": "公設、訪客與車位",
+              "zhCN": "公设、访客与车位",
+              "en": "Facilities, visitors and parking",
+              "ja": "共用施設、来訪者、駐車場",
+              "fr": "Espaces communs, visiteurs, stationnement",
+              "es": "Áreas comunes, visitas y estacionamiento"
+            },
+            "body": {
+              "zh": "住戶在 App 預約公設、查看或取消紀錄。管理平台的試點項目還包括訪客預先登記、公設計費與車位分配。",
+              "zhCN": "住户在 App 预约公设、查看或取消纪录。管理平台的试点项目还包括访客预先登记、公设计费与车位分配。",
+              "en": "Residents book facilities and view or cancel bookings in the app. The pilot scope of the platform also covers visitor pre-registration, facility fees and parking space assignment.",
+              "ja": "住民はアプリで共用施設を予約し、履歴の確認や取消ができます。管理プラットフォームのパイロット範囲には、来訪者の事前登録、施設利用料、駐車区画の割り当ても含まれます。",
+              "fr": "Les résidents réservent les espaces communs et consultent ou annulent leurs réservations. Le périmètre pilote couvre aussi la préinscription des visiteurs, la facturation des espaces et l’attribution des places.",
+              "es": "Los residentes reservan áreas comunes y consultan o cancelan sus reservas en la app. El alcance piloto también incluye el prerregistro de visitas, el cobro de áreas comunes y la asignación de estacionamiento."
+            },
+            "screen": "/images/howto/reservation/03-history.png",
+            "status": "pilot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shop",
+      "product": "enGo Shop",
+      "tone": "terrazzo",
+      "image": "room-shop",
+      "hotspot": {
+        "x": 48.8,
+        "y": 75.2
+      },
+      "area": {
+        "zh": "店家與通路",
+        "zhCN": "店家与通路",
+        "en": "Shops & channels",
+        "ja": "店舗・販路",
+        "fr": "Commerces et réseaux de distribution",
+        "es": "Tiendas y canales"
+      },
+      "role": {
+        "zh": "店家與經銷",
+        "zhCN": "店家与经销",
+        "en": "Shops and dealers",
+        "ja": "店舗・販売代理店",
+        "fr": "Commerçants et distributeurs",
+        "es": "Tiendas y distribuidores"
+      },
+      "line": {
+        "zh": "訂單、會員、促銷，在同一個後台。",
+        "zhCN": "订单、会员、促销，在同一个后台。",
+        "en": "Orders, members and promotions in one back office.",
+        "ja": "注文、会員、プロモーションを、ひとつの管理画面で。",
+        "fr": "Commandes, membres et promotions dans un seul back-office.",
+        "es": "Pedidos, miembros y promociones en un solo panel administrativo."
+      },
+      "title": {
+        "zh": "小店也有\n一個好用的後台。",
+        "zhCN": "小店也有\n一个好用的后台。",
+        "en": "A good back office,\neven for a small shop.",
+        "ja": "小さな店にも、\n使いやすい管理画面を。",
+        "fr": "Un bon back-office,\nmême pour une petite boutique.",
+        "es": "Un buen panel administrativo,\nincluso para una tienda pequeña."
+      },
+      "lede": {
+        "zh": "enGo 安購商城讓社區店家與品牌在同一個平台上架、接單、收款、做促銷；經銷管理與訂閱方案已完成開發，接受試點。",
+        "zhCN": "enGo 安购商城让社区店家与品牌在同一个平台上架、接单、收款、做促销；经销管理与订阅方案已完成开发，接受试点。",
+        "en": "enGo Shop lets neighbourhood stores and brands list products, take orders, get paid and run promotions on one platform. Dealer management and subscription plans are built and taking pilots.",
+        "ja": "enGo Shop では、地域の店舗やブランドが、ひとつのプラットフォーム上で商品の掲載、受注、決済、プロモーションを行えます。販売代理店管理とサブスクリプションプランは開発済みで、パイロット導入を受け付けています。",
+        "fr": "enGo Shop permet aux commerces de quartier et aux marques de référencer leurs produits, de prendre des commandes, d’être payés et de lancer des promotions sur une seule plateforme. La gestion des distributeurs et les formules d’abonnement sont prêtes et ouvertes aux pilotes.",
+        "es": "enGo Shop permite a las tiendas de barrio y a las marcas publicar productos, recibir pedidos, cobrar y realizar promociones en una sola plataforma. La administración de distribuidores y los planes de suscripción ya están desarrollados y abiertos a pilotos."
+      },
+      "points": [
+        {
+          "status": "live",
+          "zh": "多商家商城",
+          "zhCN": "多商家商城",
+          "en": "Multi-merchant store",
+          "ja": "複数加盟店対応のストア",
+          "fr": "Boutique multi-marchands",
+          "es": "Tienda multicomercio"
+        },
+        {
+          "status": "live",
+          "zh": "團購與優惠券",
+          "zhCN": "团购与优惠券",
+          "en": "Group buying and coupons",
+          "ja": "共同購入とクーポン",
+          "fr": "Achats groupés et coupons",
+          "es": "Compras en grupo y cupones"
+        },
+        {
+          "status": "live",
+          "zh": "線上刷卡與電子發票",
+          "zhCN": "在线刷卡与电子发票",
+          "en": "Card payment and e-invoices",
+          "ja": "オンラインのカード決済と電子インボイス",
+          "fr": "Paiement par carte en ligne et factures électroniques",
+          "es": "Pago con tarjeta en línea y facturas electrónicas"
+        },
+        {
+          "status": "pilot",
+          "zh": "經銷管理與訂閱方案",
+          "zhCN": "经销管理与订阅方案",
+          "en": "Dealer management and subscription plans",
+          "ja": "販売代理店管理とサブスクリプションプラン",
+          "fr": "Gestion des distributeurs et formules d’abonnement",
+          "es": "Administración de distribuidores y planes de suscripción"
+        }
+      ],
+      "products": [
+        {
+          "zh": "前往 enGo 安購商城",
+          "zhCN": "前往 enGo 安购商城",
+          "en": "Open enGo Shop",
+          "href": "https://shoph5.smtengo.com/",
+          "ja": "enGo Shop を開く",
+          "fr": "Ouvrir enGo Shop",
+          "es": "Abrir enGo Shop"
+        }
+      ],
+      "interest": "shop",
+      "walk": {
+        "title": {
+          "zh": "從下單到送到家",
+          "zhCN": "从下单到送到家",
+          "en": "From order to doorstep",
+          "ja": "注文からお届けまで",
+          "fr": "De la commande à la porte",
+          "es": "Del pedido a la puerta"
+        },
+        "lede": {
+          "zh": "住戶、店家與連鎖門市在同一個商城裡。",
+          "zhCN": "住户、店家与连锁门市在同一个商城里。",
+          "en": "Residents, merchants and chain stores in one store.",
+          "ja": "住民、店舗、チェーン店がひとつのモールに。",
+          "fr": "Résidents, commerçants et réseaux de magasins dans une même boutique.",
+          "es": "Residentes, comercios y cadenas en una misma tienda."
+        },
+        "steps": [
+          {
+            "title": {
+              "zh": "住戶下單",
+              "zhCN": "住户下单",
+              "en": "A resident orders",
+              "ja": "住民が注文",
+              "fr": "Un résident commande",
+              "es": "Un residente hace su pedido"
+            },
+            "body": {
+              "zh": "選商品，選大樓櫃台取貨或宅配，套用優惠券、填發票資料，線上刷卡。",
+              "zhCN": "选商品，选大楼柜台取货或宅配，套用优惠券、填发票资料，线上刷卡。",
+              "en": "Pick products, choose lobby pickup or home delivery, apply a coupon, enter invoice details and pay by card.",
+              "ja": "商品を選び、ロビー受け取りか宅配を選択し、クーポンを使い、領収情報を入力してカードで支払います。",
+              "fr": "Choisissez les produits, le retrait à l’accueil ou la livraison, appliquez un coupon, saisissez la facturation et payez par carte.",
+              "es": "Elija productos, recogida en recepción o envío a domicilio, aplique un cupón, ingrese los datos de factura y pague con tarjeta."
+            },
+            "status": "live"
+          },
+          {
+            "title": {
+              "zh": "店家出貨",
+              "zhCN": "店家出货",
+              "en": "The merchant ships",
+              "ja": "店舗が発送",
+              "fr": "Le commerçant expédie",
+              "es": "El comercio envía"
+            },
+            "body": {
+              "zh": "店家在後台看到訂單，填入物流與單號，標記出貨與送達；住戶隨時看到訂單狀態。",
+              "zhCN": "店家在后台看到订单，填入物流与单号，标记出货与送达；住户随时看到订单状态。",
+              "en": "The merchant sees the order in the back office, enters the carrier and tracking number, and marks it shipped and delivered; the resident sees each status.",
+              "ja": "店舗は管理画面で注文を確認し、配送業者と追跡番号を入力して、発送と配達完了を記録します。住民は状況をいつでも確認できます。",
+              "fr": "Le commerçant voit la commande, saisit le transporteur et le numéro de suivi, puis la marque expédiée et livrée ; le résident suit chaque étape.",
+              "es": "El comercio ve el pedido, ingresa la paquetería y el número de guía, y lo marca como enviado y entregado; el residente ve cada estado."
+            },
+            "status": "live"
+          },
+          {
+            "title": {
+              "zh": "鄰里團購",
+              "zhCN": "邻里团购",
+              "en": "Neighbourhood group buying",
+              "ja": "ご近所の共同購入",
+              "fr": "Achats groupés de quartier",
+              "es": "Compras en grupo del vecindario"
+            },
+            "body": {
+              "zh": "同一社區一起買；團購與優惠券由店家設定。",
+              "zhCN": "同一社区一起买；团购与优惠券由店家设定。",
+              "en": "Neighbours buy together; merchants set up group buys and coupons.",
+              "ja": "同じコミュニティで一緒に購入できます。共同購入とクーポンは店舗が設定します。",
+              "fr": "Les voisins achètent ensemble ; les commerçants créent achats groupés et coupons.",
+              "es": "Los vecinos compran juntos; los comercios configuran compras en grupo y cupones."
+            },
+            "status": "live"
+          },
+          {
+            "title": {
+              "zh": "對帳與連鎖門市",
+              "zhCN": "对账与连锁门市",
+              "en": "Settlement and chain stores",
+              "ja": "精算とチェーン店",
+              "fr": "Règlements et magasins en réseau",
+              "es": "Liquidación y cadenas"
+            },
+            "body": {
+              "zh": "每期結算報表；直營與加盟門市分開撥款。",
+              "zhCN": "每期结算报表；直营与加盟门市分开拨款。",
+              "en": "Settlement statements each period; direct and franchise stores are paid out separately.",
+              "ja": "期間ごとの精算レポート。直営店とフランチャイズ店は別々に入金されます。",
+              "fr": "Relevés de règlement à chaque période ; magasins en propre et franchisés payés séparément.",
+              "es": "Estados de liquidación por periodo; las tiendas propias y las franquicias reciben pagos por separado."
+            },
+            "status": "live"
+          },
+          {
+            "title": {
+              "zh": "經銷商與訂閱",
+              "zhCN": "经销商与订阅",
+              "en": "Dealers and subscriptions",
+              "ja": "販売店とサブスクリプション",
+              "fr": "Revendeurs et abonnements",
+              "es": "Distribuidores y suscripciones"
+            },
+            "body": {
+              "zh": "經銷商網路（找經銷、採購單、報價、維修單）與訂閱功能已開發完成，接受試點。",
+              "zhCN": "经销商网络（找经销、采购单、报价、维修单）与订阅功能已开发完成，接受试点。",
+              "en": "The dealer network (dealer finder, purchase orders, quotes, repair tickets) and subscriptions are built and taking pilot sites.",
+              "ja": "販売店ネットワーク（販売店検索、発注書、見積、修理チケット）とサブスクリプション機能は開発済みで、パイロットを受け付けています。",
+              "fr": "Le réseau de revendeurs (recherche, bons de commande, devis, tickets de réparation) et les abonnements sont prêts et ouverts aux pilotes.",
+              "es": "La red de distribuidores (buscador, órdenes de compra, cotizaciones, tickets de reparación) y las suscripciones están listas y reciben pilotos."
+            },
+            "status": "pilot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "integration",
+      "product": "",
+      "tone": "iron",
+      "image": "",
+      "hotspot": null,
+      "area": {
+        "zh": "系統整合",
+        "zhCN": "系统集成",
+        "en": "System integration",
+        "ja": "システム連携",
+        "fr": "Intégration de systèmes",
+        "es": "Integración de sistemas"
+      },
+      "role": {
+        "zh": "資訊與營運團隊",
+        "zhCN": "信息与营运团队",
+        "en": "IT and operations teams",
+        "ja": "IT・運用チーム",
+        "fr": "Équipes informatiques et d’exploitation",
+        "es": "Equipos de TI y operaciones"
+      },
+      "line": {
+        "zh": "從您已經在用的系統開始，不必全部換掉。",
+        "zhCN": "从您已经在用的系统开始，不必全部换掉。",
+        "en": "Start from the systems you already run, without replacing them.",
+        "ja": "すでにお使いのシステムから始めます。入れ替える必要はありません。",
+        "fr": "Partez des systèmes que vous utilisez déjà, sans les remplacer.",
+        "es": "Empiece con los sistemas que ya utiliza, sin reemplazarlos."
+      },
+      "title": {
+        "zh": "從您已經在用的系統開始，\n不必全部換掉。",
+        "zhCN": "从您已经在用的系统开始，\n不必全部换掉。",
+        "en": "Start from what you already run,\nwithout replacing it.",
+        "ja": "すでにお使いのシステムから始め、\nすべてを入れ替える必要はありません。",
+        "fr": "Partez de ce que vous utilisez déjà,\nsans tout remplacer.",
+        "es": "Empiece con lo que ya utiliza,\nsin reemplazarlo."
+      },
+      "lede": {
+        "zh": "與既有的 ERP、CRM 或設備的串接，依專案規劃；我們先了解您的流程，再決定接哪裡、怎麼接。",
+        "zhCN": "与既有的 ERP、CRM 或设备的串接，依项目规划；我们先了解您的流程，再决定接哪里、怎么接。",
+        "en": "Connecting to an existing ERP, CRM or equipment is planned project by project: we learn your workflow first, then decide where and how to connect.",
+        "ja": "既存の ERP、CRM、機器との連携は、プロジェクトごとに計画します。まずお客様の業務の流れを把握し、そのうえで、どこにどのように接続するかを決めます。",
+        "fr": "La connexion à un ERP, un CRM ou des équipements existants est planifiée projet par projet : nous commençons par comprendre votre flux de travail, puis nous décidons où et comment nous connecter.",
+        "es": "La conexión con un ERP, un CRM o equipos existentes se planea proyecto por proyecto: primero conocemos su flujo de trabajo y después decidimos dónde y cómo conectar."
+      },
+      "status": "project",
+      "points": [
+        {
+          "status": "project",
+          "zh": "與既有系統串接：依專案規劃",
+          "zhCN": "与既有系统串接：依项目规划",
+          "en": "Connections to existing systems: planned per project",
+          "ja": "既存システムとの連携：プロジェクトごとに計画",
+          "fr": "Connexions aux systèmes existants : planifiées par projet",
+          "es": "Conexiones con sistemas existentes: planeadas por proyecto"
+        },
+        {
+          "status": "live",
+          "zh": "商品資料可用 CSV 批次匯入，訂單與結算資料可匯出",
+          "zhCN": "商品资料可用 CSV 批次导入，订单与结算资料可导出",
+          "en": "Products can be imported in bulk as CSV; order and settlement data can be exported",
+          "ja": "商品データは CSV で一括取り込み、注文と精算のデータは書き出しが可能",
+          "fr": "Les produits s’importent en masse en CSV ; les données de commandes et de règlements s’exportent",
+          "es": "Los productos se importan en lote con CSV; los datos de pedidos y liquidaciones se pueden exportar"
+        }
+      ],
+      "products": [],
+      "interest": "integration"
+    }
+  ],
+  "statusLabel": {
+    "live": {
+      "zh": "已在用",
+      "zhCN": "已在用",
+      "en": "In use",
+      "ja": "ご利用中",
+      "fr": "En service",
+      "es": "En uso"
+    },
+    "pilot": {
+      "zh": "接受試點",
+      "zhCN": "接受试点",
+      "en": "Taking pilots",
+      "ja": "パイロット受付中",
+      "fr": "Pilotes ouverts",
+      "es": "Recibiendo pilotos"
+    },
+    "dev": {
+      "zh": "開發中",
+      "zhCN": "开发中",
+      "en": "In development",
+      "ja": "開発中",
+      "fr": "En développement",
+      "es": "En desarrollo"
+    },
+    "project": {
+      "zh": "依專案洽詢",
+      "zhCN": "依项目洽询",
+      "en": "By project",
+      "ja": "プロジェクトごとにご相談",
+      "fr": "Selon le projet",
+      "es": "Por proyecto"
+    },
+    "trial": {
+      "zh": "客戶試用中",
+      "zhCN": "客户试用中",
+      "en": "In customer trial",
+      "ja": "お客様による試用中",
+      "fr": "En essai chez des clients",
+      "es": "En prueba con clientes"
+    }
+  },
+  "roomsMore": {
+    "zh": "看這一層怎麼運作",
+    "zhCN": "看这一层怎么运作",
+    "en": "See how this floor works",
+    "ja": "このフロアの仕組みを見る",
+    "fr": "Voir comment fonctionne cet étage",
+    "es": "Ver cómo funciona este piso"
+  },
+  "nav": {
+    "title": {
+      "zh": "解決方案",
+      "zhCN": "解决方案",
+      "en": "Solutions",
+      "ja": "ソリューション",
+      "fr": "Solutions",
+      "es": "Soluciones"
+    },
+    "products": {
+      "zh": "產品與設備",
+      "zhCN": "产品与设备",
+      "en": "Products & devices",
+      "ja": "製品とデバイス",
+      "fr": "Produits et appareils",
+      "es": "Productos y dispositivos"
+    },
+    "all": {
+      "zh": "所有解決方案",
+      "zhCN": "所有解决方案",
+      "en": "All solutions",
+      "ja": "すべてのソリューション",
+      "fr": "Toutes les solutions",
+      "es": "Todas las soluciones"
+    }
+  },
+  "page": {
+    "crumb": {
+      "zh": "解決方案",
+      "zhCN": "解决方案",
+      "en": "Solutions",
+      "ja": "ソリューション",
+      "fr": "Solutions",
+      "es": "Soluciones"
+    },
+    "pointsTitle": {
+      "zh": "現在能做的事",
+      "zhCN": "现在能做的事",
+      "en": "What it does today",
+      "ja": "現在できること",
+      "fr": "Ce que cela permet aujourd’hui",
+      "es": "Lo que hace hoy"
+    },
+    "productsTitle": {
+      "zh": "用到的產品",
+      "zhCN": "用到的产品",
+      "en": "Products involved",
+      "ja": "使用する製品",
+      "fr": "Produits concernés",
+      "es": "Productos involucrados"
+    },
+    "askTitle": {
+      "zh": "告訴我們您的情況",
+      "zhCN": "告诉我们您的情况",
+      "en": "Tell us about your situation",
+      "ja": "状況をお聞かせください",
+      "fr": "Parlez-nous de votre situation",
+      "es": "Cuéntenos su situación"
+    },
+    "askLede": {
+      "zh": "我們會從您已經有的設備與系統開始談，不必全部換掉。",
+      "zhCN": "我们会从您已经有的设备与系统开始谈，不必全部换掉。",
+      "en": "We start from the equipment and systems you already have; nothing needs replacing to begin.",
+      "ja": "すでにお持ちの機器やシステムからご相談を始めます。最初からすべてを入れ替える必要はありません。",
+      "fr": "Nous partons des équipements et des systèmes que vous avez déjà ; rien n’a besoin d’être remplacé pour commencer.",
+      "es": "Partimos de los equipos y sistemas que ya tiene; no es necesario reemplazar nada para empezar."
+    },
+    "askAction": {
+      "zh": "開始諮詢",
+      "zhCN": "开始咨询",
+      "en": "Start a conversation",
+      "ja": "相談を始める",
+      "fr": "Démarrer la conversation",
+      "es": "Iniciar una conversación"
+    },
+    "line": {
+      "zh": "LINE 洽詢",
+      "zhCN": "LINE 洽询",
+      "en": "Ask on LINE",
+      "ja": "LINE でお問い合わせ",
+      "fr": "Nous écrire sur LINE",
+      "es": "Consultar por LINE"
+    },
+    "others": {
+      "zh": "其他樓層",
+      "zhCN": "其他楼层",
+      "en": "Other floors",
+      "ja": "ほかのフロア",
+      "fr": "Autres étages",
+      "es": "Otros pisos"
+    },
+    "videoTitle": {
+      "zh": "看影片",
+      "zhCN": "看视频",
+      "en": "Watch the video",
+      "ja": "動画を見る",
+      "fr": "Voir la vidéo",
+      "es": "Ver el video"
+    },
+    "walkTitle": {
+      "zh": "一天怎麼用",
+      "zhCN": "一天怎么用",
+      "en": "A day with it",
+      "ja": "一日の使い方",
+      "fr": "Une journée avec",
+      "es": "Un día con"
+    }
+  },
+  "qa": {
+    "title": {
+      "zh": "導入前，大家常問的事",
+      "zhCN": "导入前，大家常问的事",
+      "en": "Questions people ask before starting",
+      "ja": "導入前によくいただくご質問",
+      "fr": "Questions fréquentes avant de démarrer",
+      "es": "Preguntas frecuentes antes de comenzar"
+    },
+    "all": {
+      "zh": "全部",
+      "zhCN": "全部",
+      "en": "All",
+      "ja": "すべて",
+      "fr": "Tout",
+      "es": "Todas"
+    },
+    "general": {
+      "zh": "一般",
+      "zhCN": "一般",
+      "en": "General",
+      "ja": "一般",
+      "fr": "Général",
+      "es": "General"
+    },
+    "moreTitle": {
+      "zh": "沒看到您的問題？",
+      "zhCN": "没看到您的问题？",
+      "en": "Don't see your question?",
+      "ja": "ご質問が見つかりませんか？",
+      "fr": "Votre question n’est pas dans la liste ?",
+      "es": "¿No encuentra su pregunta?"
+    },
+    "moreLede": {
+      "zh": "告訴我們您的情況，專人會與您聯繫。",
+      "zhCN": "告诉我们您的情况，专人会与您联系。",
+      "en": "Tell us about your situation and our team will contact you.",
+      "ja": "ご状況をお知らせください。担当者よりご連絡いたします。",
+      "fr": "Décrivez-nous votre situation : un membre de notre équipe vous contactera.",
+      "es": "Cuéntenos su situación y una persona de nuestro equipo se pondrá en contacto con usted."
+    },
+    "items": [
+      {
+        "id": "qa1",
+        "area": "general",
+        "q": {
+          "zh": "enGo 是什麼？跟一般的智慧家居有什麼不同？",
+          "zhCN": "enGo 是什么？跟一般的智慧家居有什么不同？",
+          "en": "What is enGo, and how is it different from a typical smart-home product?",
+          "ja": "enGo とは何ですか。一般的なスマートホームとどう違いますか。",
+          "fr": "Qu’est-ce qu’enGo, et en quoi diffère-t-il d’un produit de maison connectée classique ?",
+          "es": "¿Qué es enGo y en qué se diferencia de un producto de casa inteligente convencional?"
+        },
+        "a": {
+          "zh": "enGo 把住家、大樓、照護據點與店面的日常管理放進同一套系統，藏在您已經有的設備與流程後面。重點不是裝置，而是每天少跑幾趟、少填幾張表。住家（enGo HMS）與商城（enGo Shop）已在使用；照護（enGo Care）日照管理由客戶試用中；大樓管理平台接受試點；系統整合依專案評估。",
+          "zhCN": "enGo 把住家、大楼、照护据点与店面的日常管理放进同一套系统，藏在您已经有的设备与流程后面。重点不是设备，而是每天少跑几趟、少填几张表。住家（enGo HMS）与商城（enGo Shop）已在使用；照护（enGo Care）日照管理由客户试用中；大楼管理平台接受试点；系统集成依项目评估。",
+          "en": "enGo puts the day-to-day running of homes, buildings, care sites and shops into one system that sits behind the equipment and routines you already have. The point is not the devices but fewer trips and fewer forms each day. Home (enGo HMS) and the store (enGo Shop) are in use today; day-care management (enGo Care) is in customer trial; the building management platform is accepting pilot sites; system integration is assessed per project.",
+          "ja": "enGo は、住まい、ビル、ケア拠点、店舗の日々の管理を一つのシステムにまとめます。すでにお使いの設備や業務の裏側で動きます。大切なのは機器そのものではなく、毎日の移動や記入する帳票を減らすことです。住まい（enGo HMS）とストア（enGo Shop）はすでにご利用いただけます。ケア（enGo Care）のデイケア管理はお客様による試用中です。ビル管理プラットフォームはパイロット導入を受け付けており、システム連携はプロジェクトごとに評価します。",
+          "fr": "enGo réunit la gestion quotidienne des logements, des immeubles, des sites de soins et des commerces dans un seul système, placé en arrière-plan des équipements et des habitudes de travail que vous avez déjà. L’essentiel n’est pas l’appareil, mais de réduire chaque jour les déplacements et les formulaires à remplir. Le logement (enGo HMS) et la boutique (enGo Shop) sont déjà en service ; la gestion d’accueil de jour (enGo Care) est en essai chez des clients ; la plateforme de gestion d’immeubles accepte des sites pilotes ; l’intégration de systèmes est évaluée projet par projet.",
+          "es": "enGo reúne la gestión diaria de hogares, edificios, centros de cuidado y comercios en un solo sistema que funciona detrás de los equipos y procesos que usted ya tiene. Lo importante no son los dispositivos, sino reducir cada día los traslados y los formularios por llenar. Hogar (enGo HMS) y tienda (enGo Shop) ya están en uso; la gestión de centros de día (enGo Care) está en prueba con clientes; la plataforma de administración de edificios acepta sitios piloto; la integración de sistemas se evalúa proyecto por proyecto."
+        }
+      },
+      {
+        "id": "qa2",
+        "area": "general",
+        "q": {
+          "zh": "要把現有的設備或系統全部換掉嗎？",
+          "zhCN": "要把现有的设备或系统全部换掉吗？",
+          "en": "Do we have to replace our existing equipment or systems?",
+          "ja": "既存の設備やシステムをすべて入れ替える必要がありますか。",
+          "fr": "Faut-il remplacer tous nos équipements ou systèmes existants ?",
+          "es": "¿Es necesario reemplazar todos nuestros equipos o sistemas actuales?"
+        },
+        "a": {
+          "zh": "不必。我們會先了解您已經在用的設備、系統與流程，再決定接哪裡、怎麼接。住家設備可透過 Matter 閘道、RS-485 與紅外線連接；照護據點使用既有系統的匯出檔；與 ERP、CRM 的串接依專案規劃。",
+          "zhCN": "不必。我们会先了解您已经在用的设备、系统与流程，再决定接哪里、怎么接。住家设备可透过 Matter 闸道、RS-485 与红外线连接；照护据点使用既有系统的导出档；与 ERP、CRM 的串接依项目规划。",
+          "en": "No. We start by understanding the equipment, systems and routines you already use, then decide what to connect and how. Home devices connect through a Matter gateway, RS-485 and infrared; care sites use exports from their existing systems; links to ERP or CRM systems are planned per project.",
+          "ja": "その必要はありません。まず、すでにお使いの設備、システム、業務の流れを把握したうえで、どこへどのように接続するかを決めます。住まいの機器は Matter ゲートウェイ、RS-485、赤外線で接続できます。ケア拠点では既存システムの出力ファイルを利用します。ERP や CRM との連携はプロジェクトごとに計画します。",
+          "fr": "Non. Nous commençons par comprendre les équipements, les systèmes et les habitudes de travail que vous utilisez déjà, puis nous décidons de ce qu’il faut connecter et comment. Les appareils du logement se connectent par une passerelle Matter, par RS-485 et par infrarouge ; les sites de soins utilisent les exports de leurs systèmes existants ; les liaisons avec un ERP ou un CRM sont planifiées projet par projet.",
+          "es": "No. Primero conocemos los equipos, sistemas y procesos que usted ya utiliza y después decidimos qué conectar y cómo. Los dispositivos del hogar se conectan mediante una puerta de enlace Matter, RS-485 e infrarrojos; los centros de cuidado usan los archivos de exportación de sus sistemas actuales; la conexión con un ERP o un CRM se planea proyecto por proyecto."
+        }
+      },
+      {
+        "id": "qa3",
+        "area": "general",
+        "q": {
+          "zh": "費用怎麼計算？",
+          "zhCN": "费用怎么计算？",
+          "en": "How is pricing worked out?",
+          "ja": "費用はどのように算出されますか。",
+          "fr": "Comment le tarif est-il établi ?",
+          "es": "¿Cómo se calcula el costo?"
+        },
+        "a": {
+          "zh": "方案依場域大小、設備與需要的功能規劃，沒有一體適用的定價。請告訴我們您的情況，專人會與您聯繫並提供規劃與報價。套裝方案與商城商品可直接在網站上查看。",
+          "zhCN": "方案依场域大小、设备与需要的功能规划，没有一体适用的定价。请告诉我们您的情况，专人会与您联系并提供规划与报价。套装方案与商城商品可直接在网站上查看。",
+          "en": "Each solution is planned around the size of the site, the equipment and the functions you need, so there is no single price list. Tell us about your situation and our team will contact you with a plan and a quotation. Packages and store products can be viewed directly on the website.",
+          "ja": "ご提案は、現場の規模、設備、必要な機能に合わせて設計するため、一律の価格表はありません。ご状況をお知らせいただければ、担当者がご連絡のうえ、プランとお見積りをご提示します。パッケージプランとストアの商品は、ウェブサイトで直接ご覧いただけます。",
+          "fr": "Chaque solution est conçue en fonction de la taille du site, des équipements et des fonctions nécessaires ; il n’existe donc pas de grille tarifaire unique. Décrivez-nous votre situation : un membre de notre équipe vous contactera pour vous proposer un plan et un devis. Les forfaits et les produits de la boutique sont consultables directement sur le site.",
+          "es": "Cada solución se planea según el tamaño del sitio, los equipos y las funciones que se necesiten, por lo que no existe una lista de precios única. Cuéntenos su situación y una persona de nuestro equipo se pondrá en contacto con usted para presentarle un plan y una cotización. Los paquetes y los productos de la tienda pueden consultarse directamente en el sitio web."
+        }
+      },
+      {
+        "id": "qa4",
+        "area": "general",
+        "q": {
+          "zh": "可以先看看實際運作嗎？",
+          "zhCN": "可以先看看实际运作吗？",
+          "en": "Can we see it working first?",
+          "ja": "まず実際の動作を見ることはできますか。",
+          "fr": "Peut-on d’abord le voir fonctionner ?",
+          "es": "¿Podemos ver cómo funciona antes de decidir?"
+        },
+        "a": {
+          "zh": "可以。新北與台中各有一處體驗中心，歡迎預約參觀，親自操作牆掛平板與 App。",
+          "zhCN": "可以。新北与台中各有一处体验中心，欢迎预约参观，亲自操作墙挂平板与 App。",
+          "en": "Yes. There are experience centres in New Taipei and Taichung; book a visit to try the wall tablet and the app yourself.",
+          "ja": "はい。新北市と台中市にそれぞれ体験センターがあります。ご予約のうえご来場いただければ、壁掛けタブレットとアプリを実際に操作していただけます。",
+          "fr": "Oui. Un centre d’expérience est ouvert à Nouveau Taipei et un autre à Taichung ; vous pouvez réserver une visite pour essayer vous-même la tablette murale et l’application.",
+          "es": "Sí. Hay un centro de experiencia en Nueva Taipéi y otro en Taichung; puede reservar una visita para probar usted mismo la tableta de pared y la aplicación."
+        }
+      },
+      {
+        "id": "qa5",
+        "area": "home",
+        "q": {
+          "zh": "住家需要哪些設備才能使用？",
+          "zhCN": "住家需要哪些设备才能使用？",
+          "en": "What does a home need to use enGo?",
+          "ja": "住まいで enGo を使うには、何が必要ですか。",
+          "fr": "De quoi un logement a-t-il besoin pour utiliser enGo ?",
+          "es": "¿Qué necesita un hogar para usar enGo?"
+        },
+        "a": {
+          "zh": "基本是一台牆掛平板與 enGo智慧管家 App（iOS、Android），再依需求接上燈光、空調、窗簾與感測器。平板和手機使用同一組帳號。",
+          "zhCN": "基本是一台墙挂平板与 enGo智慧管家 App（iOS、Android），再依需求接上灯光、空调、窗帘与传感器。平板和手机使用同一组帐号。",
+          "en": "At its core, a wall tablet and the enGo智慧管家 app (iOS and Android), with lighting, air conditioning, curtains and sensors added as needed. The tablet and the phone share one account.",
+          "ja": "基本は、壁掛けタブレット1台と enGo智慧管家 アプリ（iOS、Android）です。必要に応じて、照明、エアコン、カーテン、センサーを接続します。タブレットとスマートフォンは同じアカウントで利用できます。",
+          "fr": "À la base : une tablette murale et l’application enGo智慧管家 (iOS et Android), auxquelles s’ajoutent, selon les besoins, l’éclairage, la climatisation, les rideaux et les capteurs. La tablette et le téléphone partagent un même compte.",
+          "es": "Básicamente, una tableta de pared y la aplicación enGo智慧管家 (iOS y Android), a las que se agregan, según se necesite, la iluminación, el aire acondicionado, las cortinas y los sensores. La tableta y el celular comparten una misma cuenta."
+        }
+      },
+      {
+        "id": "qa6",
+        "area": "home",
+        "q": {
+          "zh": "新成屋和已經入住的房子都能導入嗎？",
+          "zhCN": "新成屋和已经入住的房子都能导入吗？",
+          "en": "Can it go into both new and lived-in homes?",
+          "ja": "新築住宅にも、すでに入居中の住宅にも導入できますか。",
+          "fr": "Peut-il être installé aussi bien dans un logement neuf que dans un logement déjà habité ?",
+          "es": "¿Se puede instalar tanto en viviendas nuevas como en viviendas ya habitadas?"
+        },
+        "a": {
+          "zh": "都可以。建案可以在交屋前一起規劃；已入住的住家，我們會先評估現有的線路與設備，再決定要接哪些。",
+          "zhCN": "都可以。建案可以在交屋前一起规划；已入住的住家，我们会先评估现有的线路与设备，再决定要接哪些。",
+          "en": "Yes. In new developments it can be planned before handover; in homes that are already lived in, we first assess the existing wiring and devices, then decide what to connect.",
+          "ja": "どちらにも導入できます。新築の物件では、引き渡し前にあわせて計画できます。すでに入居中の住宅では、まず既存の配線と機器を評価し、そのうえで接続するものを決めます。",
+          "fr": "Oui, dans les deux cas. Dans un programme neuf, il peut être planifié avant la remise des clés ; dans un logement déjà habité, nous évaluons d’abord le câblage et les appareils existants, puis nous décidons de ce qu’il faut connecter.",
+          "es": "Sí, en ambos casos. En desarrollos nuevos se puede planear antes de la entrega; en viviendas ya habitadas, primero evaluamos el cableado y los dispositivos existentes y después decidimos qué conectar."
+        }
+      },
+      {
+        "id": "qa7",
+        "area": "home",
+        "q": {
+          "zh": "社區公告、報修和包裹通知在哪裡看？",
+          "zhCN": "社区公告、报修和包裹通知在哪里看？",
+          "en": "Where do residents see announcements, repair requests and parcel notices?",
+          "ja": "コミュニティのお知らせ、修理依頼、荷物の通知はどこで確認できますか。",
+          "fr": "Où les résidents consultent-ils les annonces, les demandes de réparation et les avis de colis ?",
+          "es": "¿Dónde ven los residentes los avisos, las solicitudes de reparación y las notificaciones de paquetes?"
+        },
+        "a": {
+          "zh": "在 enGo智慧管家 App 裡。住戶可以看社區公告、報修、預約公設與收包裹通知，前提是您的社區已開通這些服務。",
+          "zhCN": "在 enGo智慧管家 App 里。住户可以看社区公告、报修、预约公设与收包裹通知，前提是您的社区已开通这些服务。",
+          "en": "In the enGo智慧管家 app. Residents can read community announcements, request repairs, book shared facilities and receive parcel notices, provided their community has switched these services on.",
+          "ja": "enGo智慧管家 アプリで確認できます。居住者は、コミュニティのお知らせの閲覧、修理依頼、共用施設の予約、荷物の到着通知の受け取りができます。ただし、お住まいのコミュニティでこれらのサービスが有効になっていることが前提です。",
+          "fr": "Dans l’application enGo智慧管家. Les résidents peuvent y lire les annonces de la résidence, demander une réparation, réserver les équipements communs et recevoir les avis de colis, à condition que leur résidence ait activé ces services.",
+          "es": "En la aplicación enGo智慧管家. Los residentes pueden consultar los avisos de la comunidad, solicitar reparaciones, reservar áreas comunes y recibir notificaciones de paquetes, siempre que su comunidad haya activado estos servicios."
+        }
+      },
+      {
+        "id": "qa8",
+        "area": "building",
+        "q": {
+          "zh": "管委會或物業可以用 enGo 做什麼？",
+          "zhCN": "管委会或物业可以用 enGo 做什么？",
+          "en": "What can a management committee or property manager do with enGo?",
+          "ja": "管理組合や管理会社は、enGo で何ができますか。",
+          "fr": "Que peut faire un conseil de copropriété ou un gestionnaire d’immeuble avec enGo ?",
+          "es": "¿Qué pueden hacer con enGo un comité de administración o un administrador de propiedades?"
+        },
+        "a": {
+          "zh": "住戶端的公告、報修、公設預約與包裹通知，已在 enGo智慧管家 App 中使用。給管委會與物業的管理平台正在開發，現在接受試點社區。",
+          "zhCN": "住户端的公告、报修、公设预约与包裹通知，已在 enGo智慧管家 App 中使用。给管委会与物业的管理平台正在开发，现在接受试点社区。",
+          "en": "On the residents' side, announcements, repair requests, facility booking and parcel notices are already in use in the enGo智慧管家 app. The management platform for committees and property managers is in development and is accepting pilot communities now.",
+          "ja": "居住者向けのお知らせ、修理依頼、共用施設の予約、荷物の通知は、すでに enGo智慧管家 アプリでご利用いただけます。管理組合や管理会社向けの管理プラットフォームは開発中で、現在はパイロット導入のコミュニティを受け付けています。",
+          "fr": "Du côté des résidents, les annonces, les demandes de réparation, la réservation des équipements communs et les avis de colis sont déjà en service dans l’application enGo智慧管家. La plateforme de gestion destinée aux conseils et aux gestionnaires est en cours de développement et accepte dès maintenant des résidences pilotes.",
+          "es": "Del lado de los residentes, los avisos, las solicitudes de reparación, la reserva de áreas comunes y las notificaciones de paquetes ya están en uso en la aplicación enGo智慧管家. La plataforma de administración para comités y administradores de propiedades está en desarrollo y por ahora acepta comunidades piloto."
+        }
+      },
+      {
+        "id": "qa9",
+        "area": "building",
+        "q": {
+          "zh": "建商可以在建案中導入嗎？",
+          "zhCN": "建商可以在建案中导入吗？",
+          "en": "Can developers include enGo in a new development?",
+          "ja": "デベロッパーは新築プロジェクトに enGo を導入できますか。",
+          "fr": "Un promoteur peut-il intégrer enGo dans un nouveau programme ?",
+          "es": "¿Pueden los desarrolladores incluir enGo en un nuevo desarrollo?"
+        },
+        "a": {
+          "zh": "可以，依專案規劃。已有建案在交屋時一併導入 enGo 住家系統（enGo HMS），詳情可參考案例分享。",
+          "zhCN": "可以，依项目规划。已有建案在交屋时一并导入 enGo 住家系统（enGo HMS），详情可参考案例分享。",
+          "en": "Yes, planned per project. Developments have already handed over homes with the enGo home system (enGo HMS) installed; see the case studies for details.",
+          "ja": "はい。プロジェクトごとに計画します。すでに、enGo の住まいシステム（enGo HMS）を導入した状態で住戸を引き渡した物件があります。詳細は事例紹介をご覧ください。",
+          "fr": "Oui, selon une planification propre à chaque projet. Des programmes ont déjà livré des logements équipés du système domestique enGo (enGo HMS) ; consultez les études de cas pour plus de détails.",
+          "es": "Sí, con planeación por proyecto. Ya hay desarrollos que entregaron viviendas con el sistema de hogar enGo (enGo HMS) instalado; consulte los casos de estudio para más detalles."
+        }
+      },
+      {
+        "id": "qa10",
+        "area": "care",
+        "q": {
+          "zh": "enGo Care 適合哪些單位？",
+          "zhCN": "enGo Care 适合哪些单位？",
+          "en": "Which organisations is enGo Care for?",
+          "ja": "enGo Care はどのような施設に向いていますか。",
+          "fr": "À quels organismes enGo Care s’adresse-t-il ?",
+          "es": "¿A qué organizaciones está dirigido enGo Care?"
+        },
+        "a": {
+          "zh": "日照中心與長照據點。它把據點每天的到園、運動與量測、評鑑資料與提醒整理在同一個地方。",
+          "zhCN": "日照中心与长照据点。它把据点每天的到园、运动与量测、评鉴数据与提醒整理在同一个地方。",
+          "en": "Day-care centres and long-term-care sites. It brings each day's attendance, exercise and measurements, evaluation data and reminders together in one place.",
+          "ja": "デイケアセンターおよび長期ケア拠点向けです。拠点の毎日の出席、運動と測定、評価資料、リマインダーを一か所にまとめます。",
+          "fr": "Aux centres d’accueil de jour et aux sites de soins de longue durée. Il rassemble en un seul endroit la présence quotidienne, les exercices et les mesures, les données d’évaluation et les rappels.",
+          "es": "A los centros de día y a los centros de cuidado de largo plazo. Reúne en un solo lugar la asistencia diaria, el ejercicio y las mediciones, los datos de evaluación y los recordatorios."
+        }
+      },
+      {
+        "id": "qa11",
+        "area": "care",
+        "q": {
+          "zh": "需要更換現有的照護紀錄系統嗎？",
+          "zhCN": "需要更换现有的照护纪录系统吗？",
+          "en": "Do we need to replace our current care-record system?",
+          "ja": "現在使っているケア記録システムを入れ替える必要がありますか。",
+          "fr": "Faut-il remplacer notre système actuel de dossiers de soins ?",
+          "es": "¿Es necesario reemplazar nuestro sistema actual de registros de cuidado?"
+        },
+        "a": {
+          "zh": "不需要。enGo Care 匯入您既有系統與設備的匯出檔，整理成據點儀表板、評鑑指標與每月數據報告。",
+          "zhCN": "不需要。enGo Care 导入您既有系统与设备的导出档，整理成据点仪表板、评鉴指针与每月数据报告。",
+          "en": "No. enGo Care imports the export files from your existing systems and devices and turns them into a site dashboard, evaluation indicators and a monthly data report.",
+          "ja": "必要ありません。enGo Care は、既存のシステムや機器から出力したファイルを取り込み、拠点ダッシュボード、評価指標、月次のデータレポートにまとめます。",
+          "fr": "Non. enGo Care importe les fichiers d’export de vos systèmes et appareils existants et les transforme en un tableau de bord du site, en indicateurs d’évaluation et en un rapport mensuel de données.",
+          "es": "No. enGo Care importa los archivos de exportación de sus sistemas y dispositivos actuales y los convierte en un tablero del centro, indicadores de evaluación y un informe mensual de datos."
+        }
+      },
+      {
+        "id": "qa12",
+        "area": "care",
+        "q": {
+          "zh": "長輩的個人資料安全嗎？",
+          "zhCN": "长辈的个人数据安全吗？",
+          "en": "Is the elders' personal data kept safe?",
+          "ja": "高齢者の個人情報は安全に守られますか。",
+          "fr": "Les données personnelles des personnes âgées sont-elles protégées ?",
+          "es": "¿Están protegidos los datos personales de los adultos mayores?"
+        },
+        "a": {
+          "zh": "工作人員登入需要雙重驗證，個人資料加密保存，並保留稽核紀錄。",
+          "zhCN": "工作人员登录需要双重验证，个人数据加密保存，并保留审核纪录。",
+          "en": "Staff sign in with two-factor verification, personal data is stored encrypted, and an audit log is kept.",
+          "ja": "スタッフのログインには二要素認証が必要です。個人情報は暗号化して保存され、監査ログが記録されます。",
+          "fr": "Le personnel se connecte avec une double authentification, les données personnelles sont stockées chiffrées et un journal d’audit est conservé.",
+          "es": "El personal inicia sesión con verificación en dos pasos, los datos personales se almacenan cifrados y se conserva un registro de auditoría."
+        }
+      },
+      {
+        "id": "qa13",
+        "area": "care",
+        "q": {
+          "zh": "enGo Care 會判斷長輩的健康狀況嗎？",
+          "zhCN": "enGo Care 会判断长辈的健康状况吗？",
+          "en": "Does enGo Care assess an elder's health?",
+          "ja": "enGo Care は高齢者の健康状態を判断しますか。",
+          "fr": "enGo Care évalue-t-il l’état de santé d’une personne âgée ?",
+          "es": "¿enGo Care evalúa el estado de salud de un adulto mayor?"
+        },
+        "a": {
+          "zh": "不會。enGo Care 是活動與服務紀錄平台，不是醫療器材，也不做診斷。當紀錄與長輩自身近期的資料差異達到門檻時，只會提醒人員查看。",
+          "zhCN": "不会。enGo Care 是活动与服务纪录平台，不是医疗器材，也不做诊断。当纪录与长辈自身近期的数据差异达到门槛时，只会提醒人员查看。",
+          "en": "No. enGo Care is a platform for activity and service records; it is not a medical device and makes no diagnosis. When a record differs from the person's own recent data by more than a set threshold, it only reminds staff to take a look.",
+          "ja": "いいえ。enGo Care は活動とサービスの記録プラットフォームであり、医療機器ではなく、診断も行いません。記録が本人の直近のデータと設定した基準以上に異なる場合に、スタッフに確認を促すだけです。",
+          "fr": "Non. enGo Care est une plateforme de suivi des activités et des services ; ce n’est pas un dispositif médical et il ne pose aucun diagnostic. Lorsqu’un relevé s’écarte des données récentes de la personne au-delà d’un seuil défini, il se contente de rappeler au personnel d’y jeter un œil.",
+          "es": "No. enGo Care es una plataforma de registro de actividades y servicios; no es un dispositivo médico y no emite ningún diagnóstico. Cuando un registro difiere de los datos recientes de la propia persona más allá de un umbral definido, solo le recuerda al personal que lo revise."
+        }
+      },
+      {
+        "id": "qa14",
+        "area": "shop",
+        "q": {
+          "zh": "enGo 安購商城是什麼？",
+          "zhCN": "enGo 安购商城是什么？",
+          "en": "What is enGo Shop?",
+          "ja": "enGo Shop とは何ですか。",
+          "fr": "Qu’est-ce qu’enGo Shop ?",
+          "es": "¿Qué es enGo Shop?"
+        },
+        "a": {
+          "zh": "多商家的線上商城（shoph5.smtengo.com），可選購各商家的商品，支援信用卡付款與電子發票，也有鄰里團購與優惠券。",
+          "zhCN": "多商家的在线商城（shoph5.smtengo.com），可选购各商家的商品，支持信用卡付款与电子发票，也有邻里团购与优惠券。",
+          "en": "A multi-merchant online store (shoph5.smtengo.com) selling products from many merchants, with card payment and e-invoices, neighbourhood group buying and coupons.",
+          "ja": "複数の店舗が出店できるオンラインストア（shoph5.smtengo.com）です。各店舗の商品を購入でき、クレジットカード決済と電子インボイスに対応しています。近隣での共同購入やクーポンもご利用いただけます。",
+          "fr": "Une boutique en ligne multi-commerçants (shoph5.smtengo.com) proposant les produits de nombreux commerçants, avec paiement par carte et factures électroniques, ainsi que des achats groupés de voisinage et des coupons.",
+          "es": "Una tienda en línea con varios comerciantes (shoph5.smtengo.com) que ofrece productos de distintos comercios, con pago con tarjeta y facturas electrónicas, además de compras grupales entre vecinos y cupones."
+        }
+      },
+      {
+        "id": "qa15",
+        "area": "shop",
+        "q": {
+          "zh": "店家或連鎖品牌可以用它管理銷售嗎？",
+          "zhCN": "店家或连锁品牌可以用它管理销售吗？",
+          "en": "Can a shop or a chain brand use it to run its sales?",
+          "ja": "店舗やチェーンブランドの販売管理にも使えますか。",
+          "fr": "Un commerce ou une enseigne peut-il s’en servir pour gérer ses ventes ?",
+          "es": "¿Puede una tienda o una marca con varias sucursales usarlo para administrar sus ventas?"
+        },
+        "a": {
+          "zh": "可以。商城已支援多商家販售、直營與加盟的連鎖多店、訂單與退款、促銷版位、優惠券與營運分析。經銷商網路與訂閱方案已完成開發，目前接受試點，歡迎與我們聯繫。",
+          "zhCN": "可以。商城已支持多商家贩售、直营与加盟的连锁多店、订单与退款、促销版位、优惠券与营运分析。经销商网络与订阅方案已完成开发，目前接受试点，欢迎与我们联系。",
+          "en": "Yes. The store already supports multiple merchants, chains of company-owned and franchise stores, orders and refunds, promotion slots, coupons and sales analytics. Dealer-network features and subscription plans are built and taking pilots; please contact us.",
+          "ja": "はい。ストアはすでに、複数店舗の出店、直営店とフランチャイズによる複数店舗展開、注文と返金、プロモーション枠、クーポン、販売分析に対応しています。販売代理店ネットワーク向けの機能とサブスクリプションプランは開発済みで、パイロット導入を受け付けています。お気軽にご連絡ください。",
+          "fr": "Oui. La boutique prend déjà en charge plusieurs commerçants, les chaînes de magasins en propre et en franchise, les commandes et les remboursements, les espaces promotionnels, les coupons et l’analyse des ventes. Les fonctions pour réseaux de revendeurs et les formules d’abonnement sont prêtes et ouvertes aux pilotes ; n’hésitez pas à nous contacter.",
+          "es": "Sí. La tienda ya admite varios comerciantes, cadenas de tiendas propias y franquicias, pedidos y reembolsos, espacios promocionales, cupones y análisis de ventas. Las funciones para redes de distribuidores y los planes de suscripción ya están desarrollados y abiertos a pilotos; le invitamos a ponerse en contacto con nosotros."
+        }
+      },
+      {
+        "id": "qa16",
+        "area": "shop",
+        "q": {
+          "zh": "可以管理庫存嗎？",
+          "zhCN": "可以管理库存吗？",
+          "en": "Can it manage stock?",
+          "ja": "在庫を管理できますか。",
+          "fr": "Peut-il gérer les stocks ?",
+          "es": "¿Permite administrar el inventario?"
+        },
+        "a": {
+          "zh": "可以管控可售數量，未付款的訂單會暫時保留件數，也能批次調整庫存。多倉管理與 ERP 庫存同步目前不提供，如有需要可依專案討論。",
+          "zhCN": "可以管控可售数量，未付款的订单会暂时保留件数，也能批量调整库存。多仓管理与 ERP 库存同步目前不提供，如有需要可依项目讨论。",
+          "en": "It controls the quantity available for sale, holds stock for unpaid orders for a while, and lets you adjust stock in bulk. Multi-warehouse management and ERP stock sync are not offered today; they can be discussed per project.",
+          "ja": "販売可能な数量を管理でき、未払いの注文分は一定時間在庫を確保し、在庫の一括調整もできます。複数倉庫の管理と ERP との在庫同期は、現在はご提供していません。ご希望の場合は、プロジェクトごとにご相談いただけます。",
+          "fr": "Il contrôle la quantité disponible à la vente, réserve pendant un certain temps le stock des commandes non payées et permet d’ajuster les stocks en lot. La gestion multi-entrepôts et la synchronisation des stocks avec un ERP ne sont pas proposées aujourd’hui ; elles peuvent être étudiées projet par projet.",
+          "es": "Controla la cantidad disponible para la venta, reserva por un tiempo el inventario de los pedidos sin pagar y permite ajustar el inventario por lotes. La administración de varios almacenes y la sincronización de inventario con un ERP no se ofrecen actualmente; pueden analizarse proyecto por proyecto."
+        }
+      },
+      {
+        "id": "qa17",
+        "area": "integration",
+        "q": {
+          "zh": "可以和我們的 ERP 或 CRM 串接嗎？",
+          "zhCN": "可以和我们的 ERP 或 CRM 串接吗？",
+          "en": "Can enGo connect to our ERP or CRM?",
+          "ja": "お使いの ERP や CRM と連携できますか。",
+          "fr": "enGo peut-il se connecter à notre ERP ou à notre CRM ?",
+          "es": "¿Puede enGo conectarse con nuestro ERP o CRM?"
+        },
+        "a": {
+          "zh": "依專案評估。我們會先了解您的系統與流程，再規劃串接的方式與範圍；目前商城的商品資料可透過 CSV 批次匯入。",
+          "zhCN": "依项目评估。我们会先了解您的系统与流程，再规划串接的方式与范围；目前商城的商品数据可透过 CSV 批量导入。",
+          "en": "This is assessed per project. We first learn how your systems and processes work, then plan how and how far to connect them; today, product data can be bulk-imported into the store by CSV.",
+          "ja": "プロジェクトごとに評価します。まずお客様のシステムと業務の流れを把握し、そのうえで連携の方法と範囲を計画します。現在、ストアの商品データは CSV による一括取り込みが可能です。",
+          "fr": "Cela est évalué projet par projet. Nous commençons par comprendre le fonctionnement de vos systèmes et de vos processus, puis nous planifions la manière et l’étendue de la connexion ; aujourd’hui, les données produits peuvent être importées en lot dans la boutique par CSV.",
+          "es": "Se evalúa proyecto por proyecto. Primero conocemos cómo funcionan sus sistemas y procesos y después planeamos cómo y hasta dónde conectarlos; actualmente, los datos de productos pueden importarse a la tienda por lotes mediante CSV."
+        }
+      }
+    ]
+  },
+  "ask": {
+    "title": {
+      "zh": "告訴我們您的需求",
+      "zhCN": "告诉我们您的需求",
+      "en": "Tell us what you need",
+      "ja": "ご要望をお聞かせください",
+      "fr": "Parlez-nous de votre besoin",
+      "es": "Cuéntenos qué necesita"
+    },
+    "lede": {
+      "zh": "選一個最接近的情況，回答幾個簡單的問題，專人會依您的情況與您聯繫。",
+      "zhCN": "选一个最接近的情况，回答几个简单的问题，专人会依您的情况与您联系。",
+      "en": "Pick the situation closest to yours and answer a few short questions; our team will contact you with your situation in mind.",
+      "ja": "最も近いご状況を選び、いくつかの簡単な質問にお答えください。担当者がご状況に合わせてご連絡いたします。",
+      "fr": "Choisissez la situation la plus proche de la vôtre et répondez à quelques questions simples ; notre équipe vous contactera en tenant compte de votre situation.",
+      "es": "Elija la situación más cercana a la suya y responda unas preguntas sencillas; una persona de nuestro equipo se pondrá en contacto con usted según su caso."
+    },
+    "areaLabel": {
+      "zh": "您想聊的是",
+      "zhCN": "您想聊的是",
+      "en": "What would you like to talk about?",
+      "ja": "ご相談になりたい内容",
+      "fr": "De quoi souhaitez-vous parler ?",
+      "es": "¿Sobre qué le gustaría hablar?"
+    },
+    "groupSolutions": {
+      "zh": "解決方案",
+      "zhCN": "解决方案",
+      "en": "Solutions",
+      "ja": "ソリューション",
+      "fr": "Solutions",
+      "es": "Soluciones"
+    },
+    "groupOther": {
+      "zh": "其他事情",
+      "zhCN": "其他事情",
+      "en": "Something else",
+      "ja": "その他のご相談",
+      "fr": "Autre sujet",
+      "es": "Otro asunto"
+    },
+    "asking": {
+      "zh": "您正在詢問",
+      "zhCN": "您正在询问",
+      "en": "You are asking about",
+      "ja": "ご相談内容",
+      "fr": "Votre demande concerne",
+      "es": "Usted consulta sobre"
+    },
+    "other": [
+      {
+        "id": "product",
+        "label": {
+          "zh": "購買產品或方案",
+          "zhCN": "购买产品或方案",
+          "en": "Buy a product or package",
+          "ja": "製品・プランのご購入",
+          "fr": "Achat d’un produit ou d’une offre",
+          "es": "Compra de un producto o plan"
+        }
+      },
+      {
+        "id": "fix",
+        "label": {
+          "zh": "報修與售後",
+          "zhCN": "报修与售后",
+          "en": "Repairs and after-sales",
+          "ja": "修理・アフターサービス",
+          "fr": "Réparations et service après-vente",
+          "es": "Reparaciones y posventa"
+        }
+      },
+      {
+        "id": "showroom",
+        "label": {
+          "zh": "預約參觀體驗中心",
+          "zhCN": "预约参观体验中心",
+          "en": "Visit an experience centre",
+          "ja": "体験センターの見学予約",
+          "fr": "Réserver une visite du centre d’expérience",
+          "es": "Reservar una visita al centro de experiencia"
+        }
+      },
+      {
+        "id": "other",
+        "label": {
+          "zh": "其他",
+          "zhCN": "其他",
+          "en": "Other",
+          "ja": "その他",
+          "fr": "Autre",
+          "es": "Otro"
+        }
+      }
+    ],
+    "pickOne": {
+      "zh": "選一項",
+      "zhCN": "选一项",
+      "en": "Choose one",
+      "ja": "1つ選択",
+      "fr": "Un seul choix",
+      "es": "Elija una"
+    },
+    "pickMany": {
+      "zh": "可複選",
+      "zhCN": "可复选",
+      "en": "Choose any",
+      "ja": "複数選択可",
+      "fr": "Choix multiple",
+      "es": "Puede elegir varias"
+    },
+    "situationTitle": {
+      "zh": "您的情況",
+      "zhCN": "您的情况",
+      "en": "Your situation",
+      "ja": "ご状況",
+      "fr": "Votre situation",
+      "es": "Su situación"
+    },
+    "situationLabel": {
+      "zh": "想先解決什麼？現在怎麼做？",
+      "zhCN": "想先解决什么？现在怎么做？",
+      "en": "What would you like to solve first, and how do you handle it today?",
+      "ja": "まず解決したいことは何ですか。現在はどのように対応していますか。",
+      "fr": "Que souhaitez-vous résoudre en premier, et comment procédez-vous aujourd’hui ?",
+      "es": "¿Qué le gustaría resolver primero y cómo lo hace actualmente?"
+    },
+    "situationHint": {
+      "zh": "簡單寫幾句就好，例如目前用的系統或遇到的麻煩。",
+      "zhCN": "简单写几句就好，例如目前用的系统或遇到的麻烦。",
+      "en": "A few sentences is enough, for example the system you use now or what gets in the way.",
+      "ja": "数行で結構です。たとえば、現在お使いのシステムやお困りのことなど。",
+      "fr": "Quelques phrases suffisent, par exemple le système que vous utilisez actuellement ou ce qui vous gêne.",
+      "es": "Con unas pocas frases basta, por ejemplo el sistema que usa ahora o lo que le causa problemas."
+    },
+    "contactTitle": {
+      "zh": "怎麼聯絡您",
+      "zhCN": "怎么联系您",
+      "en": "How we can reach you",
+      "ja": "ご連絡先",
+      "fr": "Comment vous joindre",
+      "es": "Cómo contactarlo"
+    },
+    "phoneHint": {
+      "zh": "手機或市話皆可",
+      "zhCN": "手机或市话皆可",
+      "en": "Mobile or landline",
+      "ja": "携帯電話・固定電話どちらでも可",
+      "fr": "Mobile ou fixe",
+      "es": "Celular o teléfono fijo"
+    },
+    "contactTime": {
+      "label": {
+        "zh": "方便聯絡的時間",
+        "zhCN": "方便联系的时间",
+        "en": "Best time to call",
+        "ja": "ご連絡可能な時間帯",
+        "fr": "Meilleur moment pour vous appeler",
+        "es": "Mejor horario para llamarle"
+      },
+      "options": [
+        {
+          "id": "am",
+          "label": {
+            "zh": "上午",
+            "zhCN": "上午",
+            "en": "Morning",
+            "ja": "午前",
+            "fr": "Matin",
+            "es": "Mañana"
+          }
+        },
+        {
+          "id": "pm",
+          "label": {
+            "zh": "下午",
+            "zhCN": "下午",
+            "en": "Afternoon",
+            "ja": "午後",
+            "fr": "Après-midi",
+            "es": "Tarde"
+          }
+        },
+        {
+          "id": "eve",
+          "label": {
+            "zh": "晚上",
+            "zhCN": "晚上",
+            "en": "Evening",
+            "ja": "夜間",
+            "fr": "Soir",
+            "es": "Noche"
+          }
+        },
+        {
+          "id": "any",
+          "label": {
+            "zh": "都可以",
+            "zhCN": "都可以",
+            "en": "Any time",
+            "ja": "いつでも可",
+            "fr": "À tout moment",
+            "es": "Cualquier hora"
+          }
+        }
+      ]
+    },
+    "sending": {
+      "zh": "送出中…",
+      "zhCN": "送出中…",
+      "en": "Sending…",
+      "ja": "送信中…",
+      "fr": "Envoi en cours…",
+      "es": "Enviando…"
+    },
+    "phoneError": {
+      "zh": "請輸入正確的電話號碼（手機或市話）。",
+      "zhCN": "请输入正确的电话号码（手机或市话）。",
+      "en": "Please enter a valid phone number (mobile or landline).",
+      "ja": "正しい電話番号（携帯電話または固定電話）をご入力ください。",
+      "fr": "Veuillez saisir un numéro de téléphone valide (mobile ou fixe).",
+      "es": "Ingrese un número de teléfono válido (celular o fijo)."
+    },
+    "deskTitle": {
+      "zh": "管理室",
+      "zhCN": "管理室",
+      "en": "Front desk",
+      "ja": "管理室",
+      "fr": "Accueil",
+      "es": "Recepción"
+    },
+    "deskLede": {
+      "zh": "我們會從您已經有的設備與系統開始談，不必全部換掉。",
+      "zhCN": "我们会从您已经有的设备与系统开始谈，不必全部换掉。",
+      "en": "We start from the equipment and systems you already have; nothing needs replacing wholesale.",
+      "ja": "まずはすでにお持ちの設備やシステムを活かすところからご相談します。すべてを入れ替える必要はありません。",
+      "fr": "Nous partons des équipements et systèmes que vous avez déjà ; rien n’oblige à tout remplacer.",
+      "es": "Partimos de los equipos y sistemas que usted ya tiene; no es necesario reemplazarlo todo."
+    },
+    "questions": {
+      "home": [
+        {
+          "id": "homeState",
+          "label": {
+            "zh": "房子的狀態",
+            "zhCN": "房子的状态",
+            "en": "Your home",
+            "ja": "住まいの状況",
+            "fr": "État du logement",
+            "es": "Estado de su vivienda"
+          },
+          "multi": false,
+          "options": [
+            {
+              "id": "homeState1",
+              "label": {
+                "zh": "新成屋或建案",
+                "zhCN": "新成屋或建案",
+                "en": "New build or development",
+                "ja": "新築・分譲プロジェクト",
+                "fr": "Logement neuf ou programme immobilier",
+                "es": "Obra nueva o desarrollo inmobiliario"
+              }
+            },
+            {
+              "id": "homeState2",
+              "label": {
+                "zh": "已入住",
+                "zhCN": "已入住",
+                "en": "Lived in",
+                "ja": "入居済み",
+                "fr": "Déjà habité",
+                "es": "Ya habitada"
+              }
+            },
+            {
+              "id": "homeState3",
+              "label": {
+                "zh": "正在裝修",
+                "zhCN": "正在装修",
+                "en": "Under renovation",
+                "ja": "改装中",
+                "fr": "En rénovation",
+                "es": "En remodelación"
+              }
+            }
+          ]
+        },
+        {
+          "id": "homeFirst",
+          "label": {
+            "zh": "想先處理的事",
+            "zhCN": "想先处理的事",
+            "en": "What to sort out first",
+            "ja": "最初に取り組みたいこと",
+            "fr": "Priorité de départ",
+            "es": "Qué atender primero"
+          },
+          "multi": true,
+          "options": [
+            {
+              "id": "homeFirst1",
+              "label": {
+                "zh": "燈光與情境",
+                "zhCN": "灯光与情境",
+                "en": "Lighting and scenes",
+                "ja": "照明とシーン",
+                "fr": "Éclairage et scènes",
+                "es": "Iluminación y escenas"
+              }
+            },
+            {
+              "id": "homeFirst2",
+              "label": {
+                "zh": "空調",
+                "zhCN": "空调",
+                "en": "Air conditioning",
+                "ja": "空調",
+                "fr": "Climatisation",
+                "es": "Aire acondicionado"
+              }
+            },
+            {
+              "id": "homeFirst3",
+              "label": {
+                "zh": "窗簾",
+                "zhCN": "窗帘",
+                "en": "Curtains",
+                "ja": "カーテン",
+                "fr": "Rideaux",
+                "es": "Cortinas"
+              }
+            },
+            {
+              "id": "homeFirst4",
+              "label": {
+                "zh": "感測與安全",
+                "zhCN": "传感与安全",
+                "en": "Sensors and safety",
+                "ja": "センサーとセキュリティ",
+                "fr": "Capteurs et sécurité",
+                "es": "Sensores y seguridad"
+              }
+            },
+            {
+              "id": "homeFirst5",
+              "label": {
+                "zh": "社區服務",
+                "zhCN": "社区服务",
+                "en": "Community services",
+                "ja": "コミュニティサービス",
+                "fr": "Services de la résidence",
+                "es": "Servicios de la comunidad"
+              }
+            }
+          ]
+        }
+      ],
+      "building": [
+        {
+          "id": "bldRole",
+          "label": {
+            "zh": "您的身分",
+            "zhCN": "您的身分",
+            "en": "You are",
+            "ja": "ご自身の立場",
+            "fr": "Votre profil",
+            "es": "Su perfil"
+          },
+          "multi": false,
+          "options": [
+            {
+              "id": "bldRole1",
+              "label": {
+                "zh": "管委會",
+                "zhCN": "管委会",
+                "en": "Management committee",
+                "ja": "管理組合",
+                "fr": "Conseil syndical",
+                "es": "Comité de administración"
+              }
+            },
+            {
+              "id": "bldRole2",
+              "label": {
+                "zh": "物業公司",
+                "zhCN": "物业公司",
+                "en": "Property manager",
+                "ja": "管理会社",
+                "fr": "Société de gestion",
+                "es": "Administradora de inmuebles"
+              }
+            },
+            {
+              "id": "bldRole3",
+              "label": {
+                "zh": "建商",
+                "zhCN": "建商",
+                "en": "Developer",
+                "ja": "デベロッパー",
+                "fr": "Promoteur",
+                "es": "Desarrolladora"
+              }
+            },
+            {
+              "id": "bldRole4",
+              "label": {
+                "zh": "住戶",
+                "zhCN": "住户",
+                "en": "Resident",
+                "ja": "居住者",
+                "fr": "Résident",
+                "es": "Residente"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bldSize",
+          "label": {
+            "zh": "社區規模",
+            "zhCN": "社区规模",
+            "en": "Community size",
+            "ja": "コミュニティの規模",
+            "fr": "Taille de la résidence",
+            "es": "Tamaño de la comunidad"
+          },
+          "multi": false,
+          "options": [
+            {
+              "id": "bldSize1",
+              "label": {
+                "zh": "100 戶以下",
+                "zhCN": "100 户以下",
+                "en": "Under 100 homes",
+                "ja": "100 戸未満",
+                "fr": "Moins de 100 logements",
+                "es": "Menos de 100 viviendas"
+              }
+            },
+            {
+              "id": "bldSize2",
+              "label": {
+                "zh": "100–300 戶",
+                "zhCN": "100–300 户",
+                "en": "100–300 homes",
+                "ja": "100–300 戸",
+                "fr": "100–300 logements",
+                "es": "100–300 viviendas"
+              }
+            },
+            {
+              "id": "bldSize3",
+              "label": {
+                "zh": "300 戶以上",
+                "zhCN": "300 户以上",
+                "en": "Over 300 homes",
+                "ja": "300 戸以上",
+                "fr": "Plus de 300 logements",
+                "es": "Más de 300 viviendas"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bldFirst",
+          "label": {
+            "zh": "想先改善",
+            "zhCN": "想先改善",
+            "en": "What to improve first",
+            "ja": "最初に改善したいこと",
+            "fr": "À améliorer en priorité",
+            "es": "Qué mejorar primero"
+          },
+          "multi": true,
+          "options": [
+            {
+              "id": "bldFirst1",
+              "label": {
+                "zh": "公告",
+                "zhCN": "公告",
+                "en": "Announcements",
+                "ja": "お知らせ",
+                "fr": "Annonces",
+                "es": "Avisos"
+              }
+            },
+            {
+              "id": "bldFirst2",
+              "label": {
+                "zh": "報修",
+                "zhCN": "报修",
+                "en": "Repair requests",
+                "ja": "修理依頼",
+                "fr": "Demandes de réparation",
+                "es": "Solicitudes de reparación"
+              }
+            },
+            {
+              "id": "bldFirst3",
+              "label": {
+                "zh": "公設預約",
+                "zhCN": "公设预约",
+                "en": "Facility booking",
+                "ja": "共用施設の予約",
+                "fr": "Réservation des espaces communs",
+                "es": "Reserva de áreas comunes"
+              }
+            },
+            {
+              "id": "bldFirst4",
+              "label": {
+                "zh": "包裹",
+                "zhCN": "包裹",
+                "en": "Parcels",
+                "ja": "荷物",
+                "fr": "Colis",
+                "es": "Paquetes"
+              }
+            }
+          ]
+        }
+      ],
+      "care": [
+        {
+          "id": "careType",
+          "label": {
+            "zh": "單位類型",
+            "zhCN": "单位类型",
+            "en": "Type of site",
+            "ja": "施設の種類",
+            "fr": "Type de site",
+            "es": "Tipo de centro"
+          },
+          "multi": false,
+          "options": [
+            {
+              "id": "careType1",
+              "label": {
+                "zh": "日照中心",
+                "zhCN": "日照中心",
+                "en": "Day-care centre",
+                "ja": "デイサービスセンター",
+                "fr": "Centre d’accueil de jour",
+                "es": "Centro de día"
+              }
+            },
+            {
+              "id": "careType2",
+              "label": {
+                "zh": "長照據點",
+                "zhCN": "长照据点",
+                "en": "Long-term-care site",
+                "ja": "長期ケア拠点",
+                "fr": "Site de soins de longue durée",
+                "es": "Centro de cuidados de largo plazo"
+              }
+            },
+            {
+              "id": "careType3",
+              "label": {
+                "zh": "其他",
+                "zhCN": "其他",
+                "en": "Other",
+                "ja": "その他",
+                "fr": "Autre",
+                "es": "Otro"
+              }
+            }
+          ]
+        },
+        {
+          "id": "careSize",
+          "label": {
+            "zh": "服務的長輩人數",
+            "zhCN": "服务的长辈人数",
+            "en": "Elders served",
+            "ja": "対応している高齢者の人数",
+            "fr": "Nombre de personnes âgées accueillies",
+            "es": "Número de adultos mayores atendidos"
+          },
+          "multi": false,
+          "options": [
+            {
+              "id": "careSize1",
+              "label": {
+                "zh": "30 位以下",
+                "zhCN": "30 位以下",
+                "en": "Under 30",
+                "ja": "30名未満",
+                "fr": "Moins de 30",
+                "es": "Menos de 30"
+              }
+            },
+            {
+              "id": "careSize2",
+              "label": {
+                "zh": "30–60 位",
+                "zhCN": "30–60 位",
+                "en": "30–60",
+                "ja": "30–60名",
+                "fr": "30–60",
+                "es": "30–60"
+              }
+            },
+            {
+              "id": "careSize3",
+              "label": {
+                "zh": "60 位以上",
+                "zhCN": "60 位以上",
+                "en": "Over 60",
+                "ja": "60名以上",
+                "fr": "Plus de 60",
+                "es": "Más de 60"
+              }
+            }
+          ]
+        },
+        {
+          "id": "careFirst",
+          "label": {
+            "zh": "想先改善",
+            "zhCN": "想先改善",
+            "en": "What to improve first",
+            "ja": "最初に改善したいこと",
+            "fr": "À améliorer en priorité",
+            "es": "Qué mejorar primero"
+          },
+          "multi": true,
+          "options": [
+            {
+              "id": "careFirst1",
+              "label": {
+                "zh": "每日總覽",
+                "zhCN": "每日总览",
+                "en": "Daily overview",
+                "ja": "日次の概況",
+                "fr": "Vue d’ensemble quotidienne",
+                "es": "Resumen diario"
+              }
+            },
+            {
+              "id": "careFirst2",
+              "label": {
+                "zh": "評鑑資料",
+                "zhCN": "评鉴数据",
+                "en": "Evaluation data",
+                "ja": "評価資料",
+                "fr": "Données d’évaluation",
+                "es": "Datos de evaluación"
+              }
+            },
+            {
+              "id": "careFirst3",
+              "label": {
+                "zh": "每月報告",
+                "zhCN": "每月报告",
+                "en": "Monthly report",
+                "ja": "月次レポート",
+                "fr": "Rapport mensuel",
+                "es": "Informe mensual"
+              }
+            },
+            {
+              "id": "careFirst4",
+              "label": {
+                "zh": "提醒",
+                "zhCN": "提醒",
+                "en": "Reminders",
+                "ja": "リマインド",
+                "fr": "Rappels",
+                "es": "Recordatorios"
+              }
+            }
+          ]
+        }
+      ],
+      "shop": [
+        {
+          "id": "shopRole",
+          "label": {
+            "zh": "您是",
+            "zhCN": "您是",
+            "en": "You are",
+            "ja": "ご自身は",
+            "fr": "Vous êtes",
+            "es": "Usted es"
+          },
+          "multi": false,
+          "options": [
+            {
+              "id": "shopRole1",
+              "label": {
+                "zh": "單一店家",
+                "zhCN": "单一店家",
+                "en": "A single shop",
+                "ja": "単独店舗",
+                "fr": "Un commerce unique",
+                "es": "Una sola tienda"
+              }
+            },
+            {
+              "id": "shopRole2",
+              "label": {
+                "zh": "連鎖品牌",
+                "zhCN": "连锁品牌",
+                "en": "A chain brand",
+                "ja": "チェーンブランド",
+                "fr": "Une enseigne en réseau",
+                "es": "Una marca con cadena de tiendas"
+              }
+            },
+            {
+              "id": "shopRole3",
+              "label": {
+                "zh": "經銷商",
+                "zhCN": "经销商",
+                "en": "A dealer",
+                "ja": "販売代理店",
+                "fr": "Un distributeur",
+                "es": "Un distribuidor"
+              }
+            },
+            {
+              "id": "shopRole4",
+              "label": {
+                "zh": "團購主",
+                "zhCN": "团购主",
+                "en": "A group-buy organiser",
+                "ja": "団体購入の主催者",
+                "fr": "Organisateur d’achats groupés",
+                "es": "Organizador de compras grupales"
+              }
+            }
+          ]
+        },
+        {
+          "id": "shopSize",
+          "label": {
+            "zh": "門市數",
+            "zhCN": "门市数",
+            "en": "Number of stores",
+            "ja": "店舗数",
+            "fr": "Nombre de magasins",
+            "es": "Número de tiendas"
+          },
+          "multi": false,
+          "options": [
+            {
+              "id": "shopSize1",
+              "label": {
+                "zh": "1 間",
+                "zhCN": "1 间",
+                "en": "1",
+                "ja": "1店舗",
+                "fr": "1",
+                "es": "1"
+              }
+            },
+            {
+              "id": "shopSize2",
+              "label": {
+                "zh": "2–10 間",
+                "zhCN": "2–10 间",
+                "en": "2–10",
+                "ja": "2–10店舗",
+                "fr": "2–10",
+                "es": "2–10"
+              }
+            },
+            {
+              "id": "shopSize3",
+              "label": {
+                "zh": "10 間以上",
+                "zhCN": "10 间以上",
+                "en": "Over 10",
+                "ja": "10店舗以上",
+                "fr": "Plus de 10",
+                "es": "Más de 10"
+              }
+            }
+          ]
+        },
+        {
+          "id": "shopFirst",
+          "label": {
+            "zh": "想先處理",
+            "zhCN": "想先处理",
+            "en": "What to sort out first",
+            "ja": "最初に取り組みたいこと",
+            "fr": "Priorité de départ",
+            "es": "Qué atender primero"
+          },
+          "multi": true,
+          "options": [
+            {
+              "id": "shopFirst1",
+              "label": {
+                "zh": "上架與訂單",
+                "zhCN": "上架与订单",
+                "en": "Listings and orders",
+                "ja": "出品と注文",
+                "fr": "Mise en vente et commandes",
+                "es": "Publicaciones y pedidos"
+              }
+            },
+            {
+              "id": "shopFirst2",
+              "label": {
+                "zh": "會員與訂閱",
+                "zhCN": "会员与订阅",
+                "en": "Members and subscriptions",
+                "ja": "会員とサブスクリプション",
+                "fr": "Membres et abonnements",
+                "es": "Miembros y suscripciones"
+              }
+            },
+            {
+              "id": "shopFirst3",
+              "label": {
+                "zh": "促銷與優惠券",
+                "zhCN": "促销与优惠券",
+                "en": "Promotions and coupons",
+                "ja": "販促とクーポン",
+                "fr": "Promotions et coupons",
+                "es": "Promociones y cupones"
+              }
+            },
+            {
+              "id": "shopFirst4",
+              "label": {
+                "zh": "庫存",
+                "zhCN": "库存",
+                "en": "Stock",
+                "ja": "在庫",
+                "fr": "Stock",
+                "es": "Inventario"
+              }
+            },
+            {
+              "id": "shopFirst5",
+              "label": {
+                "zh": "團購",
+                "zhCN": "团购",
+                "en": "Group buying",
+                "ja": "団体購入",
+                "fr": "Achats groupés",
+                "es": "Compras grupales"
+              }
+            }
+          ]
+        }
+      ],
+      "integration": [
+        {
+          "id": "intSys",
+          "label": {
+            "zh": "想串接的系統",
+            "zhCN": "想串接的系统",
+            "en": "Systems to connect",
+            "ja": "連携したいシステム",
+            "fr": "Systèmes à connecter",
+            "es": "Sistemas por conectar"
+          },
+          "multi": true,
+          "options": [
+            {
+              "id": "intSys1",
+              "label": {
+                "zh": "ERP",
+                "zhCN": "ERP",
+                "en": "ERP",
+                "ja": "ERP",
+                "fr": "ERP",
+                "es": "ERP"
+              }
+            },
+            {
+              "id": "intSys2",
+              "label": {
+                "zh": "CRM",
+                "zhCN": "CRM",
+                "en": "CRM",
+                "ja": "CRM",
+                "fr": "CRM",
+                "es": "CRM"
+              }
+            },
+            {
+              "id": "intSys3",
+              "label": {
+                "zh": "POS",
+                "zhCN": "POS",
+                "en": "POS",
+                "ja": "POS",
+                "fr": "POS",
+                "es": "POS"
+              }
+            },
+            {
+              "id": "intSys4",
+              "label": {
+                "zh": "其他",
+                "zhCN": "其他",
+                "en": "Other",
+                "ja": "その他",
+                "fr": "Autre",
+                "es": "Otro"
+              }
+            }
+          ]
+        },
+        {
+          "id": "intData",
+          "label": {
+            "zh": "想串接的資料",
+            "zhCN": "想串接的数据",
+            "en": "Data to connect",
+            "ja": "連携したいデータ",
+            "fr": "Données à connecter",
+            "es": "Datos por conectar"
+          },
+          "multi": true,
+          "options": [
+            {
+              "id": "intData1",
+              "label": {
+                "zh": "商品",
+                "zhCN": "商品",
+                "en": "Products",
+                "ja": "商品",
+                "fr": "Produits",
+                "es": "Productos"
+              }
+            },
+            {
+              "id": "intData2",
+              "label": {
+                "zh": "訂單",
+                "zhCN": "订单",
+                "en": "Orders",
+                "ja": "注文",
+                "fr": "Commandes",
+                "es": "Pedidos"
+              }
+            },
+            {
+              "id": "intData3",
+              "label": {
+                "zh": "會員",
+                "zhCN": "会员",
+                "en": "Members",
+                "ja": "会員",
+                "fr": "Membres",
+                "es": "Miembros"
+              }
+            },
+            {
+              "id": "intData4",
+              "label": {
+                "zh": "庫存",
+                "zhCN": "库存",
+                "en": "Stock",
+                "ja": "在庫",
+                "fr": "Stock",
+                "es": "Inventario"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

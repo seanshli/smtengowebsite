@@ -23,6 +23,17 @@ describe('palette B holds (design review 2026-09-22, D2): no warm-cream or gold 
     })
 })
 
+describe('no green (Sean 2026-12-21: the green-and-cream look reads as 米多力, not enGo)', () => {
+    const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((d) =>
+        d.isDirectory() ? walk(resolve(dir, d.name)) : /\.(vue|scss|ts)$/.test(d.name) && !d.name.endsWith('.test.ts') ? [resolve(dir, d.name)] : [])
+    const files = walk(resolve(__dirname, '..'))
+    // grille-green, its card step, tile-mint and the green-tinted ink/muted, plus their rgb triplets
+    const banned = /#(2f4a3e|26402f|7fb7a4|1e2a25|4a5650)\b|rgba?\(\s*(47,\s*74,\s*62|38,\s*64,\s*47|127,\s*183,\s*164|30,\s*42,\s*37)\b/i
+    it('retired green hexes are gone', () => {
+        for (const f of files) expect(readFileSync(f, 'utf-8'), f).not.toMatch(banned)
+    })
+})
+
 describe('AI-SEO entry points exist', () => {
     const pub = resolve(__dirname, '../../public')
     it('llms.txt points AI agents at the knowledge base and the store links', () => {
@@ -87,7 +98,8 @@ describe('page templates carry no template tells', () => {
         expect(t).toContain('/images/howto/devicedata/01-power.png')   // the bento's data cell shows a real 3.2.2 phone screen
         expect(t).not.toMatch(/03-floorplan/)                            // the floor plan is not in 3.2.2 (開發中)
         expect(t).toContain('to="/contact"')
-        expect(t).toContain('to="/product"')
+        expect(t).toContain('<BuildingHero')      // facelift 2026-11-24: the solutions are the primary actions
+        expect(t).toContain('<SolutionRooms')
         expect(t).toContain('to="/cases"')
     })
     it('home names no development project (Sean 2026-09-24): the community photo caption is generic', () => {
@@ -105,22 +117,31 @@ describe('page templates carry no template tells', () => {
         expect(templateOf('product.vue')).not.toMatch(/class="tag[ "]/)
         expect(templateOf('vision.vue')).not.toMatch(/business-model-icon|b2b2c\.svg/)
     })
-    it('browser surfaces are themed and the consent card stays a card', () => {
+    it('browser surfaces are themed and consent is a thin bottom bar', () => {
         const surfaces = readFileSync(resolve(process.cwd(), 'src/css/base/_surfaces.scss'), 'utf-8')
         expect(surfaces).toMatch(/::selection/)
         expect(surfaces).toMatch(/caret-color/)
         expect(surfaces).toMatch(/:focus-visible/)
         expect(readFileSync(resolve(process.cwd(), 'src/css/main.scss'), 'utf-8')).toMatch(/base\/surfaces/)
         const cookie = readFileSync(resolve(process.cwd(), 'src/css/components/_cookie.scss'), 'utf-8')
-        expect(cookie).toMatch(/width: min\(440px/)
-        expect(cookie).not.toMatch(/80vw/)
+        // Critique F1 (2026-12-20): a strip along the bottom edge, one line of text on desktop,
+        // its right end left clear for the chat launcher, never a card over the hero.
+        expect(cookie).toMatch(/bottom: 0;/)
+        expect(cookie).toMatch(/left: 0;[\s\S]*right: 0;/)
+        expect(cookie).toMatch(/white-space: nowrap/)
+        expect(cookie).toMatch(/padding: 10px 104px/)
+        expect(cookie).not.toMatch(/80vw|width: min\(440px/)
     })
     it('the contact form labels every field (no placeholder-as-label)', () => {
         const tpl = templateOf('contact.vue')
-        for (const id of ['cf-name', 'cf-phone', 'cf-email', 'cf-city', 'cf-address', 'cf-interest', 'cf-message']) {
+        for (const id of ['cf-name', 'cf-phone', 'cf-email', 'cf-city', 'cf-address', 'cf-message']) {
             expect(tpl, id).toContain(`for="${id}"`)
             expect(tpl, id).toContain(`id="${id}"`)
         }
+        // The area and every area question are native radio / checkbox groups inside a fieldset with a legend.
+        expect(tpl).toContain('<legend id="cf-interest"')
+        expect(tpl).toMatch(/<input type="radio" name="interest"/)
+        expect(tpl).toMatch(/<input v-if="q.multi" type="checkbox"/)
         expect(tpl).not.toMatch(/:placeholder="`\$\{\$t\('name'\)/)
     })
     it('every store link goes through utils/shopUrl (Sean 2026-09-27: new storefront shoph5.smtengo.com, front page only)', () => {
@@ -138,9 +159,11 @@ describe('page templates carry no template tells', () => {
         expect(tpl).toContain('id="shop"')
         expect(tpl).toContain('/images/screens/13-shop-home.jpg')
         expect(tpl).toContain(':href="SHOP_URL"')
-        for (const f of ['header.vue', 'footer.vue']) {
-            expect(readFileSync(resolve(__dirname, '../layout', f), 'utf-8'), f).toContain('to="/product#shop"')
-        }
+        // The header's 解決方案 menu and the footer's first column (critique F5, 2026-12-20) both list
+        // every solution from src/data/solutions.json (facelift 2026-11-24), enGo Shop included.
+        expect(readFileSync(resolve(__dirname, '../layout', 'footer.vue'), 'utf-8')).toContain('v-for="s in sol.solutions"')
+        expect(readFileSync(resolve(__dirname, '../layout', 'header.vue'), 'utf-8')).toContain('v-for="s in sol.solutions"')
+        expect(JSON.parse(readFileSync(resolve(__dirname, '../data/solutions.json'), 'utf-8')).solutions.map((s: any) => s.id)).toContain('shop')
         expect(existsSync(resolve(process.cwd(), 'public/images/screens/13-shop-home.jpg'))).toBe(true)
     })
     it('home never renders the shared case illustration as proof', () => {
@@ -209,11 +232,15 @@ describe('no em-dash or en-dash in user-visible copy (polish/no-dashes, 2026-09-
 describe('home is alive, not a template (design pass 2026-11-05, "more active, not so AI like")', () => {
     const src = readFileSync(resolve(views, 'index.vue'), 'utf-8')
     const t = templateOf('index.vue')
-    it('hero pairs the copy with enGo\'s own living-house loop, muted and inline, with a poster', () => {
-        expect(t).toContain('/videos/hero-loop.mp4')
-        expect(t).toMatch(/<video[^>]*\bmuted\b[^>]*\bplaysinline\b[^>]*poster="\/images\/hero-home\.jpg"/)
-        expect(t).not.toMatch(/hm-hero-figure/)
-        expect(existsSync(resolve(__dirname, '../../public/videos/hero-loop.mp4'))).toBe(true)
+    it('hero is the building you already live in (facelift 2026-11-24): a real-looking photo, lit windows open solutions, the front desk starts the enquiry', () => {
+        const hero = readFileSync(resolve(__dirname, '../components/BuildingHero.vue'), 'utf-8')
+        expect(hero).toContain('/images/building/hero-building-dusk-1600.webp')
+        expect(hero).toMatch(/:to="`\/solutions\/\$\{s\.id\}`"/)
+        expect(hero).toMatch(/router\.push\(\{ path: '\/contact', query: \{ area: area\.value \} \}\)/)
+        expect(hero).toContain('lt(hero.sample)')                     // generated photos are labelled 示意
+        expect(hero).toMatch(/prefers-reduced-motion: no-preference/) // motion only when the visitor allows it
+        for (const f of ['hero-building-dusk-1600', 'room-home-1600', 'room-care-1600', 'room-lobby-1600', 'room-shop-1600'])
+            expect(existsSync(resolve(__dirname, `../../public/images/building/${f}.webp.json`)), f + ' provenance').toBe(true)
     })
     it('the day player is a real tablist over the real scenes screen and respects reduced motion', () => {
         expect(t).toMatch(/role="tablist"/)
@@ -255,4 +282,95 @@ describe('case studies name places, not customers (2026-11-05)', () => {
         expect(text).not.toMatch(/\b(Mr|Ms|Mrs)\. [A-Z]/)
         expect(text).not.toMatch(/無資料|結案|\(Finished\)/)
     })
+})
+
+describe('mobile layout stability and contrast (review 2026-11-13 P0-2)', () => {
+  const src = (p: string) => readFileSync(resolve(__dirname, '../..', p), 'utf-8')
+  it('the app mounts only after the first route resolves, so the footer never flashes at the top (CLS 1.00)', () => {
+    expect(src('src/main.ts')).toMatch(/router\.isReady\(\)\.then\(/)
+    expect(src('src/main.ts')).not.toMatch(/^app\.mount\('#app'\)/m)
+  })
+  it('dimmed day moments keep AA contrast on the dark tile', () => {
+    expect(src('src/views/index.vue')).not.toMatch(/\.hm-moment \{[^}]*opacity: \.5;/)
+  })
+  it('news is the lobby notice board: one pinned notice, the rest as pressed-state buttons, keeps #news', () => {
+    const board = src('src/components/NewsBoard.vue')
+    expect(src('src/views/index.vue')).toContain('<NewsBoard />')
+    expect(board).toContain('id="news"')
+    expect(board).toContain(':aria-pressed="it.id === curId"')
+    expect(board).toContain('aria-live="polite"')
+    expect(board).toContain('lt(sample)')
+  })
+  it('prospect Q&A: native details, area filter as toggle buttons, ask passes the area to /contact', () => {
+    const qa = src('src/components/DeskQa.vue')
+    expect(src('src/views/index.vue')).toContain('<DeskQa />')
+    expect(src('src/views/solution.vue')).toContain('<DeskQa :area="s.id" />')
+    expect(qa).toContain('<details')
+    expect(qa).toContain(':aria-pressed="pickArea === f.id"')
+    expect(qa).toContain("query: { area: a }")
+  })
+  it('water-filter certificates are served from the site, not the 403 storage bucket', () => {
+    const product = src('src/views/product.vue')
+    expect(product).not.toContain('oss.smtengo.com/engo-bucket-prod')
+    for (const f of ['engo-w601-sgs.pdf', 'engo-w601-bsmi.pdf']) {
+      expect(product).toContain(`href="/docs/${f}"`)
+      expect(readFileSync(resolve(__dirname, '../../public/docs', f)).subarray(0, 5).toString()).toBe('%PDF-')
+    }
+  })
+  it('building-world arrows are drawn SVG, not text glyphs', () => {
+    for (const f of ['src/components/BuildingHero.vue', 'src/components/SolutionRooms.vue', 'src/views/solution.vue', 'src/components/DeskQa.vue']) {
+      expect(src(f)).not.toMatch(/[→↗]/)
+    }
+  })
+})
+
+describe('/product hero reserves its space (review 2026-11-13 P0-2, CLS 0.143)', () => {
+  it('the hero device image carries intrinsic width and height', () => {
+    const v = readFileSync(resolve(__dirname, '../..', 'src/views/product.vue'), 'utf-8')
+    expect(v).toMatch(/class="pd-hero-device"[^>]*width="1920" height="1236"/)
+  })
+})
+
+describe('page weight (review 2026-11-23: first paint 5.8 s on slow 4G)', () => {
+  const src = (p: string) => readFileSync(resolve(__dirname, '../..', p), 'utf-8')
+  it('loads one variable Noto Sans TC and no Noto Serif TC (render-blocking CSS 311 kB → 35 kB gzipped)', () => {
+    const html = src('index.html')
+    expect(html).toContain('family=Noto+Sans+TC:wght@300..700&display=swap')
+    expect(html).not.toMatch(/Noto\+Serif\+TC/)
+  })
+  it('the two home screenshots ship WebP with a PNG fallback', () => {
+    for (const f of ['src/views/index.vue', 'src/views/ecosystem.vue']) {
+      expect(src(f), f).toContain('/images/screens/12-home-iphone-400.webp 400w')
+      expect(src(f), f).toContain('/images/screens/01-home-tablet-1000.webp 1000w')
+    }
+    for (const w of ['12-home-iphone.webp', '12-home-iphone-400.webp', '01-home-tablet.webp', '01-home-tablet-1000.webp'])
+      expect(existsSync(resolve(__dirname, '../../public/images/screens', w)), w).toBe(true)
+  })
+})
+
+describe('asking by area (2026-11-24)', () => {
+  const src = (p: string) => readFileSync(resolve(__dirname, '../..', p), 'utf-8')
+  it('the contact form asks each solution area its own questions and folds the answers into one message', () => {
+    const c = src('src/views/contact.vue')
+    expect(c).toContain('ask.questions[currentSol.value.id]')
+    expect(c).toContain('composeMessage()')
+    expect(c).toContain("import { isTaiwanPhone } from '@/utils/phone'")
+    expect(c).toContain(':disabled="sending"')
+    const ask = JSON.parse(src('src/data/solutions.json')).ask
+    for (const id of ['home', 'building', 'care', 'shop', 'integration']) expect(ask.questions[id]?.length, id).toBeGreaterThan(0)
+  })
+  it('the chatbot offers a solution page its own questions first', () => {
+    const bot = src('src/components/Chatbot.vue')
+    expect(bot).toContain('v-for="q in areaQuestions"')
+    expect(bot).toMatch(/\\\/solutions\\\/\(\[a-z\]\+\)/)
+  })
+})
+
+describe('chatbot answers prospect questions from the Q&A (2026-11-24)', () => {
+  it('a tapped or word-for-word prospect question is answered from solutions.json qa, not the keyword matcher', () => {
+    const bot = readFileSync(resolve(__dirname, '../components/Chatbot.vue'), 'utf-8')
+    expect(bot).toContain('const qaHit = qaAnswerFor(rawQuery)')
+    expect(bot).toContain('resolveQuestion(knowledgeBase as any, (solutionsData as any).qa.items, raw)')
+    expect(readFileSync(resolve(__dirname, '../../lib/chatbot-answer.ts'), 'utf-8')).toContain('resolveQuestion(kb, qaItems, rawQuery')
+  })
 })

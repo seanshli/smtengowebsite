@@ -12,11 +12,15 @@
 
     <!-- tile 2 (parchment): the cover photo, then the real-scene gallery.
          The cover shares view-transition-name with the card's photo in cases.vue -->
-    <section v-if="caseItem.image || galleryItems.length > 0" class="cd-tile cd-tile-parchment">
+    <section v-if="caseItem.image || caseItem.video || galleryItems.length > 0" class="cd-tile cd-tile-parchment">
       <div class="cd-wrap">
         <figure v-if="caseItem.image" class="cd-cover" :style="{ viewTransitionName: 'case-' + caseItem.id }">
           <img :src="caseItem.image" :alt="getLocaleText(caseItem.title)" />
         </figure>
+
+        <VideoEmbed v-if="caseItem.video" class="cd-video" :id="caseItem.video.id"
+                    :title="getLocaleText(caseItem.video.title)" :caption="getLocaleText(caseItem.video.title)"
+                    :track="'case:' + caseItem.id" />
 
         <template v-if="galleryItems.length > 0">
           <h2 class="cd-h2 cd-gallery-title">{{ $t('caseRealScene') }}</h2>
@@ -44,10 +48,10 @@
         </div>
 
         <!-- 2. Basic Info -->
-        <div v-if="details.basic_info" class="cd-row basic-info">
+        <div v-if="basicInfo.length" class="cd-row basic-info">
           <h2 class="cd-h2">{{ $t('caseBasicInfo') }}</h2>
           <div class="cd-body cd-info-grid">
-            <div v-for="(info, index) in details.basic_info" :key="index" class="cd-info">
+            <div v-for="(info, index) in basicInfo" :key="index" class="cd-info">
               <span class="cd-info-label">{{ getLocaleText(info.label) }}</span>
               <span class="cd-info-value">{{ getLocaleText(info.value) }}</span>
             </div>
@@ -107,14 +111,15 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import VideoEmbed from '@/components/VideoEmbed.vue'
+import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import casesData from '@/data/cases.json'
 
 const route = useRoute()
 const router = useRouter()
-const { t, locale } = useI18n()
+const { locale } = useI18n()
 const caseId = parseInt(route.params.id as string)
 
 const caseItem = computed(() => {
@@ -124,6 +129,15 @@ const caseItem = computed(() => {
 const details = computed(() => {
   return caseItem.value?.details || {}
 })
+
+// Rows nobody filled in ("待定" / "TBD") are left out, here and in the prerendered shell (scripts/shell-content.mjs).
+const UNKNOWN = /^(待定|未定|TBD|À déterminer|À définir|Por definir)$/
+const basicInfo = computed(() =>
+  ((details.value as any).basic_info || []).filter((b: any) => {
+    const v = String(getLocaleText(b.value) || '').trim()
+    return v && !UNKNOWN.test(v)
+  })
+)
 
 const interfaceImages = computed(() => {
   return caseItem.value?.details?.interface_gallery || []
@@ -190,17 +204,7 @@ const getYouTubeEmbedUrl = (url: string) => {
   return `https://www.youtube.com/embed/${videoId}`
 }
 
-onMounted(() => {
-    if (!caseItem.value) {
-        // Handle not found
-    } else {
-        // Update Title for SEO
-        const title = getLocaleText(caseItem.value.title)
-        if (title) {
-            document.title = `${title} | ${t('brandName')}`
-        }
-    }
-})
+// Title and description: src/utils/seo.ts (meta.seoFrom 'case'), the same strings as the prerendered shell.
 </script>
 
 <style scoped lang="scss">
@@ -233,8 +237,9 @@ onMounted(() => {
   margin: 0; border-radius: 18px; overflow: hidden; background: $tile-dark-2;
   img { display: block; width: 100%; max-height: 640px; object-fit: cover; }
 }
-.cd-h2 { margin: 0; font-family: $display-font; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; color: $ink; font-size: clamp(1.6rem, 2.6vw, 2.25rem); }
-.cd-gallery-title { margin-top: clamp(40px, 6vw, 72px); margin-bottom: clamp(20px, 3vw, 32px); font-size: clamp(2rem, 3.6vw, 3rem); text-align: center; }
+.cd-video { margin-top: clamp(24px, 4vw, 40px); }
+.cd-h2 { margin: 0; font-family: $display-font; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; color: $ink; font-size: var(--fs-h2); }
+.cd-gallery-title { margin-top: clamp(40px, 6vw, 72px); margin-bottom: clamp(20px, 3vw, 32px); font-size: var(--fs-h2); text-align: center; }
 .cd-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; @media (max-width: 1068px) { grid-template-columns: repeat(2, minmax(0, 1fr)); } @media (max-width: 640px) { grid-template-columns: 1fr; } }
 .cd-gallery-item {
   border-radius: 18px; overflow: hidden; background: #fff;

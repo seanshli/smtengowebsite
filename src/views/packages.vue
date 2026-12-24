@@ -1,7 +1,7 @@
 <template>
   <section class="packages-page">
     <div id="packages-wrapper">
-      <!-- 套裝方案 (white tile): centered head, then the three package cards -->
+      <!-- 套裝方案 (paper band): left-aligned head on the world grid, then the three package cards -->
       <section id="packages" class="pk-tile pk-white package-section">
         <div class="pk-wrap">
           <header class="pk-head">
@@ -48,7 +48,7 @@
         </div>
       </section>
 
-      <!-- 可增選套裝方案 (parchment tile) -->
+      <!-- 可增選套裝方案 (terrazzo band) -->
       <section id="addons" class="pk-tile pk-parchment package-section">
         <div class="pk-wrap">
           <header class="pk-head">
@@ -66,10 +66,10 @@
             </div>
 
             <!-- Catalog Menu Trigger -->
-            <div class="addon-card other-link" @click="openCatalogMenu">
+            <div class="addon-card other-link" role="button" tabindex="0" @click="openCatalogMenu" @keydown.enter.prevent="openCatalogMenu" @keydown.space.prevent="openCatalogMenu">
               <h3 class="addon-name">{{ $t('product.packages.otherOptions') }}</h3>
               <div class="catalog-icon">
-                <img src="/assets/file-badge.svg" alt="Catalog" />
+                <img src="/assets/file-badge.svg" alt="" />
               </div>
               <p class="catalog-hint">{{ $t('product.viewDetails') }}</p>
             </div>
@@ -170,109 +170,112 @@ export default defineComponent({
 </script>
 
 <style scoped lang="scss">
-@import '../css/utils/variables';
+@import '../css/utils/world';
 
-// Apple-profile tiles (DESIGN.md + src/views/index.vue): white then parchment, edge to edge,
-// parchment hairline cards (white on the parchment tile so the card edge still reads), no shadow.
-.packages-page { background: #fff; color: $ink; font-family: $display-font; }
-.packages-page a:focus-visible, .packages-page button:focus-visible { outline: 2px solid $brand-orange-text; outline-offset: 3px; }
+// Building world (DESIGN.md): terrazzo paper, left-aligned on the world grid, white panels with a hairline
+// edge, one filled action per card. Package states and prices are content; nothing here changes them.
+.packages-page { background: $w-paper; color: $w-ink; }
+.packages-page a:focus-visible, .packages-page button:focus-visible, .packages-page [role='button']:focus-visible { @include w-focus; }
 
-.pk-wrap { max-width: 1240px; margin: 0 auto; padding-inline: clamp(20px, 5vw, 64px); }
-.pk-tile { padding: clamp(64px, 9vw, 112px) 0; }
-.pk-white { background: #fff; }
-.pk-parchment { background: $parchment; }
-// the first tile sits under the fixed header
+.pk-wrap { max-width: calc(var(--w-max) + 2 * var(--w-gutter)); margin: 0 auto; padding-inline: var(--w-gutter); }
+.pk-tile { padding: clamp(56px, 8vw, 104px) 0; }
+.pk-white { background: $w-paper; }
+.pk-parchment { background: $w-band; }
+// the first band sits under the fixed header
 #packages { padding-top: clamp(104px, 11vw, 136px); }
 
-.pk-head { text-align: center; margin-bottom: clamp(36px, 5vw, 64px); }
-.pk-title {
-  font-family: $display-font; font-weight: 600; letter-spacing: -.03em; line-height: 1.05; color: $ink; margin: 0;
-  font-size: clamp(2.6rem, 6.4vw, 5rem);
+.pk-head { margin-bottom: clamp(32px, 4.5vw, 56px); max-width: 44em; }
+.pk-title { margin: 0; color: $w-ink; font-size: var(--fs-h1); font-weight: 600; line-height: 1.16; letter-spacing: -.02em; text-wrap: balance; }
+.pk-h2 { margin: 0; color: $w-ink; font-size: var(--fs-h2); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.pk-lead { margin: 16px 0 0; max-width: 40em; color: $w-muted; font-size: clamp(1rem, 1.25vw, 1.15rem); line-height: 1.75; }
+
+// check and plus marks drawn in CSS (no text glyphs)
+@mixin w-check($color) {
+  content: ''; position: absolute; left: 2px; top: .5em; width: 11px; height: 6px;
+  border-left: 2px solid $color; border-bottom: 2px solid $color; transform: rotate(-45deg);
 }
-.pk-h2 {
-  font-family: $display-font; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; color: $ink; margin: 0;
-  font-size: clamp(2rem, 3.6vw, 3rem);
+@mixin w-plus($color) {
+  content: ''; position: absolute; left: 1px; top: .55em; width: 11px; height: 11px;
+  background: linear-gradient($color, $color) center / 11px 2px no-repeat, linear-gradient($color, $color) center / 2px 11px no-repeat;
 }
-.pk-lead { font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-weight: 400; line-height: 1.4; letter-spacing: -.005em; color: $ink; margin: 14px auto 0; max-width: 34em; }
 
 .package-section {
   .package-grid {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
-    @media (max-width: 1024px) { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; align-items: stretch;
   }
 
   .package-card {
-    display: flex; flex-direction: column; height: 100%; padding: 36px;
-    background: $parchment; border: 1px solid $hairline; border-radius: 18px; color: $ink;
-    &.featured { border-color: $ink; }
-    @media (max-width: 480px) { padding: 28px 22px; }
+    display: flex; flex-direction: column; height: 100%; padding: clamp(24px, 2.6vw, 32px);
+    background: $w-white; border: 1px solid $w-edge; border-radius: 16px; color: $w-ink;
+    // the middle package is the one most homes choose: a heavier dusk-ink edge, no badge
+    &.featured { border: 2px solid $w-dark; padding: calc(clamp(24px, 2.6vw, 32px) - 1px); }
+    @media (max-width: 480px) { padding: 24px 20px; &.featured { padding: 23px 19px; } }
 
     .p-card-header {
-      margin-bottom: 28px; text-align: center;
-      .pkg-name { font-family: $display-font; font-size: 1.75rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; color: $ink; margin: 0 0 8px; }
-      .pkg-usage { font-size: 1.0625rem; line-height: 1.47; letter-spacing: -.022em; color: $ink-80; margin: 0 0 16px; }
-      .pkg-price { font-family: $display-font; font-size: clamp(2rem, 3vw, 2.5rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; color: $ink; }
+      padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid $w-rule;
+      .pkg-name { margin: 0 0 6px; color: $w-ink; font-size: var(--fs-h3); font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }
+      .pkg-usage { margin: 0 0 18px; color: $w-muted; font-size: 1rem; line-height: 1.6; }
+      .pkg-price { color: $w-ink; font-size: clamp(1.75rem, 2.4vw, 2.25rem); font-weight: 600; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
     }
 
     .p-card-body {
       flex: 1;
       .spec-group {
-        margin-bottom: 24px;
-        h4 { font-size: 1.0625rem; font-weight: 600; letter-spacing: -.022em; margin: 0 0 10px; padding-bottom: 8px; color: $ink; border-bottom: 1px solid $hairline; }
+        & + .spec-group { margin-top: 22px; }
+        h4 { margin: 0 0 8px; color: $w-ink; font-size: 1rem; font-weight: 700; }
         ul {
           list-style: none; padding: 0; margin: 0;
           li {
-            position: relative; padding-left: 22px; margin-bottom: 8px; font-size: 1.0625rem; line-height: 1.47; letter-spacing: -.022em; color: $ink-80;
-            &::before { content: '✓'; position: absolute; left: 0; color: $ink; }
+            position: relative; padding: 5px 0 5px 24px; color: $w-ink; font-size: 1rem; line-height: 1.6;
+            &::before { @include w-check($w-dark); }
           }
         }
       }
     }
 
     .p-card-footer {
-      margin-top: 20px;
+      margin-top: 28px;
       .buy-pkg-btn {
-        width: 100%; min-height: 44px; padding: 11px 22px; border-radius: 9999px; border: 1px solid transparent; cursor: pointer;
-        background: $brand-orange-text; color: #fff; font-family: inherit; font-size: 1.0625rem; font-weight: 400; letter-spacing: -.022em;
-        transition: transform .15s ease, background .2s ease;
-        &:hover { background: darken($brand-orange-text, 6%); }
-        &:active { transform: scale(.95); }
+        width: 100%; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 0; cursor: pointer;
+        background: $w-action; color: #fff; font: inherit; font-weight: 700;
+        transition: background .2s ease;
+        &:hover { background: $w-action-hover; }
       }
     }
   }
 
   .addon-grid {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
-    @media (max-width: 1024px) { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px;
 
     .addon-card {
-      display: flex; flex-direction: column; padding: 32px; background: #fff; border: 1px solid $hairline; border-radius: 18px; color: $ink;
+      display: flex; flex-direction: column; padding: clamp(22px, 2.4vw, 28px); background: $w-white; border: 1px solid $w-edge; border-radius: 16px; color: $w-ink;
 
+      // the catalogue entry reads as a link panel, not a fourth product
       &.other-link {
-        cursor: pointer; justify-content: center; align-items: center; transition: transform .15s ease;
-        &:active { transform: scale(.98); }
-        .catalog-icon { width: 44px; margin: 14px 0; img { width: 100%; filter: brightness(0); opacity: .85; } }
-        .catalog-hint { margin: 0; text-align: center; font-size: 1.0625rem; letter-spacing: -.022em; color: $brand-orange-text; }
+        cursor: pointer; justify-content: center; align-items: flex-start; background: transparent; border-style: dashed; border-color: rgba($w-ink, .32);
+        transition: background .2s ease;
+        &:hover { background: rgba($w-white, .6); .catalog-hint { text-decoration-thickness: 2px; } }
+        .catalog-icon { width: 36px; margin: 6px 0 14px; img { width: 100%; filter: brightness(0) saturate(0); opacity: .7; } }
+        .catalog-hint { margin: 0; color: $w-action-hover; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
       }
 
-      .addon-name { font-family: $display-font; font-size: 1.3125rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; color: $ink; margin: 0 0 20px; text-align: center; }
+      .addon-name { margin: 0 0 14px; color: $w-ink; font-size: 1.2rem; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
 
       .addon-specs {
         list-style: none; padding: 0; margin: 0; flex: 1;
         li {
-          position: relative; padding-left: 20px; margin-bottom: 10px; font-size: 1.0625rem; line-height: 1.47; letter-spacing: -.022em; color: $ink-80;
-          &::before { content: '+'; position: absolute; left: 0; color: $ink; font-weight: 600; }
+          position: relative; padding: 5px 0 5px 24px; color: $w-ink; font-size: 1rem; line-height: 1.6;
+          &::before { @include w-plus($w-dark); }
         }
       }
 
       .addon-footer {
-        margin-top: 24px;
+        margin-top: 22px;
         .buy-addon-btn {
-          width: 100%; min-height: 44px; padding: 11px 22px; border-radius: 9999px; border: 1px solid $brand-orange-text; cursor: pointer;
-          background: transparent; color: $brand-orange-text; font-family: inherit; font-size: 1.0625rem; font-weight: 400; letter-spacing: -.022em;
-          transition: transform .15s ease, background .2s ease;
-          &:hover { background: rgba($brand-orange, .06); }
-          &:active { transform: scale(.95); }
+          width: 100%; min-height: 48px; padding: 0 22px; border-radius: 999px; cursor: pointer;
+          border: 1.5px solid $w-dark; background: transparent; color: $w-dark; font: inherit; font-weight: 700;
+          transition: background .2s ease, color .2s ease;
+          &:hover { background: $w-dark; color: $w-paper; }
         }
       }
     }
@@ -280,6 +283,6 @@ export default defineComponent({
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .package-card, .addon-card, .buy-pkg-btn, .buy-addon-btn { transition: none; }
+  .buy-pkg-btn, .buy-addon-btn, .addon-card { transition: none; }
 }
 </style>

@@ -54,7 +54,7 @@
           </g>
 
           <!-- label sits below the circle: gives the glyph the whole disc and
-               stops 清風除濕機 being squeezed onto two 13px lines -->
+               stops 新風除濕機 being squeezed onto two 13px lines -->
           <text class="ll-node-label" y="54">{{ label(d) }}</text>
         </g>
       </g>
@@ -124,7 +124,7 @@ const DEVICES: Device[] = [
   },
   {
     x: 88, y: 310, path: 'M 88 310 C 210 252, 330 368, 436 310',
-    zh: '清風除濕機', zhCN: '清风除湿机', en: 'Fresh Air', ja: '新風除湿',
+    zh: '新風除濕機', zhCN: '新风除湿机', en: 'Fresh Air', ja: '新風除湿',
     icon: [
       'M -10 -5 L 1 -5 A 3.2 3.2 0 1 0 -2 -8.5',
       'M -10 1 L 4 1 A 3.2 3.2 0 1 1 1 4.5',
@@ -254,19 +254,24 @@ export default defineComponent({
 
 <style scoped lang="scss">
 @import '../css/utils/variables';
+// Building-world palette (critique F2, 2026-12-20): terrazzo band, world ink, action for the hub.
+$parchment: #e6e0d5;
+$ink: #1c2430;
+$ink-80: #4a525c;
+$brand-orange-text: #c94f12;
 
 .living-lines {
   background: $parchment;
-  padding: 110px 24px 90px;
+  padding: clamp(56px, 8vw, 110px) var(--w-gutter) clamp(48px, 7vw, 90px);
   overflow: hidden;
 
   @media (max-width: 768px) {
-    padding: 70px 20px 56px; // 16px+ gutter: text sat 12px from the phone edge
+    padding-top: 70px; padding-bottom: 56px;
   }
 }
 
 .ll-head {
-  max-width: 1100px;
+  max-width: var(--w-max);
   margin: 0 auto 8px;
   text-align: left;
 }
@@ -274,8 +279,8 @@ export default defineComponent({
 .ll-title {
   font-family: $display-font;
   font-weight: 600;
-  font-size: clamp(2.2rem, 6vw, 4.4rem);
-  line-height: 1.08;
+  font-size: var(--fs-h2);
+  line-height: 1.2;
   letter-spacing: -0.02em;
   color: $ink;
   margin: 10px 0 6px;
@@ -288,7 +293,7 @@ export default defineComponent({
 
 .ll-scene {
   display: block;
-  width: min(1100px, 100%);
+  width: min(var(--w-max), 100%);
   margin: 0 auto;
   height: auto;
 }

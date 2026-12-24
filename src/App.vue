@@ -3,9 +3,11 @@ import { RouterLink, RouterView } from 'vue-router'
 import Header from '@/layout/header.vue'
 import Footer from '@/layout/footer.vue'
 import Cookie from '@/components/cookie.vue'
-import Chatbot from '@/components/Chatbot.vue'
+// The chat button is not needed for the first view: load its code (matcher, data) once the page is idle.
+const Chatbot = defineAsyncComponent(() => import('@/components/Chatbot.vue'))
+const chatReady = ref(false)
 import { useRouter } from 'vue-router'
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, defineAsyncComponent, onMounted, onUnmounted, ref } from 'vue'
 import { installSiteTracking, noteScrollProgress } from '@/utils/siteTracking'
 
 const router = useRouter()
@@ -32,6 +34,9 @@ function onScroll() {
 onMounted(() => {
   window.addEventListener('scroll', onScroll, { passive: true })
   installSiteTracking(router)
+  const idle = (cb: () => void) => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(cb, { timeout: 4000 }) : setTimeout(cb, 2000))
+  if (document.readyState === 'complete') idle(() => { chatReady.value = true })
+  else window.addEventListener('load', () => idle(() => { chatReady.value = true }), { once: true })
 })
 
 onUnmounted(() => {
@@ -49,6 +54,6 @@ onUnmounted(() => {
   <Header v-if="isShowHeaderFooter"></Header>
   <Cookie v-if="isShowHeaderFooter"></Cookie>
   <RouterView />
-  <Chatbot v-if="isShowHeaderFooter"></Chatbot>
+  <Chatbot v-if="isShowHeaderFooter && chatReady"></Chatbot>
   <Footer v-if="isShowHeaderFooter"></Footer>
 </template>
