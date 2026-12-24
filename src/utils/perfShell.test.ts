@@ -94,10 +94,11 @@ describe('shell performance hints', () => {
     const assets = { js: ['assets/index-view.js', 'assets/DeskQa-x.js'], css: ['assets/index-view.css'] }
     const once = buildHtml(T, '/', 'zh', '', assets)
     expect(once).toContain('<link rel="modulepreload" href="/assets/index-view.js" data-prerender />')
-    expect(once).toContain('<link rel="preload" as="style" href="/assets/index-view.css" data-prerender />')
+    expect(once).toContain('<link rel="stylesheet" crossorigin href="/assets/index-view.css" data-prerender />')
+    expect(once).not.toContain('rel="preload" as="style"')
     const twice = buildHtml(once, '/', 'zh', '', assets)
     expect(twice.match(/rel="modulepreload"/g)).toHaveLength(2)
-    expect(twice.match(/rel="preload" as="style"/g)).toHaveLength(1)
+    expect(twice.match(/index-view\.css/g)).toHaveLength(1)
     expect(buildHtml(once, '/contact', 'zh', '', null)).not.toContain('index-view')
   })
 })

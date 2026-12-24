@@ -483,11 +483,17 @@ export function buildHtml(template, route, lang, localeChunk = '', routeAssets =
   html = html.replace(/[ \t]*<link rel="preload" as="image"[^>]*data-prerender[^>]*>\n?/g, '')
   html = html.replace(/[ \t]*<link rel="modulepreload"[^>]*data-prerender[^>]*>\n?/g, '')
   html = html.replace(/[ \t]*<link rel="preload" as="style"[^>]*data-prerender[^>]*>\n?/g, '')
+  html = html.replace(/[ \t]*<link rel="stylesheet" crossorigin href="[^"]*" data-prerender \/>\n?/g, '')
   const preload = heroPreloadFor(route)
   let modulePreload = localeChunk ? `  <link rel="modulepreload" href="/assets/${localeChunk}" data-prerender />\n` : ''
   if (routeAssets) {
     for (const f of routeAssets.js) modulePreload += `  <link rel="modulepreload" href="/${f}" data-prerender />\n`
-    for (const f of routeAssets.css) modulePreload += `  <link rel="preload" as="style" href="/${f}" data-prerender />\n`
+    // Real stylesheets, not preload hints: Vite's import helper skips a CSS file that already has a
+    // <link rel="stylesheet" href> in the page, so the view renders the moment its script runs instead of
+    // fetching the CSS again and waiting for it (the preload hint had no crossorigin, so the browser could
+    // not reuse it: 0.6 s of the home LCP render delay on slow 4G, trace 2026-12-24). crossorigin matches
+    // the request Vite would make.
+    for (const f of routeAssets.css) modulePreload += `  <link rel="stylesheet" crossorigin href="/${f}" data-prerender />\n`
   }
   html = html.replace('</head>', `${modulePreload}${preload ? preload + '\n' : ''}${PF_STYLE}\n</head>`)
   html = html.replace(/<div id="app">\s*<\/div>/, () => `<div id="app">${fallbackBlock(route, lang)}</div>`)
