@@ -47,6 +47,8 @@
       </form>
     </section>
 
+    <SolutionWalkthrough v-if="s.walk" :id="s.id" :walk="s.walk" :photo="photo" :sample-label="lt(data.hero.sample)" :status-label="statusLabel" :page-status="pageStatus" />
+
     <section v-if="s.video" class="so-video" aria-labelledby="so-video-title">
       <h2 id="so-video-title" class="so-h2">{{ lt(data.page.videoTitle) }}</h2>
       <VideoEmbed :id="s.video.id" :title="lt(s.video.title)" :caption="lt(s.video.title)" :track="'solution:' + s.id" />
@@ -75,6 +77,7 @@ import solutions from '@/data/solutions.json'
 import IconArrow from '@/components/IconArrow.vue'
 import DeskQa from '@/components/DeskQa.vue'
 import VideoEmbed from '@/components/VideoEmbed.vue'
+import SolutionWalkthrough from '@/components/SolutionWalkthrough.vue'
 import { useLocaleText } from '@/composables/useLocaleText'
 import { useAnalytics } from '@/utils/analytics'
 import { useEditorialMotion } from '@/composables/useEditorialMotion'
