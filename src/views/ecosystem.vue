@@ -2,15 +2,9 @@
   <!-- eco- namespace: previously a dark global-CSS shell (_ecosystem.scss);
        now a tile page that owns its layout. -->
   <section id="engo-ecosystem" class="ap-page eco-page">
-    <!-- tile 1, white: title and subtitle -->
-    <div class="ap-tile ap-tile-first ap-white eco-head-tile">
-      <div class="ap-wrap ap-center">
-        <h1 class="ap-title">{{ $t('ecosystemTitle') }}</h1>
-        <p class="ap-lead fade-in">
-          {{ tx('雲端、設備與生活服務，一個平台，串起整個生態。', '云端、设备与生活服务，一个平台，串起整个生态。', 'Cloud, devices, and everyday services, one platform, one connected ecosystem.', { ja: 'クラウド、デバイス、暮らしのサービスを、ひとつのプラットフォームでつなぐエコシステム。', fr: 'Cloud, appareils et services du quotidien : une seule plateforme, un écosystème connecté.', es: 'Nube, dispositivos y servicios cotidianos: una sola plataforma, un ecosistema conectado.' }) }}
-        </p>
-      </div>
-    </div>
+    <!-- one building holds home, care, lobby and shop: the ecosystem in one picture (about facelift 2026-12-24) -->
+    <AboutHero :chapter="chapter" :title="$t('ecosystemTitle')" :lead="lt(chapter.lead)" :sample-label="lt(sample)" />
+    <AboutRail />
 
     <!-- tile 2, dark: the film -->
     <div class="ap-tile ap-dark">
@@ -131,6 +125,8 @@
         </div>
       </div>
     </div>
+
+    <AboutNext />
   </section>
 </template>
 
@@ -138,6 +134,11 @@
 import { defineComponent } from 'vue'
 import { useLocaleText } from '../composables/useLocaleText'
 import { useScrollReveal } from '../composables/useScrollReveal'
+import AboutHero from '../components/AboutHero.vue'
+import AboutRail from '../components/AboutRail.vue'
+import AboutNext from '../components/AboutNext.vue'
+import { aboutChapters } from '../data/aboutChapters'
+import solutionsData from '../data/solutions.json'
 import { SHOP_URL } from '@/utils/shopUrl'
 
 const LINES = [
@@ -176,10 +177,11 @@ const PARTNERS: Partner[] = [
 
 export default defineComponent({
   name: 'Ecosystem',
+  components: { AboutHero, AboutRail, AboutNext },
   setup() {
     const { tx, lt } = useLocaleText()
     useScrollReveal('.fade-in', 'visible')
-    return { tx, lt, SHOP_URL, lines: LINES, partners: PARTNERS }
+    return { tx, lt, SHOP_URL, lines: LINES, partners: PARTNERS, chapter: aboutChapters[4], sample: (solutionsData as any).hero.sample }
   }
 })
 </script>

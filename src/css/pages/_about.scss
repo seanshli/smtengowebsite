@@ -381,3 +381,32 @@
 .bold {
     font-weight: bold;
 }
+
+// ─── lights on: a dark tile's closing line brightens word by word as it scrolls in ───
+// (about facelift 2026-12-24; the building world's "lights on at dusk", set in type).
+// CSS scroll timeline only; without it, or with reduced motion, the line is simply white.
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .ap-dark .ap-lightup {
+            background: linear-gradient(90deg, #fff 0 50%, rgba(255, 255, 255, 0.26) 50% 100%);
+            background-size: 200% 100%;
+            background-position: 100% 0;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: ap-lightup linear both;
+            animation-timeline: view();
+            animation-range: entry 25% cover 55%;
+
+            * {
+                color: transparent !important;
+            }
+        }
+    }
+}
+
+@keyframes ap-lightup {
+    to {
+        background-position: 0 0;
+    }
+}

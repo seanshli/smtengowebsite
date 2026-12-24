@@ -1,11 +1,11 @@
 <template>
   <section id="team" class="ap-page tm-page">
-    <div class="ap-tile ap-tile-first ap-white">
+    <!-- the four real portraits open the page (about facelift 2026-12-24) -->
+    <AboutHero :chapter="chapter" :title="$t('teamTitle')" :lead="$t('teamSubtitle')" :sample-label="sampleLabel" />
+    <AboutRail />
+
+    <div class="ap-tile ap-white">
       <div class="ap-wrap">
-        <header class="ap-head">
-          <h1 class="ap-title">{{ $t('teamTitle') }}</h1>
-          <p class="ap-lead fade-in">{{ $t('teamSubtitle') }}</p>
-        </header>
 
         <!-- Profiles: parchment cards, the portrait in a radius-18 frame, the bio below -->
         <div class="ap-grid ap-grid-2 tm-grid">
@@ -32,6 +32,8 @@
         </div>
       </div>
     </div>
+
+    <AboutNext />
   </section>
 </template>
 
@@ -39,6 +41,11 @@
 import { defineComponent } from 'vue'
 import { useLocaleText } from '../composables/useLocaleText'
 import { useScrollReveal } from '../composables/useScrollReveal'
+import AboutHero from '../components/AboutHero.vue'
+import AboutRail from '../components/AboutRail.vue'
+import AboutNext from '../components/AboutNext.vue'
+import { aboutChapters } from '../data/aboutChapters'
+import solutionsData from '../data/solutions.json'
 
 interface Bi<T> {
   zh: T
@@ -352,6 +359,7 @@ const MEMBERS: Member[] = [
 
 export default defineComponent({
   name: 'Team',
+  components: { AboutHero, AboutRail, AboutNext },
   setup() {
     const { tx, lt } = useLocaleText()
 
@@ -359,7 +367,7 @@ export default defineComponent({
 
     const pick = <T,>(field: Bi<T>): T => lt(field)
 
-    return { members: MEMBERS, tx, pick }
+    return { members: MEMBERS, tx, pick, chapter: aboutChapters[3], sampleLabel: String(lt((solutionsData as any).hero.sample)) }
   }
 })
 </script>
