@@ -168,7 +168,7 @@ describe('Simplified Chinese copy contains no Traditional-only characters', () =
 })
 
 // ---- English must be English --------------------------------------------------------------------------
-const CJK = /[㐀-鿿　-〿]/   // ideographs + CJK punctuation; fullwidth forms such as ｜ are not Chinese text
+const CJK = /[㐀-鿿\u3000-\u303f]/   // ideographs + CJK punctuation; fullwidth forms such as ｜ are not Chinese text
 // Allow-list (each entry is a real name, quoted on purpose):
 //  - 「enGo智慧管家」 / 「enGo 智慧管家」: the live App Store / Google Play listing name and the YouTube channel name.
 //  - 「enGo AI智慧中控系統」: the Chinese product name, given as a gloss for "enGo HMS".
