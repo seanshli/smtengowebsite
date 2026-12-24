@@ -127,7 +127,7 @@ import { aboutChapters } from '@/data/aboutChapters'
 import NavPanel from '@/components/NavPanel.vue'
 
 export default defineComponent({
-  name: 'Header',
+  name: 'SiteHeader',
   components: { NavPanel },
   setup() {
     const { lt } = useLocaleText()

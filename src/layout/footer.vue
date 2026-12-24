@@ -85,7 +85,7 @@ import solutionsData from '@/data/solutions.json'
 import { SHOP_URL } from '@/utils/shopUrl'
 
 export default defineComponent({
-  name: 'Footer',
+  name: 'SiteFooter',
   components: { FooterMark, IconArrow },
   setup() {
     const { t, locale } = useI18n()

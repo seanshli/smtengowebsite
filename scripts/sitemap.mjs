@@ -105,7 +105,7 @@ const isShallow = () => {
     try {
       shallow = check()
       if (shallow) {
-        try { execFileSync('git', ['fetch', '--unshallow', '--quiet', '--filter=blob:none'], { cwd: ROOT, stdio: 'ignore', timeout: 30000 }) } catch {}
+        try { execFileSync('git', ['fetch', '--unshallow', '--quiet', '--filter=blob:none'], { cwd: ROOT, stdio: 'ignore', timeout: 30000 }) } catch { /* no network or already complete: use the history there is */ }
         shallow = check()
       }
     } catch { shallow = true }
