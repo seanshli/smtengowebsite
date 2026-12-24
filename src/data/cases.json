@@ -5012,12 +5012,12 @@
     {
         "id": 23,
         "title": {
-            "zh": "新北三重 木作品牌展間",
-            "zhCN": "新北三重 木作品牌展间",
-            "en": "Sanchong, New Taipei: woodwork brand showroom",
-            "ja": "新北 三重 木工ブランドのショールーム",
-            "fr": "Sanchong, Nouveau Taipei : showroom d'une marque de menuiserie",
-            "es": "Sanchong, Nuevo Taipéi: sala de exhibición de una marca de carpintería"
+            "zh": "新北三重 合野木業展間",
+            "zhCN": "新北三重 合野木业展间",
+            "en": "Sanchong, New Taipei: Heye Woodwork showroom",
+            "ja": "新北 三重 合野木業ショールーム",
+            "fr": "Sanchong, Nouveau Taipei : showroom Heye Woodwork",
+            "es": "Sanchong, Nuevo Taipéi: sala de exhibición de Heye Woodwork"
         },
         "category": {
             "zh": "展間",
@@ -5054,12 +5054,12 @@
         "image": "/images/cases/case-home.jpg",
         "details": {
             "intro": {
-                "zh": "一家木作裝修品牌的智慧家居展間，展示 enGo 如何融入木質裝修。",
-                "zhCN": "一家木作装修品牌的智慧家居展间，展示 enGo 如何融入木质装修。",
-                "en": "A woodwork interiors brand's smart home showroom, showing how enGo fits into a wood-finished interior.",
-                "ja": "木工内装ブランドのスマートホーム・ショールームです。enGo が木質の内装にどのように溶け込むかをご覧いただけます。",
-                "fr": "Showroom de maison connectée d'une marque d'aménagement en bois, qui montre comment enGo s'intègre à un intérieur en bois.",
-                "es": "Sala de exhibición de hogar inteligente de una marca de interiores de madera, que muestra cómo enGo se integra en un interior con acabados de madera."
+                "zh": "合野木業的智慧家居展間，展示 enGo 如何融入木質裝修；參觀請先預約。",
+                "zhCN": "合野木业的智慧家居展间，展示 enGo 如何融入木质装修；参观请先预约。",
+                "en": "Heye Woodwork's smart home showroom, showing how enGo fits into a wood-finished interior. Visits by appointment.",
+                "ja": "合野木業のスマートホーム・ショールームです。enGo が木質の内装にどのように溶け込むかをご覧いただけます（見学は予約制）。",
+                "fr": "Le showroom de maison connectée de Heye Woodwork montre comment enGo s'intègre à un intérieur en bois. Visite sur rendez-vous.",
+                "es": "La sala de exhibición de hogar inteligente de Heye Woodwork muestra cómo enGo se integra en un interior con acabados de madera. Visitas con cita previa."
             },
             "basic_info": [
                 {
@@ -5188,12 +5188,12 @@
     {
         "id": 24,
         "title": {
-            "zh": "台中 廚具品牌展間",
-            "zhCN": "台中 厨具品牌展间",
-            "en": "Taichung: kitchen brand showroom",
-            "ja": "台中 キッチンブランドのショールーム",
-            "fr": "Taichung : showroom d'une marque de cuisines",
-            "es": "Taichung: sala de exhibición de una marca de cocinas"
+            "zh": "台中 大雅廚具展間",
+            "zhCN": "台中 大雅厨具展间",
+            "en": "Taichung: Taya Kitchen showroom",
+            "ja": "台中 大雅廚具ショールーム",
+            "fr": "Taichung : showroom Taya Kitchen",
+            "es": "Taichung: sala de exhibición de Taya Kitchen"
         },
         "category": {
             "zh": "展間",
@@ -5230,12 +5230,12 @@
         "image": "/images/cases/case-home.jpg",
         "details": {
             "intro": {
-                "zh": "一家廚具品牌的智慧廚房展間，展示 enGo 在廚房空間的多種應用。",
-                "zhCN": "一家厨具品牌的智慧厨房展间，展示 enGo 在厨房空间的多种应用。",
-                "en": "A kitchen brand's smart kitchen showroom, showing several ways enGo works in a kitchen.",
-                "ja": "キッチンブランドのスマートキッチン・ショールームです。キッチン空間での enGo のさまざまな使い方をご覧いただけます。",
-                "fr": "Showroom de cuisine connectée d'une marque de cuisines, qui présente plusieurs usages d'enGo dans une cuisine.",
-                "es": "Sala de exhibición de cocina inteligente de una marca de cocinas, que muestra varias formas de usar enGo en la cocina."
+                "zh": "大雅廚具的智慧廚房展間，展示 enGo 在廚房空間的多種應用；參觀請先預約。",
+                "zhCN": "大雅厨具的智慧厨房展间，展示 enGo 在厨房空间的多种应用；参观请先预约。",
+                "en": "Taya Kitchen's smart kitchen showroom, showing several ways enGo works in a kitchen. Visits by appointment.",
+                "ja": "大雅廚具のスマートキッチン・ショールームです。キッチン空間での enGo のさまざまな使い方をご覧いただけます（見学は予約制）。",
+                "fr": "Le showroom de cuisine connectée de Taya Kitchen présente plusieurs usages d'enGo dans une cuisine. Visite sur rendez-vous.",
+                "es": "La sala de exhibición de cocina inteligente de Taya Kitchen muestra varias formas de usar enGo en la cocina. Visitas con cita previa."
             },
             "basic_info": [
                 {

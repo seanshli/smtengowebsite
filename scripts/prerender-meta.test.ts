@@ -391,7 +391,11 @@ describe('case pages get their own shells, without customer names (2026-12-24)',
   // @ts-expect-error -- plain .mjs build script
   const load = () => import('./prerender-meta.mjs') as Promise<any>
   const BASE = 'https://www.smtengo.com'
-  const NAMES = /宏盛|昌益|合野|大雅|惠宇|大聚|國泰|国泰|南青山|Cathay|Heye|He-Ye|Taya|Hong Sheng|Chang Yi|Huayu|Ricky|光復路|光复路|中清路|\bTain\b/
+  // Homes and developments stay anonymous: developer, building and person names and street addresses never appear.
+  const NAMES = /宏盛|昌益|惠宇|大聚|國泰|国泰|南青山|Cathay|Hong Sheng|Chang Yi|Huayu|Ricky|光復路|光复路|中清路|\bTain\b/
+  // The two partner showrooms (cases 23 and 24) are named (Sean, 2026-12-24); no other case may name a partner.
+  const PARTNERS = /合野|大雅|Heye|He-Ye|Taya|Daya/
+  const SHOWROOMS = ['/cases/23', '/cases/24']
   const bodyText = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
 
   it('every case and language has a title, description and canonical of its own, not the home page', async () => {
@@ -410,13 +414,18 @@ describe('case pages get their own shells, without customer names (2026-12-24)',
     }
   })
 
-  it('no customer, developer or partner name appears in any case shell or in the case data', async () => {
+  it('no developer, building, person or street name appears in any case; only the two partner showrooms are named', async () => {
     const { CASE_ROUTES } = await load()
     for (const route of [...Object.keys(CASE_ROUTES), '/cases', '/contact']) for (const lang of ['zh', 'zhCN', 'en']) {
       expect(buildHtml(TEMPLATE, route, lang), `${route} ${lang}`).not.toMatch(NAMES)
     }
-    const raw = readFileSync(resolve(__dirname, '../src/data/cases.json'), 'utf-8')
-    expect(raw).not.toMatch(NAMES)
+    const cases = JSON.parse(readFileSync(resolve(__dirname, '../src/data/cases.json'), 'utf-8')) as { id: number }[]
+    for (const c of cases) {
+      const raw = JSON.stringify(c)
+      expect(raw, `case ${c.id}`).not.toMatch(NAMES)
+      if (!SHOWROOMS.includes(`/cases/${c.id}`)) expect(raw, `case ${c.id}`).not.toMatch(PARTNERS)
+    }
+    for (const route of SHOWROOMS) expect(CASE_ROUTES[route].zh[0]).toMatch(PARTNERS)
   })
 
   it('a case page is an Article with a three-level breadcrumb; the video case also carries a VideoObject with its upload date', async () => {
