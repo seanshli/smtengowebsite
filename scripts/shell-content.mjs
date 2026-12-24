@@ -69,6 +69,10 @@ export function ledeTx(file, L) {
 // ── data ───────────────────────────────────────────────────────────────────────────────────
 const solutionsData = readJson('src/data/solutions.json')
 const SOLS = solutionsData.solutions
+const CASES = readJson('src/data/cases.json')
+const LANG_PREFIX = { zh: '', zhCN: '/zh-cn', en: '/en' }
+/** Placeholder values the case data still carries for fields nobody filled in. */
+const UNKNOWN = /^(待定|未定|TBD|À déterminer|À définir|Por definir)$/
 // Same fallback chain as pickField() in src/composables/useLocaleText.ts, for the three URL locales.
 export const pickL = (o, L) => (!o ? '' : L === 'zhCN' ? (o.zhCN ?? o.zh ?? o.en ?? '') : L === 'en' ? (o.en ?? o.zh ?? '') : (o.zh ?? o.en ?? ''))
 const plain = (s) => String(s || '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\*\*/g, '').replace(/<[^>]+>/g, '').trim()
@@ -91,6 +95,45 @@ const qaBlock = (items, L) => ({
   h2: pickL(solutionsData.qa.title, L),
   qa: items.map((q) => ({ q: plain(pickL(q.q, L)), a: plain(pickL(q.a, L)) }))
 })
+
+/** contact.vue's inline tx() labels for the side desk, read from the view so the shell cannot drift. */
+function readVueCopy(file) {
+  const src = readText(file)
+  const tx = (zh) => {
+    const m = new RegExp(`tx\\('${zh}',\\s*'((?:[^'\\\\]|\\\\.)*)',\\s*'((?:[^'\\\\]|\\\\.)*)'`).exec(src)
+    if (!m) throw new Error(`[shell-content] tx('${zh}', ...) not found in ${file}`)
+    return { zh, zhCN: unescapeJs(m[1]), en: unescapeJs(m[2]) }
+  }
+  return { call: tx('直接來電'), showrooms: tx('展示間') }
+}
+
+/** CaseDetail.vue, top to bottom: title, "location, category", history note, then the detail rows. */
+function caseContent(c, L) {
+  const d = c.details || {}
+  const list = (o) => (o ? pickL(o, L) || [] : [])
+  const text = (o) => (o ? plain(pickL(o, L)) : '')
+  const info = (d.basic_info || [])
+    .map((b) => [pickL(b.label, L), pickL(b.value, L)])
+    .filter(([, v]) => v && !UNKNOWN.test(v.trim()))
+    .map(([k, v]) => `${k}: ${v}`)
+  const others = CASES.filter((o) => o.id !== c.id && o.category && c.category && o.category.en === c.category.en)
+  return {
+    crumb: ['enGo', tKey(L, 'casesTitle'), pickL(c.title, L)],
+    h1: pickL(c.title, L),
+    meta: `${pickL(c.location, L)}, ${pickL(c.category, L)}`,
+    note: tKey(L, 'casesHistoryNote'),
+    sections: [
+      text(d.intro) ? { h2: tKey(L, 'caseIntro'), items: [text(d.intro)] } : null,
+      info.length ? { h2: tKey(L, 'caseBasicInfo'), items: info } : null,
+      list(d.needs).length ? { h2: tKey(L, 'caseNeeds'), items: list(d.needs).map(plain) } : null,
+      text(d.solution) ? { h2: tKey(L, 'caseSolution'), items: [text(d.solution)] } : null,
+      list(d.hardware).length ? { h2: `${tKey(L, 'caseScope')}: ${tKey(L, 'caseHardware')}`, items: list(d.hardware).map(plain) } : null,
+      list(d.software).length ? { h2: `${tKey(L, 'caseScope')}: ${tKey(L, 'caseSoftware')}`, items: list(d.software).map(plain) } : null,
+      list(d.features).length ? { h2: tKey(L, 'caseFeatures'), items: list(d.features).map(plain) } : null,
+      others.length ? { h2: tKey(L, 'casesTitle'), links: others.map((o) => ({ href: `${LANG_PREFIX[L]}/cases/${o.id}`, text: pickL(o.title, L) })) } : null
+    ].filter(Boolean)
+  }
+}
 
 /**
  * { h1, lede, sections: [{ h2, items?: string[], qa?: {q,a}[] }] } for a route and locale.
@@ -145,7 +188,68 @@ export function shellContentFor(route, L) {
     }
   }
   if (route === '/contact') {
-    return { h1: pickL(solutionsData.ask.title, L), lede: pickL(solutionsData.ask.lede, L), sections: [] }
+    // contact.vue: the form's topic list (the solution areas, then the other reasons), the phone and the showrooms.
+    const ask = solutionsData.ask
+    const cx = readVueCopy('src/views/contact.vue')
+    const showrooms = CASES.filter((c) => c.category && c.category.en === 'Showroom')
+    return {
+      h1: pickL(ask.title, L),
+      lede: pickL(ask.lede, L),
+      sections: [
+        { h2: pickL(ask.areaLabel, L), items: [...SOLS.map((o) => `${pickL(o.area, L)}${o.product ? ' · ' + o.product : ''}: ${pickL(o.line, L)}`), ...ask.other.map((o) => pickL(o.label, L))] },
+        { h2: cx.call[L], items: [`${tKey(L, 'footer.phone')} (${tKey(L, 'footer.time')})`] },
+        { h2: 'LINE', items: [tKey(L, 'contactOnLine')] },
+        showrooms.length ? { h2: cx.showrooms[L], links: showrooms.map((c) => ({ href: `${LANG_PREFIX[L]}/cases/${c.id}`, text: `${pickL(c.title, L)} (${pickL(c.location, L)})` })) } : null
+      ].filter(Boolean)
+    }
+  }
+  const kase = CASES.find((c) => `/cases/${c.id}` === route)
+  if (kase) return caseContent(kase, L)
+  if (route === '/cases') {
+    // cases.vue lists every case as a card linking to its page; grouped here by category, in data order.
+    const groups = []
+    for (const c of CASES) {
+      const cat = pickL(c.category, L)
+      let g = groups.find((x) => x.h2 === cat)
+      if (!g) groups.push((g = { h2: cat, links: [] }))
+      g.links.push({ href: `${LANG_PREFIX[L]}/cases/${c.id}`, text: `${pickL(c.title, L)} (${pickL(c.location, L)})` })
+    }
+    return { h1: tKey(L, 'casesTitle'), lede: tKey(L, 'casesSubtitle'), note: tKey(L, 'casesHistoryNote'), sections: groups }
+  }
+  if (route === '/packages') {
+    const pk = readJson('src/data/packages.json')
+    const price = (p) => (typeof p.price === 'string' ? p.price : pickL(p.price, L))
+    const list = (o) => (pickL(o, L) || []).join(L === 'en' ? '; ' : '、')
+    return {
+      h1: tKey(L, 'product.packages.tag'),
+      lede: tKey(L, 'product.packages.title'),
+      sections: [
+        ...pk.main_packages.map((p) => ({
+          h2: pickL(p.name, L),
+          items: [
+            `${pickL(p.suggested_usage, L)}${price(p) ? ' · ' + price(p) : ''}`,
+            `${tKey(L, 'product.packages.functions')}: ${list(p.functions)}`,
+            `${tKey(L, 'product.packages.scenarios')}: ${list(p.scenarios)}`,
+            `${tKey(L, 'product.packages.components')}: ${list(p.components)}`
+          ]
+        })),
+        { h2: tKey(L, 'product.packages.addOns'), items: pk.add_on_packages.map((p) => `${pickL(p.name, L)}: ${list(p.components)}`) }
+      ]
+    }
+  }
+  if (route === '/product') {
+    const k = (key) => tKey(L, `product.${key}`)
+    const feat = (f) => [k(`tablet_function.features.${f}.title`), k(`tablet_function.features.${f}.body`)].filter(Boolean).join(': ')
+    return {
+      h1: k('tablet_intro.title'),
+      lede: k('tablet_intro.tagline'),
+      sections: [
+        { h2: k('brand_intro.heading'), items: [k('brand_intro.lead'), k('brand_intro.scenes')].filter(Boolean) },
+        { h2: k('tablet_function.tag'), items: ['voice', 'floorplan', 'inventory'].map(feat).filter(Boolean) },
+        { h2: k('filter_list.title'), items: [1, 2, 3].map((n) => [k(`filter_list.list0${n}.title`), k(`filter_list.list0${n}.desc`)].filter(Boolean).join(': ')).filter(Boolean) },
+        { h2: k('shop.title'), items: [k('shop.lede'), k('shop.note')].filter(Boolean) }
+      ].filter((x) => x.h2 && x.items.length)
+    }
   }
   if (route === '/legal') {
     const T = readVueConst('src/views/legal.vue', 'COPY')[L]
@@ -167,7 +271,10 @@ export function shellContentFor(route, L) {
   const sections = []
   if (route === '/tutorial') {
     const modules = readJson('src/data/howto.json').modules || []
-    sections.push({ h2: modules.length ? (L === 'en' ? 'How-to guides by feature' : L === 'zhCN' ? '操作指南（依功能模块）' : '操作指南（依功能模組）') : '', items: modules.map((m) => pickL(m.title, L)) })
+    sections.push({ h2: modules.length ? (L === 'en' ? 'How-to guides by feature' : L === 'zhCN' ? '操作指南（依功能模块）' : '操作指南（依功能模組）') : '', items: modules.map((m) => `${pickL(m.title, L)}: ${plain(pickL(m.summary, L))}`) })
+    // The same questions the page lists under its FAQ heading (and the FAQPage markup carries).
+    const faqs = readJson('src/data/faqs.json').slice(0, 30)
+    sections.push({ h2: tKey(L, 'faqTitle'), qa: faqs.map((f) => ({ q: plain(pickL(f.question, L)), a: plain(pickL(f.answer, L)) })) })
   }
   return { h1: tKey(L, p.h1), lede: p.lede ? tKey(L, p.lede) : ledeTx(p.file, L), sections: sections.filter((s) => s.h2) }
 }

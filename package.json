@@ -10,6 +10,7 @@
     "legal:check": "node scripts/legal-register.mjs check",
     "legal:bump": "node scripts/legal-register.mjs bump",
     "legal:register": "node scripts/legal-register.mjs register",
+    "sitemap:bump": "node scripts/sitemap.mjs --bump",
     "analytics:pull": "node scripts/google-pull.mjs",
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",

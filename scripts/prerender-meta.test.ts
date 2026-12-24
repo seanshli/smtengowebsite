@@ -386,3 +386,75 @@ describe('BreadcrumbList, CollectionPage and ContactPage', () => {
     }
   })
 })
+
+describe('case pages get their own shells, without customer names (2026-12-24)', () => {
+  // @ts-expect-error -- plain .mjs build script
+  const load = () => import('./prerender-meta.mjs') as Promise<any>
+  const BASE = 'https://www.smtengo.com'
+  const NAMES = /宏盛|昌益|合野|大雅|惠宇|大聚|國泰|国泰|南青山|Cathay|Heye|He-Ye|Taya|Hong Sheng|Chang Yi|Huayu|Ricky|光復路|光复路|中清路|\bTain\b/
+  const bodyText = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+
+  it('every case and language has a title, description and canonical of its own, not the home page', async () => {
+    const { CASE_ROUTES, CASES } = await load()
+    expect(Object.keys(CASE_ROUTES).length).toBe(CASES.length)
+    for (const route of Object.keys(CASE_ROUTES)) for (const lang of ['zh', 'zhCN', 'en']) {
+      const html = buildHtml(TEMPLATE, route, lang)
+      const [title, desc] = CASE_ROUTES[route][lang]
+      expect(title).not.toBe((ROUTES as any)['/'][lang][0])
+      expect(desc.length, `${route} ${lang} description`).toBeGreaterThan(15)
+      expect(html).toContain(`<title>${title.replace(/&/g, '&amp;')}</title>`)
+      const prefix = (PREFIXES as any)[lang]
+      expect(html).toContain(`<link rel="canonical" href="${BASE}${prefix}${route}" />`)
+      expect(html).toContain(`hreflang="zh-Hans" href="${BASE}/zh-cn${route}"`)
+      expect(count(html, /<h1>/g)).toBe(1)
+    }
+  })
+
+  it('no customer, developer or partner name appears in any case shell or in the case data', async () => {
+    const { CASE_ROUTES } = await load()
+    for (const route of [...Object.keys(CASE_ROUTES), '/cases', '/contact']) for (const lang of ['zh', 'zhCN', 'en']) {
+      expect(buildHtml(TEMPLATE, route, lang), `${route} ${lang}`).not.toMatch(NAMES)
+    }
+    const raw = readFileSync(resolve(__dirname, '../src/data/cases.json'), 'utf-8')
+    expect(raw).not.toMatch(NAMES)
+  })
+
+  it('a case page is an Article with a three-level breadcrumb; the video case also carries a VideoObject with its upload date', async () => {
+    const ld = (route: string, lang: string) => jsonLdFor(route, lang) as any[]
+    const art = ld('/cases/5', 'en').find((b) => b['@type'] === 'Article')
+    expect(art.url).toBe(`${BASE}/en/cases/5`)
+    expect(art.image[0]).toMatch(/^https:\/\/www\.smtengo\.com\/images\/cases\//)
+    const crumbs = ld('/cases/5', 'zh').find((b) => b['@type'] === 'BreadcrumbList')
+    expect(crumbs.itemListElement.map((i: any) => i.item)).toEqual([`${BASE}/`, `${BASE}/cases`, `${BASE}/cases/5`])
+    const vid = ld('/cases/25', 'zh').find((b) => b['@type'] === 'VideoObject')
+    expect(vid).toMatchObject({ embedUrl: 'https://www.youtube.com/embed/J6DuQWey5a8', uploadDate: expect.stringMatching(/^2026-11-25T/) })
+    expect(ld('/cases/5', 'zh').some((b) => b['@type'] === 'VideoObject')).toBe(false)
+    const bms = ld('/solutions/building', 'en').find((b) => b['@type'] === 'VideoObject')
+    expect(bms.embedUrl).toBe('https://www.youtube.com/embed/3zhbB5y1XbU')
+    expect(bms.thumbnailUrl).toBe('https://i.ytimg.com/vi/3zhbB5y1XbU/hqdefault.jpg')
+  })
+
+  it('the /cases shell links every case, and its CollectionPage lists them', async () => {
+    const { CASES } = await load()
+    for (const lang of ['zh', 'zhCN', 'en']) {
+      const html = buildHtml(TEMPLATE, '/cases', lang)
+      const prefix = (PREFIXES as any)[lang]
+      for (const c of CASES) expect(html).toContain(`href="${prefix}/cases/${c.id}"`)
+    }
+    const list = (jsonLdFor('/cases', 'zh') as any[]).find((b) => b['@type'] === 'CollectionPage').mainEntity.itemListElement
+    expect(list.length).toBe(CASES.length)
+  })
+
+  it.each(['/product', '/packages', '/tutorial', '/cases', '/contact'])('%s shell carries real text for crawlers, not a 250-character stub', (route) => {
+    for (const lang of ['zh', 'zhCN', 'en']) {
+      const html = buildHtml(TEMPLATE, route, lang)
+      const main = /<main class="pf"[^>]*>([\s\S]*?)<nav aria-label="(?:網站導覽|网站导览|Site navigation)">/.exec(html)![1]
+      expect(bodyText(main).length, `${route} ${lang}`).toBeGreaterThan(lang === 'en' ? 700 : 300)
+    }
+  })
+
+  it('unfilled case fields ("待定" / "TBD") are left out of the shell', () => {
+    const html = buildHtml(TEMPLATE, '/cases/8', 'zh') + buildHtml(TEMPLATE, '/cases/8', 'en')
+    expect(html).not.toMatch(/待定|TBD/)
+  })
+})

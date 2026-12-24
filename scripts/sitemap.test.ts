@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { buildSitemap, gitLastmod, sourcesFor, SOURCES } from './sitemap.mjs'
+import { buildSitemap, gitLastmod, sourcesFor, SOURCES, lastmodKeys, sourceHash, readManifest } from './sitemap.mjs'
 // @ts-expect-error -- plain .mjs build script, ROUTES is not in its .d.mts
 import { ROUTES } from './prerender-meta.mjs'
 
@@ -41,7 +41,7 @@ describe('sitemap lastmod comes from the files that feed each route, not a const
   it('with real git history the dates differ between pages and are real commit dates; no URL is stamped with the old 2026-09-27 constant', () => {
     let shallow = true
     try { shallow = execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: ROOT }).toString().trim() !== 'false' } catch { /* no git */ }
-    const xml = buildSitemap(gitLastmod)
+    const xml = buildSitemap((files: string[]) => gitLastmod(files))
     const e = entries(xml)
     for (const x of e) expect(x.lastmod).toMatch(/^\d{4}-\d{2}-\d{2}$/)
     if (shallow) return // fallback (build date) is the documented behaviour on a shallow clone
@@ -52,6 +52,28 @@ describe('sitemap lastmod comes from the files that feed each route, not a const
 
   it('falls back to a valid date when git has nothing to say', () => {
     expect(gitLastmod(['no/such/file.vue'], '2026-12-31')).toBe('2026-12-31')
+  })
+
+  it('the build dates come from the committed manifest, so a shallow clone (Vercel) still ships <lastmod>', () => {
+    const xml = buildSitemap()
+    const e = entries(xml)
+    expect(e.length).toBe(lastmodKeys().filter((k: string) => !k.endsWith('.html')).length * 3 + 3)
+    for (const x of e) expect(x.lastmod).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+  })
+
+  it('scripts/sitemap-lastmod.json is current: every page is listed and its sources hash matches (run `npm run sitemap:bump` after editing a page)', () => {
+    const m = readManifest()
+    const stale = lastmodKeys().filter((k: string) => !m[k] || m[k].hash !== sourceHash(k))
+    expect(stale, `stale lastmod for ${stale.join(', ')}: run npm run sitemap:bump`).toEqual([])
+    expect(Object.keys(m).sort()).toEqual([...lastmodKeys()].sort())
+  })
+
+  it('lists every case page in all three languages, with hreflang alternates', () => {
+    const xml = buildSitemap()
+    for (const id of [5, 24, 25, 26]) {
+      for (const pre of ['', '/en', '/zh-cn']) expect(xml).toContain(`<loc>https://www.smtengo.com${pre}/cases/${id}</loc>`)
+      expect(xml).toContain(`hreflang="zh-Hans" href="https://www.smtengo.com/zh-cn/cases/${id}"`)
+    }
   })
 
   it('the hand-written public/sitemap.xml is gone (it would be shadowed by the generated one)', () => {
@@ -69,5 +91,13 @@ describe('llms.txt links the English and Simplified Chinese versions of the key 
   it('every linked language URL is a real route', () => {
     const real = new Set(Object.keys(ROUTES))
     for (const m of txt.matchAll(/\]\(https:\/\/www\.smtengo\.com\/(?:en|zh-cn)(\/[^)#]*)?\)/g)) expect(real.has(m[1] || '/'), m[0]).toBe(true)
+  })
+})
+
+describe('llms.txt lists every case page', () => {
+  it('has one line per case in src/data/cases.json', () => {
+    const txt = readFileSync(resolve(ROOT, 'public/llms.txt'), 'utf-8')
+    const cases = JSON.parse(readFileSync(resolve(ROOT, 'src/data/cases.json'), 'utf-8')) as { id: number }[]
+    for (const c of cases) expect(txt).toContain(`(https://www.smtengo.com/cases/${c.id})`)
   })
 })

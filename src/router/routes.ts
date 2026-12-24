@@ -145,9 +145,7 @@ const baseRoutes: any[] = [
       path: '/cases/:id',
       name: 'case-detail',
       component: () => import('@/views/CaseDetail.vue'),
-      meta: {
-        titleKey: 'seo.cases.title'
-      }
+      meta: { seoFrom: 'case' }
     },
     {
       // One page per solution (facelift 2026-11). Unknown ids fall through to Not Found.

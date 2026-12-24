@@ -48,10 +48,10 @@
         </div>
 
         <!-- 2. Basic Info -->
-        <div v-if="details.basic_info" class="cd-row basic-info">
+        <div v-if="basicInfo.length" class="cd-row basic-info">
           <h2 class="cd-h2">{{ $t('caseBasicInfo') }}</h2>
           <div class="cd-body cd-info-grid">
-            <div v-for="(info, index) in details.basic_info" :key="index" class="cd-info">
+            <div v-for="(info, index) in basicInfo" :key="index" class="cd-info">
               <span class="cd-info-label">{{ getLocaleText(info.label) }}</span>
               <span class="cd-info-value">{{ getLocaleText(info.value) }}</span>
             </div>
@@ -112,14 +112,14 @@
 
 <script setup lang="ts">
 import VideoEmbed from '@/components/VideoEmbed.vue'
-import { ref, computed, onMounted } from 'vue'
+import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import casesData from '@/data/cases.json'
 
 const route = useRoute()
 const router = useRouter()
-const { t, locale } = useI18n()
+const { locale } = useI18n()
 const caseId = parseInt(route.params.id as string)
 
 const caseItem = computed(() => {
@@ -129,6 +129,15 @@ const caseItem = computed(() => {
 const details = computed(() => {
   return caseItem.value?.details || {}
 })
+
+// Rows nobody filled in ("待定" / "TBD") are left out, here and in the prerendered shell (scripts/shell-content.mjs).
+const UNKNOWN = /^(待定|未定|TBD|À déterminer|À définir|Por definir)$/
+const basicInfo = computed(() =>
+  ((details.value as any).basic_info || []).filter((b: any) => {
+    const v = String(getLocaleText(b.value) || '').trim()
+    return v && !UNKNOWN.test(v)
+  })
+)
 
 const interfaceImages = computed(() => {
   return caseItem.value?.details?.interface_gallery || []
@@ -195,17 +204,7 @@ const getYouTubeEmbedUrl = (url: string) => {
   return `https://www.youtube.com/embed/${videoId}`
 }
 
-onMounted(() => {
-    if (!caseItem.value) {
-        // Handle not found
-    } else {
-        // Update Title for SEO
-        const title = getLocaleText(caseItem.value.title)
-        if (title) {
-            document.title = `${title} | ${t('brandName')}`
-        }
-    }
-})
+// Title and description: src/utils/seo.ts (meta.seoFrom 'case'), the same strings as the prerendered shell.
 </script>
 
 <style scoped lang="scss">

@@ -535,9 +535,9 @@
                 ]
             },
             "interface_gallery": [
-                "/images/cases/6/Ricky_客戶介面_260305_1.jpg",
-                "/images/cases/6/Ricky_客戶介面_260305_2.jpg",
-                "/images/cases/6/Ricky_客戶介面_260305_3.jpg"
+                "/images/cases/6/interface-1.jpg",
+                "/images/cases/6/interface-2.jpg",
+                "/images/cases/6/interface-3.jpg"
             ],
             "real_scene_gallery": [
                 "https://youtube.com/shorts/fUYrcliZklw",
@@ -846,12 +846,12 @@
     {
         "id": 8,
         "title": {
-            "zh": "台北南港 Tain",
-            "zhCN": "台北南港 Tain",
-            "en": "Taipei Nangang Tain",
-            "ja": "台北 南港 Tain",
-            "fr": "Taipei, Nangang, Tain",
-            "es": "Nangang, Taipéi: Tain"
+            "zh": "台北南港 全屋智能住宅",
+            "zhCN": "台北南港 全屋智能住宅",
+            "en": "Nangang, Taipei: whole-home smart residence",
+            "ja": "台北 南港 フルスマートホーム住宅",
+            "fr": "Nangang, Taipei : résidence entièrement connectée",
+            "es": "Nangang, Taipéi: vivienda inteligente completa"
         },
         "category": {
             "zh": "私人住宅",
@@ -878,22 +878,22 @@
             "es": "Taipéi"
         },
         "description": {
-            "zh": "台北南港 Tain",
-            "zhCN": "台北南港 Tain",
-            "en": "Taipei Nangang Tain",
-            "ja": "台北 南港 Tain",
-            "fr": "Taipei, Nangang, Tain",
-            "es": "Nangang, Taipéi: Tain"
+            "zh": "全屋智能住宅",
+            "zhCN": "全屋智能住宅",
+            "en": "Whole-home smart residence",
+            "ja": "フルスマートホーム住宅",
+            "fr": "Résidence entièrement connectée",
+            "es": "Vivienda inteligente completa"
         },
         "image": "/images/cases/case-home.jpg",
         "details": {
             "intro": {
-                "zh": "台北南港 Tain",
-                "zhCN": "台北南港 Tain",
-                "en": "Taipei Nangang Tain",
-                "fr": "Taipei Nangang Tain",
-                "ja": "Taipei Nangang Tain",
-                "es": "Nangang, Taipéi: Tain"
+                "zh": "這是一戶位於台北南港的全屋智能整合案，以燈光、窗簾與空調控制為主，搭配離家／回家情境與感測器自動化。",
+                "zhCN": "这是一户位于台北南港的全屋智能集成案，以灯光、窗帘与空调控制为主，搭配离家／回家情境与传感器自动化。",
+                "en": "A whole-home smart integration in Nangang, Taipei, built around lighting, curtain and air-conditioning control, with Away / Home scenes and sensor automation.",
+                "ja": "台北・南港にある住宅のフルスマート統合案件です。照明、カーテン、エアコンの制御を中心に、外出／帰宅シーンとセンサー連動を組み合わせています。",
+                "fr": "Intégration connectée de tout un logement à Nangang (Taipei), centrée sur la commande de l'éclairage, des rideaux et de la climatisation, avec des scènes Départ / Retour et une automatisation par capteurs.",
+                "es": "Integración inteligente de toda una vivienda en Nangang, Taipéi, centrada en el control de la iluminación, las cortinas y el aire acondicionado, con escenas de salir y llegar y automatización por sensores."
             },
             "basic_info": [
                 {
@@ -2878,12 +2878,12 @@
         "image": "/images/cases/case-home.jpg",
         "details": {
             "intro": {
-                "zh": "這是一個位於基隆的(1)及全屋智能整合案。屋主生活繁忙，希望能透過自動化提升生活品質，特別是燈光與感測器的連動。",
-                "zhCN": "这是一个位于基隆的(1)及全屋智能集成案。屋主生活繁忙，希望能透过自动化提升生活品质，特别是灯光与传感器的连动。",
-                "en": "A full-house smart integration project for a (1) in Keelung. The owner wanted to improve quality of life through automation, especially lighting and sensor links.",
-                "fr": "Un projet d'intégration intelligente pour une (1) à 基隆. Le propriétaire souhaitait améliorer sa qualité de vie grâce à l'automatisation.",
-                "ja": "基隆にある(1)のフルハウス・スマート統合プロジェクト。オーナーは自動化、特に照明とセンサーの連動を通じて生活の質を向上させたいと考えていました。",
-                "es": "Proyecto de integración inteligente de toda la casa en un (1) en Keelung. La propietaria o el propietario, con una vida ocupada, quería mejorar su calidad de vida mediante la automatización, en especial la vinculación de la iluminación con los sensores."
+                "zh": "這是一個位於基隆的兩房兩廳一衛及全屋智能整合案。屋主生活繁忙，希望能透過自動化提升生活品質，特別是燈光與感測器的連動。",
+                "zhCN": "这是一个位于基隆的两房两厅一卫及全屋智能集成案。屋主生活繁忙，希望能透过自动化提升生活品质，特别是灯光与传感器的连动。",
+                "en": "A full-house smart integration project for a 2 bedrooms, 2 living rooms, 1 bathroom in Keelung. The owner wanted to improve quality of life through automation, especially lighting and sensor links.",
+                "fr": "Un projet d'intégration intelligente pour une 2 chambres, 2 salons, 1 salle de bains à Keelung. Le propriétaire souhaitait améliorer sa qualité de vie grâce à l'automatisation.",
+                "ja": "基隆にある2ベッドルーム・2リビング・1バスルームのフルハウス・スマート統合プロジェクト。オーナーは自動化、特に照明とセンサーの連動を通じて生活の質を向上させたいと考えていました。",
+                "es": "Proyecto de integración inteligente de toda la casa en un 2 recámaras, 2 salas, 1 baño en Keelung. La propietaria o el propietario, con una vida ocupada, quería mejorar su calidad de vida mediante la automatización, en especial la vinculación de la iluminación con los sensores."
             },
             "basic_info": [
                 {
@@ -2932,12 +2932,12 @@
                         "es": "Distribución"
                     },
                     "value": {
-                        "zh": "(1)",
-                        "zhCN": "(1)",
-                        "en": "(1)",
-                        "ja": "(1)",
-                        "fr": "(1)",
-                        "es": "(1)"
+                        "zh": "兩房兩廳一衛",
+                        "zhCN": "两房两厅一卫",
+                        "en": "2 bedrooms, 2 living rooms, 1 bathroom",
+                        "ja": "2ベッドルーム・2リビング・1バスルーム",
+                        "fr": "2 chambres, 2 salons, 1 salle de bains",
+                        "es": "2 recámaras, 2 salas, 1 baño"
                     }
                 },
                 {
@@ -4208,12 +4208,12 @@
     {
         "id": 20,
         "title": {
-            "zh": "台中 惠宇大聚 兩房兩廳 兩戶打通",
-            "zhCN": "台中 惠宇大聚 两房两厅 两户打通",
-            "en": "Taichung Huayu Daju 2BR (Combined)",
-            "ja": "台中 惠宇大聚 2ベッドルーム（2戸連結）",
-            "fr": "Taichung, Huayu Daju, 2 chambres (deux logements réunis)",
-            "es": "Huayu Daju, Taichung: 2 recámaras (dos unidades integradas)"
+            "zh": "台中 兩房兩廳 兩戶打通",
+            "zhCN": "台中 两房两厅 两户打通",
+            "en": "Taichung 2BR (combined units)",
+            "ja": "台中 2ベッドルーム（2戸連結）",
+            "fr": "Taichung, 2 chambres (deux logements réunis)",
+            "es": "Taichung: 2 recámaras (dos unidades integradas)"
         },
         "category": {
             "zh": "私人住宅",
@@ -4268,12 +4268,12 @@
                         "es": "Región"
                     },
                     "value": {
-                        "zh": "台中（惠宇大聚）",
-                        "zhCN": "台中（惠宇大聚）",
-                        "en": "Taichung (Huayu Daju)",
-                        "fr": "Taichung (Huayu Daju)",
-                        "ja": "台中市（惠宇大聚）",
-                        "es": "Taichung (Huayu Daju)"
+                        "zh": "台中",
+                        "zhCN": "台中",
+                        "en": "Taichung",
+                        "ja": "台中",
+                        "fr": "Taichung",
+                        "es": "Taichung"
                     }
                 },
                 {
@@ -4489,11 +4489,11 @@
                 "/images/cases/20/IMG_1094.jpg",
                 "/images/cases/20/IMG_1095.jpg",
                 "/images/cases/20/IMG_1098.jpg",
-                "/images/cases/20/惠宇大聚1.jpg",
-                "/images/cases/20/惠宇大聚2.jpg",
-                "/images/cases/20/惠宇大聚3.jpg",
-                "/images/cases/20/惠宇大聚4.jpg",
-                "/images/cases/20/惠宇大聚客廳.jpg",
+                "/images/cases/20/photo-1.jpg",
+                "/images/cases/20/photo-2.jpg",
+                "/images/cases/20/photo-3.jpg",
+                "/images/cases/20/photo-4.jpg",
+                "/images/cases/20/living-room.jpg",
                 "https://youtube.com/shorts/sZHEwVFBGSI?si=lWak3qhWH7A2R0fI",
                 "https://youtube.com/shorts/HKAYyGjmHMk?si=PPbhcnKmHpkjFjRV"
             ]
@@ -4757,12 +4757,12 @@
     {
         "id": 22,
         "title": {
-            "zh": "台中國泰+",
-            "zhCN": "台中国泰+",
-            "en": "Taichung Cathay+",
-            "ja": "台中 國泰+",
-            "fr": "Taichung, Cathay+",
-            "es": "Cathay+, Taichung"
+            "zh": "台中 全屋智能住宅",
+            "zhCN": "台中 全屋智能住宅",
+            "en": "Taichung: whole-home smart residence",
+            "ja": "台中 フルスマートホーム住宅",
+            "fr": "Taichung : résidence entièrement connectée",
+            "es": "Taichung: vivienda inteligente completa"
         },
         "category": {
             "zh": "私人住宅",
@@ -4789,22 +4789,22 @@
             "es": "Taichung"
         },
         "description": {
-            "zh": "台中國泰+",
-            "zhCN": "台中国泰+",
-            "en": "Taichung Cathay+",
-            "ja": "台中 國泰+",
-            "fr": "Taichung, Cathay+",
-            "es": "Cathay+, Taichung"
+            "zh": "全屋智能住宅",
+            "zhCN": "全屋智能住宅",
+            "en": "Whole-home smart residence",
+            "ja": "フルスマートホーム住宅",
+            "fr": "Résidence entièrement connectée",
+            "es": "Vivienda inteligente completa"
         },
         "image": "/images/cases/case-home.jpg",
         "details": {
             "intro": {
-                "zh": "台中國泰+",
-                "zhCN": "台中国泰+",
-                "en": "Taichung Cathay+",
-                "fr": "Taichung Cathay+",
-                "ja": "台中國泰+",
-                "es": "Cathay+, Taichung"
+                "zh": "這是一戶位於台中的全屋智能整合案，以燈光、窗簾與空調控制為主，搭配離家／回家情境與感測器自動化。",
+                "zhCN": "这是一户位于台中的全屋智能集成案，以灯光、窗帘与空调控制为主，搭配离家／回家情境与传感器自动化。",
+                "en": "A whole-home smart integration in Taichung, built around lighting, curtain and air-conditioning control, with Away / Home scenes and sensor automation.",
+                "ja": "台中にある住宅のフルスマート統合案件です。照明、カーテン、エアコンの制御を中心に、外出／帰宅シーンとセンサー連動を組み合わせています。",
+                "fr": "Intégration connectée de tout un logement à Taichung, centrée sur la commande de l'éclairage, des rideaux et de la climatisation, avec des scènes Départ / Retour et une automatisation par capteurs.",
+                "es": "Integración inteligente de toda una vivienda en Taichung, centrada en el control de la iluminación, las cortinas y el aire acondicionado, con escenas de salir y llegar y automatización por sensores."
             },
             "basic_info": [
                 {
@@ -5012,12 +5012,12 @@
     {
         "id": 23,
         "title": {
-            "zh": "合野木業股份有限公司 (展間)",
-            "zhCN": "合野木业股份有限公司 (展间)",
-            "en": "Heye Wood Industry Co., Ltd. (Showroom)",
-            "ja": "合野木業股份有限公司（ショールーム）",
-            "fr": "Heye Wood Industry Co., Ltd. (salle d'exposition)",
-            "es": "Heye Wood Industry Co., Ltd. (sala de exhibición)"
+            "zh": "新北三重 木作品牌展間",
+            "zhCN": "新北三重 木作品牌展间",
+            "en": "Sanchong, New Taipei: woodwork brand showroom",
+            "ja": "新北 三重 木工ブランドのショールーム",
+            "fr": "Sanchong, Nouveau Taipei : showroom d'une marque de menuiserie",
+            "es": "Sanchong, Nuevo Taipéi: sala de exhibición de una marca de carpintería"
         },
         "category": {
             "zh": "展間",
@@ -5044,22 +5044,22 @@
             "es": "Nuevo Taipéi"
         },
         "description": {
-            "zh": "24158新北市三重區光復路一段72號 二樓",
-            "zhCN": "24158新北市三重区光复路一段72号 二楼",
-            "en": "2F., No. 72, Sec. 1, Guangfu Rd., Sanchong Dist., New Taipei City",
-            "ja": "24158 新北市三重區光復路一段72號 2階",
-            "fr": "2e étage, No 72, Sec. 1, Guangfu Rd., district de Sanchong, Nouveau Taipei",
-            "es": "2.º piso, No. 72, Sec. 1, Guangfu Rd., Distrito de Sanchong, Nuevo Taipéi 24158"
+            "zh": "智慧家居展間",
+            "zhCN": "智慧家居展间",
+            "en": "Smart home showroom",
+            "ja": "スマートホームのショールーム",
+            "fr": "Showroom de maison connectée",
+            "es": "Sala de exhibición de hogar inteligente"
         },
         "image": "/images/cases/case-home.jpg",
         "details": {
             "intro": {
-                "zh": "合野木業智慧家居展間，展示 enGo 智慧管家如何與木質裝修完美融合。",
-                "zhCN": "合野木业智慧家居展间，展示 enGo 智慧管家如何与木质装修完美融合。",
-                "en": "Heye Wood Industry smart home showroom, demonstrating the perfect integration of enGo smart hub and wood interior design.",
-                "fr": "Showroom de maison connectée de Heye Wood Industry, illustrant l'intégration parfaite de la centrale enGo et de l'aménagement intérieur en bois.",
-                "ja": "合野木業のスマートホーム展示ルームです。enGoスマートホームが木質の内装とどのように調和するかをご紹介しています。",
-                "es": "Sala de exhibición de hogar inteligente de Heye Wood Industry, que muestra cómo el hub inteligente enGo se integra a la perfección con los acabados interiores de madera."
+                "zh": "一家木作裝修品牌的智慧家居展間，展示 enGo 如何融入木質裝修。",
+                "zhCN": "一家木作装修品牌的智慧家居展间，展示 enGo 如何融入木质装修。",
+                "en": "A woodwork interiors brand's smart home showroom, showing how enGo fits into a wood-finished interior.",
+                "ja": "木工内装ブランドのスマートホーム・ショールームです。enGo が木質の内装にどのように溶け込むかをご覧いただけます。",
+                "fr": "Showroom de maison connectée d'une marque d'aménagement en bois, qui montre comment enGo s'intègre à un intérieur en bois.",
+                "es": "Sala de exhibición de hogar inteligente de una marca de interiores de madera, que muestra cómo enGo se integra en un interior con acabados de madera."
             },
             "basic_info": [
                 {
@@ -5078,24 +5078,6 @@
                         "fr": "Sanchong, Nouveau Taipei",
                         "ja": "新北市三重区",
                         "es": "Sanchong, Nuevo Taipéi"
-                    }
-                },
-                {
-                    "label": {
-                        "zh": "地址",
-                        "zhCN": "地址",
-                        "en": "Address",
-                        "fr": "Address",
-                        "ja": "Address",
-                        "es": "Dirección"
-                    },
-                    "value": {
-                        "zh": "24158新北市三重區光復路一段72號 二樓",
-                        "zhCN": "24158新北市三重区光复路一段72号 二楼",
-                        "en": "2F., No. 72, Sec. 1, Guangfu Rd., Sanchong Dist., New Taipei City",
-                        "fr": "2e étage, n° 72, section 1, route Guangfu, district de Sanchong, Nouveau Taipei 24158",
-                        "ja": "24158 新北市三重区光復路一段72号 2階",
-                        "es": "2.º piso, No. 72, Sec. 1, Guangfu Rd., Distrito de Sanchong, Nuevo Taipéi 24158"
                     }
                 }
             ],
@@ -5206,12 +5188,12 @@
     {
         "id": 24,
         "title": {
-            "zh": "大雅廚具 (展間)",
-            "zhCN": "大雅厨具 (展间)",
-            "en": "Taya Kitchen (Showroom)",
-            "ja": "大雅廚具（ショールーム）",
-            "fr": "Taya Kitchen (salle d'exposition)",
-            "es": "Taya Kitchen (sala de exhibición)"
+            "zh": "台中 廚具品牌展間",
+            "zhCN": "台中 厨具品牌展间",
+            "en": "Taichung: kitchen brand showroom",
+            "ja": "台中 キッチンブランドのショールーム",
+            "fr": "Taichung : showroom d'une marque de cuisines",
+            "es": "Taichung: sala de exhibición de una marca de cocinas"
         },
         "category": {
             "zh": "展間",
@@ -5238,22 +5220,22 @@
             "es": "Taichung"
         },
         "description": {
-            "zh": "台中市大雅區中清路三段739號 5樓",
-            "zhCN": "台中市大雅区中清路三段739号 5楼",
-            "en": "5F., No. 739, Sec. 3, Zhongqing Rd., Daya Dist., Taichung City",
-            "ja": "台中市大雅區中清路三段739號 5階",
-            "fr": "5e étage, No 739, Sec. 3, Zhongqing Rd., district de Daya, Taichung",
-            "es": "5.º piso, No. 739, Sec. 3, Zhongqing Rd., Distrito de Daya, Taichung"
+            "zh": "智慧廚房展間",
+            "zhCN": "智慧厨房展间",
+            "en": "Smart kitchen showroom",
+            "ja": "スマートキッチンのショールーム",
+            "fr": "Showroom de cuisine connectée",
+            "es": "Sala de exhibición de cocina inteligente"
         },
         "image": "/images/cases/case-home.jpg",
         "details": {
             "intro": {
-                "zh": "大雅廚具智慧廚房展間，展示 AI 智慧管家在現代廚房空間的多元應用。",
-                "zhCN": "大雅厨具智慧厨房展间，展示 AI 智慧管家在现代厨房空间的多元应用。",
-                "en": "Taya Kitchen smart kitchen showroom, showcasing various AI smart hub applications in modern kitchen spaces.",
-                "fr": "Showroom de cuisine connectée de Taya Kitchen, présentant diverses applications de la centrale intelligente AI dans les cuisines modernes.",
-                "ja": "大雅キッチンのスマートキッチン展示ルームです。現代的なキッチン空間における、AIスマートハブのさまざまな活用例をご紹介しています。",
-                "es": "Sala de exhibición de cocina inteligente de Taya Kitchen, que muestra diversas aplicaciones del hub inteligente con IA en espacios de cocina modernos."
+                "zh": "一家廚具品牌的智慧廚房展間，展示 enGo 在廚房空間的多種應用。",
+                "zhCN": "一家厨具品牌的智慧厨房展间，展示 enGo 在厨房空间的多种应用。",
+                "en": "A kitchen brand's smart kitchen showroom, showing several ways enGo works in a kitchen.",
+                "ja": "キッチンブランドのスマートキッチン・ショールームです。キッチン空間での enGo のさまざまな使い方をご覧いただけます。",
+                "fr": "Showroom de cuisine connectée d'une marque de cuisines, qui présente plusieurs usages d'enGo dans une cuisine.",
+                "es": "Sala de exhibición de cocina inteligente de una marca de cocinas, que muestra varias formas de usar enGo en la cocina."
             },
             "basic_info": [
                 {
@@ -5266,30 +5248,12 @@
                         "es": "Región"
                     },
                     "value": {
-                        "zh": "台中市大雅區",
-                        "zhCN": "台中市大雅区",
-                        "en": "Daya, Taichung City",
-                        "fr": "Daya, Taichung",
-                        "ja": "台中市大雅区",
-                        "es": "Distrito de Daya, Taichung"
-                    }
-                },
-                {
-                    "label": {
-                        "zh": "地址",
-                        "zhCN": "地址",
-                        "en": "Address",
-                        "fr": "Address",
-                        "ja": "Address",
-                        "es": "Dirección"
-                    },
-                    "value": {
-                        "zh": "中清路三段 739號 5樓",
-                        "zhCN": "中清路三段 739号 5楼",
-                        "en": "5F., No. 739, Sec. 3, Zhongqing Rd., Daya Dist., Taichung City",
-                        "fr": "5e étage, n° 739, section 3, route Zhongqing, district de Daya, Taichung",
-                        "ja": "中清路三段739号 5階",
-                        "es": "5.º piso, No. 739, Sec. 3, Zhongqing Rd., Distrito de Daya, Taichung"
+                        "zh": "台中",
+                        "zhCN": "台中",
+                        "en": "Taichung",
+                        "ja": "台中",
+                        "fr": "Taichung",
+                        "es": "Taichung"
                     }
                 }
             ],
@@ -5405,18 +5369,19 @@
                 "ja": "enGo 管家版 v1",
                 "fr": "enGo, édition Butler v1",
                 "es": "enGo, edición Butler v1"
-            }
+            },
+            "uploadDate": "2026-11-25T23:04:14-08:00"
         }
     },
     {
         "id": 25,
         "title": {
-            "zh": "宏盛心",
-            "zhCN": "宏盛心",
-            "en": "Hong Sheng Xin",
-            "ja": "宏盛心",
-            "fr": "Hong Sheng Xin",
-            "es": "Hong Sheng Xin"
+            "zh": "新北汐止 大型住宅社區建案",
+            "zhCN": "新北汐止 大型住宅社区建案",
+            "en": "Xizhi, New Taipei: large residential development",
+            "ja": "新北 汐止 大規模分譲住宅プロジェクト",
+            "fr": "Xizhi, Nouveau Taipei : grand programme résidentiel",
+            "es": "Xizhi, Nuevo Taipéi: gran desarrollo residencial"
         },
         "category": {
             "zh": "建案",
@@ -5443,14 +5408,14 @@
             "es": "Nuevo Taipéi"
         },
         "description": {
-            "zh": "宏盛建設｜新北汐止　地上21層/地下3層，314戶，20-39坪（1-3房）",
-            "zhCN": "宏盛建设｜新北汐止　地上21层/地下3层，314户，20-39坪（1-3房）",
-            "en": "Hong Sheng Construction | Xizhi, New Taipei: 21F/B3, 314 units, 20-39 pings (1-3BR)",
-            "ja": "宏盛建設｜新北 汐止　地上21階／地下3階、314戸、20〜39坪（1〜3ベッドルーム）",
-            "fr": "Hong Sheng Construction | Xizhi, Nouveau Taipei : 21 étages/3 sous-sols, 314 logements, 20 à 39 pings (1 à 3 chambres)",
-            "es": "Hong Sheng Construction | Xizhi, Nuevo Taipéi: 21 pisos sobre el nivel del suelo y 3 sótanos, 314 unidades, 20-39 pings (1 a 3 recámaras)"
+            "zh": "300 餘戶、1 至 3 房的住宅社區",
+            "zhCN": "300 余户、1 至 3 房的住宅社区",
+            "en": "A residential community of over 300 homes, 1 to 3 bedrooms",
+            "ja": "300戸超、1〜3ベッドルームの住宅コミュニティ",
+            "fr": "Une résidence de plus de 300 logements, de 1 à 3 chambres",
+            "es": "Una comunidad residencial de más de 300 viviendas, de 1 a 3 recámaras"
         },
-        "image": "/images/news/hongshengxin.jpg",
+        "image": "/images/cases/25/cover.jpg",
         "video": {
             "id": "J6DuQWey5a8",
             "title": {
@@ -5460,18 +5425,67 @@
                 "ja": "enGo 管家版 v1",
                 "fr": "enGo, édition Butler v1",
                 "es": "enGo, edición Butler v1"
-            }
+            },
+            "uploadDate": "2026-11-25T23:04:14-08:00"
+        },
+        "details": {
+            "intro": {
+                "zh": "enGo 與全屋裝修合作夥伴一同進駐新北汐止的一處大型住宅社區建案。",
+                "zhCN": "enGo 与全屋装修合作伙伴一同进驻新北汐止的一处大型住宅社区建案。",
+                "en": "enGo and a whole-home interiors partner joined a large residential development in Xizhi, New Taipei.",
+                "ja": "enGo は全面リフォームのパートナーとともに、新北・汐止の大規模分譲住宅プロジェクトに参画しました。",
+                "fr": "enGo et un partenaire de rénovation intégrale ont rejoint un grand programme résidentiel à Xizhi (Nouveau Taipei).",
+                "es": "enGo y un socio de remodelación integral se sumaron a un gran desarrollo residencial en Xizhi, Nuevo Taipéi."
+            },
+            "basic_info": [
+                {
+                    "label": {
+                        "zh": "地區",
+                        "zhCN": "地区",
+                        "en": "Region",
+                        "ja": "地域",
+                        "fr": "Région",
+                        "es": "Región"
+                    },
+                    "value": {
+                        "zh": "新北汐止",
+                        "zhCN": "新北汐止",
+                        "en": "Xizhi, New Taipei",
+                        "ja": "新北 汐止",
+                        "fr": "Xizhi, Nouveau Taipei",
+                        "es": "Xizhi, Nuevo Taipéi"
+                    }
+                },
+                {
+                    "label": {
+                        "zh": "規模",
+                        "zhCN": "规模",
+                        "en": "Scale",
+                        "ja": "規模",
+                        "fr": "Taille",
+                        "es": "Escala"
+                    },
+                    "value": {
+                        "zh": "300 餘戶，1 至 3 房",
+                        "zhCN": "300 余户，1 至 3 房",
+                        "en": "Over 300 homes, 1 to 3 bedrooms",
+                        "ja": "300戸超、1〜3ベッドルーム",
+                        "fr": "Plus de 300 logements, 1 à 3 chambres",
+                        "es": "Más de 300 viviendas, de 1 a 3 recámaras"
+                    }
+                }
+            ]
         }
     },
     {
         "id": 26,
         "title": {
-            "zh": "昌益南青山",
-            "zhCN": "昌益南青山",
-            "en": "Chang Yi Nan Qing Shan",
-            "ja": "昌益南青山",
-            "fr": "Chang Yi Nan Qing Shan",
-            "es": "Chang Yi Nan Qing Shan"
+            "zh": "台南 住宅建案",
+            "zhCN": "台南 住宅建案",
+            "en": "Tainan: residential development",
+            "ja": "台南 分譲住宅プロジェクト",
+            "fr": "Tainan : programme résidentiel",
+            "es": "Tainan: desarrollo residencial"
         },
         "category": {
             "zh": "建案",
@@ -5498,13 +5512,43 @@
             "es": "Tainan"
         },
         "description": {
-            "zh": "昌益建設｜台南　建案智慧宅整合",
-            "zhCN": "昌益建设｜台南　建案智慧宅集成",
-            "en": "Chang Yi Construction | Tainan: smart home integration",
-            "ja": "昌益建設｜台南　分譲物件のスマートホーム統合",
-            "fr": "Chang Yi Construction | Tainan : intégration de maison intelligente",
-            "es": "Chang Yi Construction | Tainan: integración de hogar inteligente en un desarrollo inmobiliario"
+            "zh": "建案智慧宅整合",
+            "zhCN": "建案智慧宅集成",
+            "en": "Smart home integration for a development",
+            "ja": "分譲物件のスマートホーム統合",
+            "fr": "Intégration de maison connectée pour un programme immobilier",
+            "es": "Integración de hogar inteligente para un desarrollo inmobiliario"
         },
-        "image": "/images/news/nanqingshan.jpg"
+        "image": "/images/cases/26/cover.jpg",
+        "details": {
+            "intro": {
+                "zh": "enGo 與全屋裝修合作夥伴一同進駐台南的一處住宅建案，提供建案智慧宅整合。",
+                "zhCN": "enGo 与全屋装修合作伙伴一同进驻台南的一处住宅建案，提供建案智慧宅集成。",
+                "en": "enGo and a whole-home interiors partner joined a residential development in Tainan, providing smart home integration for the development.",
+                "ja": "enGo は全面リフォームのパートナーとともに台南の分譲住宅プロジェクトに参画し、物件のスマートホーム統合を担当しました。",
+                "fr": "enGo et un partenaire de rénovation intégrale ont rejoint un programme résidentiel à Tainan, pour lequel ils assurent l'intégration de maison connectée.",
+                "es": "enGo y un socio de remodelación integral se sumaron a un desarrollo residencial en Tainan, al que aportan la integración de hogar inteligente."
+            },
+            "basic_info": [
+                {
+                    "label": {
+                        "zh": "地區",
+                        "zhCN": "地区",
+                        "en": "Region",
+                        "ja": "地域",
+                        "fr": "Région",
+                        "es": "Región"
+                    },
+                    "value": {
+                        "zh": "台南",
+                        "zhCN": "台南",
+                        "en": "Tainan",
+                        "ja": "台南",
+                        "fr": "Tainan",
+                        "es": "Tainan"
+                    }
+                }
+            ]
+        }
     }
 ]

@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToRegexp } from 'path-to-regexp'
 // @ts-expect-error -- plain .mjs build script
-import { ROUTES, PREFIXES, LANGS } from '../../scripts/prerender-meta.mjs'
+import { ROUTES, CASE_ROUTES, PREFIXES, LANGS } from '../../scripts/prerender-meta.mjs'
 import { routes } from './routes'
 import casesData from '@/data/cases.json'
 
@@ -28,7 +28,7 @@ const FILES = new Set<string>([
   ...walk(join(ROOT, 'public')),
   '/index.html', '/404.html', '/sitemap.xml', '/knowledge-base.md', '/forbidden-claims.json'
 ])
-for (const route of Object.keys(ROUTES)) {
+for (const route of [...Object.keys(ROUTES), ...Object.keys(CASE_ROUTES)]) {
   for (const lang of LANGS as string[]) {
     const prefix = (PREFIXES as Record<string, string>)[lang]
     FILES.add(`${prefix}${route === '/' ? '' : route}/index.html`)
@@ -106,7 +106,10 @@ describe('vercel.json routing: every router path is served, unknown paths are a 
 
   it('every case id in cases.json is routable and an unknown one is a 404', () => {
     for (const lang of ['', '/en', '/zh-cn']) {
-      for (const id of caseIds) expect(resolveVercel(`${lang}/cases/${id}`).kind).toBe('rewrite')
+      // Each case has its own prerendered shell (2026-12-24); the rewrite points at it, never at the home shell.
+      for (const id of caseIds) expect(['file', 'rewrite']).toContain(resolveVercel(`${lang}/cases/${id}`).kind)
+      const rw = vercel.rewrites.find((r: any) => r.source.startsWith(`${lang}/cases/:id(`))
+      expect(rw.destination).toBe(`${lang}/cases/:id/index.html`)
       expect(resolveVercel(`${lang}/cases/9999`).kind).toBe('404')
       expect(resolveVercel(`${lang}/cases/abc`).kind).toBe('404')
     }
