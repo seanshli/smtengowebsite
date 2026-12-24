@@ -387,12 +387,15 @@ describe('BreadcrumbList, CollectionPage and ContactPage', () => {
   })
 })
 
-describe('case pages get their own shells, without customer names (2026-12-24)', () => {
+describe('case pages get their own shells, builders and showrooms named, homes anonymous (2026-12-24)', () => {
   // @ts-expect-error -- plain .mjs build script
   const load = () => import('./prerender-meta.mjs') as Promise<any>
   const BASE = 'https://www.smtengo.com'
-  // Homes and developments stay anonymous: developer, building and person names and street addresses never appear.
-  const NAMES = /宏盛|昌益|惠宇|大聚|國泰|国泰|南青山|Cathay|Hong Sheng|Chang Yi|Huayu|Ricky|光復路|光复路|中清路|\bTain\b/
+  // Private homes stay anonymous: building and person names and street addresses never appear.
+  const NAMES = /惠宇|大聚|國泰|国泰|Cathay|Huayu|Ricky|光復路|光复路|中清路|\bTain\b/
+  // Builder developments are named (Sean, 2026-12-24: brand recognition), each only on its own case. "Hung Sheng" is
+  // the company's registered English spelling (TWSE 2534), so the old "Hong Sheng" must not come back.
+  const BUILDERS = { '/cases/25': /宏盛|Hung Sheng/, '/cases/26': /昌益南青山|Chang Yi Nan Qing Shan/ } as Record<string, RegExp>
   // The two partner showrooms (cases 23 and 24) are named (Sean, 2026-12-24); no other case may name a partner.
   const PARTNERS = /合野|大雅|Heye|He-Ye|Taya|Daya/
   const SHOWROOMS = ['/cases/23', '/cases/24']
@@ -414,7 +417,7 @@ describe('case pages get their own shells, without customer names (2026-12-24)',
     }
   })
 
-  it('no developer, building, person or street name appears in any case; only the two partner showrooms are named', async () => {
+  it('no private home is identified by building, person or street name; builder developments and the two partner showrooms are named', async () => {
     const { CASE_ROUTES } = await load()
     for (const route of [...Object.keys(CASE_ROUTES), '/cases', '/contact']) for (const lang of ['zh', 'zhCN', 'en']) {
       expect(buildHtml(TEMPLATE, route, lang), `${route} ${lang}`).not.toMatch(NAMES)
@@ -426,6 +429,11 @@ describe('case pages get their own shells, without customer names (2026-12-24)',
       if (!SHOWROOMS.includes(`/cases/${c.id}`)) expect(raw, `case ${c.id}`).not.toMatch(PARTNERS)
     }
     for (const route of SHOWROOMS) expect(CASE_ROUTES[route].zh[0]).toMatch(PARTNERS)
+    for (const [route, name] of Object.entries(BUILDERS)) {
+      for (const lang of ['zh', 'zhCN', 'en']) expect(CASE_ROUTES[route][lang][0], `${route} ${lang}`).toMatch(name)
+      for (const c of cases) if (`/cases/${c.id}` !== route) expect(JSON.stringify(c), `case ${c.id}`).not.toMatch(name)
+    }
+    for (const f of ['cases', 'news', 'knowledge_base']) expect(readFileSync(resolve(__dirname, `../src/data/${f}.json`), 'utf-8'), f).not.toContain('Hong Sheng')
   })
 
   it('a case page is an Article with a three-level breadcrumb; the video case also carries a VideoObject with its upload date', async () => {
