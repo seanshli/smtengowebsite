@@ -287,15 +287,15 @@
         },
         {
             "source": "/cases/:id(5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26)",
-            "destination": "/index.html"
+            "destination": "/cases/:id/index.html"
         },
         {
             "source": "/en/cases/:id(5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26)",
-            "destination": "/index.html"
+            "destination": "/en/cases/:id/index.html"
         },
         {
             "source": "/zh-cn/cases/:id(5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26)",
-            "destination": "/index.html"
+            "destination": "/zh-cn/cases/:id/index.html"
         }
     ],
     "headers": [

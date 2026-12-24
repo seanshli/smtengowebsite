@@ -45,7 +45,8 @@ async function mountAt(path: string, locale: string) {
   return wrapper
 }
 
-const ROUTE_LIST = Object.keys(ROUTES) as string[]
+// Every content route, plus a sample of case pages (a home-style, a filled-in and a no-details case).
+const ROUTE_LIST = [...(Object.keys(ROUTES) as string[]), '/cases/5', '/cases/15', '/cases/25']
 
 describe('prerendered shell content equals the hydrated page', () => {
   it.each(ROUTE_LIST.flatMap((r) => (LANGS as string[]).map((l) => [r, l])))('%s [%s]: same <h1> and a lede that the page shows', async (route: string, lang: string) => {

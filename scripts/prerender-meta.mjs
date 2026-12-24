@@ -22,6 +22,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { shellContentFor } from './shell-content.mjs'
+import { caseMeta } from '../src/utils/caseMeta.mjs'
 
 const BASE = 'https://www.smtengo.com'
 export const DEFAULT_OG_IMAGE = `${BASE}/og-image-1200x630.jpg`
@@ -128,6 +129,38 @@ for (const s of SOLUTIONS) {
 
 const shortTitle = (t) => t.split(/ [|-] /)[0].trim()
 
+// ---- case pages (/cases/:id) ---------------------------------------------------------------------
+// One shell per case and locale (2026-12-24). Until then every case URL was served the home shell (home title,
+// canonical "/"), so none of the 22 case pages could be indexed. Customer, developer and partner names are kept
+// out of src/data/cases.json (Sean, 2026-12-24: publish the cases without names).
+// Kept out of ROUTES on purpose: ROUTES is the site navigation printed in every shell and the list the
+// locale-parity tests walk; 22 cases x 3 languages belong in neither.
+export const CASES = readJson('src/data/cases.json')
+const LIST_SEP = { zh: '、', zhCN: '、', en: '; ' }
+export const CASE_ROUTES = Object.fromEntries(CASES.map((c) => [
+  `/cases/${c.id}`,
+  Object.fromEntries(LANGS.map((L) => [L, caseMeta(c, (o) => pickL(o, L), ROUTES['/cases'][L][0], LIST_SEP[L])]))
+]))
+export const caseFor = (route) => CASES.find((c) => `/cases/${c.id}` === route) || null
+/** [title, description] per locale for any prerendered route. */
+export const metaFor = (route) => ROUTES[route] || CASE_ROUTES[route]
+const caseImage = (c) => (c && c.image ? BASE + encodeURI(c.image) : DEFAULT_OG_IMAGE)
+
+/** schema.org VideoObject for a YouTube video the page embeds; only with a verified upload date. */
+function videoObject(v, L, description) {
+  if (!v || !v.id || !v.uploadDate) return null
+  return {
+    '@context': 'https://schema.org', '@type': 'VideoObject',
+    name: pickL(v.title, L), description,
+    thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
+    uploadDate: v.uploadDate,
+    embedUrl: `https://www.youtube.com/embed/${v.id}`,
+    url: `https://www.youtube.com/watch?v=${v.id}`,
+    inLanguage: HTML_LANG[L],
+    publisher: { '@id': `${BASE}/#organization` }
+  }
+}
+
 // ---- site-level and page-type structured data -----------------------------------------------------
 // Organization and WebSite used to be one static copy in index.html, so /en and /zh-cn shipped the Chinese
 // description and no language. They are now built per locale here and the static copy is stripped from every
@@ -178,6 +211,8 @@ export function breadcrumbFor(route, L) {
   if (route.startsWith('/solutions/')) {
     const s = SOLUTIONS.find((x) => `/solutions/${x.id}` === route)
     items.push([pickL(SOLUTIONS_CRUMB, L), urlFor('/solutions/home', L)], [pickL(s.area, L), urlFor(route, L)])
+  } else if (CASE_ROUTES[route]) {
+    items.push([shortTitle(ROUTES['/cases'][L][0]), urlFor('/cases', L)], [shortTitle(CASE_ROUTES[route][L][0]), urlFor(route, L)])
   } else {
     items.push([shortTitle(ROUTES[route][L][0]), urlFor(route, L)])
   }
@@ -241,6 +276,8 @@ export function jsonLdFor(route, lang) {
       provider: { '@type': 'Organization', name: LEGAL_NAME, url: BASE },
       ...(s.image ? { image: `${BASE}/images/building/${s.image}-1600.webp` } : {}),
     })
+    const vid = s && videoObject(s.video, L, plain(pickL(s.lede, L)))
+    if (vid) blocks.push(vid)
   }
   // Prospect Q&A (components/DeskQa.vue): all of it on the home page, one area's on each solution page.
   // The same questions are visible on those pages, as FAQPage markup requires.
@@ -256,14 +293,35 @@ export function jsonLdFor(route, lang) {
     })
   }
   if (route === '/cases') {
-    // The case list itself is rendered by the page; this types the page without restating any case.
+    // The page lists every case; the list here names the same pages, in the same order.
     blocks.push({
       '@context': 'https://schema.org', '@type': 'CollectionPage',
       name: shortTitle(ROUTES[route][L][0]), description: ROUTES[route][L][1],
       url: urlFor(route, L), inLanguage: HTML_LANG[L],
       isPartOf: { '@id': `${BASE}${prefix}/#website` },
-      publisher: { '@id': `${BASE}/#organization` }
+      publisher: { '@id': `${BASE}/#organization` },
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: CASES.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: pickL(c.title, L), url: urlFor(`/cases/${c.id}`, L) }))
+      }
     })
+  }
+  const kase = caseFor(route)
+  if (kase) {
+    const [title, desc] = CASE_ROUTES[route][L]
+    blocks.push({
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: pickL(kase.title, L), name: shortTitle(title), description: desc,
+      image: [caseImage(kase)],
+      url: urlFor(route, L), mainEntityOfPage: urlFor(route, L), inLanguage: HTML_LANG[L],
+      articleSection: pickL(kase.category, L),
+      contentLocation: { '@type': 'Place', name: pickL(kase.location, L), address: { '@type': 'PostalAddress', addressRegion: pickL(kase.location, L), addressCountry: 'TW' } },
+      author: { '@type': 'Organization', '@id': `${BASE}/#organization`, name: 'enGo', url: BASE },
+      publisher: { '@id': `${BASE}/#organization` },
+      isPartOf: { '@id': `${BASE}${prefix}/#website` }
+    })
+    const vid = videoObject(kase.video, L, desc)
+    if (vid) blocks.push(vid)
   }
   if (route === '/contact') {
     // Phone and hours are the ones already published (PF_LINKS / the Organization contactPoint).
@@ -335,6 +393,8 @@ const PF_LINKS = {
 const sectionHtml = (sec) => {
   const parts = [`<h2>${esc(sec.h2)}</h2>`]
   if (sec.items && sec.items.length) parts.push(`<ul class="pf-list">${sec.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`)
+  if (sec.links && sec.links.length) parts.push(`<ul class="pf-list">${sec.links.map((l) => `<li><a href="${esc(l.href)}">${esc(l.text)}</a></li>`).join('')}</ul>`)
+  if (sec.p) parts.push(`<p>${esc(sec.p)}</p>`)
   if (sec.qa) parts.push(sec.qa.map((x) => `<h3>${esc(x.q)}</h3><p>${esc(x.a)}</p>`).join(''))
   return `<section>${parts.join('')}</section>`
 }
@@ -377,7 +437,9 @@ function hreflangBlock(route) {
   ].join('\n')
 }
 
-export const ogImageFor = (route) => (route.startsWith('/solutions/') ? `${BASE}/images/og/solution-${route.slice('/solutions/'.length)}.jpg` : DEFAULT_OG_IMAGE)
+export const ogImageFor = (route) => (route.startsWith('/solutions/')
+  ? `${BASE}/images/og/solution-${route.slice('/solutions/'.length)}.jpg`
+  : CASE_ROUTES[route] ? caseImage(caseFor(route)) : DEFAULT_OG_IMAGE)
 
 /**
  * The hero photo is the LCP element on the home page and on every solution page, and Vue only requests it after the
@@ -439,7 +501,7 @@ export function routeAssetsFrom(distDir) {
 }
 
 export function buildHtml(template, route, lang, localeChunk = '', routeAssets = null) {
-  const [title, desc] = ROUTES[route][lang]
+  const [title, desc] = metaFor(route)[lang]
   const url = urlFor(route, lang)
 
   // Idempotency: the "/" zh shell is written over dist/index.html, which the
@@ -553,7 +615,7 @@ export function generatePrerenderShells(distDir) {
   const chunkFor = (lang) => (lang === 'zh' ? '' : assets.find((f) => new RegExp(`^${lang}-[\\w-]+\\.js$`).test(f)) || '')
 
   const routeAssets = routeAssetsFrom(distDir)
-  for (const route of Object.keys(ROUTES)) {
+  for (const route of [...Object.keys(ROUTES), ...Object.keys(CASE_ROUTES)]) {
     for (const lang of LANGS) {
       const html = buildHtml(template, route, lang, chunkFor(lang), routeAssets[route] || null)
       // zh "/" is dist/index.html itself; everything else gets its own folder.
@@ -561,7 +623,7 @@ export function generatePrerenderShells(distDir) {
       const outDir = join(distDir, rel)
       mkdirSync(outDir, { recursive: true })
       writeFileSync(join(outDir, 'index.html'), html, 'utf-8')
-      console.log(`[prerender] ${rel === '/' ? '' : rel}/index.html  ->  ${ROUTES[route][lang][0]}`)
+      console.log(`[prerender] ${rel === '/' ? '' : rel}/index.html  ->  ${metaFor(route)[lang][0]}`)
       n++
     }
   }

@@ -27,6 +27,33 @@
 - [店家與通路 enGo Shop](https://www.smtengo.com/solutions/shop)：enGo 安購商城（多商家、團購、優惠券、線上刷卡與電子發票）已上線；經銷管理與訂閱方案已完成開發，接受試點（尚無正式客戶）。
 - [系統整合](https://www.smtengo.com/solutions/integration)：與既有 ERP、CRM 或設備的串接依專案規劃，目前沒有現成的 ERP／CRM 連接器。
 
+## 案例（過往實作紀錄，不具名）
+
+每個案例有自己的頁面（繁中／英文 /en／簡中 /zh-cn）。內容為當時的設定與裝置，現行功能以產品介紹頁為準；客戶與建商名稱不公開。
+
+- [新北新莊 兩房兩廳一衛](https://www.smtengo.com/cases/5)：新北，私人住宅
+- [新北永和 設計師智能展示間](https://www.smtengo.com/cases/6)：新北，私人住宅
+- [台北文山 三房兩廳兩衛](https://www.smtengo.com/cases/7)：台北，私人住宅
+- [台北南港 全屋智能住宅](https://www.smtengo.com/cases/8)：台北，私人住宅
+- [台北大安 一房兩廳一衛](https://www.smtengo.com/cases/9)：台北，私人住宅
+- [台北文山 兩房兩廳兩衛](https://www.smtengo.com/cases/10)：台北，私人住宅
+- [台大大同 兩房兩廳一衛](https://www.smtengo.com/cases/11)：台北，私人住宅
+- [台北永和 三房兩廳兩衛](https://www.smtengo.com/cases/12)：台北，私人住宅
+- [台北永和 一房一廳一衛](https://www.smtengo.com/cases/13)：台北，私人住宅
+- [新北淡水 三房兩廳兩衛](https://www.smtengo.com/cases/14)：新北，私人住宅
+- [基隆 兩房兩廳一衛](https://www.smtengo.com/cases/15)：基隆，私人住宅
+- [桃園 三房兩廳兩衛](https://www.smtengo.com/cases/16)：桃園，私人住宅
+- [桃園青埔 兩房兩廳兩衛](https://www.smtengo.com/cases/17)：桃園，私人住宅
+- [新竹 兩房兩廳一衛](https://www.smtengo.com/cases/18)：新竹，私人住宅
+- [台中大里 三房兩廳兩衛](https://www.smtengo.com/cases/19)：台中，私人住宅
+- [台中 兩房兩廳 兩戶打通](https://www.smtengo.com/cases/20)：台中，私人住宅
+- [台中南區 三房兩廳一衛](https://www.smtengo.com/cases/21)：台中，私人住宅
+- [台中 全屋智能住宅](https://www.smtengo.com/cases/22)：台中，私人住宅
+- [新北三重 木作品牌展間](https://www.smtengo.com/cases/23)：新北，展間
+- [台中 廚具品牌展間](https://www.smtengo.com/cases/24)：台中，展間
+- [新北汐止 大型住宅社區建案](https://www.smtengo.com/cases/25)：新北，建案
+- [台南 住宅建案](https://www.smtengo.com/cases/26)：台南，建案
+
 ## 可直接引用的事實
 
 - 產品名稱：中文「enGo AI智慧中控系統」，英文「enGo HMS」。
