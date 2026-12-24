@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs'
 import { signSession, isConfigured } from '../../lib/session.js'
 import { rateLimit } from '../../lib/ratelimit.js'
 import { supabaseAdmin as supabase } from '../../lib/supabase-admin.js'
+import { findMember } from '../../lib/find-member.js'
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (req.method !== 'POST') {
@@ -22,16 +23,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         return res.status(503).json({ error: 'Authentication is not configured' })
     }
 
-    const { username, password } = req.body
+    const { username, password } = req.body || {}
 
     try {
-        const { data: user, error } = await supabase
-            .from('backend_members')
-            .select('*')
-            .eq('username', username)
-            .single()
-
-        if (error || !user) {
+        const user = await findMember(supabase, username)
+        if (!user || typeof password !== 'string') {
             return res.status(401).json({ error: 'Invalid username or password' })
         }
 

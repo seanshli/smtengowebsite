@@ -47,6 +47,7 @@ One-time SQL, in order, from the Supabase SQL editor:
 1. `supabase_setup.sql` — `backend_members`, `contact_submissions`, chatbot tables, RLS.
 2. `supabase_add_member_contact.sql` — adds `email` / `phone` to `backend_members`.
 3. `supabase_add_submission_status.sql` — adds `status` / `notes` to `contact_submissions`.
+4. `supabase_drop_open_policies.sql` — removes two rules that let any Supabase Auth user read and change messages and staff accounts.
 
 Also present in the project (created in Supabase directly, no SQL file in the repo): `legal_acknowledgements` — RLS on, anon INSERT only with `accepted = true`, no anon SELECT; read by the service role through `api/admin/legal-acknowledgements`.
 

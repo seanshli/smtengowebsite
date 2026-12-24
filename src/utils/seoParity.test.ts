@@ -5,6 +5,8 @@ import { zhCNLocale } from '../locale/zhCN'
 import { enLocale } from '../locale/en'
 // @ts-expect-error -- plain .mjs build script, no type declarations
 import { ROUTES } from '../../scripts/prerender-meta.mjs'
+import solutionsData from '../data/solutions.json'
+import { pickField } from '../composables/useLocaleText'
 
 // The prerendered shell sets <title>/description for crawlers, then seo.ts
 // overwrites both from seo.* after hydration. When they differ, Google may index
@@ -34,10 +36,9 @@ describe('prerendered shells and runtime seo.* agree', () => {
 })
 
 describe('solution shells match the runtime title (facelift 2026-11-24)', () => {
-  it('every solution has a shell per locale titled "<area> · <product> | enGo <Solutions>"', async () => {
-    const solutions = (await import('../data/solutions.json')).default.solutions as any[]
-    const { pickField } = await import('../composables/useLocaleText')
-    const crumb = (await import('../data/solutions.json')).default.page.crumb
+  it('every solution has a shell per locale titled "<area> · <product> | enGo <Solutions>"', () => {
+    const solutions = solutionsData.solutions as any[]
+    const crumb = solutionsData.page.crumb
     for (const s of solutions) for (const lang of ['zh', 'zhCN', 'en']) {
       const [title] = (ROUTES as any)[`/solutions/${s.id}`][lang]
       expect(title).toBe(`${pickField(lang, s.area)}${s.product ? ' · ' + s.product : ''} | enGo ${pickField(lang, crumb)}`)
