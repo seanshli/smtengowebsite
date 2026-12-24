@@ -102,10 +102,12 @@ describe('page templates carry no template tells', () => {
         expect(t).toContain('<SolutionRooms')
         expect(t).toContain('to="/cases"')
     })
-    it('home names no development project (Sean 2026-09-24): the community photo caption is generic', () => {
+    it('home names the builder developments (Sean 2026-12-25) but never the building of a private home', () => {
         const t = templateOf('index.vue')
-        expect(t).not.toMatch(/bmsCase\.title/)
-        expect(t).toContain('T.bmsPhotoCap')
+        expect(t).toContain('pick(bmsCase.title)')
+        expect(t).toMatch(/v-for="c in bmsCases"/)
+        expect(t).toMatch(/v-for="c in proofCases"[\s\S]*?caseLabel\(c\)/)
+        expect(t.match(/v-for="c in proofCases"[\s\S]*?<\/router-link>/)![0]).not.toMatch(/pick\(c\.title\)/)
     })
     it('no decorative 01/02/03 counters or kicker pills (craft floor, design pass 2026-09-25)', () => {
         for (const f of ['coreValue.vue', 'mission.vue', 'vision.vue', 'enviro.vue', 'product.vue']) {

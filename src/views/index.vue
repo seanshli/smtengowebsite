@@ -123,13 +123,17 @@
           <ul class="hm-bms-list">
             <li v-for="item in T.bmsItems" :key="item">{{ item }}</li>
           </ul>
+          <!-- Builder developments are named here for brand recognition (Sean 2026-12-25). -->
+          <p v-if="bmsCases.length" class="hm-builders">
+            <strong>{{ T.bmsBuilders }}</strong>
+            <router-link v-for="c in bmsCases" :key="c.id" :to="'/cases/' + c.id" class="hm-link" @click="trackEvent('case_click', { case_id: c.id, title: c.title.en })">{{ pick(c.title) }}<span class="hm-chev" aria-hidden="true">›</span></router-link>
+          </p>
         </div>
         <div class="hm-bms-media" data-reveal-group>
           <div class="hm-plate hm-plate-land"><img src="/images/screens/09-notification-tablet.png" :alt="T.altAnnounce" width="1400" height="840" loading="lazy" /></div>
           <router-link :to="'/cases/' + bmsCase.id" class="hm-photo" v-if="bmsCase">
-            <img :src="bmsCase.image" :alt="T.bmsPhotoCap" loading="lazy" />
-            <!-- Sean 2026-09-24: no development (建案) name on the home page; the photo alone. -->
-            <p class="hm-cap"><strong>{{ T.bmsPhotoCap }}</strong>{{ T.bmsPhotoSub }}</p>
+            <img :src="bmsCase.image" :alt="pick(bmsCase.title)" loading="lazy" />
+            <p class="hm-cap"><strong>{{ pick(bmsCase.title) }}</strong>{{ T.bmsPhotoSub }}</p>
           </router-link>
         </div>
       </div>
@@ -143,8 +147,7 @@
           <router-link to="/cases" class="hm-link">{{ T.proofAll }}<span class="hm-chev" aria-hidden="true">›</span></router-link>
         </header>
         <div class="hm-proof-grid" data-reveal-group>
-          <!-- Captions carry location + room layout only: case titles can name a development
-               (建案), which never appears on the home page (Sean 2026-09-24). -->
+          <!-- Private homes: captions carry location + room layout only, never the building's name. -->
           <router-link v-for="c in proofCases" :key="c.id" :to="'/cases/' + c.id" class="hm-photo" @click="trackEvent('case_click', { case_id: c.id, title: c.title.en })">
             <img :src="c.image" :alt="caseLabel(c)" loading="lazy" />
             <p class="hm-cap"><strong>{{ caseLabel(c) }}</strong>{{ pick(c.category) }}</p>
@@ -209,7 +212,8 @@ const cases = shallowRef<any[]>([])
 onMounted(() => { import('@/data/cases.json').then((m) => { cases.value = m.default as any[] }) })
 const hasPhoto = (c: any) => typeof c.image === 'string' && !c.image.endsWith('case-home.jpg')
 const proofCases = computed(() => cases.value.filter((c) => hasPhoto(c) && c.category?.en !== 'Property Development').slice(0, 2))
-const bmsCase = computed(() => cases.value.find((c) => hasPhoto(c) && c.category?.en === 'Property Development') ?? null)
+const bmsCases = computed(() => cases.value.filter((c) => c.category?.en === 'Property Development'))
+const bmsCase = computed(() => bmsCases.value.find(hasPhoto) ?? null)
 const showrooms = computed(() => cases.value.filter((c) => c.category?.en === 'Showroom'))
 
 const trackCta = (location: string) => trackEvent('cta_click', { location, page: 'home' })
@@ -300,7 +304,7 @@ const COPY: Record<string, Record<string, any>> = {
     capScenes: '情境', capScenesSub: '「離家」等於關全部燈加關空調。一鍵執行，或依時間、感測器自動觸發。',
     bmsTitle: '一棟大樓，一個大腦。', bmsSub: '社區服務與家裡的裝置，同一個 App、同一台平板。',
     bmsItems: ['社區公告與通知', '報修與工單追蹤', '公設預約', '包裹通知與取件'],
-    bmsPhotoCap: '建案導入', bmsPhotoSub: '社區與每一戶，同一套系統',
+    bmsBuilders: '合作建案', bmsPhotoSub: '社區與每一戶，同一套系統',
     proofTitle: '真實住家。', proofAll: '看全部案例', showroomTitle: '兩個展示間，親自走一趟。',
     ctaTitle: '想看看您家會變成什麼樣子？', ctaSub: '留下聯繫方式，我們安排展示間體驗與規劃建議。', hours: '週一至週五 09:00-18:00',
   },
@@ -332,7 +336,7 @@ const COPY: Record<string, Record<string, any>> = {
     capScenes: '情境', capScenesSub: '「离家」等于关全部灯加关空调。一键执行，或依时间、传感器自动触发。',
     bmsTitle: '一栋大楼，一个大脑。', bmsSub: '社区服务与家里的设备，同一个 App、同一台平板。',
     bmsItems: ['社区公告与通知', '报修与工单追踪', '公设预约', '包裹通知与取件'],
-    bmsPhotoCap: '建案导入', bmsPhotoSub: '社区与每一户，同一套系统',
+    bmsBuilders: '合作建案', bmsPhotoSub: '社区与每一户，同一套系统',
     proofTitle: '真实住家。', proofAll: '看全部案例', showroomTitle: '两个展示间，亲自走一趟。',
     ctaTitle: '想看看您家会变成什么样子？', ctaSub: '留下联系方式，我们安排展示间体验与规划建议。', hours: '周一至周五 09:00-18:00',
   },
@@ -364,7 +368,7 @@ const COPY: Record<string, Record<string, any>> = {
     capScenes: 'Scenes', capScenesSub: '"Away" means all lights off and AC off. One tap, or by time and sensor.',
     bmsTitle: 'One brain. Every building.', bmsSub: 'Community services and the home, in the same app and the same tablet.',
     bmsItems: ['Announcements and notices', 'Repair requests and tracking', 'Facility booking', 'Parcel notice and pickup'],
-    bmsPhotoCap: 'Development rollout', bmsPhotoSub: 'The community and every home on one system',
+    bmsBuilders: 'Developments with enGo', bmsPhotoSub: 'The community and every home on one system',
     proofTitle: 'Real homes.', proofAll: 'All cases', showroomTitle: 'Two showrooms. Come and see.',
     ctaTitle: 'Curious what your home would look like?', ctaSub: 'Leave your details and we will arrange a showroom visit and planning advice.', hours: 'Mon to Fri 09:00-18:00',
   },
@@ -569,6 +573,11 @@ $display: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
 .hm-bms-list {
   list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px;
   li { border-top: 1px solid $hairline; padding: 12px 0; font-size: 1.0625rem; letter-spacing: -.022em; }
+}
+.hm-builders {
+  margin: 28px 0 0; display: grid; justify-items: start;
+  strong { font-size: 1.0625rem; letter-spacing: -.022em; }
+  .hm-link { text-align: left; }
 }
 .hm-bms-media { display: grid; gap: 24px; }
 .hm-photo {

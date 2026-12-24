@@ -572,14 +572,22 @@
       "video": {
         "id": "3zhbB5y1XbU",
         "title": {
-          "zh": "enGo 物業管理",
-          "zhCN": "enGo 物业管理",
-          "en": "enGo property management",
-          "ja": "enGo 不動産管理",
-          "fr": "enGo, gestion immobilière",
-          "es": "enGo, administración de inmuebles"
+          "zh": "enGo 物業管理（示範影片）",
+          "zhCN": "enGo 物业管理（演示视频）",
+          "en": "enGo property management (demo video)",
+          "ja": "enGo 不動産管理（デモ動画）",
+          "fr": "enGo, gestion immobilière (vidéo de démonstration)",
+          "es": "enGo, administración de inmuebles (video de demostración)"
         },
-        "uploadDate": "2026-11-25T23:02:12-08:00"
+        "uploadDate": "2026-11-25T23:02:12-08:00",
+        "note": {
+          "zh": "示範影片：呈現管理平台的展示版本。平台目前接受試點社區。",
+          "zhCN": "演示视频：呈现管理平台的展示版本。平台目前接受试点社区。",
+          "en": "Demo video: it shows a demonstration version of the management platform, which is now taking pilot communities.",
+          "ja": "デモ動画です。管理プラットフォームのデモ版を紹介しています。現在、パイロット導入を受け付けています。",
+          "fr": "Vidéo de démonstration : elle présente une version de démonstration de la plateforme de gestion, ouverte aux résidences pilotes.",
+          "es": "Video de demostración: muestra una versión de demostración de la plataforma de administración, que ya recibe comunidades piloto."
+        }
       },
       "walk": {
         "device": "tablet",
