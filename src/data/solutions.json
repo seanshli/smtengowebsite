@@ -179,7 +179,104 @@
           "es": "Paquetes"
         }
       ],
-      "interest": "smarthome"
+      "interest": "smarthome",
+      "walk": {
+        "device": "tablet",
+        "title": {
+          "zh": "從出門到睡前",
+          "zhCN": "从出门到睡前",
+          "en": "From leaving home to bedtime",
+          "ja": "出かける前から寝る前まで",
+          "fr": "Du départ le matin au coucher",
+          "es": "De la salida al momento de dormir"
+        },
+        "lede": {
+          "zh": "牆掛平板與 App 是同一個家：以下畫面都是 enGo智慧管家的實際畫面。",
+          "zhCN": "墙挂平板与 App 是同一个家：以下画面都是 enGo智慧管家的实际画面。",
+          "en": "The wall tablet and the app show the same home. Every screen below is the real enGo app.",
+          "ja": "壁掛けタブレットとアプリは同じ家を表示します。以下はすべて enGo智慧管家 の実際の画面です。",
+          "fr": "La tablette murale et l’application montrent la même maison. Chaque écran ci-dessous est l’application enGo réelle.",
+          "es": "La tableta de pared y la app muestran el mismo hogar. Cada pantalla de abajo es la app enGo real."
+        },
+        "steps": [
+          {
+            "title": {
+              "zh": "出門前，按一下「離家模式」",
+              "zhCN": "出门前，按一下「离家模式」",
+              "en": "Leaving: one tap on the Away scene",
+              "ja": "出かける前に「外出モード」をワンタップ",
+              "fr": "En partant : un appui sur le scénario Départ",
+              "es": "Al salir: un toque en la escena Salir"
+            },
+            "body": {
+              "zh": "常用的燈光、窗簾與空調組合存成手動情境，例如回家、離家、早安、晚安。出門時在平板或手機上按一下，不必一間一間關。",
+              "zhCN": "常用的灯光、窗帘与空调组合存成手动情境，例如回家、离家、早安、晚安。出门时在平板或手机上按一下，不必一间一间关。",
+              "en": "Lights, curtains and air conditioning you use together are saved as manual scenes such as coming home, leaving, good morning and good night. One tap on the tablet or phone, instead of going room by room.",
+              "ja": "よく使う照明、カーテン、エアコンの組み合わせを、帰宅、外出、おはよう、おやすみなどの手動シーンとして保存できます。出かけるときはタブレットかスマートフォンでワンタップするだけで、部屋ごとに消して回る必要はありません。",
+              "fr": "Les lumières, rideaux et climatiseurs utilisés ensemble sont enregistrés en scénarios manuels : retour, départ, bonjour, bonne nuit. Un appui sur la tablette ou le téléphone, sans passer de pièce en pièce.",
+              "es": "Las luces, cortinas y el aire acondicionado que usa juntos se guardan como escenas manuales: llegar, salir, buenos días, buenas noches. Un toque en la tableta o el celular, sin ir cuarto por cuarto."
+            },
+            "screen": "/images/howto/scene/34-manual-list.png"
+          },
+          {
+            "title": {
+              "zh": "讓家自己動",
+              "zhCN": "让家自己动",
+              "en": "Let the home act on its own",
+              "ja": "家が自分で動く",
+              "fr": "La maison agit seule",
+              "es": "Que la casa actúe sola"
+            },
+            "body": {
+              "zh": "自動情境依時間或感測器觸發。設定只有三步：選觸發條件，選設備與動作，命名後儲存。",
+              "zhCN": "自动情境依时间或传感器触发。设定只有三步：选触发条件，选设备与动作，命名后储存。",
+              "en": "Automatic scenes run on a schedule or when a sensor is triggered. Setting one up takes three steps: pick the trigger, pick the device and action, name it and save.",
+              "ja": "自動シーンは時刻やセンサーをきっかけに動きます。設定は3ステップ：トリガーを選ぶ、機器と動作を選ぶ、名前を付けて保存。",
+              "fr": "Les scénarios automatiques se déclenchent à une heure donnée ou par un capteur. Trois étapes pour en créer un : choisir le déclencheur, choisir l’appareil et l’action, nommer et enregistrer.",
+              "es": "Las escenas automáticas se activan por horario o por un sensor. Crear una toma tres pasos: elegir el disparador, elegir el dispositivo y la acción, ponerle nombre y guardar."
+            },
+            "screen": "/images/howto/scene/30-auto-list.png"
+          },
+          {
+            "title": {
+              "zh": "人在外面，家也看得到",
+              "zhCN": "人在外面，家也看得到",
+              "en": "Away from home, still in view",
+              "ja": "外出先からも家の様子がわかる",
+              "fr": "Absent, la maison reste visible",
+              "es": "Fuera de casa, el hogar a la vista"
+            },
+            "body": {
+              "zh": "每個房間的設備是否在線一目了然；同一組帳號在手機上也能開關燈光與空調。",
+              "zhCN": "每个房间的设备是否在线一目了然；同一组帐号在手机上也能开关灯光与空调。",
+              "en": "See which devices in each room are online. With the same account, switch lights and air conditioning from your phone.",
+              "ja": "部屋ごとに機器がオンラインかどうかがひと目でわかります。同じアカウントで、スマートフォンから照明やエアコンを操作できます。",
+              "fr": "Voyez quels appareils de chaque pièce sont en ligne. Avec le même compte, allumez ou éteignez lumières et climatisation depuis le téléphone.",
+              "es": "Vea qué dispositivos de cada cuarto están en línea. Con la misma cuenta, encienda o apague luces y aire acondicionado desde el celular."
+            },
+            "screen": "/images/howto/home/01-home.png"
+          },
+          {
+            "title": {
+              "zh": "社區的事，也在同一個地方",
+              "zhCN": "社区的事，也在同一个地方",
+              "en": "Community matters, in the same place",
+              "ja": "コミュニティのことも同じ場所で",
+              "fr": "La vie de la résidence, au même endroit",
+              "es": "Los asuntos de la comunidad, en el mismo lugar"
+            },
+            "body": {
+              "zh": "社區開通後，可以看公告、送報修、預約公設、收包裹通知。付費預約與門禁磁扣依社區開通情況提供。",
+              "zhCN": "社区开通后，可以看公告、送报修、预约公设、收包裹通知。付费预约与门禁磁扣依社区开通情况提供。",
+              "en": "Once your community has switched them on: notices, repair requests, facility bookings and parcel alerts. Paid bookings and access cards depend on what your community has enabled.",
+              "ja": "コミュニティが利用を開始すると、お知らせの確認、修理依頼、共用施設の予約、荷物の通知が使えます。有料予約と入館カードは、コミュニティの導入状況によります。",
+              "fr": "Une fois activés par votre résidence : annonces, demandes de réparation, réservations d’espaces communs et avis de colis. Les réservations payantes et les badges d’accès dépendent de ce que la résidence a activé.",
+              "es": "Una vez que su comunidad los activa: avisos, reportes de reparación, reservas de áreas comunes y avisos de paquetes. Las reservas pagadas y las tarjetas de acceso dependen de lo que su comunidad haya activado."
+            },
+            "screen": "/images/howto/reservation/02-book.png"
+          }
+        ]
+      }
     },
     {
       "id": "care",
@@ -232,7 +329,7 @@
       },
       "points": [
         {
-          "status": "pilot",
+          "status": "trial",
           "zh": "據點今日總覽：到園、運動與量測、需要注意的長輩",
           "zhCN": "据点今日总览：到园、运动与量测、需要注意的长辈",
           "en": "Today's overview: attendance, exercise and measurements, who needs attention",
@@ -241,7 +338,7 @@
           "es": "Resumen del día del centro: asistencia, ejercicio y mediciones, y quiénes requieren atención"
         },
         {
-          "status": "pilot",
+          "status": "trial",
           "zh": "評鑑指標：出席、運動參與、意外事件、家屬滿意度，附 6 個月趨勢",
           "zhCN": "评鉴指针：出席、运动参与、意外事件、家属满意度，附 6 个月趋势",
           "en": "Evaluation indicators: attendance, exercise participation, incidents and family satisfaction, with six-month trends",
@@ -250,7 +347,7 @@
           "es": "Indicadores de evaluación: asistencia, participación en ejercicio, incidentes y satisfacción de las familias, con tendencias de seis meses"
         },
         {
-          "status": "pilot",
+          "status": "trial",
           "zh": "每月數據報告自動產出",
           "zhCN": "每月数据报告自动产出",
           "en": "Monthly data report produced automatically",
@@ -259,7 +356,7 @@
           "es": "Reporte mensual de datos generado automáticamente"
         },
         {
-          "status": "pilot",
+          "status": "trial",
           "zh": "設備沒資料，或與長輩自身近期紀錄差異達門檻時，提醒人員查看",
           "zhCN": "设备没数据，或与长辈自身近期纪录差异达门槛时，提醒人员查看",
           "en": "Reminds staff to check when a device stops sending data, or when a reading differs from the person's own recent record by more than a set threshold",
@@ -268,7 +365,7 @@
           "es": "Avisa al personal para que revise cuando un dispositivo deja de enviar datos o cuando una lectura difiere del registro reciente de la persona más allá de un umbral definido"
         },
         {
-          "status": "pilot",
+          "status": "trial",
           "zh": "工作人員登入需雙重驗證，個資加密保存",
           "zhCN": "工作人员登录需双重验证，个资加密保存",
           "en": "Two-factor sign-in for staff, personal data stored encrypted",
@@ -279,7 +376,117 @@
       ],
       "products": [],
       "interest": "care",
-      "status": "pilot"
+      "status": "trial",
+      "walk": {
+        "title": {
+          "zh": "據點的一天",
+          "zhCN": "据点的一天",
+          "en": "A day at the centre",
+          "ja": "拠点の一日",
+          "fr": "Une journée au centre",
+          "es": "Un día en el centro"
+        },
+        "lede": {
+          "zh": "不必換掉現在的紀錄系統：enGo Care 從既有的匯出檔開始。",
+          "zhCN": "不必换掉现在的纪录系统：enGo Care 从既有的导出档开始。",
+          "en": "No need to replace the record system you use: enGo Care starts from its export files.",
+          "ja": "今お使いの記録システムを替える必要はありません。enGo Care は既存のエクスポートファイルから始めます。",
+          "fr": "Inutile de remplacer votre logiciel de suivi : enGo Care part de ses fichiers d’export.",
+          "es": "No hace falta cambiar su sistema de registros: enGo Care parte de sus archivos de exportación."
+        },
+        "steps": [
+          {
+            "title": {
+              "zh": "早上，匯入紀錄",
+              "zhCN": "早上，导入纪录",
+              "en": "Morning: import the records",
+              "ja": "朝、記録を取り込む",
+              "fr": "Le matin : importer les relevés",
+              "es": "Por la mañana: importar los registros"
+            },
+            "body": {
+              "zh": "把既有系統與設備的匯出檔上傳，系統自動去除重複、整理成每日數字。",
+              "zhCN": "把既有系统与设备的导出档上传，系统自动去除重复、整理成每日数字。",
+              "en": "Upload the export files from your existing systems and equipment. Duplicates are removed and the figures are totalled per day.",
+              "ja": "既存のシステムや機器のエクスポートファイルをアップロードすると、重複を自動で除き、日ごとの数値にまとめます。",
+              "fr": "Téléversez les exports de vos systèmes et équipements. Les doublons sont retirés et les chiffres totalisés par jour.",
+              "es": "Suba los archivos exportados de sus sistemas y equipos. Se eliminan los duplicados y las cifras se suman por día."
+            }
+          },
+          {
+            "title": {
+              "zh": "打開今日總覽",
+              "zhCN": "打开今日总览",
+              "en": "Open today’s overview",
+              "ja": "今日の概要を開く",
+              "fr": "Ouvrir la vue du jour",
+              "es": "Abrir el resumen del día"
+            },
+            "body": {
+              "zh": "到園人數、運動與量測次數、需要注意的長輩，一頁看完。",
+              "zhCN": "到园人数、运动与量测次数、需要注意的长辈，一页看完。",
+              "en": "Attendance, exercise and measurement counts, and the elders who need attention, on one page.",
+              "ja": "来所人数、運動と測定の回数、注意が必要な方を1ページで確認できます。",
+              "fr": "Présences, nombre d’exercices et de mesures, et les aînés à surveiller, sur une seule page.",
+              "es": "Asistencia, número de ejercicios y mediciones, y los adultos mayores que requieren atención, en una sola página."
+            }
+          },
+          {
+            "title": {
+              "zh": "處理提醒",
+              "zhCN": "处理提醒",
+              "en": "Handle the alerts",
+              "ja": "お知らせに対応する",
+              "fr": "Traiter les alertes",
+              "es": "Atender los avisos"
+            },
+            "body": {
+              "zh": "設備沒有資料，或紀錄與長輩自身近期的狀況差異達門檻時，提醒工作人員查看，確認後標記處理。",
+              "zhCN": "设备没有资料，或纪录与长辈自身近期的状况差异达门槛时，提醒工作人员查看，确认后标记处理。",
+              "en": "When a device sends no data, or a record differs from the elder’s own recent records by more than a set threshold, staff are asked to take a look and mark it handled.",
+              "ja": "機器からデータが届かないとき、または記録がその方の最近の記録と一定以上異なるとき、スタッフに確認を促し、対応済みにできます。",
+              "fr": "Si un appareil n’envoie rien, ou si un relevé s’écarte au-delà d’un seuil des relevés récents de la personne, l’équipe est invitée à vérifier puis à marquer l’alerte traitée.",
+              "es": "Si un equipo no envía datos, o un registro se aparta más de un umbral de los registros recientes de la persona, se pide al personal que lo revise y lo marque como atendido."
+            }
+          },
+          {
+            "title": {
+              "zh": "每週目標與人工登錄",
+              "zhCN": "每周目标与人工登录",
+              "en": "Weekly goals and manual entries",
+              "ja": "週の目標と手入力",
+              "fr": "Objectifs hebdomadaires et saisies",
+              "es": "Metas semanales y registros manuales"
+            },
+            "body": {
+              "zh": "為每位長輩設定每週目標；意外事件與家屬滿意度由工作人員登錄。",
+              "zhCN": "为每位长辈设定每周目标；意外事件与家属满意度由工作人员登录。",
+              "en": "Set weekly goals for each elder; staff record incidents and family satisfaction.",
+              "ja": "お一人ずつ週の目標を設定します。事故とご家族の満足度はスタッフが入力します。",
+              "fr": "Fixez des objectifs hebdomadaires pour chaque aîné ; l’équipe saisit les incidents et la satisfaction des familles.",
+              "es": "Fije metas semanales para cada adulto mayor; el personal registra incidentes y la satisfacción de las familias."
+            }
+          },
+          {
+            "title": {
+              "zh": "每月數據報告，自動產出",
+              "zhCN": "每月数据报告，自动产出",
+              "en": "The monthly data report, produced for you",
+              "ja": "月次データレポートを自動作成",
+              "fr": "Le rapport mensuel, produit automatiquement",
+              "es": "El informe mensual, generado automáticamente"
+            },
+            "body": {
+              "zh": "評鑑指標附 6 個月趨勢，每月數據報告自動產出，不必月底再整理。",
+              "zhCN": "评鉴指标附 6 个月趋势，每月数据报告自动产出，不必月底再整理。",
+              "en": "Evaluation indicators come with six-month trends, and the monthly data report is produced automatically, with no month-end compiling.",
+              "ja": "評価指標には6か月の推移が付き、月次データレポートは自動で作成されます。月末にまとめ直す必要はありません。",
+              "fr": "Les indicateurs d’évaluation s’accompagnent de tendances sur six mois, et le rapport mensuel est produit automatiquement, sans compilation en fin de mois.",
+              "es": "Los indicadores de evaluación incluyen tendencias de seis meses y el informe mensual se genera solo, sin compilar a fin de mes."
+            }
+          }
+        ]
+      }
     },
     {
       "id": "building",
@@ -373,6 +580,105 @@
           "es": "enGo, administración de inmuebles"
         },
         "uploadDate": "2026-11-25T23:02:12-08:00"
+      },
+      "walk": {
+        "device": "tablet",
+        "title": {
+          "zh": "一張報修單怎麼走完",
+          "zhCN": "一张报修单怎么走完",
+          "en": "How one repair request gets done",
+          "ja": "修理依頼が完了するまで",
+          "fr": "Le parcours d’une demande de réparation",
+          "es": "Cómo se resuelve un reporte de reparación"
+        },
+        "lede": {
+          "zh": "住戶端已在 App 使用；給管委會與物業的管理平台接受試點。",
+          "zhCN": "住户端已在 App 使用；给管委会与物业的管理平台接受试点。",
+          "en": "The resident side is in use in the app; the platform for committees and property managers is taking pilot sites.",
+          "ja": "住民側はアプリで利用中です。管理組合と管理会社向けのプラットフォームはパイロットを受け付けています。",
+          "fr": "Le côté résidents est en service dans l’application ; la plateforme pour les conseils syndicaux et gestionnaires accepte des sites pilotes.",
+          "es": "El lado de los residentes ya se usa en la app; la plataforma para comités y administradores recibe sitios piloto."
+        },
+        "steps": [
+          {
+            "title": {
+              "zh": "住戶送出報修",
+              "zhCN": "住户送出报修",
+              "en": "A resident files a request",
+              "ja": "住民が修理を依頼",
+              "fr": "Un résident fait une demande",
+              "es": "Un residente envía el reporte"
+            },
+            "body": {
+              "zh": "在 App 的工單頁按＋，選維修項目、描述問題，可附照片。送出後拿到工單編號，隨時查進度。",
+              "zhCN": "在 App 的工单页按＋，选维修项目、描述问题，可附照片。送出后拿到工单编号，随时查进度。",
+              "en": "In the app’s work-order page, tap ＋, choose the item, describe the problem and add a photo if you like. Submit, get a ticket number, and follow its progress.",
+              "ja": "アプリの工事依頼ページで＋をタップし、項目を選んで内容を書き、必要なら写真を添付します。送信すると受付番号が届き、進み具合をいつでも確認できます。",
+              "fr": "Dans la page des bons de travail, appuyez sur ＋, choisissez l’élément, décrivez le problème, ajoutez une photo si besoin. Envoyez, recevez un numéro et suivez l’avancement.",
+              "es": "En la página de órdenes de trabajo, toque ＋, elija el elemento, describa el problema y, si quiere, agregue una foto. Envíe, reciba un número y siga el avance."
+            },
+            "screen": "/images/howto/service/01-workorder-list.png",
+            "status": "live"
+          },
+          {
+            "title": {
+              "zh": "物業指派、處理、結案",
+              "zhCN": "物业指派、处理、结案",
+              "en": "The office assigns, fixes, closes",
+              "ja": "管理側が割り当て、対応し、完了",
+              "fr": "Le gestionnaire attribue, traite, clôt",
+              "es": "La administración asigna, atiende y cierra"
+            },
+            "body": {
+              "zh": "在管理平台上，工單從待處理、指派、處理中到完成結案，每一步都留下紀錄，住戶端同步看到狀態。",
+              "zhCN": "在管理平台上，工单从待处理、指派、处理中到完成结案，每一步都留下纪录，住户端同步看到状态。",
+              "en": "On the management platform a ticket moves from open to assigned, in progress and closed, with a record at every step; the resident sees each change.",
+              "ja": "管理プラットフォームでは、依頼が受付、割り当て、対応中、完了へと進み、各段階が記録されます。住民側にも状態が反映されます。",
+              "fr": "Sur la plateforme de gestion, le bon passe d’ouvert à attribué, en cours puis clos, chaque étape étant tracée ; le résident voit chaque changement.",
+              "es": "En la plataforma de administración, la orden pasa de abierta a asignada, en proceso y cerrada, con registro en cada paso; el residente ve cada cambio."
+            },
+            "status": "pilot"
+          },
+          {
+            "title": {
+              "zh": "包裹到了",
+              "zhCN": "包裹到了",
+              "en": "A parcel arrives",
+              "ja": "荷物が届いたら",
+              "fr": "Un colis arrive",
+              "es": "Llega un paquete"
+            },
+            "body": {
+              "zh": "櫃台登記後，住戶在 App 收到通知；有智慧櫃的社區按「開櫃取件」，其他社區到管理室領取。",
+              "zhCN": "柜台登记后，住户在 App 收到通知；有智能柜的社区按「开柜取件」，其他社区到管理室领取。",
+              "en": "Once the front desk logs it, the resident gets an alert in the app. Where there is a smart locker, tap Open locker; otherwise collect it at the management office.",
+              "ja": "受付で登録されると、住民のアプリに通知が届きます。スマートロッカーがある場合は「ロッカーを開ける」をタップ、ない場合は管理室で受け取ります。",
+              "fr": "Une fois enregistré à l’accueil, le résident reçoit une alerte. Avec un casier connecté, appuyez sur Ouvrir le casier ; sinon, retrait au bureau de gestion.",
+              "es": "Cuando la recepción lo registra, el residente recibe un aviso en la app. Si hay casillero inteligente, toque Abrir casillero; si no, recójalo en la administración."
+            },
+            "status": "pilot"
+          },
+          {
+            "title": {
+              "zh": "公設、訪客與車位",
+              "zhCN": "公设、访客与车位",
+              "en": "Facilities, visitors and parking",
+              "ja": "共用施設、来訪者、駐車場",
+              "fr": "Espaces communs, visiteurs, stationnement",
+              "es": "Áreas comunes, visitas y estacionamiento"
+            },
+            "body": {
+              "zh": "住戶在 App 預約公設、查看或取消紀錄。管理平台的試點項目還包括訪客預先登記、公設計費與車位分配。",
+              "zhCN": "住户在 App 预约公设、查看或取消纪录。管理平台的试点项目还包括访客预先登记、公设计费与车位分配。",
+              "en": "Residents book facilities and view or cancel bookings in the app. The pilot scope of the platform also covers visitor pre-registration, facility fees and parking space assignment.",
+              "ja": "住民はアプリで共用施設を予約し、履歴の確認や取消ができます。管理プラットフォームのパイロット範囲には、来訪者の事前登録、施設利用料、駐車区画の割り当ても含まれます。",
+              "fr": "Les résidents réservent les espaces communs et consultent ou annulent leurs réservations. Le périmètre pilote couvre aussi la préinscription des visiteurs, la facturation des espaces et l’attribution des places.",
+              "es": "Los residentes reservan áreas comunes y consultan o cancelan sus reservas en la app. El alcance piloto también incluye el prerregistro de visitas, el cobro de áreas comunes y la asignación de estacionamiento."
+            },
+            "screen": "/images/howto/reservation/03-history.png",
+            "status": "pilot"
+          }
+        ]
       }
     },
     {
@@ -473,7 +779,122 @@
           "es": "Abrir enGo Shop"
         }
       ],
-      "interest": "shop"
+      "interest": "shop",
+      "walk": {
+        "title": {
+          "zh": "從下單到送到家",
+          "zhCN": "从下单到送到家",
+          "en": "From order to doorstep",
+          "ja": "注文からお届けまで",
+          "fr": "De la commande à la porte",
+          "es": "Del pedido a la puerta"
+        },
+        "lede": {
+          "zh": "住戶、店家與連鎖門市在同一個商城裡。",
+          "zhCN": "住户、店家与连锁门市在同一个商城里。",
+          "en": "Residents, merchants and chain stores in one store.",
+          "ja": "住民、店舗、チェーン店がひとつのモールに。",
+          "fr": "Résidents, commerçants et réseaux de magasins dans une même boutique.",
+          "es": "Residentes, comercios y cadenas en una misma tienda."
+        },
+        "steps": [
+          {
+            "title": {
+              "zh": "住戶下單",
+              "zhCN": "住户下单",
+              "en": "A resident orders",
+              "ja": "住民が注文",
+              "fr": "Un résident commande",
+              "es": "Un residente hace su pedido"
+            },
+            "body": {
+              "zh": "選商品，選大樓櫃台取貨或宅配，套用優惠券、填發票資料，線上刷卡。",
+              "zhCN": "选商品，选大楼柜台取货或宅配，套用优惠券、填发票资料，线上刷卡。",
+              "en": "Pick products, choose lobby pickup or home delivery, apply a coupon, enter invoice details and pay by card.",
+              "ja": "商品を選び、ロビー受け取りか宅配を選択し、クーポンを使い、領収情報を入力してカードで支払います。",
+              "fr": "Choisissez les produits, le retrait à l’accueil ou la livraison, appliquez un coupon, saisissez la facturation et payez par carte.",
+              "es": "Elija productos, recogida en recepción o envío a domicilio, aplique un cupón, ingrese los datos de factura y pague con tarjeta."
+            },
+            "status": "live"
+          },
+          {
+            "title": {
+              "zh": "店家出貨",
+              "zhCN": "店家出货",
+              "en": "The merchant ships",
+              "ja": "店舗が発送",
+              "fr": "Le commerçant expédie",
+              "es": "El comercio envía"
+            },
+            "body": {
+              "zh": "店家在後台看到訂單，填入物流與單號，標記出貨與送達；住戶隨時看到訂單狀態。",
+              "zhCN": "店家在后台看到订单，填入物流与单号，标记出货与送达；住户随时看到订单状态。",
+              "en": "The merchant sees the order in the back office, enters the carrier and tracking number, and marks it shipped and delivered; the resident sees each status.",
+              "ja": "店舗は管理画面で注文を確認し、配送業者と追跡番号を入力して、発送と配達完了を記録します。住民は状況をいつでも確認できます。",
+              "fr": "Le commerçant voit la commande, saisit le transporteur et le numéro de suivi, puis la marque expédiée et livrée ; le résident suit chaque étape.",
+              "es": "El comercio ve el pedido, ingresa la paquetería y el número de guía, y lo marca como enviado y entregado; el residente ve cada estado."
+            },
+            "status": "live"
+          },
+          {
+            "title": {
+              "zh": "鄰里團購",
+              "zhCN": "邻里团购",
+              "en": "Neighbourhood group buying",
+              "ja": "ご近所の共同購入",
+              "fr": "Achats groupés de quartier",
+              "es": "Compras en grupo del vecindario"
+            },
+            "body": {
+              "zh": "同一社區一起買；團購與優惠券由店家設定。",
+              "zhCN": "同一社区一起买；团购与优惠券由店家设定。",
+              "en": "Neighbours buy together; merchants set up group buys and coupons.",
+              "ja": "同じコミュニティで一緒に購入できます。共同購入とクーポンは店舗が設定します。",
+              "fr": "Les voisins achètent ensemble ; les commerçants créent achats groupés et coupons.",
+              "es": "Los vecinos compran juntos; los comercios configuran compras en grupo y cupones."
+            },
+            "status": "live"
+          },
+          {
+            "title": {
+              "zh": "對帳與連鎖門市",
+              "zhCN": "对账与连锁门市",
+              "en": "Settlement and chain stores",
+              "ja": "精算とチェーン店",
+              "fr": "Règlements et magasins en réseau",
+              "es": "Liquidación y cadenas"
+            },
+            "body": {
+              "zh": "每期結算報表；直營與加盟門市分開撥款。",
+              "zhCN": "每期结算报表；直营与加盟门市分开拨款。",
+              "en": "Settlement statements each period; direct and franchise stores are paid out separately.",
+              "ja": "期間ごとの精算レポート。直営店とフランチャイズ店は別々に入金されます。",
+              "fr": "Relevés de règlement à chaque période ; magasins en propre et franchisés payés séparément.",
+              "es": "Estados de liquidación por periodo; las tiendas propias y las franquicias reciben pagos por separado."
+            },
+            "status": "live"
+          },
+          {
+            "title": {
+              "zh": "經銷商與訂閱",
+              "zhCN": "经销商与订阅",
+              "en": "Dealers and subscriptions",
+              "ja": "販売店とサブスクリプション",
+              "fr": "Revendeurs et abonnements",
+              "es": "Distribuidores y suscripciones"
+            },
+            "body": {
+              "zh": "經銷商網路（找經銷、採購單、報價、維修單）與訂閱功能已開發完成，接受試點。",
+              "zhCN": "经销商网络（找经销、采购单、报价、维修单）与订阅功能已开发完成，接受试点。",
+              "en": "The dealer network (dealer finder, purchase orders, quotes, repair tickets) and subscriptions are built and taking pilot sites.",
+              "ja": "販売店ネットワーク（販売店検索、発注書、見積、修理チケット）とサブスクリプション機能は開発済みで、パイロットを受け付けています。",
+              "fr": "Le réseau de revendeurs (recherche, bons de commande, devis, tickets de réparation) et les abonnements sont prêts et ouverts aux pilotes.",
+              "es": "La red de distribuidores (buscador, órdenes de compra, cotizaciones, tickets de reparación) y las suscripciones están listas y reciben pilotos."
+            },
+            "status": "pilot"
+          }
+        ]
+      }
     },
     {
       "id": "integration",
@@ -534,12 +955,12 @@
         },
         {
           "status": "live",
-          "zh": "商品、會員等資料可用 CSV 匯入匯出",
-          "zhCN": "商品、会员等数据可用 CSV 导入导出",
-          "en": "Products, members and similar data can be imported and exported as CSV",
-          "ja": "商品や会員などのデータは、CSV で取り込み・書き出しが可能",
-          "fr": "Les données de produits, de membres et similaires peuvent être importées et exportées en CSV",
-          "es": "Los datos de productos, miembros y similares se pueden importar y exportar en CSV"
+          "zh": "商品資料可用 CSV 批次匯入，訂單與結算資料可匯出",
+          "zhCN": "商品资料可用 CSV 批次导入，订单与结算资料可导出",
+          "en": "Products can be imported in bulk as CSV; order and settlement data can be exported",
+          "ja": "商品データは CSV で一括取り込み、注文と精算のデータは書き出しが可能",
+          "fr": "Les produits s’importent en masse en CSV ; les données de commandes et de règlements s’exportent",
+          "es": "Los productos se importan en lote con CSV; los datos de pedidos y liquidaciones se pueden exportar"
         }
       ],
       "products": [],
@@ -578,6 +999,14 @@
       "ja": "プロジェクトごとにご相談",
       "fr": "Selon le projet",
       "es": "Por proyecto"
+    },
+    "trial": {
+      "zh": "客戶試用中",
+      "zhCN": "客户试用中",
+      "en": "In customer trial",
+      "ja": "お客様による試用中",
+      "fr": "En essai chez des clients",
+      "es": "En prueba con clientes"
     }
   },
   "roomsMore": {
@@ -686,6 +1115,14 @@
       "ja": "動画を見る",
       "fr": "Voir la vidéo",
       "es": "Ver el video"
+    },
+    "walkTitle": {
+      "zh": "一天怎麼用",
+      "zhCN": "一天怎么用",
+      "en": "A day with it",
+      "ja": "一日の使い方",
+      "fr": "Une journée avec",
+      "es": "Un día con"
     }
   },
   "qa": {
@@ -742,12 +1179,12 @@
           "es": "¿Qué es enGo y en qué se diferencia de un producto de casa inteligente convencional?"
         },
         "a": {
-          "zh": "enGo 把住家、大樓、照護據點與店面的日常管理放進同一套系統，藏在您已經有的設備與流程後面。重點不是裝置，而是每天少跑幾趟、少填幾張表。住家（enGo HMS）、照護（enGo Care）與商城（enGo Shop）已在使用；大樓管理平台接受試點；系統整合依專案評估。",
-          "zhCN": "enGo 把住家、大楼、照护据点与店面的日常管理放进同一套系统，藏在您已经有的设备与流程后面。重点不是设备，而是每天少跑几趟、少填几张表。住家（enGo HMS）、照护（enGo Care）与商城（enGo Shop）已在使用；大楼管理平台接受试点；系统集成依项目评估。",
-          "en": "enGo puts the day-to-day running of homes, buildings, care sites and shops into one system that sits behind the equipment and routines you already have. The point is not the devices but fewer trips and fewer forms each day. Home (enGo HMS), Care (enGo Care) and the store (enGo Shop) are in use today; the building management platform is accepting pilot sites; system integration is assessed per project.",
-          "ja": "enGo は、住まい、ビル、ケア拠点、店舗の日々の管理を一つのシステムにまとめます。すでにお使いの設備や業務の裏側で動きます。大切なのは機器そのものではなく、毎日の移動や記入する帳票を減らすことです。住まい（enGo HMS）、ケア（enGo Care）、ストア（enGo Shop）はすでにご利用いただけます。ビル管理プラットフォームはパイロット導入を受け付けており、システム連携はプロジェクトごとに評価します。",
-          "fr": "enGo réunit la gestion quotidienne des logements, des immeubles, des sites de soins et des commerces dans un seul système, placé en arrière-plan des équipements et des habitudes de travail que vous avez déjà. L’essentiel n’est pas l’appareil, mais de réduire chaque jour les déplacements et les formulaires à remplir. Le logement (enGo HMS), les soins (enGo Care) et la boutique (enGo Shop) sont déjà en service ; la plateforme de gestion d’immeubles accepte des sites pilotes ; l’intégration de systèmes est évaluée projet par projet.",
-          "es": "enGo reúne la gestión diaria de hogares, edificios, centros de cuidado y comercios en un solo sistema que funciona detrás de los equipos y procesos que usted ya tiene. Lo importante no son los dispositivos, sino reducir cada día los traslados y los formularios por llenar. Hogar (enGo HMS), cuidado (enGo Care) y tienda (enGo Shop) ya están en uso; la plataforma de administración de edificios acepta sitios piloto; la integración de sistemas se evalúa proyecto por proyecto."
+          "zh": "enGo 把住家、大樓、照護據點與店面的日常管理放進同一套系統，藏在您已經有的設備與流程後面。重點不是裝置，而是每天少跑幾趟、少填幾張表。住家（enGo HMS）與商城（enGo Shop）已在使用；照護（enGo Care）日照管理由客戶試用中；大樓管理平台接受試點；系統整合依專案評估。",
+          "zhCN": "enGo 把住家、大楼、照护据点与店面的日常管理放进同一套系统，藏在您已经有的设备与流程后面。重点不是设备，而是每天少跑几趟、少填几张表。住家（enGo HMS）与商城（enGo Shop）已在使用；照护（enGo Care）日照管理由客户试用中；大楼管理平台接受试点；系统集成依项目评估。",
+          "en": "enGo puts the day-to-day running of homes, buildings, care sites and shops into one system that sits behind the equipment and routines you already have. The point is not the devices but fewer trips and fewer forms each day. Home (enGo HMS) and the store (enGo Shop) are in use today; day-care management (enGo Care) is in customer trial; the building management platform is accepting pilot sites; system integration is assessed per project.",
+          "ja": "enGo は、住まい、ビル、ケア拠点、店舗の日々の管理を一つのシステムにまとめます。すでにお使いの設備や業務の裏側で動きます。大切なのは機器そのものではなく、毎日の移動や記入する帳票を減らすことです。住まい（enGo HMS）とストア（enGo Shop）はすでにご利用いただけます。ケア（enGo Care）のデイケア管理はお客様による試用中です。ビル管理プラットフォームはパイロット導入を受け付けており、システム連携はプロジェクトごとに評価します。",
+          "fr": "enGo réunit la gestion quotidienne des logements, des immeubles, des sites de soins et des commerces dans un seul système, placé en arrière-plan des équipements et des habitudes de travail que vous avez déjà. L’essentiel n’est pas l’appareil, mais de réduire chaque jour les déplacements et les formulaires à remplir. Le logement (enGo HMS) et la boutique (enGo Shop) sont déjà en service ; la gestion d’accueil de jour (enGo Care) est en essai chez des clients ; la plateforme de gestion d’immeubles accepte des sites pilotes ; l’intégration de systèmes est évaluée projet par projet.",
+          "es": "enGo reúne la gestión diaria de hogares, edificios, centros de cuidado y comercios en un solo sistema que funciona detrás de los equipos y procesos que usted ya tiene. Lo importante no son los dispositivos, sino reducir cada día los traslados y los formularios por llenar. Hogar (enGo HMS) y tienda (enGo Shop) ya están en uso; la gestión de centros de día (enGo Care) está en prueba con clientes; la plataforma de administración de edificios acepta sitios piloto; la integración de sistemas se evalúa proyecto por proyecto."
         }
       },
       {
@@ -902,12 +1339,12 @@
           "es": "¿Pueden los desarrolladores incluir enGo en un nuevo desarrollo?"
         },
         "a": {
-          "zh": "可以，依專案規劃。已有建案在交屋時一併導入 enGo，詳情可參考案例分享。",
-          "zhCN": "可以，依项目规划。已有建案在交屋时一并导入 enGo，详情可参考案例分享。",
-          "en": "Yes, planned per project. Developments have already handed over homes with enGo installed; see the case studies for details.",
-          "ja": "はい。プロジェクトごとに計画します。すでに、enGo を導入した状態で住戸を引き渡した物件があります。詳細は事例紹介をご覧ください。",
-          "fr": "Oui, selon une planification propre à chaque projet. Des programmes ont déjà livré des logements équipés d’enGo ; consultez les études de cas pour plus de détails.",
-          "es": "Sí, con planeación por proyecto. Ya hay desarrollos que entregaron viviendas con enGo instalado; consulte los casos de estudio para más detalles."
+          "zh": "可以，依專案規劃。已有建案在交屋時一併導入 enGo 住家系統（enGo HMS），詳情可參考案例分享。",
+          "zhCN": "可以，依项目规划。已有建案在交屋时一并导入 enGo 住家系统（enGo HMS），详情可参考案例分享。",
+          "en": "Yes, planned per project. Developments have already handed over homes with the enGo home system (enGo HMS) installed; see the case studies for details.",
+          "ja": "はい。プロジェクトごとに計画します。すでに、enGo の住まいシステム（enGo HMS）を導入した状態で住戸を引き渡した物件があります。詳細は事例紹介をご覧ください。",
+          "fr": "Oui, selon une planification propre à chaque projet. Des programmes ont déjà livré des logements équipés du système domestique enGo (enGo HMS) ; consultez les études de cas pour plus de détails.",
+          "es": "Sí, con planeación por proyecto. Ya hay desarrollos que entregaron viviendas con el sistema de hogar enGo (enGo HMS) instalado; consulte los casos de estudio para más detalles."
         }
       },
       {

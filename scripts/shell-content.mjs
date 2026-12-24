@@ -178,6 +178,8 @@ export function shellContentFor(route, L) {
           items: s.points.map((p) => `${pickL(p, L)} (${status(p.status)})`)
         },
         s.products && s.products.length ? { h2: pickL(page.productsTitle, L), items: s.products.map((p) => pickL(p, L)) } : null,
+        // the "a day with it" walkthrough (solutions depth 2026-12-24): each step as title: body
+        s.walk ? { h2: pickL(s.walk.title, L), items: s.walk.steps.map((st) => `${pickL(st.title, L)}: ${pickL(st.body, L)}`) } : null,
         { h2: pickL(page.askTitle, L), items: [pickL(page.askLede, L)] },
         qaBlock(solutionsData.qa.items.filter((q) => q.area === s.id), L),
         {
