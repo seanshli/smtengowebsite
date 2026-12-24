@@ -106,7 +106,7 @@ describe('ja / fr / es data strings are translated, not copies of the English va
     const FILES = ['cases', 'howto', 'knowledge_base', 'faqs', 'news']
     // Proper nouns (project, partner and product names) that are written the same way in every language.
     const SAME_AS_EN = new Set([
-        'Aiox AI Smart Water Purifier', 'Lihpao Life Science', 'Taya Kitchen', 'Heye Woodwork', 'enGo AI Smart Hub', 'enGo Control Tablet'
+        'Aiox AI Smart Water Purifier', 'Lihpao Life Science', 'Taya Kitchen', 'Heye Woodwork', 'Hung Sheng Construction', 'Hung Sheng Xin', 'Chang Yi Nan Qing Shan', 'Tainan: Chang Yi Nan Qing Shan', 'enGo AI Smart Hub', 'enGo Control Tablet'
     ])
     const englishWords = (s: string) => s.split(/\s+/).filter((w) => /[a-z]{2}/.test(w)).length
     it.each(FILES)('%s.json', (name) => {

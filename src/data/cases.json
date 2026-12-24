@@ -5376,12 +5376,12 @@
     {
         "id": 25,
         "title": {
-            "zh": "新北汐止 大型住宅社區建案",
-            "zhCN": "新北汐止 大型住宅社区建案",
-            "en": "Xizhi, New Taipei: large residential development",
-            "ja": "新北 汐止 大規模分譲住宅プロジェクト",
-            "fr": "Xizhi, Nouveau Taipei : grand programme résidentiel",
-            "es": "Xizhi, Nuevo Taipéi: gran desarrollo residencial"
+            "zh": "新北汐止 宏盛建設「宏盛心」",
+            "zhCN": "新北汐止 宏盛建设「宏盛心」",
+            "en": "Xizhi, New Taipei: Hung Sheng Xin by Hung Sheng Construction",
+            "ja": "新北 汐止 宏盛建設「宏盛心」",
+            "fr": "Xizhi, Nouveau Taipei : Hung Sheng Xin, de Hung Sheng Construction",
+            "es": "Xizhi, Nuevo Taipéi: Hung Sheng Xin, de Hung Sheng Construction"
         },
         "category": {
             "zh": "建案",
@@ -5430,14 +5430,50 @@
         },
         "details": {
             "intro": {
-                "zh": "enGo 與全屋裝修合作夥伴一同進駐新北汐止的一處大型住宅社區建案。",
-                "zhCN": "enGo 与全屋装修合作伙伴一同进驻新北汐止的一处大型住宅社区建案。",
-                "en": "enGo and a whole-home interiors partner joined a large residential development in Xizhi, New Taipei.",
-                "ja": "enGo は全面リフォームのパートナーとともに、新北・汐止の大規模分譲住宅プロジェクトに参画しました。",
-                "fr": "enGo et un partenaire de rénovation intégrale ont rejoint un grand programme résidentiel à Xizhi (Nouveau Taipei).",
-                "es": "enGo y un socio de remodelación integral se sumaron a un gran desarrollo residencial en Xizhi, Nuevo Taipéi."
+                "zh": "enGo 與全屋裝修合作夥伴一同進駐宏盛建設在新北汐止的大型住宅社區「宏盛心」。",
+                "zhCN": "enGo 与全屋装修合作伙伴一同进驻宏盛建设在新北汐止的大型住宅社区「宏盛心」。",
+                "en": "enGo and a whole-home interiors partner joined Hung Sheng Xin, a large residential development by Hung Sheng Construction in Xizhi, New Taipei.",
+                "ja": "enGo は全面リフォームのパートナーとともに、宏盛建設による新北・汐止の大規模分譲住宅「宏盛心」に参画しました。",
+                "fr": "enGo et un partenaire de rénovation intégrale ont rejoint Hung Sheng Xin, un grand programme résidentiel de Hung Sheng Construction à Xizhi (Nouveau Taipei).",
+                "es": "enGo y un socio de remodelación integral se sumaron a Hung Sheng Xin, un gran desarrollo residencial de Hung Sheng Construction en Xizhi, Nuevo Taipéi."
             },
             "basic_info": [
+                {
+                    "label": {
+                        "zh": "建設公司",
+                        "zhCN": "建设公司",
+                        "en": "Developer",
+                        "ja": "デベロッパー",
+                        "fr": "Promoteur",
+                        "es": "Desarrolladora"
+                    },
+                    "value": {
+                        "zh": "宏盛建設",
+                        "zhCN": "宏盛建设",
+                        "en": "Hung Sheng Construction",
+                        "ja": "宏盛建設",
+                        "fr": "Hung Sheng Construction",
+                        "es": "Hung Sheng Construction"
+                    }
+                },
+                {
+                    "label": {
+                        "zh": "建案",
+                        "zhCN": "建案",
+                        "en": "Development",
+                        "ja": "物件名",
+                        "fr": "Programme",
+                        "es": "Desarrollo"
+                    },
+                    "value": {
+                        "zh": "宏盛心",
+                        "zhCN": "宏盛心",
+                        "en": "Hung Sheng Xin",
+                        "ja": "宏盛心",
+                        "fr": "Hung Sheng Xin",
+                        "es": "Hung Sheng Xin"
+                    }
+                },
                 {
                     "label": {
                         "zh": "地區",
@@ -5480,12 +5516,12 @@
     {
         "id": 26,
         "title": {
-            "zh": "台南 住宅建案",
-            "zhCN": "台南 住宅建案",
-            "en": "Tainan: residential development",
-            "ja": "台南 分譲住宅プロジェクト",
-            "fr": "Tainan : programme résidentiel",
-            "es": "Tainan: desarrollo residencial"
+            "zh": "台南 昌益南青山",
+            "zhCN": "台南 昌益南青山",
+            "en": "Tainan: Chang Yi Nan Qing Shan",
+            "ja": "台南 昌益南青山",
+            "fr": "Tainan : Chang Yi Nan Qing Shan",
+            "es": "Tainan: Chang Yi Nan Qing Shan"
         },
         "category": {
             "zh": "建案",
@@ -5522,14 +5558,32 @@
         "image": "/images/cases/26/cover.jpg",
         "details": {
             "intro": {
-                "zh": "enGo 與全屋裝修合作夥伴一同進駐台南的一處住宅建案，提供建案智慧宅整合。",
-                "zhCN": "enGo 与全屋装修合作伙伴一同进驻台南的一处住宅建案，提供建案智慧宅集成。",
-                "en": "enGo and a whole-home interiors partner joined a residential development in Tainan, providing smart home integration for the development.",
-                "ja": "enGo は全面リフォームのパートナーとともに台南の分譲住宅プロジェクトに参画し、物件のスマートホーム統合を担当しました。",
-                "fr": "enGo et un partenaire de rénovation intégrale ont rejoint un programme résidentiel à Tainan, pour lequel ils assurent l'intégration de maison connectée.",
-                "es": "enGo y un socio de remodelación integral se sumaron a un desarrollo residencial en Tainan, al que aportan la integración de hogar inteligente."
+                "zh": "enGo 與全屋裝修合作夥伴一同進駐台南建案「昌益南青山」，提供建案智慧宅整合。",
+                "zhCN": "enGo 与全屋装修合作伙伴一同进驻台南建案「昌益南青山」，提供建案智慧宅集成。",
+                "en": "enGo and a whole-home interiors partner joined Chang Yi Nan Qing Shan, a residential development in Tainan, providing smart home integration for the development.",
+                "ja": "enGo は全面リフォームのパートナーとともに台南の分譲住宅「昌益南青山」に参画し、物件のスマートホーム統合を担当しました。",
+                "fr": "enGo et un partenaire de rénovation intégrale ont rejoint Chang Yi Nan Qing Shan, un programme résidentiel à Tainan, pour lequel ils assurent l'intégration de maison connectée.",
+                "es": "enGo y un socio de remodelación integral se sumaron a Chang Yi Nan Qing Shan, un desarrollo residencial en Tainan, al que aportan la integración de hogar inteligente."
             },
             "basic_info": [
+                {
+                    "label": {
+                        "zh": "建案",
+                        "zhCN": "建案",
+                        "en": "Development",
+                        "ja": "物件名",
+                        "fr": "Programme",
+                        "es": "Desarrollo"
+                    },
+                    "value": {
+                        "zh": "昌益南青山",
+                        "zhCN": "昌益南青山",
+                        "en": "Chang Yi Nan Qing Shan",
+                        "ja": "昌益南青山",
+                        "fr": "Chang Yi Nan Qing Shan",
+                        "es": "Chang Yi Nan Qing Shan"
+                    }
+                },
                 {
                     "label": {
                         "zh": "地區",
