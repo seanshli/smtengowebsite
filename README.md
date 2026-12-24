@@ -19,7 +19,7 @@ legal Center          `src/views/legal.vue` (public /legal) → `api/legal/ackno
                       documents are controlled (ENGO-LG-NNN, rev A.n, SHA-256) in `src/data/legal.json`; change them via `npm run legal:bump`, see `docs/LEGAL_DOCUMENT_REGISTER.md`
 scripts/              prerender-meta.mjs (per-route <head> shells), hash-password.mjs (admin passwords)
 public/               static assets, sitemap.xml, robots.txt, policy pages, product-feed.xml
-supabase_setup.sql    one-time schema; supabase_add_member_contact.sql is the follow-up migration
+supabase_setup.sql    one-time schema; the supabase_add_*.sql files are the follow-up migrations
 vercel.json           rewrites (prerendered routes + SPA fallback) and security headers
 ```
 
