@@ -5568,6 +5568,24 @@
             "basic_info": [
                 {
                     "label": {
+                        "zh": "建設公司",
+                        "zhCN": "建设公司",
+                        "en": "Developer",
+                        "ja": "デベロッパー",
+                        "fr": "Promoteur",
+                        "es": "Desarrolladora"
+                    },
+                    "value": {
+                        "zh": "昌益建設",
+                        "zhCN": "昌益建设",
+                        "en": "Chang Yi Construction",
+                        "ja": "昌益建設",
+                        "fr": "Chang Yi Construction",
+                        "es": "Chang Yi Construction"
+                    }
+                },
+                {
+                    "label": {
                         "zh": "建案",
                         "zhCN": "建案",
                         "en": "Development",
