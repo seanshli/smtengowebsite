@@ -51,7 +51,7 @@
 
     <section v-if="s.video" class="so-video" aria-labelledby="so-video-title">
       <h2 id="so-video-title" class="so-h2">{{ lt(data.page.videoTitle) }}</h2>
-      <VideoEmbed :id="s.video.id" :title="lt(s.video.title)" :caption="lt(s.video.title)" :track="'solution:' + s.id" />
+      <VideoEmbed :id="s.video.id" :title="lt(s.video.title)" :caption="lt(s.video.note || s.video.title)" :track="'solution:' + s.id" />
     </section>
 
     <DeskQa :area="s.id" />
