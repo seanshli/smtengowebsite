@@ -106,7 +106,7 @@ describe('ja / fr / es data strings are translated, not copies of the English va
     const FILES = ['cases', 'howto', 'knowledge_base', 'faqs', 'news']
     // Proper nouns (project, partner and product names) that are written the same way in every language.
     const SAME_AS_EN = new Set([
-        'Aiox AI Smart Water Purifier', 'Lihpao Life Science', 'Taya Kitchen', 'He-Ye Wood', 'enGo AI Smart Hub', 'enGo Control Tablet'
+        'Aiox AI Smart Water Purifier', 'Lihpao Life Science', 'Taya Kitchen', 'Heye Woodwork', 'enGo AI Smart Hub', 'enGo Control Tablet'
     ])
     const englishWords = (s: string) => s.split(/\s+/).filter((w) => /[a-z]{2}/.test(w)).length
     it.each(FILES)('%s.json', (name) => {
@@ -211,5 +211,14 @@ describe('knowledge-base video titles are shown in the visitor\'s language', () 
             expect(v.titles.en, v.title).toBeTruthy()
             expect(ENGLISH_NAMES.reduce((a, w) => a.split(w).join(''), v.titles.en), v.title).not.toMatch(CJK)
         }
+    })
+})
+
+describe('partner names use one English spelling (2026-12-24)', () => {
+    // 大雅 spells itself Taya (tayakitchen.com.tw): 大雅全屋裝修 = Taya Full-Home Renovation, 大雅廚具 = Taya Kitchen.
+    // 合野木業 = Heye Woodwork.
+    const OLD = /Daya |He-Ye|Heye Woodworks|Whole-Home Interiors|Cuisine Taya|Bois He/
+    it.each(['src/data/faqs.json', 'src/data/news.json', 'src/data/tutorials.json', 'src/data/knowledge_base.json', 'src/data/cases.json', 'src/views/ecosystem.vue'])('%s', (file) => {
+        expect(readFileSync(resolve(__dirname, '../..', file), 'utf-8')).not.toMatch(OLD)
     })
 })
