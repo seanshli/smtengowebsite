@@ -11,26 +11,11 @@
           <router-link :to="{ path: '/', hash: '#news' }">{{ $t('newsTitle') }}</router-link>
         </div>
       </div>
-      <div class="dropdown">
-        <router-link to="/brand" class="dropdown-trigger" data-track="nav:about">{{ $t('aboutTitle') }}</router-link>
-        <div class="dropdown-content">
-          <router-link to="/brand">{{ $t('brand.brandStoryTitle') }}</router-link>
-          <router-link to="/core">{{ $t('coreValueTitle') }}</router-link>
-          <router-link to="/mission">{{ $t('missionTitle') }}</router-link>
-          <router-link to="/team">{{ $t('teamTitle') }}</router-link>
-          <!--<router-link to="/vision">{{ $t('visionTitle') }}</router-link>-->
-          <router-link to="/ecosystem">{{ $t('ecosystemTitle') }}</router-link>
-        </div>
-      </div>
+      <!-- 關於 enGo: a panel with a picture of each chapter (about facelift 2026-12-24) -->
+      <NavPanel :trigger="{ to: '/brand', label: $t('aboutTitle'), track: 'nav:about' }" :items="aboutItems" :sample-label="sampleLabel" />
 
       <!-- 解決方案 is the main entry (Sean 2026-11-24): visitors pick their area first; products sit under it. -->
-      <div class="dropdown">
-        <router-link to="/solutions/home" class="dropdown-trigger" data-track="nav:solutions">{{ lt(sol.nav.title) }}</router-link>
-        <div class="dropdown-content">
-          <router-link v-for="s in sol.solutions" :key="s.id" :to="`/solutions/${s.id}`">{{ lt(s.area) }}<template v-if="s.product"> · {{ s.product }}</template></router-link>
-          <router-link to="/product">{{ lt(sol.nav.products) }}</router-link>
-        </div>
-      </div>
+      <NavPanel :trigger="{ to: '/solutions/home', label: lt(sol.nav.title), track: 'nav:solutions' }" :items="solutionItems" :sample-label="sampleLabel" />
       <router-link to="/packages" data-track="nav:packages">{{ $t('product.packages.tag') }}</router-link>
       
       <a :href="shopUrl" target="_blank" rel="noopener" @click.prevent="toMall" data-track="nav:mall">{{ $t('mallTitle') }}</a>
@@ -129,7 +114,8 @@
   </div>
 </template>
 <script lang="ts">
-import { defineComponent, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, defineComponent, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { changeLocale, type LanguageType, i18n } from '../i18n'
 import { openShop, SHOP_URL } from '@/utils/shopUrl'
@@ -137,12 +123,40 @@ import { pushUnlocalized } from '@/router'
 import solutionsData from '@/data/solutions.json'
 import { useLocaleText } from '@/composables/useLocaleText'
 import { planLanguageSwitch } from '@/utils/localePaths'
+import { aboutChapters } from '@/data/aboutChapters'
+import NavPanel from '@/components/NavPanel.vue'
 
 export default defineComponent({
   name: 'Header',
+  components: { NavPanel },
   setup() {
     const { lt } = useLocaleText()
+    const { t } = useI18n()
     const sol = solutionsData as any
+
+    // The two header panels: every item carries a picture (photographs; 示意 ones are tagged).
+    const sampleLabel = computed(() => lt(sol.hero.sample))
+    const aboutItems = computed(() =>
+      aboutChapters.map((c) => ({ to: c.to, title: t(c.titleKey), lead: c.leadKey ? t(c.leadKey) : lt(c.lead), image: c.image, portraits: c.portraits }))
+    )
+    const building = (name: string) => ({
+      src: `/images/building/${name}-900.webp`,
+      srcset: `/images/building/${name}-900.webp 900w, /images/building/${name}-1600.webp 1600w`,
+      sample: true
+    })
+    const solutionItems = computed(() => [
+      ...sol.solutions.map((s: any) => ({
+        to: `/solutions/${s.id}`,
+        title: s.product ? `${lt(s.area)} · ${s.product}` : lt(s.area),
+        lead: String(lt(s.title)).replace(/\s*\n\s*/g, ''),
+        image: building(s.image || 'hero-building-dusk')
+      })),
+      {
+        to: '/product',
+        title: lt(sol.nav.products),
+        image: { src: '/images/screens/01-home-tablet-1000.webp' }
+      }
+    ])
     const selectedLanguage = ref<LanguageType>(i18n.global.locale.value || 'zh')
     const router = useRouter()
 
@@ -190,6 +204,9 @@ export default defineComponent({
     const toggleMenu = () => setMenu(!open.value)
     // A tap on a menu link navigates: close the drawer so the new page is visible.
     router.afterEach(() => {
+      // a header menu opened by keyboard focus would otherwise stay open on the new page
+      const el = document.activeElement as HTMLElement | null
+      if (el && el.closest('.menu-container .dropdown')) el.blur()
       if (open.value) {
         open.value = false
         document.documentElement.classList.remove('menu-open')
@@ -253,6 +270,9 @@ export default defineComponent({
       selectedLanguage,
       lt,
       sol,
+      sampleLabel,
+      aboutItems,
+      solutionItems,
       shopUrl: SHOP_URL,
       languages,
       open,
