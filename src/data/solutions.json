@@ -276,6 +276,20 @@
             "screen": "/images/howto/reservation/02-book.png"
           }
         ]
+      },
+      "cases": {
+        "title": {
+          "zh": "住家案例",
+          "zhCN": "住家案例",
+          "en": "Homes with enGo",
+          "ja": "住宅の事例",
+          "fr": "Logements avec enGo",
+          "es": "Viviendas con enGo"
+        },
+        "ids": [
+          5,
+          20
+        ]
       }
     },
     {
@@ -687,6 +701,29 @@
             "status": "pilot"
           }
         ]
+      },
+      "cases": {
+        "title": {
+          "zh": "合作建案",
+          "zhCN": "合作建案",
+          "en": "Developments with enGo",
+          "ja": "enGo が参加する建築プロジェクト",
+          "fr": "Programmes immobiliers avec enGo",
+          "es": "Desarrollos con enGo"
+        },
+        "note": {
+          "zh": "enGo 攜手大雅全屋裝修進駐這兩個建案，負責住家端的智慧整合；給管委會與物業的管理平台目前接受試點。",
+          "zhCN": "enGo 携手大雅全屋装修进驻这两个建案，负责住家端的智能整合；给管委会与物业的管理平台目前接受试点。",
+          "en": "enGo works with Taya Full-Home Renovation in these two developments, on the smart systems inside the homes. The management platform for committees and property managers is accepting pilot sites.",
+          "ja": "この2つの建築プロジェクトでは、enGo が大雅（Taya）全屋リフォームと協力し、住戸内のスマート化を担当しています。管理組合・管理会社向けの管理プラットフォームは、現在パイロット導入を受け付けています。",
+          "fr": "Dans ces deux programmes, enGo travaille avec Taya Full-Home Renovation sur les systèmes connectés à l’intérieur des logements. La plateforme de gestion pour les conseils de copropriété et les gestionnaires accueille actuellement des sites pilotes.",
+          "es": "En estos dos desarrollos, enGo trabaja con Taya Full-Home Renovation en los sistemas inteligentes dentro de las viviendas. La plataforma de gestión para comités y administradores acepta actualmente sitios piloto."
+        },
+        "ids": [
+          25,
+          26
+        ],
+        "sample": true
       }
     },
     {
@@ -1142,22 +1179,6 @@
       "fr": "Questions fréquentes avant de démarrer",
       "es": "Preguntas frecuentes antes de comenzar"
     },
-    "all": {
-      "zh": "全部",
-      "zhCN": "全部",
-      "en": "All",
-      "ja": "すべて",
-      "fr": "Tout",
-      "es": "Todas"
-    },
-    "general": {
-      "zh": "一般",
-      "zhCN": "一般",
-      "en": "General",
-      "ja": "一般",
-      "fr": "Général",
-      "es": "General"
-    },
     "moreTitle": {
       "zh": "沒看到您的問題？",
       "zhCN": "没看到您的问题？",
@@ -1515,7 +1536,15 @@
           "es": "Se evalúa proyecto por proyecto. Primero conocemos cómo funcionan sus sistemas y procesos y después planeamos cómo y hasta dónde conectarlos; actualmente, los datos de productos pueden importarse a la tienda por lotes mediante CSV."
         }
       }
-    ]
+    ],
+    "byArea": {
+      "zh": "各方案的常見問題",
+      "zhCN": "各方案的常见问题",
+      "en": "Questions by solution",
+      "ja": "ソリューション別のよくある質問",
+      "fr": "Questions par solution",
+      "es": "Preguntas por solución"
+    }
   },
   "ask": {
     "title": {

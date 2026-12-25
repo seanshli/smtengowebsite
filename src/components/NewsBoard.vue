@@ -12,7 +12,7 @@
             <figcaption>{{ lt(sample) }}</figcaption>
           </figure>
           <div class="nb-text">
-            <h3 class="nb-h">{{ lt(cur.title) }}</h3>
+            <h3 ref="leadTitle" class="nb-h" tabindex="-1">{{ lt(cur.title) }}</h3>
             <p class="nb-meta">
               <time :datetime="cur.date">{{ fmt(cur.date) }}</time>
               <span v-if="areaOf(cur)" class="nb-area"><span class="nb-swatch" :class="'tone-' + areaOf(cur).tone" aria-hidden="true"></span>{{ lt(areaOf(cur).area) }}</span>
@@ -38,7 +38,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 import news from '@/data/news.json'
 import solutions from '@/data/solutions.json'
 import { useLocaleText } from '@/composables/useLocaleText'
@@ -54,12 +54,15 @@ const curId = ref<number>(items[0]?.id)
 const cur = computed(() => items.find((x) => x.id === curId.value) || items[0])
 const fmt = (d: string) => d.replace(/-/g, '.')
 const leadBox = ref<HTMLElement | null>(null)
-const pick = (id: number) => {
+const leadTitle = ref<HTMLElement | null>(null)
+const pick = async (id: number) => {
   curId.value = id
   trackEvent('news_open', { id })
   // Phones stack the list under the pinned notice: bring the notice that just opened into view.
   if (typeof window !== 'undefined' && window.matchMedia('(max-width: 900px)').matches) {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    await nextTick()
+    leadTitle.value?.focus({ preventScroll: true }) // the tapped row is hidden now; keep the reading position
     leadBox.value?.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' })
   }
 }
@@ -86,6 +89,7 @@ $action: #c94f12;
   figcaption { position: absolute; left: 12px; bottom: 10px; padding: 2px 8px; border-radius: 999px; background: rgba(0, 0, 0, .55); font-size: .8125rem; color: #fff; }
 }
 .nb-text { padding: clamp(20px, 3vw, 32px); }
+.nb-h:focus { outline: none; }
 .nb-h { margin: 0; color: inherit; letter-spacing: 0; font-size: var(--fs-h3); font-weight: 600; line-height: 1.35; text-wrap: balance; }
 .nb-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 12px 0 0; font-size: .9rem; font-weight: 600; color: $muted; font-variant-numeric: tabular-nums; }
 .nb-area { display: inline-flex; align-items: center; gap: 8px; }
@@ -119,5 +123,7 @@ $action: #c94f12;
 
 @media (max-width: 900px) {
   .nb-board { grid-template-columns: 1fr; }
+  // Stacked, the open notice would be followed by its own title: list only the others.
+  .nb-list li:has(.nb-row[aria-pressed='true']) { display: none; }
 }
 </style>

@@ -159,7 +159,7 @@ export function shellContentFor(route, L) {
         { h2: T.bmsTitle, items: [T.bmsSub, ...T.bmsItems] },
         { h2: T.proofTitle, items: [T.showroomTitle] },
         { h2: tKey(L, 'newsTitle') },
-        qaBlock(solutionsData.qa.items, L),
+        qaBlock(solutionsData.qa.items.filter((q) => q.area === 'general'), L),
         { h2: T.ctaTitle, items: [T.ctaSub] }
       ].filter((s) => s.h2)
     }
@@ -180,6 +180,12 @@ export function shellContentFor(route, L) {
         s.products && s.products.length ? { h2: pickL(page.productsTitle, L), items: s.products.map((p) => pickL(p, L)) } : null,
         // the "a day with it" walkthrough (solutions depth 2026-12-24): each step as title: body
         s.walk ? { h2: pickL(s.walk.title, L), items: s.walk.steps.map((st) => `${pickL(st.title, L)}: ${pickL(st.body, L)}`) } : null,
+        // the page's real projects: named developments, or homes by location and layout
+        s.cases ? {
+          h2: pickL(s.cases.title, L),
+          p: s.cases.note ? pickL(s.cases.note, L) : undefined,
+          links: s.cases.ids.map((id) => CASES.find((c) => c.id === id)).map((c) => ({ href: `${LANG_PREFIX[L]}/cases/${c.id}`, text: pickL(c.title, L) }))
+        } : null,
         { h2: pickL(page.askTitle, L), items: [pickL(page.askLede, L)] },
         qaBlock(solutionsData.qa.items.filter((q) => q.area === s.id), L),
         {

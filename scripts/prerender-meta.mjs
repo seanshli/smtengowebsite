@@ -283,7 +283,7 @@ export function jsonLdFor(route, lang) {
   // The same questions are visible on those pages, as FAQPage markup requires.
   if (route === '/' || route.startsWith('/solutions/')) {
     const area = route === '/' ? null : route.slice('/solutions/'.length)
-    const items = QA_ITEMS.filter((q) => !area || q.area === area)
+    const items = QA_ITEMS.filter((q) => q.area === (area || 'general'))
     if (items.length) blocks.push({
       '@context': 'https://schema.org', '@type': 'FAQPage',
       mainEntity: items.map((q) => ({
