@@ -23,6 +23,16 @@
             "permanent": true
         },
         {
+            "source": "/zh-hans/",
+            "destination": "/zh-cn",
+            "permanent": true
+        },
+        {
+            "source": "/zh/",
+            "destination": "/",
+            "permanent": true
+        },
+        {
             "source": "/zh-hans",
             "destination": "/zh-cn",
             "permanent": true

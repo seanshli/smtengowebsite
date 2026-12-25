@@ -290,6 +290,14 @@
           5,
           20
         ]
+      },
+      "seoTitle": {
+        "zh": "智慧家庭系統：平板、App 與社區服務 | enGo HMS",
+        "zhCN": "智能家居系统：平板、App 与社区服务 | enGo HMS",
+        "en": "Smart Home System: Tablet, App & Community | enGo HMS",
+        "ja": "スマートホーム：タブレット、アプリ、コミュニティ | enGo HMS",
+        "fr": "Maison connectée : tablette, application et résidence | enGo HMS",
+        "es": "Hogar inteligente: tableta, app y comunidad | enGo HMS"
       }
     },
     {
@@ -500,6 +508,14 @@
             }
           }
         ]
+      },
+      "seoTitle": {
+        "zh": "日照與長照據點管理（接受試點）| enGo Care",
+        "zhCN": "日照与长照据点管理（接受试点）| enGo Care",
+        "en": "Day-Care & Long-Term Care Centre Software (pilot) | enGo Care",
+        "ja": "デイサービス・介護拠点の管理（パイロット受付中）| enGo Care",
+        "fr": "Gestion de centres d’accueil de jour et de soins (pilote) | enGo Care",
+        "es": "Gestión de centros de día y de cuidados (piloto) | enGo Care"
       }
     },
     {
@@ -724,6 +740,14 @@
           26
         ],
         "sample": true
+      },
+      "seoTitle": {
+        "zh": "社區物業管理系統與建商智慧宅（接受試點）| enGo BMS",
+        "zhCN": "社区物业管理系统与建商智能住宅（接受试点）| enGo BMS",
+        "en": "Property Management & Smart Homes for Developers (pilot) | enGo BMS",
+        "ja": "マンション管理システムと開発会社向けスマートホーム（パイロット受付中）| enGo BMS",
+        "fr": "Gestion de copropriété et logements connectés pour promoteurs (pilote) | enGo BMS",
+        "es": "Gestión de comunidades y viviendas inteligentes para promotores (piloto) | enGo BMS"
       }
     },
     {
@@ -939,6 +963,14 @@
             "status": "pilot"
           }
         ]
+      },
+      "seoTitle": {
+        "zh": "社區團購與多商家線上商城 | enGo Shop 解決方案",
+        "zhCN": "社区团购与多商家线上商城 | enGo Shop 解决方案",
+        "en": "Group Buying & Multi-Merchant Online Store | enGo Shop",
+        "ja": "地域の共同購入と複数店舗のオンラインストア | enGo Shop",
+        "fr": "Achats groupés et boutique multi-marchands | enGo Shop",
+        "es": "Compras en grupo y tienda multicomercio | enGo Shop"
       }
     },
     {
@@ -1009,7 +1041,15 @@
         }
       ],
       "products": [],
-      "interest": "integration"
+      "interest": "integration",
+      "seoTitle": {
+        "zh": "智慧建築系統整合，依專案規劃 | enGo 解決方案",
+        "zhCN": "智能建筑系统集成，依项目规划 | enGo 解决方案",
+        "en": "Smart Building System Integration, per Project | enGo Solutions",
+        "ja": "スマートビルのシステム連携（案件ごとに計画）| enGo",
+        "fr": "Intégration de systèmes pour bâtiments, par projet | enGo",
+        "es": "Integración de sistemas para edificios, por proyecto | enGo"
+      }
     }
   ],
   "statusLabel": {

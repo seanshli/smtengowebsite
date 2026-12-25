@@ -39,12 +39,13 @@ export const tKey = (L, key) => {
 
 // ── a view's inline COPY / tx() strings ─────────────────────────────────────────────────────
 const unescapeJs = (s) => s.replace(/\\(['"\\])/g, '$1').replace(/\\n/g, '\n')
-/** Evaluate `const <name> ... = { ... }` out of a .vue file (plain data literals only). */
-export function readVueConst(file, name) {
+/** Evaluate `const <name> ... = { ... }` (or `[ ... ]`) out of a .vue file (plain data literals only). */
+export function readVueConst(file, name, open = '{', context = {}) {
+  const close = open === '[' ? ']' : '}'
   const src = readText(file)
-  const start = src.search(new RegExp(`const ${name}\\b[^=\\n]*=\\s*\\{`))
+  const start = src.search(new RegExp(`const ${name}\\b[^=\\n]*=\\s*\\${open}`))
   if (start < 0) throw new Error(`[shell-content] const ${name} not found in ${file}`)
-  let i = src.indexOf('{', src.indexOf('=', start))
+  let i = src.indexOf(open, src.indexOf('=', start))
   const begin = i
   let depth = 0
   let quote = ''
@@ -52,10 +53,10 @@ export function readVueConst(file, name) {
     const c = src[i]
     if (quote) { if (c === '\\') i++; else if (c === quote) quote = ''; continue }
     if (c === "'" || c === '"' || c === '`') { quote = c; continue }
-    if (c === '{') depth++
-    if (c === '}' && --depth === 0) break
+    if (c === open) depth++
+    if (c === close && --depth === 0) break
   }
-  return runInNewContext(`(${src.slice(begin, i + 1)})`, {})
+  return runInNewContext(`(${src.slice(begin, i + 1)})`, context)
 }
 /** The first tx('zh','zhCN','en', …) call after the page's <h1> (its lede). */
 export function ledeTx(file, L) {
@@ -76,6 +77,43 @@ const UNKNOWN = /^(待定|未定|TBD|À déterminer|À définir|Por definir)$/
 // Same fallback chain as pickField() in src/composables/useLocaleText.ts, for the three URL locales.
 export const pickL = (o, L) => (!o ? '' : L === 'zhCN' ? (o.zhCN ?? o.zh ?? o.en ?? '') : L === 'en' ? (o.en ?? o.zh ?? '') : (o.zh ?? o.en ?? ''))
 const plain = (s) => String(s || '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\*\*/g, '').replace(/<[^>]+>/g, '').trim()
+
+/** Locale strings the About pages render with v-html: text only, line breaks as spaces. */
+const flat = (s) => plain(String(s || '').replace(/<br\s*\/?>/gi, ' ')).replace(/\s+/g, ' ')
+/** The body text of the About pages, in page order, so a reader without JavaScript gets more than the headline. */
+function aboutSections(route, L) {
+  const k = (key) => flat(tKey(L, key))
+  if (route === '/core') {
+    return [
+      { ps: [k('coreValueDescribe')] },
+      ...[1, 2, 3].map((n) => {
+        const raw = k('coreValue' + n)
+        const at = raw.indexOf(' - ')
+        return at > 0 ? { h2: raw.slice(0, at), ps: [raw.slice(at + 3)] } : { ps: [raw] }
+      }),
+      { ps: [k('coreValueConclusion')] }
+    ]
+  }
+  if (route === '/brand') return [{ ps: [1, 2, 3, 4, 5].map((n) => k('brand.paragraph' + n)) }]
+  if (route === '/mission') return [{ ps: [k('fiveValues'), k('fiveValues1'), k('fiveValues2'), k('fiveValues3'), k('missionConclusion')] }]
+  if (route === '/vision') {
+    return [
+      ...['sun', 'air', 'water', 'food', 'safety'].map((id) => ({ h2: k(`vision.${id}.title`), ps: [k(`vision.${id}.copy`)] })),
+      { ps: [k('vision.closing')], items: [1, 2, 3, 4, 5, 6, 7].map((n) => k('vision' + n)) }
+    ]
+  }
+  if (route === '/team') return readVueConst('src/views/team.vue', 'MEMBERS', '[').map((m) => ({ h2: pickL(m.name, L), ps: [pickL(m.role, L), pickL(m.story, L)] }))
+  if (route === '/enviro') return readVueConst('src/views/enviro.vue', 'PILLARS', '[', { ICONS: {} }).map((p) => ({ h2: pickL(p.title, L), ps: [pickL(p.copy, L)], items: pickL(p.points, L) }))
+  if (route === '/ecosystem') {
+    const named = (list, body) => list.flatMap((x) => [pickL(x, L), x[L + body]]).filter(Boolean)
+    const txt = { zh: ['五條產品線', '合作夥伴'], zhCN: ['五条产品线', '合作伙伴'], en: ['Five product lines', 'Partners'] }[L]
+    return [
+      { h2: txt[0], items: named(readVueConst('src/views/ecosystem.vue', 'LINES', '['), 'Body') },
+      { h2: txt[1], items: named(readVueConst('src/views/ecosystem.vue', 'PARTNERS', '['), 'Role') }
+    ]
+  }
+  return []
+}
 
 const PAGES = {
   '/core': { h1: 'coreValueTitle', lede: 'coreValueSubtitle' },
@@ -276,7 +314,7 @@ export function shellContentFor(route, L) {
   }
   const p = PAGES[route]
   if (!p) throw new Error(`[shell-content] no content mapping for ${route}`)
-  const sections = []
+  const sections = aboutSections(route, L)
   if (route === '/tutorial') {
     const modules = readJson('src/data/howto.json').modules || []
     sections.push({ h2: modules.length ? (L === 'en' ? 'How-to guides by feature' : L === 'zhCN' ? '操作指南（依功能模块）' : '操作指南（依功能模組）') : '', items: modules.map((m) => `${pickL(m.title, L)}: ${plain(pickL(m.summary, L))}`) })
@@ -284,5 +322,5 @@ export function shellContentFor(route, L) {
     const faqs = readJson('src/data/faqs.json').slice(0, 30)
     sections.push({ h2: tKey(L, 'faqTitle'), qa: faqs.map((f) => ({ q: plain(pickL(f.question, L)), a: plain(pickL(f.answer, L)) })) })
   }
-  return { h1: tKey(L, p.h1), lede: p.lede ? tKey(L, p.lede) : ledeTx(p.file, L), sections: sections.filter((s) => s.h2) }
+  return { h1: tKey(L, p.h1), lede: p.lede ? tKey(L, p.lede) : ledeTx(p.file, L), sections: sections.filter((s) => s.h2 || s.ps?.some(Boolean)) }
 }
