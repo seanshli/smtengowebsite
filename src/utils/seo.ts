@@ -70,7 +70,7 @@ export function useSeo() {
       ? caseMeta(kase, (o) => pickField(locale, o), t('seo.cases.title', 'enGo'), locale.startsWith('zh') || locale === 'ja' ? '、' : '; ')
       : null
     const title = sol
-      ? `${pickField(locale, sol.area)}${sol.product ? ' · ' + sol.product : ''} | enGo ${pickField(locale, solutionsData.page.crumb)}`
+      ? pickField(locale, sol.seoTitle)
       : caseMt ? caseMt[0] : t(titleKey, to.meta.title as string || 'enGo - 住家與社區合一的智慧生活系統')
     const description = sol
       ? pickField(locale, sol.lede)

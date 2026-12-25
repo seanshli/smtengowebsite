@@ -115,13 +115,12 @@ const plain = (s) => String(s || '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').rep
 const pickL = (o, L) => (o && (o[L] ?? o.zh ?? o.en)) || ''
 
 // Solution pages (facelift 2026-11-24): one shell per solution and locale, titled exactly as
-// src/utils/seo.ts titles them at runtime ("<area> · <product> | enGo <Solutions>"), described by the lede.
+// src/utils/seo.ts titles them at runtime (seoTitle in solutions.json), described by the lede.
 export const SOLUTIONS = readJson('src/data/solutions.json').solutions
 export const QA_ITEMS = readJson('src/data/solutions.json').qa.items
 const SOLUTIONS_CRUMB = readJson('src/data/solutions.json').page.crumb
-// "<area> · <product> | enGo <Solutions>": the suffix keeps zh and zhCN titles apart where the area is the
-// same characters in both scripts (住家), and takes a short title (系統整合 | enGo) past 15 characters.
-export const solutionTitle = (s, L) => `${pickL(s.area, L)}${s.product ? ' · ' + s.product : ''} | enGo ${pickL(SOLUTIONS_CRUMB, L)}`
+// Search titles lead with what a buyer would type, then the product name (search review 2026-12-25).
+export const solutionTitle = (s, L) => pickL(s.seoTitle, L)
 for (const s of SOLUTIONS) {
   ROUTES[`/solutions/${s.id}`] = Object.fromEntries(LANGS.map((L) => [L, [solutionTitle(s, L), plain(pickL(s.lede, L))]]))
 }
@@ -283,7 +282,7 @@ export function jsonLdFor(route, lang) {
   // The same questions are visible on those pages, as FAQPage markup requires.
   if (route === '/' || route.startsWith('/solutions/')) {
     const area = route === '/' ? null : route.slice('/solutions/'.length)
-    const items = QA_ITEMS.filter((q) => !area || q.area === area)
+    const items = QA_ITEMS.filter((q) => q.area === (area || 'general'))
     if (items.length) blocks.push({
       '@context': 'https://schema.org', '@type': 'FAQPage',
       mainEntity: items.map((q) => ({
@@ -391,7 +390,8 @@ const PF_LINKS = {
 }
 
 const sectionHtml = (sec) => {
-  const parts = [`<h2>${esc(sec.h2)}</h2>`]
+  const parts = sec.h2 ? [`<h2>${esc(sec.h2)}</h2>`] : []
+  for (const t of sec.ps || []) parts.push(`<p>${esc(t)}</p>`)
   if (sec.items && sec.items.length) parts.push(`<ul class="pf-list">${sec.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`)
   if (sec.links && sec.links.length) parts.push(`<ul class="pf-list">${sec.links.map((l) => `<li><a href="${esc(l.href)}">${esc(l.text)}</a></li>`).join('')}</ul>`)
   if (sec.p) parts.push(`<p>${esc(sec.p)}</p>`)

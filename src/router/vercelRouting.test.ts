@@ -149,6 +149,8 @@ describe('vercel.json routing: every router path is served, unknown paths are a 
   it('redirects: /zh to the root locale, /solutions to the landing, real aliases, legacy hosts and /zh-hans kept', () => {
     expect(resolveVercel('/zh')).toEqual({ kind: 'redirect', to: '/' })
     expect(resolveVercel('/zh/product')).toEqual({ kind: 'redirect', to: '/:path*' })
+    expect(resolveVercel('/zh/')).toEqual({ kind: 'redirect', to: '/' })
+    expect(resolveVercel('/zh-hans/')).toEqual({ kind: 'redirect', to: '/zh-cn' })
     expect(resolveVercel('/solutions')).toEqual({ kind: 'redirect', to: '/solutions/home' })
     expect(resolveVercel('/en/solutions')).toEqual({ kind: 'redirect', to: '/en/solutions/home' })
     for (const r of vercel.redirects.filter((x: any) => !x.has)) {

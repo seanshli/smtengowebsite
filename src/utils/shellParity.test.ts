@@ -4,6 +4,7 @@ import { createMemoryHistory, createRouter, RouterView } from 'vue-router'
 import { defineComponent, h } from 'vue'
 import { i18n, changeLocale } from '@/i18n'
 import { routes } from '@/router/routes'
+import solutions from '@/data/solutions.json'
 // @ts-expect-error -- plain .mjs build script
 import { ROUTES, PREFIXES, LANGS, shellBodyHtml } from '../../scripts/prerender-meta.mjs'
 
@@ -70,11 +71,26 @@ describe('shell content is real and substantial', () => {
   it('home and solution shells carry the section headings and the visible Q&A', () => {
     const home = shellDoc('/', 'zh')
     expect(home.querySelectorAll('h2').length).toBeGreaterThanOrEqual(7)
-    expect(home.querySelectorAll('h3').length).toBeGreaterThanOrEqual(10)
+    // the general questions only: each solution shell carries its own (critique F18)
+    expect([...home.querySelectorAll('h3')].map((h: any) => text(h))).toEqual(
+      solutions.qa.items.filter((q: any) => q.area === 'general').map((q: any) => q.q.zh)
+    )
     const care = shellDoc('/solutions/care', 'en')
     expect(care.querySelectorAll('h3').length).toBeGreaterThanOrEqual(2)
     expect(text(care.body)).not.toMatch(/hospital|diagnos(?!is\b)/i)
   })
+  // Readers without JavaScript got one tagline on the seven About pages (search review 2026-12-25).
+  const squash = (el: Element | null) => (el?.textContent ?? '').replace(/\s+/g, '')
+  it.each(['/core', '/brand', '/mission', '/team', '/enviro', '/vision', '/ecosystem'].flatMap((r) => (LANGS as string[]).map((l) => [r, l])))('%s [%s]: the shell carries the page body, and only text the page shows', async (route: string, lang: string) => {
+    const doc = shellDoc(route, lang)
+    const bits = [...doc.querySelectorAll('section h2, section p, section .pf-list li')].map((e) => squash(e))
+    expect(bits.length).toBeGreaterThanOrEqual(4)
+    expect(bits.every(Boolean)).toBe(true)
+    const w = await mountAt(`${(PREFIXES as Record<string, string>)[lang]}${route}`, lang)
+    const shown = squash(w.element as Element)
+    for (const b of bits) expect(shown).toContain(b)
+    w.unmount()
+  }, 30_000)
   it.each(['zh', 'zhCN', 'en'])('[%s] home shell has well over the 340 characters it shipped with', (lang) => {
     expect(text(shellDoc('/', lang).body).length).toBeGreaterThan(900)
   })
