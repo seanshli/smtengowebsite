@@ -1,5 +1,5 @@
 <template>
-  <div class="cd" v-if="caseItem">
+  <main class="cd" v-if="caseItem">
     <!-- tile 1 (white): centered title, location and category as one line, back link -->
     <section class="cd-tile cd-tile-white cd-head">
       <div class="cd-wrap cd-center">
@@ -104,7 +104,7 @@
         </div>
       </div>
     </section>
-  </div>
+  </main>
   <div v-else class="cd-notfound">
     Case not found.
   </div>
@@ -227,7 +227,7 @@ const getYouTubeEmbedUrl = (url: string) => {
 .cd-meta { margin: 18px 0 0; font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-weight: 400; line-height: 1.4; letter-spacing: -.005em; color: $ink-80; }
 .cd-note { margin: 14px auto 0; max-width: 60ch; font-size: 1.0625rem; line-height: 1.47; letter-spacing: -.022em; color: $ink-80; }
 .cd-link { color: $brand-orange-text; text-decoration: none; font-size: 1.0625rem; letter-spacing: -.022em; &:hover { text-decoration: underline; } }
-.cd-note .cd-link { white-space: nowrap; }
+.cd-note .cd-link { white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; }
 .cd-chev { margin-left: .25em; }
 .cd-chev-back { margin-right: .25em; }
 .cd-back { display: inline-block; margin-top: 22px; }
@@ -235,7 +235,7 @@ const getYouTubeEmbedUrl = (url: string) => {
 // ─── photos: radius 18, no shadow, no overlay ─────────────────────────────
 .cd-cover {
   margin: 0; border-radius: 18px; overflow: hidden; background: $tile-dark-2;
-  img { display: block; width: 100%; max-height: 640px; object-fit: cover; }
+  img { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 640px; object-fit: cover; } // reserves its space before it loads
 }
 .cd-video { margin-top: clamp(24px, 4vw, 40px); }
 .cd-h2 { margin: 0; font-family: $display-font; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; color: $ink; font-size: var(--fs-h2); }

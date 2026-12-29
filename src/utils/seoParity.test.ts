@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { rawMessageIn } from './rawMessage'
 import { zhLocale } from '../locale/zh'
@@ -36,13 +38,18 @@ describe('prerendered shells and runtime seo.* agree', () => {
 })
 
 describe('solution shells match the runtime title (facelift 2026-11-24)', () => {
-  it('every solution has a shell per locale titled "<area> · <product> | enGo <Solutions>"', () => {
+  it('every solution shell uses its seoTitle, names enGo, and says pilot where the page status is pilot', () => {
     const solutions = solutionsData.solutions as any[]
-    const crumb = solutionsData.page.crumb
+    const titles: string[] = []
     for (const s of solutions) for (const lang of ['zh', 'zhCN', 'en']) {
       const [title] = (ROUTES as any)[`/solutions/${s.id}`][lang]
-      expect(title).toBe(`${pickField(lang, s.area)}${s.product ? ' · ' + s.product : ''} | enGo ${pickField(lang, crumb)}`)
+      expect(title).toBe(pickField(lang, s.seoTitle))
+      expect(title).toContain(`enGo ${s.product ? s.product.replace('enGo ', '') : ''}`.trim())
+      if (['building', 'care'].includes(s.id)) expect(title).toMatch(/接受試點|接受试点|pilot/)
+      titles.push(title)
     }
+    expect(new Set(titles).size).toBe(titles.length)
+    expect(readFileSync(resolve(__dirname, 'seo.ts'), 'utf-8')).toContain('pickField(locale, sol.seoTitle)')
   })
 })
 

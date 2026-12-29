@@ -292,12 +292,24 @@ describe('vercel.json and llms.txt', () => {
 
 describe('prospect Q&A structured data (facelift 2026-11-24)', () => {
   const faqOf = (route: string, lang: string) => jsonLdFor(route, lang).find((b: any) => b['@type'] === 'FAQPage')
-  it('the home shell carries every prospect question; a solution shell carries only its own', () => {
+  it('each question is marked up on one page only: general ones on home, the rest on their solution (F18)', () => {
     const qa = JSON.parse(readFileSync(resolve(__dirname, '../src/data/solutions.json'), 'utf-8')).qa.items
-    expect(faqOf('/', 'zh').mainEntity).toHaveLength(qa.length)
+    const pages = ['/', '/solutions/home', '/solutions/care', '/solutions/building', '/solutions/shop', '/solutions/integration']
+    expect(faqOf('/', 'zh').mainEntity).toHaveLength(qa.filter((q: any) => q.area === 'general').length)
+    const names = pages.flatMap((r) => faqOf(r, 'zh').mainEntity.map((q: any) => q.name))
+    expect(names).toHaveLength(qa.length)
+    expect(new Set(names).size).toBe(qa.length)
     const care = faqOf('/solutions/care', 'en').mainEntity
     expect(care).toHaveLength(qa.filter((q: any) => q.area === 'care').length)
     expect(JSON.stringify(care)).not.toMatch(/hospital|醫院|diagnos(?!is\b)/i)
+  })
+  it('the building and home shells link their real projects in the page language', () => {
+    const tpl = readFileSync(resolve(__dirname, '../index.html'), 'utf-8')
+    const building = buildHtml(tpl, '/solutions/building', 'zh')
+    expect(building).toContain('<a href="/cases/25">')
+    expect(building).toContain('宏盛心')
+    expect(building).toContain('目前接受試點')
+    expect(buildHtml(tpl, '/solutions/home', 'en')).toContain('<a href="/en/cases/5">')
   })
 })
 

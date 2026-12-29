@@ -54,6 +54,19 @@
       <VideoEmbed :id="s.video.id" :title="lt(s.video.title)" :caption="lt(s.video.note || s.video.title)" :track="'solution:' + s.id" />
     </section>
 
+    <section v-if="proof.length" class="so-proof" aria-labelledby="so-proof-title">
+      <h2 id="so-proof-title" class="so-h2">{{ lt(s.cases.title) }}</h2>
+      <p v-if="s.cases.note" class="so-proof-note">{{ lt(s.cases.note) }}</p>
+      <ul data-reveal-group>
+        <li v-for="c in proof" :key="c.id">
+          <router-link :to="'/cases/' + c.id" class="so-case" @click="trackEvent('case_click', { case_id: c.id, title: c.title.en })">
+            <span class="so-case-photo"><img :src="c.image" alt="" width="1200" height="655" loading="lazy" decoding="async" /><span v-if="s.cases.sample" class="so-sample">{{ lt(data.hero.sample) }}</span></span>
+            <strong>{{ lt(c.title) }}</strong>
+          </router-link>
+        </li>
+      </ul>
+    </section>
+
     <DeskQa :area="s.id" />
 
     <nav class="so-others" :aria-label="lt(data.page.others)">
@@ -74,6 +87,7 @@
 import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import solutions from '@/data/solutions.json'
+import cases from '@/data/cases.json'
 import IconArrow from '@/components/IconArrow.vue'
 import DeskQa from '@/components/DeskQa.vue'
 import VideoEmbed from '@/components/VideoEmbed.vue'
@@ -103,6 +117,8 @@ const pageStatus = computed<string | null>(() => {
 // Integration has no floor of its own: it is the whole building, so it uses the facade.
 const photo = computed(() => (s.value && s.value.image) || 'hero-building-dusk')
 const others = computed(() => (data.solutions as any[]).filter((x) => x.id !== route.params.id))
+// Real projects for this solution, in the order solutions.json lists them (critique F19/F20).
+const proof = computed(() => ((s.value?.cases?.ids || []) as number[]).map((id) => (cases as any[]).find((c) => c.id === id)).filter(Boolean))
 const ask = () => {
   if (!s.value) return
   trackEvent('cta_click', { location: 'solution:ask', area: s.value.id })
@@ -159,6 +175,21 @@ $sky: #0b121c;
   :deep(.ve) { max-width: 960px; }
 }
 
+// The walkthrough is a white band; whatever follows it (video, projects or questions) needs its own top space.
+.so > .sw + * { padding-top: clamp(48px, 7vw, 96px); }
+.so-proof { max-width: calc(var(--w-max) + 2 * var(--w-gutter)); margin: 0 auto; padding: 0 var(--w-gutter) clamp(48px, 7vw, 96px);
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+}
+.so-proof-note { margin: -6px 0 24px; max-width: 46em; line-height: 1.75; color: $muted; }
+.so-case { display: block; margin: 0; padding: 0; color: $ink; text-decoration: none;
+  strong { display: block; margin-top: 14px; font-size: 1.05rem; font-weight: 600; line-height: 1.5; }
+  &:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+  &:focus-visible { outline: 2px solid #c94f12; outline-offset: 4px; border-radius: 16px; }
+}
+.so-case-photo { position: relative; display: block; overflow: hidden; border-radius: 16px; background: $terrazzo;
+  img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+}
+
 .so-others { background: $terrazzo; padding: clamp(40px, 6vw, 72px) clamp(20px, 6vw, 96px);
   > * { max-width: var(--w-max); margin-left: auto; margin-right: auto; }
   ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 32px; }
@@ -174,6 +205,7 @@ $sky: #0b121c;
 .so-other:hover .so-swatch { scale: 1.35; box-shadow: 0 0 0 5px rgba($light, .16); }
 
 @media (max-width: 900px) { .so-body { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .so-proof ul { grid-template-columns: 1fr; } }
 
 // ─── motion: the same "lights on at dusk" as the home hero ─────────────────────
 // The photo brightens out of dusk while the copy rises; scrolling away pushes the photo

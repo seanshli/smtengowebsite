@@ -302,14 +302,25 @@ describe('mobile layout stability and contrast (review 2026-11-13 P0-2)', () => 
     expect(board).toContain(':aria-pressed="it.id === curId"')
     expect(board).toContain('aria-live="polite"')
     expect(board).toContain('lt(sample)')
+    // stacked on phones, the open notice must not be followed by its own title (F18)
+    expect(board).toContain(".nb-list li:has(.nb-row[aria-pressed='true']) { display: none; }")
   })
-  it('prospect Q&A: native details, area filter as toggle buttons, ask passes the area to /contact', () => {
+  it('prospect Q&A: native details, home links to each solution\'s own questions, ask passes the area to /contact', () => {
     const qa = src('src/components/DeskQa.vue')
     expect(src('src/views/index.vue')).toContain('<DeskQa />')
     expect(src('src/views/solution.vue')).toContain('<DeskQa :area="s.id" />')
     expect(qa).toContain('<details')
-    expect(qa).toContain(':aria-pressed="pickArea === f.id"')
-    expect(qa).toContain("query: { area: a }")
+    expect(qa).toContain("hash: '#qa'")
+    expect(qa).toContain('<section id="qa"')
+    expect(qa).toContain('query: { area: props.area }')
+  })
+  it('the building page shows its developments without implying they run the management platform', () => {
+    const b = JSON.parse(src('src/data/solutions.json')).solutions.find((s: any) => s.id === 'building')
+    expect(b.cases.ids).toEqual([25, 26])
+    expect(b.cases.sample).toBe(true)
+    expect(b.cases.note.zh).toContain('住家端')
+    expect(b.cases.note.zh).toContain('接受試點')
+    expect(src('src/views/index.vue')).not.toContain('社區與每一戶，同一套系統')
   })
   it('water-filter certificates are served from the site, not the 403 storage bucket', () => {
     const product = src('src/views/product.vue')
