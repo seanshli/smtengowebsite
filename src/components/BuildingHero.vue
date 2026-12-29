@@ -204,7 +204,7 @@ $ink: #1c2430;
 .bh-ask {
   font: inherit; font-weight: 700; font-size: .95rem; color: #fff; cursor: pointer;
   min-height: 44px; padding: 10px 22px; border: 0; border-radius: 999px; background: #c94f12;
-  &:hover { background: #b3460f; }
+  &:hover { background: #a6400d; }
   &:focus-visible { outline: 2px solid $ink; outline-offset: 3px; }
 }
 .bh-sample { position: absolute; left: 12px; bottom: 10px; padding: 2px 8px; border-radius: 999px; background: rgba(0, 0, 0, .55); font-size: .8125rem; color: #fff; }

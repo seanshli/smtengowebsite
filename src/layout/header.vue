@@ -119,7 +119,7 @@ import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { changeLocale, type LanguageType, i18n } from '../i18n'
 import { openShop, SHOP_URL } from '@/utils/shopUrl'
-import { pushUnlocalized } from '@/router'
+import { pushUnlocalized, refreshMeta } from '@/router'
 import solutionsData from '@/data/solutions.json'
 import { useLocaleText } from '@/composables/useLocaleText'
 import { planLanguageSwitch } from '@/utils/localePaths'
@@ -251,14 +251,17 @@ export default defineComponent({
     // contradicts its own hreflang and the visitor cannot share what they are
     // looking at. Uses pushUnlocalized: the router would otherwise rewrite the
     // target back into the language of the page being left.
-    const changeLanguage = () => {
+    const changeLanguage = async () => {
       const lang = selectedLanguage.value
       const { path, query, hash } = router.currentRoute.value
       const plan = planLanguageSwitch(path, lang)
       // Set the locale first: when the address does not change (fr → 中文 on
       // /product) no navigation runs, so the router guard never would.
-      changeLocale(plan.setLocale)
+      await changeLocale(plan.setLocale)
       if (plan.push) pushUnlocalized({ path: plan.push, query, hash })
+      // ja/fr/es have no address of their own: without this the page stayed marked as Chinese
+      // (screen reader voice, CJK punctuation glyphs, browser translation) until the next navigation.
+      else refreshMeta()
     }
 
     // enGo 安購商城: front page of the new storefront (utils/shopUrl)

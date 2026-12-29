@@ -803,7 +803,7 @@ $tile-dark-2: #18222e;
 $hairline: rgba(28, 36, 48, .14);
 $on-dark-muted: rgba(251, 248, 242, .86);
 $orange2: #ffd2a6;
-$brand-orange-text: #b3460f;
+$brand-orange-text: #a6400d;
 $brand-orange: #c94f12;
 
 // ─── page grammar (was the Apple profile, see git history) ─────────────────

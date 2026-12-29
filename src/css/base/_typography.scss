@@ -146,3 +146,5 @@ em,
 i {
   font-style: italic;
 }
+// Japanese headings break between phrases, not inside a word ("流れてい / く。"). Ignored where unsupported.
+:lang(ja) :is(h1, h2, h3, .hm-voice-quote) { word-break: auto-phrase; text-wrap: balance; }

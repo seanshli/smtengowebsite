@@ -70,7 +70,7 @@ $paper: #fbf8f2;
 $band: #e6e0d5;
 $sky: #0b121c;
 $action: #c94f12;
-$link: #b3460f;
+$link: #a6400d;
 $glow: #ffd2a6;
 
 .gd { background: $paper; color: $ink; padding-bottom: clamp(56px, 8vw, 112px); }

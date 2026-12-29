@@ -120,7 +120,7 @@ export default defineComponent({
 $ink: #1c2430;
 $muted: #4a525c;
 $band: #e6e0d5;
-$link-hover: #b3460f;
+$link-hover: #a6400d;
 
 .ed-footer {
   background: $band;

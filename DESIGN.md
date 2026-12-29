@@ -9,7 +9,7 @@ colors:
   window-light: "#f26b21"
   window-glow: "#ffd2a6"
   action: "#c94f12"
-  action-hover: "#b3460f"
+  action-hover: "#a6400d"
   terrazzo-paper: "#fbf8f2"
   terrazzo-band: "#e6e0d5"
   world-ink: "#1c2430"
@@ -274,7 +274,7 @@ The palette is the photograph plus two neutrals: dusk and window light above, te
 
 ### Primary
 - **Window Light** (#f26b21, `{colors.window-light}`): the lit-window dot, its halo ring, the bullet before each room point. Always a non-text mark and always on a dark ground (6.17:1 on dusk ink). Never a text colour, never a fill under white text (3.04:1).
-- **Action Orange** (#c94f12, `{colors.action}`): the only fill for primary buttons (開始諮詢, 送出諮詢). White label on it measures 4.55:1. Hover is **Burnt Orange** (#b3460f, `{colors.action-hover}`, 5.53:1 with white). #b3460f is also the text-link colour on paper (5.21:1).
+- **Action Orange** (#c94f12, `{colors.action}`): the only fill for primary buttons (開始諮詢, 送出諮詢). White label on it measures 4.55:1. Hover is **Burnt Orange** (#a6400d, `{colors.action-hover}`, 5.53:1 with white). #a6400d is also the text-link colour on paper (5.21:1).
 - **Window Glow** (#ffd2a6, `{colors.window-glow}`): text on the dusk ground and on dusk panels: role names, the hint line, status pills on dark, ghost button outline (13.44:1 on dusk ink).
 
 ### Secondary
@@ -300,7 +300,7 @@ The palette is the photograph plus two neutrals: dusk and window light above, te
 
 **The One Marker Rule.** Question rows, bullets and list markers take one colour (Wall Muted, or Window Light on dark). Role colours (glow, butter, salmon, terrazzo, iron) appear only as swatches beside a role name or on a filter chip, never as the marker of a row.
 
-**The One Action Rule.** #c94f12 fills one primary action per surface and always carries a white label. Orange text on paper uses #b3460f. #f26b21 is light, not ink: it marks windows and bullets on dark grounds and is never set behind or as text.
+**The One Action Rule.** #c94f12 fills one primary action per surface and always carries a white label. Orange text on paper uses #a6400d. #f26b21 is light, not ink: it marks windows and bullets on dark grounds and is never set behind or as text.
 
 ## Typography
 
@@ -387,7 +387,7 @@ The 解決方案 dropdown (see Layout) is the main entry into the world. The hea
 
 ### Do:
 - **Do** set every world heading to `color: inherit`.
-- **Do** keep orange as one fill (#c94f12, white label) per surface and as link text only at #b3460f on paper.
+- **Do** keep orange as one fill (#c94f12, white label) per surface and as link text only at #a6400d on paper.
 - **Do** put the 示意圖 label on every generated photograph, in its alt text and in a provenance sidecar.
 - **Do** show pilot, in-development and project-based states as outlined pills and in-use as the window-glow pill.
 - **Do** keep entry and scroll motion on `transform` and `opacity`, wrapped in `prefers-reduced-motion: no-preference`, with scroll-driven effects inside `@supports (animation-timeline: view())`.
@@ -415,7 +415,7 @@ These exist in the code and are not rules for new surfaces:
 
 | # | Topic | Building world | Legacy layer | Resolution |
 |---|---|---|---|---|
-| 1 | Action colour | #c94f12 fill, #b3460f hover and link text; window light #f26b21 | #b8431f pill fill (5.44:1) and link text; hover `darken(#b8431f, 6%)` = #9e391b; #FE8B05 links on dark tiles | **Unresolved.** Two close oranges serve one role. World wins inside the world; legacy keeps its own until migration. Adopt #c94f12 / #b3460f site-wide when the last legacy tile migrates. |
+| 1 | Action colour | #c94f12 fill, #a6400d hover and link text; window light #f26b21 | #b8431f pill fill (5.44:1) and link text; hover `darken(#b8431f, 6%)` = #9e391b; #FE8B05 links on dark tiles | **Unresolved.** Two close oranges serve one role. World wins inside the world; legacy keeps its own until migration. Adopt #c94f12 / #a6400d site-wide when the last legacy tile migrates. |
 | 2 | "Action Blue" #0066cc and SF Pro in the profile below | not present | The profile text names them, but code never uses them (see its own addendum) | Profile values were wrong for this site. Frontmatter now holds the real code values (`legacy-accent-text`, Noto Sans TC). Read the profile prose below as design intent only. |
 | 3 | Headline weight | 700 | 600 (`-0.02em` to `-0.03em`) | Both are Noto Sans TC (variable 300 to 700 loaded). World 700, legacy 600, by zone. |
 | 4 | Shadows | resting-surface shadows on dot, label, desk, room photo | "the ONLY shadow" is `$product-shadow` under device imagery | World may use its vocabulary; legacy tiles may not. |

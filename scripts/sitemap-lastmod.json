@@ -1,7 +1,7 @@
 {
   "/": {
     "date": "2026-12-29",
-    "hash": "4b0bdd8c356b6685"
+    "hash": "ea9fecba7cf4e820"
   },
   "/core": {
     "date": "2026-12-24",
@@ -32,8 +32,8 @@
     "hash": "c18c92386f6b2319"
   },
   "/product": {
-    "date": "2026-12-21",
-    "hash": "48f4313296a107b7"
+    "date": "2026-12-29",
+    "hash": "db194db65ca27114"
   },
   "/packages": {
     "date": "2026-12-21",
@@ -49,7 +49,7 @@
   },
   "/guides/choosing-community-system": {
     "date": "2026-12-29",
-    "hash": "969179812315053c"
+    "hash": "00989c05369be6c4"
   },
   "/legal": {
     "date": "2026-12-20",
@@ -57,27 +57,27 @@
   },
   "/contact": {
     "date": "2026-12-29",
-    "hash": "2487c2b18353bcf2"
+    "hash": "e4c6b4a2de70893a"
   },
   "/solutions/home": {
     "date": "2026-12-29",
-    "hash": "ddcd1d064b2120ab"
+    "hash": "1d71379b22462a5f"
   },
   "/solutions/care": {
     "date": "2026-12-29",
-    "hash": "ddcd1d064b2120ab"
+    "hash": "1d71379b22462a5f"
   },
   "/solutions/building": {
     "date": "2026-12-29",
-    "hash": "ddcd1d064b2120ab"
+    "hash": "1d71379b22462a5f"
   },
   "/solutions/shop": {
     "date": "2026-12-29",
-    "hash": "ddcd1d064b2120ab"
+    "hash": "1d71379b22462a5f"
   },
   "/solutions/integration": {
     "date": "2026-12-29",
-    "hash": "ddcd1d064b2120ab"
+    "hash": "1d71379b22462a5f"
   },
   "/cases/5": {
     "date": "2026-12-25",

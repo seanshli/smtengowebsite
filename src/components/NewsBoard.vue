@@ -94,7 +94,7 @@ $action: #c94f12;
 .nb-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 12px 0 0; font-size: .9rem; font-weight: 600; color: $muted; font-variant-numeric: tabular-nums; }
 .nb-area { display: inline-flex; align-items: center; gap: 8px; }
 .nb-sum { margin: 16px 0 0; max-width: 62ch; font-size: 1rem; line-height: 1.8; color: $ink;
-  :deep(a) { color: #b3460f; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  :deep(a) { color: #a6400d; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
   :deep(a:focus-visible) { outline: 2px solid $action; outline-offset: 2px; border-radius: 2px; }
 }
 

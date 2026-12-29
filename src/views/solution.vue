@@ -165,14 +165,14 @@ $sky: #0b121c;
   &.is-live { background: #ffd2a6; border-color: #ffd2a6; color: $ink; }
 }
 .so-products { display: flex; flex-wrap: wrap; gap: 18px; margin: 0; }
-.so-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #b3460f; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.so-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #a6400d; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .so-ask { padding: 24px; border-radius: 16px; background: #0b121c; color: $paper;
   p { margin: 0 0 18px; line-height: 1.7; color: rgba($paper, .88); }
 }
 .so-h2-ask { color: $paper; font-size: var(--fs-h3); line-height: 1.25; }
 .so-ask-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .so-btn { font: inherit; font-weight: 700; display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; border: 0; background: #c94f12; color: #fff; cursor: pointer; text-decoration: none;
-  &:hover { background: #b3460f; }
+  &:hover { background: #a6400d; }
   &:focus-visible { outline: 2px solid #ffd2a6; outline-offset: 3px; }
 }
 .so-btn-ghost { background: none; border: 1.5px solid #ffd2a6; color: #ffd2a6; &:hover { background: rgba(#ffd2a6, .12); } }
