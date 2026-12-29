@@ -202,7 +202,7 @@ const { trackEvent } = useAnalytics()
 const motionRoot = ref<HTMLElement | null>(null)
 useEditorialMotion(motionRoot)
 
-// Locales without their own copy (fr/ja/es) fall back to English, like COPY below; zh variants fall back to zh.
+// Data entries without a locale fall back to English; zh variants fall back to zh.
 const isZh = () => locale.value.startsWith('zh')
 const pick = (o: any) => (o ? (o[locale.value] ?? (isZh() ? o.zh : o.en) ?? o.zh ?? o.en ?? '') : '')
 
@@ -274,7 +274,7 @@ const caseLabel = (c: any) => {
 
 // Copy: short, concrete, benefit-first. Every claim below is lifted from KB-001 A.17 /
 // the existing site; scene names are the ones on the real 場景 screen.
-// zh, zhCN and en are written out; the other locales fall back to en.
+// All six locales are written out (homeCopy.test.ts keeps their shapes equal); en is the safety net.
 const COPY: Record<string, Record<string, any>> = {
   zh: {
     houseCap: '回家，燈先亮；離家，一鍵全關。',
@@ -372,6 +372,102 @@ const COPY: Record<string, Record<string, any>> = {
     proofTitle: 'Real homes.', proofAll: 'All cases', showroomTitle: 'Two showrooms. Come and see.',
     ctaTitle: 'Curious what your home would look like?', ctaSub: 'Leave your details and we will arrange a showroom visit and planning advice.', hours: 'Mon to Fri 09:00-18:00',
   },
+  ja: {
+    houseCap: '帰宅すると、まず照明が点灯。外出時はワンタップですべてオフ。',
+    houseAlt: 'イラスト：2階建て住宅の断面図。enGo ハブが各部屋の照明・エアコン・キッチンをつなぎ、人のいる部屋が明るく灯ります。',
+    dayScreenCap: 'デモ住宅のタブレットの「シーン」画面。オレンジの枠は、この時間帯に実行されるシーンを示します。',
+    cta: '見学を予約', seeProduct: '製品を見る', lineCta: 'LINE で相談',
+    figureLabel: 'enGo 壁掛けタブレットとスマートフォンアプリ', altAppStore: 'App Store からダウンロード', altGooglePlay: 'Google Play で入手',
+    altTablet: 'enGo 壁掛けタブレットのホーム画面。機器カードを部屋ごとに表示', altPhone: 'iPhone 版 enGo智慧管家 のホーム画面（デモ住宅）', altAnnounce: 'タブレットのお知らせ画面：呼び鈴設定、郵便受け、荷物',
+    ifTitle: '3つの画面、1つのアカウント。',
+    ifSub: '家の中では壁掛けタブレットが司令塔に。外出先ではスマートフォンが引き継ぎます。',
+    ifTablet: 'enGo 壁掛けタブレット', ifTabletCap: '家電、シーン、機器データ、コミュニティサービスに加え、タブレット専用の音声操作。',
+    ifIosCap: '外出先からも、同じアカウントで操作。', ifAndroid: 'Android スマートフォン', ifAndroidCap: 'お知らせ、修理依頼、予約をいつでも確認。',
+    ifNote: 'アプリ「enGo智慧管家」は App Store と Google Play で無料配信中。音声操作は壁掛けタブレット専用です。',
+    dayTitle: '一日が、すっと流れていく。',
+    daySub: 'ワンタップで、または時刻やセンサーに合わせて自動で実行。デモ住宅の4つのシーンです。名前は自由に付けられます。',
+    dayLink: 'シーンの設定方法',
+    dayMoments: [
+      { time: '07:00', name: 'おはよう', body: 'カーテンと照明が起床に合わせて動きます。電力の推移はタブレットでもスマートフォンでも確認できます。' },
+      { time: '08:10', name: 'おでかけ', body: '照明もエアコンもすべてオフ。確認に戻る必要はありません。' },
+      { time: '18:40', name: 'ただいま', body: '荷物の到着もお知らせの更新も、同じアプリに。玄関でワンタップ、まず照明が灯ります。' },
+      { time: '23:00', name: 'おやすみ', body: 'ワンタップで家中の照明をオフに。' },
+    ],
+    capTitle: '毎日使う、4つのこと。', capSub: '照明、コンセント、カーテン、エアコン、センサー、カメラ。1台のタブレットで、見る・操作する・自動化する。',
+    capData: '機器データ', capDataSub: '電力の推移と内訳、水の使用量、空気質。タブレットでもアプリでも。',
+    capVoice: '音声操作', capVoiceSub: '壁掛けタブレット専用。安全に関わる機器は、実行前に確認します。', capVoiceQuote: '「リビングの照明をつけて」',
+    capWarehouse: '在庫管理', capWarehouseSub: 'フィルター、電池、予備品の置き場所と残数。', capWarehouseChips: ['品目', '収納場所', '在庫不足の通知'],
+    capScenes: 'シーン', capScenesSub: '「おでかけ」は、全照明オフとエアコンオフ。ワンタップで、または時刻やセンサーで自動実行。',
+    bmsTitle: '1棟の建物に、1つの頭脳。', bmsSub: 'コミュニティサービスと家の機器を、同じアプリ、同じタブレットで。',
+    bmsItems: ['お知らせと通知', '修理依頼と進捗確認', '共用施設の予約', '荷物の通知と受け取り'],
+    bmsBuilders: '協力物件', bmsPhotoSub: '住戸内のスマート統合（イメージ）',
+    proofTitle: '実際の住まい。', proofAll: 'すべての事例を見る', showroomTitle: '2つのショールームで、実物を体験。',
+    ctaTitle: 'わが家なら、どうなる？', ctaSub: '連絡先を残していただければ、ショールーム見学とプランのご提案を手配します。', hours: '月〜金 09:00-18:00',
+  },
+  fr: {
+    houseCap: 'Au retour, la lumière s’allume d’abord. Au départ, un seul geste éteint tout.',
+    houseAlt: 'Illustration : coupe d’une maison à deux niveaux. Le hub enGo relie l’éclairage, la climatisation et la cuisine de chaque pièce ; les pièces occupées s’éclairent.',
+    dayScreenCap: 'L’écran « Scènes » sur la tablette de la maison de démonstration. Le cadre orange indique la scène exécutée à cette heure.',
+    cta: 'Réserver une visite', seeProduct: 'Voir le produit', lineCta: 'Nous écrire sur LINE',
+    figureLabel: 'Tablette murale enGo et application mobile', altAppStore: 'Télécharger dans l’App Store', altGooglePlay: 'Disponible sur Google Play',
+    altTablet: 'Écran d’accueil de la tablette murale enGo, appareils regroupés par pièce', altPhone: 'Écran d’accueil d’enGo智慧管家 sur iPhone, maison de démonstration', altAnnounce: 'Page des notifications sur la tablette : réglages de la sonnette, courrier et colis',
+    ifTitle: 'Trois interfaces, un seul compte.',
+    ifSub: 'La tablette murale pilote la maison. Le téléphone prend le relais à l’extérieur.',
+    ifTablet: 'Tablette murale enGo', ifTabletCap: 'Appareils, scènes, données et services de la résidence, avec en plus la commande vocale propre à la tablette.',
+    ifIosCap: 'Commande à distance, avec le même compte.', ifAndroid: 'Téléphone Android', ifAndroidCap: 'Annonces, réparations et réservations, à tout moment.',
+    ifNote: 'L’application enGo智慧管家 est gratuite sur l’App Store et Google Play. La commande vocale est réservée à la tablette murale.',
+    dayTitle: 'Une journée, tout simplement.',
+    daySub: 'D’un geste, ou automatiquement selon l’heure et les capteurs. Quatre scènes de la maison de démonstration, aux noms librement modifiables.',
+    dayLink: 'Comment configurer une scène',
+    dayMoments: [
+      { time: '07:00', name: 'Bonjour', body: 'Les rideaux et les lumières accompagnent le réveil. La courbe de consommation s’affiche sur la tablette et le téléphone.' },
+      { time: '08:10', name: 'Départ', body: 'Toutes les lumières et la climatisation s’éteignent. Inutile de revenir vérifier.' },
+      { time: '18:40', name: 'Retour', body: 'Un colis, une annonce : tout arrive dans la même application. Un geste à l’entrée, et la lumière s’allume d’abord.' },
+      { time: '23:00', name: 'Bonne nuit', body: 'Un geste, et toutes les lumières de la maison s’éteignent.' },
+    ],
+    capTitle: 'Quatre fonctions utiles chaque jour.', capSub: 'Éclairage, prises, rideaux, climatisation, capteurs, caméras. Une seule tablette pour voir, commander et automatiser.',
+    capData: 'Données des appareils', capDataSub: 'Évolution et répartition de la consommation électrique, eau, qualité de l’air. Sur la tablette et dans l’application.',
+    capVoice: 'Commande vocale', capVoiceSub: 'Réservée à la tablette murale. Les appareils liés à la sécurité demandent d’abord une confirmation.', capVoiceQuote: '« Allume le salon »',
+    capWarehouse: 'Inventaire', capWarehouseSub: 'Où sont rangés les filtres, les piles et les pièces de rechange, et combien il en reste.', capWarehouseChips: ['Articles', 'Rangements', 'Alertes de stock bas'],
+    capScenes: 'Scènes', capScenesSub: '« Départ » éteint toutes les lumières et la climatisation. D’un geste, ou selon l’heure et les capteurs.',
+    bmsTitle: 'Un immeuble, un seul cerveau.', bmsSub: 'Les services de la résidence et les appareils du logement, dans la même application et sur la même tablette.',
+    bmsItems: ['Annonces et notifications', 'Demandes de réparation et suivi', 'Réservation des espaces communs', 'Avis et retrait des colis'],
+    bmsBuilders: 'Programmes partenaires', bmsPhotoSub: 'Intégration intelligente dans les logements (image d’illustration)',
+    proofTitle: 'De vrais logements.', proofAll: 'Voir toutes les réalisations', showroomTitle: 'Deux showrooms à découvrir sur place.',
+    ctaTitle: 'Et dans un vrai logement, à quoi cela ressemble-t-il ?', ctaSub: 'Il suffit de laisser des coordonnées : nous organisons une visite du showroom et des conseils de projet.', hours: 'Lun. au ven. 09:00-18:00',
+  },
+  es: {
+    houseCap: 'Al llegar, primero se encienden las luces. Al salir, un toque lo apaga todo.',
+    houseAlt: 'Ilustración: corte de una casa de dos pisos. El hub enGo conecta la iluminación, el aire acondicionado y la cocina de cada habitación; las habitaciones ocupadas se iluminan.',
+    dayScreenCap: 'La pantalla «Escenas» en la tableta de la casa de demostración. El marco naranja señala la escena que se ejecuta a esta hora.',
+    cta: 'Reservar una visita', seeProduct: 'Ver el producto', lineCta: 'Consultar por LINE',
+    figureLabel: 'Tableta de pared enGo y app móvil', altAppStore: 'Descargar en el App Store', altGooglePlay: 'Disponible en Google Play',
+    altTablet: 'Pantalla de inicio de la tableta de pared enGo, con dispositivos agrupados por habitación', altPhone: 'Pantalla de inicio de enGo智慧管家 en iPhone, casa de demostración', altAnnounce: 'Página de avisos en la tableta: ajustes del timbre, buzón y paquetes',
+    ifTitle: 'Tres interfaces, una sola cuenta.',
+    ifSub: 'La tableta de pared dirige la casa. Fuera de ella, el teléfono toma el relevo.',
+    ifTablet: 'Tableta de pared enGo', ifTabletCap: 'Dispositivos, escenas, datos y servicios de la comunidad, además del control por voz exclusivo de la tableta.',
+    ifIosCap: 'Control a distancia con la misma cuenta.', ifAndroid: 'Teléfono Android', ifAndroidCap: 'Avisos, reparaciones y reservas, en cualquier momento.',
+    ifNote: 'La app enGo智慧管家 es gratuita en el App Store y Google Play. El control por voz es exclusivo de la tableta de pared.',
+    dayTitle: 'Un día, sin complicaciones.',
+    daySub: 'Con un toque, o de forma automática según la hora y los sensores. Cuatro escenas de la casa de demostración, con nombres personalizables.',
+    dayLink: 'Cómo configurar una escena',
+    dayMoments: [
+      { time: '07:00', name: 'Buenos días', body: 'Las cortinas y las luces acompañan el despertar. La tendencia de consumo se ve en la tableta y en el teléfono.' },
+      { time: '08:10', name: 'Salida', body: 'Se apagan todas las luces y el aire acondicionado. No hace falta volver a revisar.' },
+      { time: '18:40', name: 'Llegada', body: 'Un paquete y un aviso, en la misma app. Un toque en la entrada y primero se encienden las luces.' },
+      { time: '23:00', name: 'Buenas noches', body: 'Un toque y se apagan todas las luces de la casa.' },
+    ],
+    capTitle: 'Cuatro funciones para todos los días.', capSub: 'Iluminación, enchufes, cortinas, aire acondicionado, sensores y cámaras. Una sola tableta para ver, controlar y automatizar.',
+    capData: 'Datos de los dispositivos', capDataSub: 'Tendencia y distribución del consumo eléctrico, uso de agua y calidad del aire. En la tableta y en la app.',
+    capVoice: 'Control por voz', capVoiceSub: 'Exclusivo de la tableta de pared. Los dispositivos relacionados con la seguridad piden confirmación primero.', capVoiceQuote: '«Enciende la sala»',
+    capWarehouse: 'Inventario', capWarehouseSub: 'Dónde están los filtros, las pilas y los repuestos, y cuántos quedan.', capWarehouseChips: ['Artículos', 'Armarios', 'Avisos de pocas existencias'],
+    capScenes: 'Escenas', capScenesSub: '«Salida» apaga todas las luces y el aire acondicionado. Con un toque, o según la hora y los sensores.',
+    bmsTitle: 'Un edificio, un solo cerebro.', bmsSub: 'Los servicios de la comunidad y los dispositivos del hogar, en la misma app y la misma tableta.',
+    bmsItems: ['Avisos y notificaciones', 'Solicitudes de reparación y seguimiento', 'Reserva de áreas comunes', 'Aviso y entrega de paquetes'],
+    bmsBuilders: 'Desarrollos con enGo', bmsPhotoSub: 'Integración inteligente en las viviendas (imagen ilustrativa)',
+    proofTitle: 'Hogares reales.', proofAll: 'Ver todos los casos', showroomTitle: 'Dos showrooms para conocer en persona.',
+    ctaTitle: '¿Cómo se vería en un hogar real?', ctaSub: 'Basta con dejar los datos de contacto: organizamos una visita al showroom y asesoría para el proyecto.', hours: 'Lun. a vie. 09:00-18:00',
+  },
 }
 const T = computed(() => COPY[locale.value] ?? COPY.en)
 </script>
@@ -393,7 +489,7 @@ $tile-dark-2: #18222e;
 $hairline: rgba(28, 36, 48, .14);
 $on-dark-muted: rgba(251, 248, 242, .86);
 $orange2: #ffd2a6;
-$brand-orange-text: #b3460f;
+$brand-orange-text: #a6400d;
 $brand-orange: #c94f12;
 $product-shadow: rgba(0, 0, 0, .22) 3px 5px 30px 0;
 $display: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
@@ -413,7 +509,7 @@ $display: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
 // ─── type ladder: 600 / 400 / 300, negative tracking at display sizes ─────
 .hm-h2 {
   font-family: $display; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; margin: 0; color: inherit;
-  font-size: var(--fs-h2);
+  font-size: var(--fs-h2); text-wrap: balance;
 }
 .hm-lead { font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-weight: 400; line-height: 1.4; letter-spacing: -.005em; color: $ink; margin: 14px auto 0; max-width: 34em; }
 .hm-head { margin-bottom: clamp(28px, 5vw, 64px); }

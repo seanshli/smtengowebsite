@@ -71,6 +71,9 @@ export const pushUnlocalized = (to: Target) => rawPush(to)
 const { updateMeta } = useSeo()
 const { trackPageView } = useAnalytics()
 
+/** Re-apply <html lang>, title and meta to the current page after a language change that keeps the address. */
+export const refreshMeta = () => updateMeta(router.currentRoute.value)
+
 // ─── Native View Transitions (progressive enhancement) ───
 // Wrap route changes in document.startViewTransition so pages crossfade and
 // elements with matching view-transition-name (case card -> detail banner)

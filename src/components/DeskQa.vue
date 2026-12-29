@@ -94,14 +94,14 @@ $action: #c94f12;
 .qa-more-title { margin: 0; font-weight: 700; font-size: 1.05rem; }
 .qa-more-lede { margin: 6px 0 16px; line-height: 1.7; color: $muted; }
 .qa-more-line { margin: 14px 0 0; line-height: 1.7; color: $muted; }
-.qa-link { margin: 0; padding: 0; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #b3460f; font-weight: 700; text-decoration: underline; text-underline-offset: 4px;
+.qa-link { margin: 0; padding: 0; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #a6400d; font-weight: 700; text-decoration: underline; text-underline-offset: 4px;
   &:focus-visible { outline: 2px solid $action; outline-offset: 2px; border-radius: 2px; }
 }
 .qa-more-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .qa-btn {
   font: inherit; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 20px;
   border-radius: 999px; background: $action; color: #fff; text-decoration: none;
-  &:hover { background: #b3460f; }
+  &:hover { background: #a6400d; }
   &:focus-visible { outline: 2px solid $ink; outline-offset: 3px; }
 }
 .qa-btn-ghost { background: none; border: 1.5px solid $ink; color: $ink; &:hover { background: $ink; color: $paper; } }

@@ -146,7 +146,7 @@ import { computed, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { useLocaleText } from '@/composables/useLocaleText'
-import { useAnalytics } from '@/utils/analytics'
+import { reportLead, useAnalytics } from '@/utils/analytics'
 import IconArrow from '@/components/IconArrow.vue'
 import { isTaiwanPhone } from '@/utils/phone'
 import casesData from '@/data/cases.json'
@@ -250,6 +250,7 @@ const submitForm = async () => {
     })
     if (!response.ok) throw new Error(String(response.status))
     trackEvent('form_submit_success', { productType })
+    reportLead(productType)
     router.push({ name: 'success' })
   } catch {
     errorMessage.value = tx('發生錯誤，請稍後再試。', '发生错误，请稍后再试。', 'Something went wrong. Please try again later.', { ja: 'エラーが発生しました。しばらくしてからもう一度お試しください。', fr: 'Une erreur s’est produite. Veuillez réessayer plus tard.', es: 'Ocurrió un error. Inténtelo de nuevo más tarde.' })
@@ -326,7 +327,7 @@ fieldset > legend.cx-h ~ * { clear: both; }
 .cx-submit {
   font: inherit; font-weight: 700; font-size: 1.05rem; justify-self: start; min-height: 52px; padding: 0 40px; margin-top: 6px;
   border: 0; border-radius: 999px; background: $action; color: #fff; cursor: pointer;
-  &:hover:not(:disabled) { background: #b3460f; }
+  &:hover:not(:disabled) { background: #a6400d; }
   &:focus-visible { outline: 2px solid $ink; outline-offset: 3px; }
   &:disabled { opacity: .6; cursor: progress; }
 }

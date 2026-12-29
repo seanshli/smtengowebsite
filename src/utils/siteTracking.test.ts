@@ -164,6 +164,30 @@ describe('useAnalytics', () => {
         expect(recordSiteEvent).toHaveBeenCalledWith('cta_click', { label: 'contact' })
     })
 
+    it('reports an enquiry to GA4 once per property, with the topic only', async () => {
+        const gtag = vi.fn()
+        vi.resetModules()
+        vi.stubGlobal('gtag', gtag)
+        vi.doMock('./siteTracking', () => ({ recordSiteEvent: vi.fn(), isInternalTraffic: () => false }))
+        const { reportLead, LEAD_TARGETS } = await import('./analytics')
+        reportLead('product,home')
+        expect(gtag.mock.calls).toEqual([['event', 'generate_lead', { send_to: LEAD_TARGETS, lead_topic: 'product,home' }]])
+        vi.unstubAllGlobals()
+    })
+
+    it('does not report our own test enquiries, or fail when gtag is blocked', async () => {
+        const gtag = vi.fn()
+        vi.resetModules()
+        vi.stubGlobal('gtag', gtag)
+        vi.doMock('./siteTracking', () => ({ recordSiteEvent: vi.fn(), isInternalTraffic: () => true }))
+        const { reportLead } = await import('./analytics')
+        reportLead('home')
+        expect(gtag).not.toHaveBeenCalled()
+        vi.stubGlobal('gtag', undefined)
+        expect(() => reportLead('home')).not.toThrow()
+        vi.unstubAllGlobals()
+    })
+
   describe('internal traffic exclusion', () => {
     let fetchMock: ReturnType<typeof vi.fn>
     beforeEach(() => {

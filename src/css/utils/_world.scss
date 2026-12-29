@@ -12,7 +12,7 @@ $w-dark: #0b121c;         // dusk ink: selected state, ask panels, dark bands (n
 $w-mint: #ffd2a6;         // "in use" pill and check marks on dark: window glow, not mint
 $w-glow: #ffd2a6;         // window-glow: text and focus on dark bands and on photos
 $w-action: #c94f12;       // action: filled buttons (white text 4.9:1)
-$w-action-hover: #b3460f; // action-hover, and link text on paper (5.6:1)
+$w-action-hover: #a6400d; // action-hover, and link text on paper (5.6:1)
 $w-sky: #0b121c;          // sky-ink
 
 @mixin w-focus($on-dark: false) {
