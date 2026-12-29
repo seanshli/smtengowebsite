@@ -89,6 +89,10 @@ export const frLocale = {
       title: 'À propos | Notre Vision & Mission',
       description: 'Découvrez l\'histoire d\'enGo et notre engagement pour une vie intelligente de qualité.'
     },
+    guideCommunitySystem: {
+      title: 'Choisir un logiciel de gestion de résidence : 7 questions | enGo',
+      description: 'Propriété des données, vie privée des résidents, équipements en place, coût sur trois ans : sept questions à poser à tout prestataire, à imprimer pour le conseil.'
+    },
     legal: {
       title: 'Centre juridique | Conditions, confidentialité, retours et garantie',
       description: 'Tous les documents juridiques pour les clients de la boutique, les foyers, les promoteurs et les partenaires, en chinois traditionnel et en anglais.'

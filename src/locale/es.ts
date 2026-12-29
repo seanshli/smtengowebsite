@@ -73,6 +73,10 @@ export const esLocale = {
       title: 'Acerca de | Nuestra Visión y Misión',
       description: 'Aprende sobre la historia de la marca enGo y nuestro compromiso con la vida inteligente de alta calidad para todos.'
     },
+    guideCommunitySystem: {
+      title: 'Cómo elegir un sistema de gestión para comunidades | enGo',
+      description: 'Propiedad de los datos, privacidad, equipos actuales y costo a tres años: siete preguntas para cualquier proveedor, en una lista que se puede imprimir.'
+    },
     legal: {
       title: 'Centro legal | Términos, privacidad, devoluciones y garantía',
       description: 'Todos los documentos legales para clientes de la tienda, hogares, promotores y socios, en chino tradicional e inglés.'

@@ -155,6 +155,16 @@ const baseRoutes: any[] = [
       meta: { seoFrom: 'solution' }
     },
     {
+      // Buyer guide (2026-12-29): answers what a committee searches for before it knows a vendor.
+      path: '/guides/choosing-community-system',
+      name: 'guide-community-system',
+      component: () => import('@/views/guide.vue'),
+      meta: {
+        titleKey: 'seo.guideCommunitySystem.title',
+        descKey: 'seo.guideCommunitySystem.description'
+      }
+    },
+    {
       path: '/success',
       name: 'success',
       component: () => import('@/views/success.vue'),

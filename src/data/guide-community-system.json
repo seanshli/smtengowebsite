@@ -1,0 +1,577 @@
+{
+  "slug": "choosing-community-system",
+  "version": "1.0",
+  "published": "2026-12-29",
+  "checked": "2026-12-29",
+  "title": {
+    "zh": "社區物業系統怎麼選？\n先問這七件事",
+    "zhCN": "社区物业系统怎么选？\n先问这七件事",
+    "en": "Choosing a community management system: seven questions to ask first",
+    "ja": "マンション管理システムの選び方\n先に確認したい七つのこと",
+    "fr": "Choisir un logiciel de gestion de résidence : sept questions à poser d'abord",
+    "es": "Cómo elegir un sistema de gestión para la comunidad: siete preguntas previas"
+  },
+  "lede": {
+    "zh": "先確認資料歸社區、換廠商時帶得走，再比功能與價格。這七個問題可以帶進管委會討論，也可以拿來問任何一家廠商，包括 enGo。",
+    "zhCN": "先确认数据归社区、换厂商时带得走，再比功能与价格。这七个问题可以带进管委会讨论，也可以拿来问任何一家厂商，包括 enGo。",
+    "en": "First confirm that the data belongs to the community and can move to another vendor. Then compare features and price. These seven questions suit a committee meeting, and can be put to any vendor, enGo included.",
+    "ja": "まず、データが管理組合のものであり、業者を変えても持ち出せることを確認します。機能と価格の比較はその後です。この七つの質問は理事会の議題にも、enGo を含むどの業者への質問にも使えます。",
+    "fr": "Vérifier d'abord que les données appartiennent à la copropriété et qu'elles peuvent suivre en cas de changement de prestataire, puis comparer les fonctions et les prix. Ces sept questions conviennent à une réunion du conseil et à tout prestataire, enGo compris.",
+    "es": "Primero conviene confirmar que los datos pertenecen a la comunidad y que pueden trasladarse a otro proveedor; después, comparar funciones y precio. Estas siete preguntas sirven para la reunión del comité y para cualquier proveedor, incluido enGo."
+  },
+  "crumb": {
+    "zh": "選購指南",
+    "zhCN": "选购指南",
+    "en": "Guides",
+    "ja": "選び方ガイド",
+    "fr": "Guides",
+    "es": "Guías"
+  },
+  "print": {
+    "zh": "列印這份清單",
+    "zhCN": "打印这份清单",
+    "en": "Print this checklist",
+    "ja": "このリストを印刷",
+    "fr": "Imprimer cette liste",
+    "es": "Imprimir esta lista"
+  },
+  "indexTitle": {
+    "zh": "七件事",
+    "zhCN": "七件事",
+    "en": "The seven questions",
+    "ja": "七つの確認事項",
+    "fr": "Les sept questions",
+    "es": "Las siete preguntas"
+  },
+  "askLabel": {
+    "zh": "可以這樣問廠商",
+    "zhCN": "可以这样问厂商",
+    "en": "Questions for the vendor",
+    "ja": "業者への質問例",
+    "fr": "Questions au prestataire",
+    "es": "Preguntas para el proveedor"
+  },
+  "sourceLabel": {
+    "zh": "依據",
+    "zhCN": "依据",
+    "en": "Source",
+    "ja": "根拠",
+    "fr": "Source",
+    "es": "Fuente"
+  },
+  "checks": [
+    {
+      "id": "data",
+      "short": {
+        "zh": "資料歸屬",
+        "zhCN": "数据归属",
+        "en": "Data ownership",
+        "ja": "データの帰属",
+        "fr": "Propriété des données",
+        "es": "Propiedad de los datos"
+      },
+      "title": {
+        "zh": "換廠商時，資料帶得走嗎？",
+        "zhCN": "换厂商时，数据带得走吗？",
+        "en": "Can the data move to another vendor?",
+        "ja": "業者を変えるとき、データを持ち出せるか",
+        "fr": "Les données peuvent-elles suivre en cas de changement ?",
+        "es": "¿Los datos se pueden llevar a otro proveedor?"
+      },
+      "body": {
+        "zh": "管委會改組時，公共基金收支情形、會計憑證、會計帳簿、財務報表、印鑑及餘額都要移交給新的管委會。帳務一旦放進系統，就要能完整匯出，不能只靠截圖或紙本補。",
+        "zhCN": "管委会改组时，公共基金收支情形、会计凭证、会计账簿、财务报表、印鉴及余额都要移交给新的管委会。账务一旦放进系统，就要能完整导出，不能只靠截屏或纸质补。",
+        "en": "When a management committee changes, the public fund records, accounting vouchers, ledgers, financial statements, seals and balance must be handed to the new committee. Once the accounts live in a system, they have to be fully exportable, not rebuilt from screenshots.",
+        "ja": "管理委員会の改選時には、公共基金の収支、会計証憑、会計帳簿、財務諸表、印鑑、残高を新しい委員会へ引き継ぐ必要があります。会計をシステムに入れるなら、画面の写しではなく、データとして全件書き出せることが条件になります。",
+        "fr": "Lors du renouvellement du comité de gestion, les comptes du fonds commun, pièces comptables, livres, états financiers, sceaux et solde doivent être remis au nouveau comité. Une fois la comptabilité dans un logiciel, elle doit pouvoir être exportée en entier, et non reconstituée à partir de captures d'écran.",
+        "es": "Cuando cambia el comité de administración, las cuentas del fondo común, los comprobantes, los libros, los estados financieros, los sellos y el saldo se entregan al nuevo comité. Si la contabilidad está en un sistema, debe poder exportarse completa, no reconstruirse con capturas de pantalla."
+      },
+      "ask": {
+        "zh": [
+          "合約結束時可以匯出哪些資料？是什麼格式？",
+          "多久內交付？要另外付費嗎？"
+        ],
+        "zhCN": [
+          "合约结束时可以导出哪些数据？是什么格式？",
+          "多久内交付？要另外付费吗？"
+        ],
+        "en": [
+          "Which data can be exported when the contract ends, and in what format?",
+          "How soon is it delivered, and is there a fee?"
+        ],
+        "ja": [
+          "契約終了時に書き出せるデータは何か。形式は何か。",
+          "引き渡しまでの日数は。別料金か。"
+        ],
+        "fr": [
+          "Quelles données sont exportables en fin de contrat, et dans quel format ?",
+          "Sous quel délai, et à quel coût ?"
+        ],
+        "es": [
+          "¿Qué datos se pueden exportar al terminar el contrato y en qué formato?",
+          "¿En cuánto tiempo se entregan y tiene costo?"
+        ]
+      },
+      "law": [
+        {
+          "href": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0070118&flno=20",
+          "label": {
+            "zh": "公寓大廈管理條例第 20 條",
+            "zhCN": "公寓大厦管理条例第 20 条",
+            "en": "Condominium Administration Act (Taiwan), Art. 20",
+            "ja": "公寓大廈管理條例(台湾)第20条",
+            "fr": "Loi taïwanaise sur la gestion des immeubles en copropriété, art. 20",
+            "es": "Ley de Administración de Condominios (Taiwán), art. 20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "short": {
+        "zh": "住戶個資",
+        "zhCN": "住户个资",
+        "en": "Residents' data",
+        "ja": "居住者の個人情報",
+        "fr": "Données des résidents",
+        "es": "Datos de los residentes"
+      },
+      "title": {
+        "zh": "住戶的個人資料，誰看得到、誰負責？",
+        "zhCN": "住户的个人资料，谁看得到、谁负责？",
+        "en": "Who can see residents' personal data, and who is responsible?",
+        "ja": "居住者の個人情報は、誰が見られ、誰が責任を負うか",
+        "fr": "Qui voit les données des résidents, et qui en répond ?",
+        "es": "¿Quién ve los datos personales de los residentes y quién responde por ellos?"
+      },
+      "body": {
+        "zh": "委託廠商處理個人資料時，委託的一方要適當監督廠商。監督事項包括處理的範圍與期間、安全措施、有沒有再委託給別人，以及委託結束後資料的返還與刪除。這些都適合直接寫進合約。",
+        "zhCN": "委托厂商处理个人资料时，委托的一方要适当监督厂商。监督事项包括处理的范围与期间、安全措施、有没有再委托给别人，以及委托结束后数据的返还与删除。这些都适合直接写进合约。",
+        "en": "A party that commissions a vendor to process personal data must supervise that vendor appropriately. This covers the scope and period of processing, security measures, any subcontractor, and the return and deletion of data when the work ends. All of it belongs in the contract.",
+        "ja": "個人データの処理を業者に委託する側は、業者を適切に監督する必要があります。対象は、処理の範囲と期間、安全対策、再委託先、委託終了後のデータの返還と削除などです。いずれも契約書に明記しておきたい項目です。",
+        "fr": "Celui qui confie des données personnelles à un prestataire doit le superviser de façon appropriée : périmètre et durée du traitement, mesures de sécurité, sous-traitants éventuels, restitution et suppression des données en fin de mission. Tous ces points ont leur place dans le contrat.",
+        "es": "Quien encarga a un proveedor el tratamiento de datos personales debe supervisarlo de forma adecuada: alcance y plazo del tratamiento, medidas de seguridad, posibles subcontratistas, y devolución y eliminación de los datos al terminar. Todo ello debe quedar en el contrato."
+      },
+      "ask": {
+        "zh": [
+          "資料存放在哪裡？有沒有再委託其他公司？",
+          "哪些人看得到住戶的電話？查詢會留下紀錄嗎？"
+        ],
+        "zhCN": [
+          "数据存放在哪里？有没有再委托其他公司？",
+          "哪些人看得到住户的电话？查询会留下记录吗？"
+        ],
+        "en": [
+          "Where is the data stored, and is any other company involved?",
+          "Who can see residents' phone numbers, and is each lookup logged?"
+        ],
+        "ja": [
+          "データの保管場所はどこか。再委託先はあるか。",
+          "居住者の電話番号を見られるのは誰か。閲覧の記録は残るか。"
+        ],
+        "fr": [
+          "Où les données sont-elles stockées ? Y a-t-il des sous-traitants ?",
+          "Qui voit les numéros de téléphone, et les consultations sont-elles enregistrées ?"
+        ],
+        "es": [
+          "¿Dónde se guardan los datos? ¿Participa otra empresa?",
+          "¿Quién ve los teléfonos de los residentes y queda registro de cada consulta?"
+        ]
+      },
+      "law": [
+        {
+          "href": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=I0050022&flno=8",
+          "label": {
+            "zh": "個人資料保護法施行細則第 8 條",
+            "zhCN": "个人资料保护法施行细则第 8 条",
+            "en": "Enforcement Rules of the Personal Data Protection Act (Taiwan), Art. 8",
+            "ja": "個人資料保護法施行細則(台湾)第8条",
+            "fr": "Règlement d'application de la loi taïwanaise sur les données personnelles, art. 8",
+            "es": "Reglamento de la Ley de Protección de Datos Personales (Taiwán), art. 8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "residents",
+      "short": {
+        "zh": "住戶使用",
+        "zhCN": "住户使用",
+        "en": "Everyday use",
+        "ja": "居住者の使いやすさ",
+        "fr": "Usage quotidien",
+        "es": "Uso diario"
+      },
+      "title": {
+        "zh": "不同年紀的住戶，都用得來嗎？",
+        "zhCN": "不同年纪的住户，都用得来吗？",
+        "en": "Can residents of every age use it?",
+        "ja": "どの年代の居住者でも使えるか",
+        "fr": "Est-il utilisable à tout âge ?",
+        "es": "¿Lo pueden usar residentes de cualquier edad?"
+      },
+      "body": {
+        "zh": "從住戶常用的幾件事開始看：公告、報修、公設預約、包裹通知。請幾位不同年紀的住戶各操作一次，看他們不用別人教能不能完成。",
+        "zhCN": "从住户常用的几件事开始看：公告、报修、公设预约、包裹通知。请几位不同年纪的住户各操作一次，看他们不用别人教能不能完成。",
+        "en": "Start with the everyday tasks: notices, repair requests, facility booking and parcel alerts. Ask a few residents of different ages to try each one, and see whether they finish without help.",
+        "ja": "お知らせ、修理依頼、共用施設の予約、荷物の通知といった、よく使う操作から確認します。年代の異なる居住者に一度ずつ試してもらい、説明なしで完了できるかを見ます。",
+        "fr": "Commencer par les usages courants : annonces, demandes de réparation, réservation des espaces communs, avis de colis. Demander à des résidents d'âges différents d'essayer chacun d'eux, et voir s'ils y arrivent sans aide.",
+        "es": "Conviene empezar por lo cotidiano: avisos, reportes de reparación, reserva de áreas comunes y avisos de paquetes. Se puede pedir a residentes de distintas edades que prueben cada función y ver si la completan sin ayuda."
+      },
+      "ask": {
+        "zh": [
+          "不用手機 App 的住戶，怎麼收到通知？",
+          "一戶可以有幾個帳號？租客搬走後怎麼停用？"
+        ],
+        "zhCN": [
+          "不用手机 App 的住户，怎么收到通知？",
+          "一户可以有几个账号？租客搬走后怎么停用？"
+        ],
+        "en": [
+          "How are residents without the app notified?",
+          "How many accounts per home, and how is a departed tenant's access closed?"
+        ],
+        "ja": [
+          "アプリを使わない居住者には、どう知らせるか。",
+          "一戸で使えるアカウント数は。賃借人の退去後はどう停止するか。"
+        ],
+        "fr": [
+          "Comment sont prévenus les résidents sans application ?",
+          "Combien de comptes par logement, et comment fermer l'accès d'un locataire parti ?"
+        ],
+        "es": [
+          "¿Cómo se avisa a quienes no usan la app?",
+          "¿Cuántas cuentas hay por vivienda y cómo se cancela el acceso de un inquilino que se fue?"
+        ]
+      }
+    },
+    {
+      "id": "staff",
+      "short": {
+        "zh": "物業工作量",
+        "zhCN": "物业工作量",
+        "en": "Staff workload",
+        "ja": "管理員の負担",
+        "fr": "Charge du personnel",
+        "es": "Carga del personal"
+      },
+      "title": {
+        "zh": "總幹事的工作會變少，還是多一份？",
+        "zhCN": "总干事的工作会变少，还是多一份？",
+        "en": "Does it reduce the manager's work, or add to it?",
+        "ja": "管理員の仕事は減るのか、増えるのか",
+        "fr": "Le gestionnaire aura-t-il moins de travail, ou davantage ?",
+        "es": "¿Reduce el trabajo del administrador o lo aumenta?"
+      },
+      "body": {
+        "zh": "請總幹事從頭走一次：收到報修、派給廠商、回覆住戶、結案。如果同一件事還要另外記在紙本或 Excel，就是多一份工作。",
+        "zhCN": "请总干事从头走一次：收到报修、派给厂商、回复住户、结案。如果同一件事还要另外记在纸质或 Excel，就是多一份工作。",
+        "en": "Have the building manager walk through one case from start to finish: receive a repair request, assign it, reply to the resident, close it. If the same item still has to be written on paper or in Excel, the system is extra work.",
+        "ja": "管理員に、修理依頼の受付、業者への手配、居住者への返信、完了までを一度通して試してもらいます。同じ内容を紙や Excel にも書く必要があるなら、仕事が一つ増えることになります。",
+        "fr": "Demander au gestionnaire de suivre un cas de bout en bout : recevoir une demande de réparation, l'attribuer, répondre au résident, la clore. S'il faut encore tout noter sur papier ou dans Excel, le logiciel ajoute du travail.",
+        "es": "Se puede pedir al administrador que siga un caso completo: recibir un reporte, asignarlo, responder al residente y cerrarlo. Si además hay que anotarlo en papel o en Excel, el sistema suma trabajo."
+      },
+      "ask": {
+        "zh": [
+          "一張報修單從送出到結案，需要幾個步驟？誰會收到通知？",
+          "物業換人時，新人的訓練由誰負責？"
+        ],
+        "zhCN": [
+          "一张报修单从送出到结案，需要几个步骤？谁会收到通知？",
+          "物业换人时，新人的训练由谁负责？"
+        ],
+        "en": [
+          "How many steps from request to closure, and who is notified?",
+          "When staff change, who trains the new person?"
+        ],
+        "ja": [
+          "修理依頼の受付から完了まで何手順か。誰に通知が届くか。",
+          "担当者の交代時、新任者の研修は誰が行うか。"
+        ],
+        "fr": [
+          "Combien d'étapes entre la demande et la clôture, et qui est prévenu ?",
+          "En cas de changement de personnel, qui forme le remplaçant ?"
+        ],
+        "es": [
+          "¿Cuántos pasos hay del reporte al cierre y quién recibe aviso?",
+          "Si cambia el personal, ¿quién capacita a la persona nueva?"
+        ]
+      }
+    },
+    {
+      "id": "records",
+      "short": {
+        "zh": "紀錄與帳目",
+        "zhCN": "记录与账目",
+        "en": "Records",
+        "ja": "記録と会計",
+        "fr": "Archives et comptes",
+        "es": "Registros y cuentas"
+      },
+      "title": {
+        "zh": "會議紀錄和帳目，找得到也分得清權限嗎？",
+        "zhCN": "会议记录和账目，找得到也分得清权限吗？",
+        "en": "Are minutes and accounts easy to find, with the right access?",
+        "ja": "議事録と会計は、探しやすく、閲覧権限も分けられるか",
+        "fr": "Procès-verbaux et comptes : faciles à trouver, avec les bons droits d'accès ?",
+        "es": "¿Las actas y las cuentas se encuentran fácilmente y con los permisos correctos?"
+      },
+      "body": {
+        "zh": "會議紀錄、會計憑證與財務報表由管委會保管；利害關係人在必要時，可以請求閱覽或影印。系統要能快速找到舊資料，也要能設定誰可以看什麼。",
+        "zhCN": "会议记录、会计凭证与财务报表由管委会保管；利害关系人在必要时，可以请求阅览或复印。系统要能快速找到旧数据，也要能设置谁可以看什么。",
+        "en": "The committee keeps the minutes, accounting vouchers and financial statements, and interested parties may ask to read or copy them when necessary. The system should find old records quickly and control who sees what.",
+        "ja": "議事録、会計証憑、財務諸表は管理委員会が保管し、利害関係者は必要なときに閲覧や複写を請求できます。古い記録をすぐに探せること、誰が何を見られるかを設定できることが求められます。",
+        "fr": "Le comité conserve les procès-verbaux, pièces comptables et états financiers ; les personnes intéressées peuvent, si nécessaire, demander à les consulter ou à les copier. Le logiciel doit retrouver vite les anciens documents et régler qui voit quoi.",
+        "es": "El comité conserva las actas, los comprobantes y los estados financieros, y las partes interesadas pueden pedir consultarlos o copiarlos cuando sea necesario. El sistema debe encontrar rápido los registros antiguos y controlar quién ve qué."
+      },
+      "ask": {
+        "zh": [
+          "可以依身分設定看得到的內容嗎？",
+          "三年前的紀錄要怎麼找？"
+        ],
+        "zhCN": [
+          "可以依身分设置看得到的内容吗？",
+          "三年前的记录要怎么找？"
+        ],
+        "en": [
+          "Can access be set by role?",
+          "How is a record from three years ago found?"
+        ],
+        "ja": [
+          "役割ごとに閲覧範囲を設定できるか。",
+          "三年前の記録はどう探すか。"
+        ],
+        "fr": [
+          "Peut-on régler l'accès selon le rôle ?",
+          "Comment retrouver un document d'il y a trois ans ?"
+        ],
+        "es": [
+          "¿Se puede definir el acceso según el rol?",
+          "¿Cómo se busca un registro de hace tres años?"
+        ]
+      },
+      "law": [
+        {
+          "href": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0070118&flno=35",
+          "label": {
+            "zh": "公寓大廈管理條例第 35 條",
+            "zhCN": "公寓大厦管理条例第 35 条",
+            "en": "Condominium Administration Act (Taiwan), Art. 35",
+            "ja": "公寓大廈管理條例(台湾)第35条",
+            "fr": "Loi taïwanaise sur la gestion des immeubles en copropriété, art. 35",
+            "es": "Ley de Administración de Condominios (Taiwán), art. 35"
+          }
+        },
+        {
+          "href": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0070118&flno=36",
+          "label": {
+            "zh": "第 36 條",
+            "zhCN": "第 36 条",
+            "en": "Art. 36",
+            "ja": "第36条",
+            "fr": "art. 36",
+            "es": "art. 36"
+          }
+        }
+      ]
+    },
+    {
+      "id": "equipment",
+      "short": {
+        "zh": "現有設備",
+        "zhCN": "现有设备",
+        "en": "Existing equipment",
+        "ja": "既存設備",
+        "fr": "Équipements existants",
+        "es": "Equipos existentes"
+      },
+      "title": {
+        "zh": "現有的門禁、對講和停車設備，接得起來嗎？",
+        "zhCN": "现有的门禁、对讲和停车设备，接得起来吗？",
+        "en": "Will it work with the existing access control, intercom and parking?",
+        "ja": "既存の入退室、インターホン、駐車場設備とつながるか",
+        "fr": "Est-il compatible avec le contrôle d'accès, l'interphone et le parking en place ?",
+        "es": "¿Funciona con el control de acceso, el interfón y el estacionamiento actuales?"
+      },
+      "body": {
+        "zh": "同一個品牌也有不同型號與版本，「可以整合」要看到實機才算數。請廠商先到現場看設備，再把接得到與接不到的項目都寫進報價。",
+        "zhCN": "同一个品牌也有不同型号与版本，「可以整合」要看到实机才算数。请厂商先到现场看设备，再把接得到与接不到的项目都写进报价。",
+        "en": "One brand can have many models and versions, so \"it can integrate\" only counts once it has been shown on real equipment. Ask the vendor to inspect the site first, then list in the quotation what will and will not connect.",
+        "ja": "同じメーカーでも型番や版が異なるため、「連携できます」は実機で確認して初めて意味を持ちます。先に現地の設備を見てもらい、つながるものとつながらないものを見積書に明記してもらいます。",
+        "fr": "Une même marque compte plusieurs modèles et versions : « c'est compatible » ne vaut qu'une fois démontré sur le matériel réel. Demander une visite du site, puis un devis qui précise ce qui sera raccordé et ce qui ne le sera pas.",
+        "es": "Una misma marca tiene distintos modelos y versiones, así que «se puede integrar» solo cuenta cuando se demuestra con el equipo real. Conviene pedir primero una visita al sitio y que la cotización indique qué se conectará y qué no."
+      },
+      "ask": {
+        "zh": [
+          "實際接過哪些型號？可以看現場嗎？",
+          "網路中斷時，門禁和對講還能用嗎？"
+        ],
+        "zhCN": [
+          "实际接过哪些型号？可以看现场吗？",
+          "网络中断时，门禁和对讲还能用吗？"
+        ],
+        "en": [
+          "Which models have actually been connected, and can one be seen on site?",
+          "Do access control and the intercom still work when the network is down?"
+        ],
+        "ja": [
+          "実際に接続した型番は何か。現場を見られるか。",
+          "ネットワークが切れても、入退室とインターホンは使えるか。"
+        ],
+        "fr": [
+          "Quels modèles ont réellement été raccordés ? Peut-on voir un site ?",
+          "Le contrôle d'accès et l'interphone fonctionnent-ils sans réseau ?"
+        ],
+        "es": [
+          "¿Qué modelos se han conectado realmente? ¿Se puede visitar un sitio?",
+          "Si se cae la red, ¿siguen funcionando el acceso y el interfón?"
+        ]
+      }
+    },
+    {
+      "id": "cost",
+      "short": {
+        "zh": "總費用",
+        "zhCN": "总费用",
+        "en": "Total cost",
+        "ja": "総費用",
+        "fr": "Coût total",
+        "es": "Costo total"
+      },
+      "title": {
+        "zh": "三年總共要花多少？",
+        "zhCN": "三年总共要花多少？",
+        "en": "What is the total cost over three years?",
+        "ja": "三年間の総額はいくらか",
+        "fr": "Quel est le coût total sur trois ans ?",
+        "es": "¿Cuál es el costo total a tres años?"
+      },
+      "body": {
+        "zh": "把三年的費用列在同一張表上比較：開通、月費或每戶費用、簡訊、硬體、教育訓練，以及合約結束時的資料匯出。只比月費，容易漏掉後面的支出。",
+        "zhCN": "把三年的费用列在同一张表上比较：开通、月费或每户费用、短信、硬件、培训，以及合约结束时的数据导出。只比月费，容易漏掉后面的支出。",
+        "en": "Put three years of costs in one table: set-up, monthly or per-home fees, text messages, hardware, training, and the data export at the end of the contract. Comparing monthly fees alone hides later spending.",
+        "ja": "初期費用、月額または一戸あたりの料金、SMS、機器、研修、契約終了時のデータ書き出しまで、三年分を一つの表に並べて比べます。月額だけを比べると、後から出る費用を見落としがちです。",
+        "fr": "Réunir trois ans de coûts dans un même tableau : mise en service, abonnement ou prix par logement, SMS, matériel, formation et export des données en fin de contrat. Comparer les seuls abonnements masque les dépenses ultérieures.",
+        "es": "Conviene reunir tres años de costos en una sola tabla: puesta en marcha, cuota mensual o por vivienda, mensajes de texto, equipos, capacitación y exportación de datos al final. Comparar solo la cuota mensual oculta gastos posteriores."
+      },
+      "ask": {
+        "zh": [
+          "哪些功能要另外付費？",
+          "續約時的價格怎麼計算？"
+        ],
+        "zhCN": [
+          "哪些功能要另外付费？",
+          "续约时的价格怎么计算？"
+        ],
+        "en": [
+          "Which features cost extra?",
+          "How is the renewal price set?"
+        ],
+        "ja": [
+          "別料金になる機能は何か。",
+          "更新時の料金はどう決まるか。"
+        ],
+        "fr": [
+          "Quelles fonctions sont en supplément ?",
+          "Comment le prix de renouvellement est-il fixé ?"
+        ],
+        "es": [
+          "¿Qué funciones se cobran aparte?",
+          "¿Cómo se calcula el precio de renovación?"
+        ]
+      }
+    }
+  ],
+  "start": {
+    "title": {
+      "zh": "怎麼開始比較",
+      "zhCN": "怎么开始比较",
+      "en": "How to start comparing",
+      "ja": "比較の進め方",
+      "fr": "Comment commencer la comparaison",
+      "es": "Cómo empezar a comparar"
+    },
+    "steps": {
+      "zh": [
+        "列出社區目前最花時間的三件事。",
+        "請兩到三家廠商，用這三件事實際操作一次。",
+        "先試用一項服務，再決定要不要全面導入。"
+      ],
+      "zhCN": [
+        "列出社区目前最花时间的三件事。",
+        "请两到三家厂商，用这三件事实际操作一次。",
+        "先试用一项服务，再决定要不要全面导入。"
+      ],
+      "en": [
+        "List the three tasks that take the community the most time today.",
+        "Ask two or three vendors to demonstrate exactly those three tasks.",
+        "Try one service first, then decide on a full roll-out."
+      ],
+      "ja": [
+        "今いちばん時間がかかっている作業を三つ書き出す。",
+        "二、三社に、その三つの作業を実際に操作してもらう。",
+        "まず一つの機能を試用し、全面導入はその後に決める。"
+      ],
+      "fr": [
+        "Lister les trois tâches qui prennent aujourd'hui le plus de temps.",
+        "Demander à deux ou trois prestataires de montrer précisément ces trois tâches.",
+        "Essayer d'abord un seul service, puis décider du déploiement complet."
+      ],
+      "es": [
+        "Anotar las tres tareas que hoy consumen más tiempo.",
+        "Pedir a dos o tres proveedores que muestren justo esas tres tareas.",
+        "Probar primero un servicio y después decidir la implantación completa."
+      ]
+    }
+  },
+  "engo": {
+    "title": {
+      "zh": "enGo 目前做到哪裡",
+      "zhCN": "enGo 目前做到哪里",
+      "en": "Where enGo stands today",
+      "ja": "enGo の現状",
+      "fr": "Où en est enGo aujourd'hui",
+      "es": "En qué punto está enGo"
+    },
+    "body": {
+      "zh": "住戶端的公告、報修、公設預約與包裹通知，已在 enGo智慧管家 App 使用，前提是社區已開通這些服務。給管委會與物業的管理平台仍在開發，目前接受試點社區；需要立即全面更換系統的社區，請先與 enGo 確認時程。",
+      "zhCN": "住户端的公告、报修、公设预约与包裹通知，已在 enGo智慧管家 App 使用，前提是社区已开通这些服务。给管委会与物业的管理平台仍在开发，目前接受试点社区；需要立即全面更换系统的社区，请先与 enGo 确认时程。",
+      "en": "For residents, notices, repair requests, facility booking and parcel alerts are already in use in the enGo智慧管家 app, where the community has enabled them. The management platform for committees and property managers is still in development and accepts pilot communities. A community that must replace its whole system right away should confirm timing with enGo first.",
+      "ja": "居住者向けのお知らせ、修理依頼、共用施設の予約、荷物の通知は、コミュニティが有効にしている場合に enGo智慧管家 アプリで利用されています。管理委員会と管理会社向けの管理プラットフォームは開発中で、試験導入先を受け付けています。すぐに全面的な入れ替えが必要な場合は、先に enGo へ時期をご確認ください。",
+      "fr": "Côté résidents, les annonces, demandes de réparation, réservations et avis de colis sont déjà utilisés dans l'application enGo智慧管家, si la résidence a activé ces services. La plateforme destinée aux comités et aux gestionnaires est en développement et accepte des sites pilotes. Une résidence qui doit tout remplacer immédiatement est invitée à vérifier d'abord le calendrier avec enGo.",
+      "es": "Para los residentes, los avisos, reportes, reservas y avisos de paquetes ya se usan en la app enGo智慧管家, si la comunidad tiene activados esos servicios. La plataforma para comités y administradores sigue en desarrollo y acepta comunidades piloto. Si una comunidad necesita reemplazar todo de inmediato, conviene confirmar antes los plazos con enGo."
+    },
+    "more": {
+      "zh": "看大樓與物業方案",
+      "zhCN": "看大楼与物业方案",
+      "en": "See the building solution",
+      "ja": "ビル・管理向けソリューションを見る",
+      "fr": "Voir la solution immeuble",
+      "es": "Ver la solución para edificios"
+    },
+    "contact": {
+      "zh": "洽詢試點",
+      "zhCN": "洽询试点",
+      "en": "Ask about a pilot",
+      "ja": "試験導入について問い合わせる",
+      "fr": "Se renseigner sur un pilote",
+      "es": "Consultar sobre un piloto"
+    }
+  },
+  "note": {
+    "zh": "條文以全國法規資料庫公布的現行版本為準。本文為一般資訊，不構成法律意見。",
+    "zhCN": "条文以全国法规资料库公布的现行版本为准。本文为一般信息，不构成法律意见。",
+    "en": "The text published in Taiwan's Laws & Regulations Database prevails. This guide is general information, not legal advice.",
+    "ja": "条文は台湾の全国法規データベースに掲載された現行版が優先します。本ガイドは一般的な情報であり、法的助言ではありません。",
+    "fr": "Le texte publié dans la base officielle des lois de Taïwan fait foi. Ce guide est une information générale et non un avis juridique.",
+    "es": "Prevalece el texto publicado en la base oficial de leyes de Taiwán. Esta guía es información general y no constituye asesoría legal."
+  },
+  "edition": {
+    "zh": "社區物業系統選購指南 · 第 1.0 版 · 2026 年 12 月",
+    "zhCN": "社区物业系统选购指南 · 第 1.0 版 · 2026 年 12 月",
+    "en": "Community system buying guide · Version 1.0 · December 2026",
+    "ja": "マンション管理システム選び方ガイド · 第1.0版 · 2026年12月",
+    "fr": "Guide d'achat logiciel de résidence · Version 1.0 · Décembre 2026",
+    "es": "Guía de compra de sistemas para comunidades · Versión 1.0 · Diciembre de 2026"
+  }
+}

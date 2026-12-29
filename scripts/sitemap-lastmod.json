@@ -1,7 +1,7 @@
 {
   "/": {
-    "date": "2026-12-25",
-    "hash": "00accdf8c9aaf52c"
+    "date": "2026-12-29",
+    "hash": "4b0bdd8c356b6685"
   },
   "/core": {
     "date": "2026-12-24",
@@ -44,36 +44,40 @@
     "hash": "142935004ca55e1a"
   },
   "/cases": {
-    "date": "2026-12-25",
-    "hash": "cf4cbcc56bae2ebf"
+    "date": "2026-12-29",
+    "hash": "aea0064d0a0bc055"
+  },
+  "/guides/choosing-community-system": {
+    "date": "2026-12-29",
+    "hash": "969179812315053c"
   },
   "/legal": {
     "date": "2026-12-20",
     "hash": "e66a0ab8f71d319f"
   },
   "/contact": {
-    "date": "2026-12-25",
-    "hash": "a5f1ab8ac61eebe5"
+    "date": "2026-12-29",
+    "hash": "2487c2b18353bcf2"
   },
   "/solutions/home": {
-    "date": "2026-12-25",
-    "hash": "33abd7b8a4c114c0"
+    "date": "2026-12-29",
+    "hash": "ddcd1d064b2120ab"
   },
   "/solutions/care": {
-    "date": "2026-12-25",
-    "hash": "33abd7b8a4c114c0"
+    "date": "2026-12-29",
+    "hash": "ddcd1d064b2120ab"
   },
   "/solutions/building": {
-    "date": "2026-12-25",
-    "hash": "33abd7b8a4c114c0"
+    "date": "2026-12-29",
+    "hash": "ddcd1d064b2120ab"
   },
   "/solutions/shop": {
-    "date": "2026-12-25",
-    "hash": "33abd7b8a4c114c0"
+    "date": "2026-12-29",
+    "hash": "ddcd1d064b2120ab"
   },
   "/solutions/integration": {
-    "date": "2026-12-25",
-    "hash": "33abd7b8a4c114c0"
+    "date": "2026-12-29",
+    "hash": "ddcd1d064b2120ab"
   },
   "/cases/5": {
     "date": "2026-12-25",
@@ -152,8 +156,8 @@
     "hash": "6c4a4210e4306072"
   },
   "/cases/24": {
-    "date": "2026-12-25",
-    "hash": "f2108cee0987a44b"
+    "date": "2026-12-29",
+    "hash": "fada90ceb8c07f1d"
   },
   "/cases/25": {
     "date": "2026-12-25",

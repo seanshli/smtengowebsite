@@ -38,6 +38,7 @@
             <router-link to="/tutorial">{{ $t('tutorialTitle') }}</router-link>
             <router-link :to="{ path: '/tutorial', hash: '#faq' }">{{ $t('faqTitle') }}</router-link>
             <router-link to="/cases">{{ $t('casesTitle') }}</router-link>
+            <router-link to="/guides/choosing-community-system">{{ tx('社區系統選購指南', '社区系统选购指南', 'System buying guide', { ja: 'システム選び方ガイド', fr: 'Guide de choix', es: 'Guía de compra' }) }}</router-link>
             <router-link to="/contact">{{ $t('footer.contactUs') }}</router-link>
             <router-link to="/login">{{ $t('login') }}</router-link>
           </div>

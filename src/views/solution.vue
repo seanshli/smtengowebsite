@@ -67,6 +67,12 @@
       </ul>
     </section>
 
+    <section v-if="s.guide" class="so-guide" aria-labelledby="so-guide-title">
+      <h2 id="so-guide-title" class="so-h2 so-guide-h">{{ lt(s.guide.title) }}</h2>
+      <p>{{ lt(s.guide.body) }}</p>
+      <router-link :to="s.guide.to" class="so-link" :data-track="'solution:guide:' + s.id">{{ lt(s.guide.action) }} <IconArrow /></router-link>
+    </section>
+
     <DeskQa :area="s.id" />
 
     <nav class="so-others" :aria-label="lt(data.page.others)">
@@ -189,6 +195,11 @@ $sky: #0b121c;
 .so-case-photo { position: relative; display: block; overflow: hidden; border-radius: 16px; background: $terrazzo;
   img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 }
+
+.so-guide { max-width: var(--w-max); width: calc(100% - 2 * var(--w-gutter)); margin: 0 auto clamp(48px, 7vw, 96px); padding: clamp(24px, 3vw, 40px); border-radius: 16px; background: $terrazzo;
+  p { margin: 0 0 10px; max-width: 46em; line-height: 1.75; color: $muted; }
+}
+.so-guide-h { margin-bottom: 10px; font-size: var(--fs-h3); line-height: 1.3; }
 
 .so-others { background: $terrazzo; padding: clamp(40px, 6vw, 72px) clamp(20px, 6vw, 96px);
   > * { max-width: var(--w-max); margin-left: auto; margin-right: auto; }
