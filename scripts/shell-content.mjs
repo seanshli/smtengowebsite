@@ -224,6 +224,7 @@ export function shellContentFor(route, L) {
           p: s.cases.note ? pickL(s.cases.note, L) : undefined,
           links: s.cases.ids.map((id) => CASES.find((c) => c.id === id)).map((c) => ({ href: `${LANG_PREFIX[L]}/cases/${c.id}`, text: pickL(c.title, L) }))
         } : null,
+        s.guide ? { h2: pickL(s.guide.title, L), ps: [pickL(s.guide.body, L)], links: [{ href: `${LANG_PREFIX[L]}${s.guide.to}`, text: pickL(s.guide.action, L) }] } : null,
         { h2: pickL(page.askTitle, L), items: [pickL(page.askLede, L)] },
         qaBlock(solutionsData.qa.items.filter((q) => q.area === s.id), L),
         {
@@ -231,6 +232,26 @@ export function shellContentFor(route, L) {
           items: SOLS.filter((o) => o.id !== s.id).map((o) => `${pickL(o.area, L)}: ${pickL(o.line, L)}`)
         }
       ].filter(Boolean)
+    }
+  }
+  if (route === '/guides/choosing-community-system') {
+    // guide.vue, top to bottom: each check with its vendor questions, how to start, where enGo stands, the sources.
+    const g = readJson('src/data/guide-community-system.json')
+    return {
+      crumb: ['enGo', pickL(g.crumb, L)],
+      h1: pickL(g.title, L),
+      lede: pickL(g.lede, L),
+      sections: [
+        ...g.checks.map((c) => ({
+          h2: pickL(c.title, L),
+          ps: [pickL(c.body, L)],
+          items: pickL(c.ask, L),
+          links: (c.law || []).map((l) => ({ href: l.href, text: pickL(l.label, L) }))
+        })),
+        { h2: pickL(g.start.title, L), items: pickL(g.start.steps, L) },
+        { h2: pickL(g.engo.title, L), ps: [pickL(g.engo.body, L)], links: [{ href: `${LANG_PREFIX[L]}/solutions/building`, text: pickL(g.engo.more, L) }] },
+        { ps: [pickL(g.note, L), pickL(g.edition, L)] }
+      ]
     }
   }
   if (route === '/contact') {

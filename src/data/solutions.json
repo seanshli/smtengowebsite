@@ -748,6 +748,33 @@
         "ja": "マンション管理システムと開発会社向けスマートホーム（パイロット受付中）| enGo BMS",
         "fr": "Gestion de copropriété et logements connectés pour promoteurs (pilote) | enGo BMS",
         "es": "Gestión de comunidades y viviendas inteligentes para promotores (piloto) | enGo BMS"
+      },
+      "guide": {
+        "to": "/guides/choosing-community-system",
+        "title": {
+          "zh": "還在比較系統？先問這七件事",
+          "zhCN": "还在比较系统？先问这七件事",
+          "en": "Still comparing systems? Seven questions to ask first",
+          "ja": "システムを比較中なら、先に確認したい七つのこと",
+          "fr": "Comparaison en cours ? Sept questions à poser d'abord",
+          "es": "¿Aún comparando sistemas? Siete preguntas previas"
+        },
+        "body": {
+          "zh": "資料歸屬、住戶個資、現有設備與三年總費用：一份可以列印、帶進管委會討論的清單。",
+          "zhCN": "数据归属、住户个资、现有设备与三年总费用：一份可以打印、带进管委会讨论的清单。",
+          "en": "Data ownership, residents' data, existing equipment and three-year cost: a checklist to print and take to the committee.",
+          "ja": "データの帰属、個人情報、既存設備、三年間の総額。印刷して理事会で使える確認リストです。",
+          "fr": "Propriété des données, vie privée, équipements en place et coût sur trois ans : une liste à imprimer pour le conseil.",
+          "es": "Propiedad de los datos, privacidad, equipos actuales y costo a tres años: una lista para imprimir y llevar al comité."
+        },
+        "action": {
+          "zh": "看選購指南",
+          "zhCN": "看选购指南",
+          "en": "Read the guide",
+          "ja": "ガイドを読む",
+          "fr": "Lire le guide",
+          "es": "Leer la guía"
+        }
       }
     },
     {

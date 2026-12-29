@@ -28,6 +28,7 @@ const FREQ = {
   '/': ['weekly', 1.0], '/product': ['weekly', 0.9], '/packages': ['weekly', 0.9],
   '/cases': ['weekly', 0.8], '/tutorial': ['weekly', 0.8],
   '/brand': ['monthly', 0.7], '/mission': ['monthly', 0.7], '/vision': ['monthly', 0.6], '/ecosystem': ['monthly', 0.8],
+  '/guides/choosing-community-system': ['monthly', 0.8],
   '/contact': ['monthly', 0.8], '/legal': ['monthly', 0.8], '/core': ['monthly', 0.8], '/team': ['monthly', 0.7], '/enviro': ['monthly', 0.8]
 }
 const SOLUTION_FREQ = ['monthly', 0.9]
@@ -46,7 +47,8 @@ export const SOURCES = {
   '/tutorial': [V('tutorial'), D('howto'), D('faqs'), D('tutorials'), D('manual-index')],
   '/cases': [V('cases'), V('CaseDetail'), D('cases')],
   '/legal': [V('legal'), D('legal')],
-  '/contact': [V('contact'), D('solutions')]
+  '/contact': [V('contact'), D('solutions')],
+  '/guides/choosing-community-system': [V('guide'), D('guide-community-system')]
 }
 const SOLUTION_SOURCES = [V('solution'), C('DeskQa'), D('solutions')]
 const CASE_SOURCES = [V('CaseDetail'), D('cases')]

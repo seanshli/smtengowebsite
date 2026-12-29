@@ -73,6 +73,10 @@ export const enLocale = {
       title: 'About | Our Vision & Mission',
       description: 'Learn about enGo brand story and our commitment to high-quality smart living for everyone.'
     },
+    guideCommunitySystem: {
+      title: 'Choosing a Community Management System in Taiwan | enGo Guide',
+      description: 'Seven questions for a management committee before choosing a system: data ownership, residents\' privacy, existing equipment and three-year cost. A printable checklist.'
+    },
     legal: {
       title: 'Legal Center | Terms, Privacy, Returns & Warranty',
       description: 'Every legal document for store customers, households, developments and partners, in Traditional Chinese and English, with a review acknowledgement form.'

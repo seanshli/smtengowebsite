@@ -172,6 +172,10 @@
             "destination": "/contact/index.html"
         },
         {
+            "source": "/guides/choosing-community-system",
+            "destination": "/guides/choosing-community-system/index.html"
+        },
+        {
             "source": "/en",
             "destination": "/en/index.html"
         },
@@ -224,6 +228,10 @@
             "destination": "/en/contact/index.html"
         },
         {
+            "source": "/en/guides/choosing-community-system",
+            "destination": "/en/guides/choosing-community-system/index.html"
+        },
+        {
             "source": "/zh-cn",
             "destination": "/zh-cn/index.html"
         },
@@ -274,6 +282,10 @@
         {
             "source": "/zh-cn/contact",
             "destination": "/zh-cn/contact/index.html"
+        },
+        {
+            "source": "/zh-cn/guides/choosing-community-system",
+            "destination": "/zh-cn/guides/choosing-community-system/index.html"
         },
         {
             "source": "/login",

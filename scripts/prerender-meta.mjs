@@ -96,6 +96,11 @@ export const ROUTES = {
     zhCN: ['案例分享 | enGo 智慧家居实作记录与建案导入', '查看 enGo 在住宅、办公室及各式建筑中的智慧家居实作案例：装了什么、怎么设置，见证生活品质的提升。想看实景，欢迎预约展示间。'],
     en: ['Case Studies | enGo Installations in Homes and Developments', 'Real homes, offices and developments running enGo: what was installed, how it was set up and what changed. Book a showroom visit to see it in person.']
   },
+  '/guides/choosing-community-system': {
+    zh: ['社區物業管理系統怎麼選？管委會先問這 7 件事 | enGo', '管委會與物業挑選社區管理系統時，先確認資料歸屬、住戶個資、現有門禁與對講能否整合，以及三年總費用。附可以直接問廠商的問題，可列印帶去開會。'],
+    zhCN: ['社区物业管理系统怎么选？管委会先问这 7 件事 | enGo', '管委会与物业挑选社区管理系统时，先确认数据归属、住户个资、现有门禁与对讲能否整合，以及三年总费用。附可以直接问厂商的问题，可打印带去开会。'],
+    en: ['Choosing a Community Management System in Taiwan | enGo Guide', 'Seven questions for a management committee before choosing a system: data ownership, residents\' privacy, existing equipment and three-year cost. A printable checklist.']
+  },
   '/legal': {
     zh: ['法務文件中心 | 服務條款、隱私權政策、退貨與保固政策', '商城買家、住戶、建案與社區、合作夥伴適用的全部法律文件，繁體中文與英文版本。依身分找到適用文件，看完即可在線上留下審閱確認，由專人跟進。'],
     zhCN: ['法务文件中心 | 服务条款、隐私权政策、退货与保固政策', '商城买家、住户、建案与社区、合作伙伴适用的全部法律文件，繁体中文与英文版本。依身份找到适用文件，看完即可在线上留下审阅确认，由专人跟进。'],
@@ -125,6 +130,10 @@ for (const s of SOLUTIONS) {
   ROUTES[`/solutions/${s.id}`] = Object.fromEntries(LANGS.map((L) => [L, [solutionTitle(s, L), plain(pickL(s.lede, L))]]))
 }
 
+
+// Buyer guide (src/views/guide.vue): its text, dates and sources live in one data file.
+export const GUIDE = readJson('src/data/guide-community-system.json')
+export const GUIDE_ROUTE = `/guides/${GUIDE.slug}`
 
 const shortTitle = (t) => t.split(/ [|-] /)[0].trim()
 
@@ -321,6 +330,20 @@ export function jsonLdFor(route, lang) {
     })
     const vid = videoObject(kase.video, L, desc)
     if (vid) blocks.push(vid)
+  }
+  if (route === GUIDE_ROUTE) {
+    const [, desc] = ROUTES[route][L]
+    blocks.push({
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: plain(pickL(GUIDE.title, L)), description: desc,
+      image: [DEFAULT_OG_IMAGE],
+      url: urlFor(route, L), mainEntityOfPage: urlFor(route, L), inLanguage: HTML_LANG[L],
+      datePublished: GUIDE.published, dateModified: GUIDE.checked, version: GUIDE.version,
+      author: { '@type': 'Organization', '@id': `${BASE}/#organization`, name: 'enGo', url: BASE },
+      publisher: { '@id': `${BASE}/#organization` },
+      isPartOf: { '@id': `${BASE}${prefix}/#website` },
+      citation: GUIDE.checks.flatMap((c) => c.law || []).map((l) => ({ '@type': 'CreativeWork', name: pickL(l.label, L), url: l.href }))
+    })
   }
   if (route === '/contact') {
     // Phone and hours are the ones already published (PF_LINKS / the Organization contactPoint).
