@@ -75,7 +75,7 @@ $glow: #ffd2a6;
 
 .gd { background: $paper; color: $ink; padding-bottom: clamp(56px, 8vw, 112px); }
 .gd-head, .gd-body { max-width: calc(var(--w-max) + 2 * var(--w-gutter)); margin: 0 auto; padding-left: var(--w-gutter); padding-right: var(--w-gutter); }
-.gd-head { padding-top: clamp(28px, 4vw, 56px); padding-bottom: clamp(36px, 5vw, 64px); }
+.gd-head { padding-top: clamp(40px, 5vw, 72px); padding-bottom: clamp(36px, 5vw, 64px); }
 .gd-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .4em; min-height: 44px; font-size: .9375rem; color: $muted;
   a { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0; color: inherit; }
 }
@@ -88,7 +88,7 @@ $glow: #ffd2a6;
 
 .gd-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
 .gd-index { position: sticky; top: 96px;
-  ol { margin: 0; padding: 0 0 0 1.4em; }
+  ol { margin: 0; padding: 0 0 0 1.4em; list-style: decimal; }
   li { padding-left: 4px; line-height: 1.5; color: $muted; }
   a { display: flex; align-items: center; min-height: 44px; margin: 0; padding: 0; color: $ink; text-decoration: none;
     &:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -100,6 +100,9 @@ $glow: #ffd2a6;
 
 .gd-check { scroll-margin-top: 96px; padding: 0 0 clamp(36px, 4.5vw, 60px); }
 .gd-h2 { margin: 0 0 12px; color: inherit; font-size: clamp(1.35rem, 2vw, 1.75rem); font-weight: 600; line-height: 1.35; letter-spacing: -.01em; text-wrap: balance; }
+// The seven questions are numbered so a meeting can refer to "question 3", on screen and on paper.
+.gd-main { counter-reset: q; }
+.gd-check[id] { counter-increment: q; .gd-h2::before { content: counter(q) '. '; } }
 .gd-text { margin: 0; max-width: 40em; font-size: 1.0625rem; line-height: 1.85; }
 .gd-ask { margin: 18px 0 0; max-width: 42.5em; padding: 18px 22px; border-radius: 14px; background: $band;
   ul { margin: 0; padding: 0 0 0 1.2em; list-style: disc; }
@@ -109,7 +112,7 @@ $glow: #ffd2a6;
 .gd-law { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin: 8px 0 0; font-size: .9375rem; color: $muted;
   a { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0; color: $link; text-decoration: underline; text-underline-offset: 4px; }
 }
-.gd-steps { margin: 0; padding: 0 0 0 1.4em; max-width: 40em; font-size: 1.0625rem; line-height: 1.85; li { padding: 4px 0 4px 4px; } }
+.gd-steps { list-style: decimal; margin: 0; padding: 0 0 0 1.4em; max-width: 40em; font-size: 1.0625rem; line-height: 1.85; li { padding: 4px 0 4px 4px; } }
 
 .gd-engo { padding: clamp(24px, 3.4vw, 40px); border-radius: 16px; background: $sky; color: $paper;
   > p { margin: 0; max-width: 40em; line-height: 1.85; color: rgba($paper, .9); }
@@ -141,12 +144,14 @@ $glow: #ffd2a6;
   .gd-ask { margin-top: 6pt; padding: 6pt 0 0; background: none; }
   .gd-law a { min-height: 0; color: #000; }
   .gd-engo { padding: 0; background: none; color: #000; break-inside: avoid; }
+  .gd-foot p:last-child::after { content: ' · www.smtengo.com/guides/choosing-community-system'; }
 }
 </style>
 
-<!-- Global on purpose: the site header, footer and chat button are not part of the printed checklist. -->
+<!-- Global on purpose: the site header, footer, chat button and cookie notice are not part of the printed checklist. -->
 <style lang="scss">
 @media print {
-  body:has(.gd) :is(.header, .ed-footer, .chatbot-container) { display: none !important; }
+  body:has(.gd) :is(.header, .ed-footer, .chatbot-container, .cookie-container) { display: none !important; }
+  html:has(.gd), body:has(.gd), body:has(.gd) #app { background: none !important; }
 }
 </style>
