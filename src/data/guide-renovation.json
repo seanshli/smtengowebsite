@@ -1,0 +1,666 @@
+{
+  "slug": "smart-home-renovation",
+  "version": "1.0",
+  "published": "2026-12-31",
+  "checked": "2026-12-31",
+  "title": {
+    "zh": "裝修前的智慧家居規劃：\n水電施工前先決定六件事",
+    "zhCN": "装修前的智慧家居规划：\n水电施工前先决定六件事",
+    "en": "Planning a smart home before renovation: six decisions to make before the wiring starts",
+    "ja": "リフォーム前のスマートホーム計画\n配線工事の前に決めたい六つのこと",
+    "fr": "Maison connectée et rénovation : six décisions à prendre avant l'électricité",
+    "es": "Hogar inteligente y reforma: seis decisiones antes de la instalación eléctrica"
+  },
+  "lede": {
+    "zh": "智慧家居可以分批加裝，但電線、開關底盒、窗簾電源與網路線，最好在水電施工前決定。先列出每天真的會用到的情境，再確認開關有沒有中性線、網路怎麼佈，以及裝置使用哪些協定。",
+    "zhCN": "智慧家居可以分批加装，但电线、开关底盒、窗帘电源与网络线，最好在水电施工前决定。先列出每天真的会用到的情境，再确认开关有没有中性线、网络怎么布，以及设备使用哪些协定。",
+    "en": "Smart devices can be added in stages, but wiring, switch boxes, curtain power and network cables are best decided before electrical work starts. List the routines that will be used every day, then check for a neutral wire at the switches, the network layout and the protocols the devices use.",
+    "ja": "スマート機器は段階的に追加できますが、配線、スイッチボックス、カーテンの電源、LAN 配線は電気工事の前に決めておくのが理想です。まず毎日使う場面を書き出し、次にスイッチの中性線、ネットワーク、機器の通信規格を確認します。",
+    "fr": "Les appareils connectés s'ajoutent par étapes, mais les câbles, boîtiers d'interrupteur, alimentations de rideaux et prises réseau se décident avant les travaux électriques. Lister les usages quotidiens, puis vérifier le neutre aux interrupteurs, le réseau et les protocoles.",
+    "es": "Los dispositivos se pueden añadir por etapas, pero el cableado, las cajas de interruptor, la corriente para cortinas y la red conviene decidirlos antes de la obra eléctrica. Primero, listar los usos diarios; después, revisar el neutro en los interruptores, la red y los protocolos."
+  },
+  "crumb": {
+    "zh": "選購指南",
+    "zhCN": "选购指南",
+    "en": "Guides",
+    "ja": "選び方ガイド",
+    "fr": "Guides",
+    "es": "Guías"
+  },
+  "sourceLabel": {
+    "zh": "依據",
+    "zhCN": "依据",
+    "en": "Source",
+    "ja": "根拠",
+    "fr": "Source",
+    "es": "Fuente"
+  },
+  "print": {
+    "zh": "列印這份指南",
+    "zhCN": "打印这份指南",
+    "en": "Print this guide",
+    "ja": "このガイドを印刷",
+    "fr": "Imprimer ce guide",
+    "es": "Imprimir esta guía"
+  },
+  "indexTitle": {
+    "zh": "六件事",
+    "zhCN": "六件事",
+    "en": "The six decisions",
+    "ja": "六つの項目",
+    "fr": "Les six décisions",
+    "es": "Las seis decisiones"
+  },
+  "askLabel": {
+    "zh": "可以這樣問設計師與水電",
+    "zhCN": "可以这样问设计师与水电",
+    "en": "Questions for the designer and electrician",
+    "ja": "設計者と電気工事業者への質問例",
+    "fr": "Questions au décorateur et à l'électricien",
+    "es": "Preguntas para el diseñador y el electricista"
+  },
+  "checks": [
+    {
+      "id": "routines",
+      "short": {
+        "zh": "生活情境",
+        "zhCN": "生活情境",
+        "en": "Daily routines",
+        "ja": "生活の場面",
+        "fr": "Usages quotidiens",
+        "es": "Usos diarios"
+      },
+      "title": {
+        "zh": "先想情境，還是先買裝置？",
+        "zhCN": "先想情境，还是先买设备？",
+        "en": "Routines first, or devices first?",
+        "ja": "場面が先か、機器が先か",
+        "fr": "Les usages d'abord, ou les appareils ?",
+        "es": "¿Primero los usos o los dispositivos?"
+      },
+      "body": {
+        "zh": "先想情境。寫下每天重複的三到五件事，例如出門時關掉所有燈與冷氣、睡前關窗簾、有人半夜起床時亮起走道燈。每一件事會用到哪些裝置，就是需要預留的位置。沒有對應到情境的裝置，可以晚一點再買。",
+        "zhCN": "先想情境。写下每天重复的三到五件事，例如出门时关掉所有灯与冷气、睡前关窗帘、有人半夜起床时亮起走道灯。每一件事会用到哪些设备，就是需要预留的位置。没有对应到情境的设备，可以晚一点再买。",
+        "en": "Routines first. Write down three to five things repeated every day, such as turning off all lights and air conditioning when leaving, closing the curtains before bed, or lighting the hallway at night. The devices each one needs are the positions to prepare. Anything without a routine can wait.",
+        "ja": "場面が先です。外出時に照明と冷房をすべて切る、寝る前にカーテンを閉める、夜中に廊下の灯りをつけるなど、毎日繰り返すことを三つから五つ書き出します。それぞれに必要な機器が、準備しておく位置になります。場面のない機器は後で構いません。",
+        "fr": "Les usages d'abord. Noter trois à cinq gestes quotidiens : tout éteindre en partant, fermer les rideaux le soir, éclairer le couloir la nuit. Les appareils nécessaires indiquent les emplacements à préparer. Le reste peut attendre.",
+        "es": "Primero los usos. Anotar de tres a cinco gestos diarios: apagar todo al salir, cerrar las cortinas al acostarse, iluminar el pasillo de noche. Los dispositivos que requiere cada uno marcan los puntos que hay que preparar. Lo demás puede esperar."
+      },
+      "ask": {
+        "zh": [
+          "這些情境會用到哪些開關、插座與感測器？請標在平面圖上。"
+        ],
+        "zhCN": [
+          "这些情境会用到哪些开关、插座与传感器？请标在平面图上。"
+        ],
+        "en": [
+          "Which switches, sockets and sensors do these routines need? Please mark them on the plan."
+        ],
+        "ja": [
+          "これらの場面に必要なスイッチ、コンセント、センサーを図面に示せるか。"
+        ],
+        "fr": [
+          "Quels interrupteurs, prises et capteurs faut-il ? Peuvent-ils figurer sur le plan ?"
+        ],
+        "es": [
+          "¿Qué interruptores, enchufes y sensores hacen falta? ¿Pueden marcarse en el plano?"
+        ]
+      }
+    },
+    {
+      "id": "neutral",
+      "short": {
+        "zh": "中性線",
+        "zhCN": "中性线",
+        "en": "Neutral wire",
+        "ja": "中性線",
+        "fr": "Le neutre",
+        "es": "El neutro"
+      },
+      "title": {
+        "zh": "開關盒裡有沒有中性線？",
+        "zhCN": "开关盒里有没有中性线？",
+        "en": "Is there a neutral wire in the switch box?",
+        "ja": "スイッチボックスに中性線はあるか",
+        "fr": "Y a-t-il un neutre dans le boîtier d'interrupteur ?",
+        "es": "¿Hay neutro en la caja del interruptor?"
+      },
+      "body": {
+        "zh": "許多智慧開關需要中性線才能持續供電，但傳統的開關盒不一定有拉中性線。也有不需要中性線的機型，可以搭配的燈具與負載通常較受限制，要先看規格。用戶用電設備工程依法應交由電器承裝業施作，不要自行接線。",
+        "zhCN": "许多智慧开关需要中性线才能持续供电，但传统的开关盒不一定有拉中性线。也有不需要中性线的机型，可以搭配的灯具与负载通常较受限制，要先看规格。用户用电设备工程依法应交由电器承装业施作，不要自行接线。",
+        "en": "Many smart switches need a neutral wire for continuous power, and a conventional switch box may not have one. Models without a neutral exist, but usually support fewer lamps and loads, so check the specification. By law in Taiwan, this electrical work goes to a registered electrical contractor; it is not a do-it-yourself job.",
+        "ja": "多くのスマートスイッチは常時給電のために中性線を必要としますが、従来のスイッチボックスには引かれていないことがあります。中性線不要の機種もありますが、対応する照明や負荷が限られることが多いため、仕様を確認します。台湾では法律により、この電気工事は登録された電気工事業者が行います。自分で配線しないでください。",
+        "fr": "Beaucoup d'interrupteurs connectés exigent un neutre pour rester alimentés, et un boîtier classique n'en a pas toujours. Des modèles sans neutre existent, mais acceptent en général moins de lampes et de charges. À Taïwan, la loi confie ces travaux à une entreprise d'électricité enregistrée ; ne pas câbler soi-même.",
+        "es": "Muchos interruptores inteligentes necesitan neutro para mantenerse alimentados, y una caja convencional puede no tenerlo. Hay modelos sin neutro, pero suelen admitir menos lámparas y cargas. En Taiwán, la ley reserva este trabajo a contratistas eléctricos registrados; no debe hacerse por cuenta propia."
+      },
+      "ask": {
+        "zh": [
+          "每一個開關盒都會拉中性線嗎？底盒的深度夠不夠？",
+          "雙切開關的位置在哪裡？智慧開關支援嗎？"
+        ],
+        "zhCN": [
+          "每一个开关盒都会拉中性线吗？底盒的深度够不够？",
+          "双切开关的位置在哪里？智慧开关支持吗？"
+        ],
+        "en": [
+          "Will every switch box have a neutral wire, and is it deep enough?",
+          "Where are the two-way switches, and does the smart switch support them?"
+        ],
+        "ja": [
+          "すべてのスイッチボックスに中性線を引くか。深さは足りるか。",
+          "三路スイッチはどこか。スマートスイッチは対応しているか。"
+        ],
+        "fr": [
+          "Chaque boîtier aura-t-il un neutre et une profondeur suffisante ?",
+          "Où sont les va-et-vient, et sont-ils compatibles ?"
+        ],
+        "es": [
+          "¿Todas las cajas tendrán neutro y profundidad suficiente?",
+          "¿Dónde hay conmutadores y son compatibles?"
+        ]
+      },
+      "law": [
+        {
+          "href": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0030011&flno=59",
+          "label": {
+            "zh": "電業法第 59 條",
+            "zhCN": "电业法第 59 条",
+            "en": "Electricity Act, Art. 59 (Taiwan)",
+            "ja": "電業法 第59条（台湾）",
+            "fr": "Loi sur l'électricité, art. 59 (Taïwan)",
+            "es": "Ley de electricidad, art. 59 (Taiwán)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "short": {
+        "zh": "網路",
+        "zhCN": "网络",
+        "en": "Network",
+        "ja": "ネットワーク",
+        "fr": "Réseau",
+        "es": "Red"
+      },
+      "title": {
+        "zh": "Wi-Fi 與網路線怎麼規劃？",
+        "zhCN": "Wi-Fi 与网络线怎么规划？",
+        "en": "How should Wi-Fi and network cables be planned?",
+        "ja": "Wi-Fi と LAN 配線をどう計画するか",
+        "fr": "Comment prévoir le Wi-Fi et le câblage réseau ?",
+        "es": "¿Cómo planificar el Wi-Fi y el cableado de red?"
+      },
+      "body": {
+        "zh": "多數智慧裝置使用 2.4GHz Wi-Fi，所以要確認每個房間都收得到。固定位置的設備，例如電視、攝影機與無線基地台，盡量拉網路線，把無線頻寬留給不能接線的裝置。閘道器放在住家的中間位置，不要關在金屬弱電箱裡。",
+        "zhCN": "多数智慧设备使用 2.4GHz Wi-Fi，所以要确认每个房间都收得到。固定位置的设备，例如电视、摄影机与无线基地台，尽量拉网络线，把无线带宽留给不能接线的设备。网关放在住家的中间位置，不要关在金属弱电箱里。",
+        "en": "Most smart devices use 2.4GHz Wi-Fi, so every room needs coverage. Run cable to fixed equipment such as televisions, cameras and wireless access points, leaving the airwaves to devices that cannot be wired. Place the gateway near the middle of the home, not inside a metal cabinet.",
+        "ja": "多くのスマート機器は 2.4GHz の Wi-Fi を使うため、全室に届くことを確認します。テレビ、カメラ、アクセスポイントなど固定の機器はできるだけ有線にし、無線は配線できない機器のために空けておきます。ゲートウェイは住まいの中央付近に置き、金属製の弱電盤の中には入れません。",
+        "fr": "La plupart des appareils utilisent le Wi-Fi 2,4 GHz : chaque pièce doit être couverte. Câbler les équipements fixes (télévision, caméras, points d'accès) pour libérer les ondes. Placer la passerelle vers le centre du logement, pas dans un coffret métallique.",
+        "es": "La mayoría de los dispositivos usa Wi-Fi de 2.4GHz, así que todas las habitaciones necesitan cobertura. Conviene cablear los equipos fijos (televisor, cámaras, puntos de acceso) y dejar el aire para lo que no se puede cablear. La pasarela va hacia el centro de la vivienda, no dentro de un armario metálico."
+      },
+      "ask": {
+        "zh": [
+          "每個房間有幾個網路孔？天花板有預留無線基地台的位置嗎？"
+        ],
+        "zhCN": [
+          "每个房间有几个网络孔？天花板有预留无线基地台的位置吗？"
+        ],
+        "en": [
+          "How many network sockets are in each room, and is there a ceiling point for wireless access?"
+        ],
+        "ja": [
+          "各部屋の LAN 端子はいくつか。天井にアクセスポイントの位置はあるか。"
+        ],
+        "fr": [
+          "Combien de prises réseau par pièce, et un point d'accès au plafond est-il prévu ?"
+        ],
+        "es": [
+          "¿Cuántas tomas de red hay por habitación y hay un punto en el techo para el acceso inalámbrico?"
+        ]
+      }
+    },
+    {
+      "id": "protocols",
+      "short": {
+        "zh": "通訊協定",
+        "zhCN": "通信协定",
+        "en": "Protocols",
+        "ja": "通信規格",
+        "fr": "Protocoles",
+        "es": "Protocolos"
+      },
+      "title": {
+        "zh": "Matter、Zigbee、Wi-Fi、紅外線差在哪？",
+        "zhCN": "Matter、Zigbee、Wi-Fi、红外线差在哪？",
+        "en": "Matter, Zigbee, Wi-Fi and infrared: what is the difference?",
+        "ja": "Matter・Zigbee・Wi-Fi・赤外線の違いは",
+        "fr": "Matter, Zigbee, Wi-Fi et infrarouge : quelles différences ?",
+        "es": "Matter, Zigbee, Wi-Fi e infrarrojos: ¿en qué se diferencian?"
+      },
+      "body": {
+        "zh": "Matter 是讓不同品牌的裝置與平台互通的共同標準，走 Wi-Fi、Thread 或乙太網路。它在家中的區域網路運作；只支援 Matter 的裝置，要從外面操作時，家裡需要一台連上網路的控制器。Zigbee 裝置透過閘道器加入，紅外線則用來控制原有的電視與冷氣。同一個家可以混用。",
+        "zhCN": "Matter 是让不同品牌的设备与平台互通的共同标准，走 Wi-Fi、Thread 或以太网。它在家中的局域网路运作；只支持 Matter 的设备，要从外面操作时，家里需要一台连上网络的控制器。Zigbee 设备透过网关加入，红外线则用来控制原有的电视与冷气。同一个家可以混用。",
+        "en": "Matter is a shared standard that lets devices and platforms from different brands work together over Wi-Fi, Thread or Ethernet. It runs on the local network; to reach a Matter-only device from outside, the home needs an internet-connected controller. Zigbee devices join through a gateway, and infrared controls existing televisions and air conditioners. One home can mix them.",
+        "ja": "Matter は、異なるブランドの機器とプラットフォームをつなぐ共通規格で、Wi-Fi、Thread、イーサネット上で動きます。家庭内のネットワークで動作し、Matter だけに対応する機器を外出先から操作するには、インターネットにつながるコントローラーが家に必要です。Zigbee はゲートウェイ経由、赤外線は既存のテレビやエアコンの操作に使います。併用もできます。",
+        "fr": "Matter est une norme commune qui fait fonctionner ensemble des appareils et plateformes de marques différentes, sur Wi-Fi, Thread ou Ethernet. Elle opère en réseau local ; pour piloter à distance un appareil uniquement Matter, il faut un contrôleur connecté à Internet dans le logement. Zigbee passe par une passerelle, l'infrarouge commande téléviseurs et climatiseurs existants. Le mélange est possible.",
+        "es": "Matter es un estándar común que permite que dispositivos y plataformas de distintas marcas funcionen juntos por Wi-Fi, Thread o Ethernet. Opera en la red local; para manejar desde fuera un dispositivo solo Matter, la vivienda necesita un controlador conectado a internet. Zigbee entra por una pasarela y los infrarrojos controlan televisores y aires acondicionados existentes. Se pueden combinar."
+      },
+      "table": {
+        "caption": {
+          "zh": "四種常見通訊方式的比較",
+          "zhCN": "四种常见通信方式的比较",
+          "en": "Four common connection types compared",
+          "ja": "主な四つの通信方式の比較",
+          "fr": "Comparaison de quatre modes de connexion",
+          "es": "Comparación de cuatro tipos de conexión"
+        },
+        "head": {
+          "zh": [
+            "方式",
+            "需要什麼",
+            "適合",
+            "要注意"
+          ],
+          "zhCN": [
+            "方式",
+            "需要什么",
+            "适合",
+            "要注意"
+          ],
+          "en": [
+            "Type",
+            "What it needs",
+            "Suits",
+            "Watch for"
+          ],
+          "ja": [
+            "方式",
+            "必要なもの",
+            "向いている機器",
+            "注意点"
+          ],
+          "fr": [
+            "Type",
+            "Nécessite",
+            "Convient à",
+            "À noter"
+          ],
+          "es": [
+            "Tipo",
+            "Requiere",
+            "Adecuado para",
+            "A tener en cuenta"
+          ]
+        },
+        "rows": [
+          {
+            "zh": [
+              "Matter",
+              "支援 Matter 的控制器",
+              "跨品牌的燈具、插座、感測器與窗簾",
+              "先查裝置類型是否支援"
+            ],
+            "zhCN": [
+              "Matter",
+              "支持 Matter 的控制器",
+              "跨品牌的灯具、插座、传感器与窗帘",
+              "先查设备类型是否支持"
+            ],
+            "en": [
+              "Matter",
+              "A Matter controller",
+              "Lights, sockets, sensors and blinds across brands",
+              "Check that the device type is supported"
+            ],
+            "ja": [
+              "Matter",
+              "Matter 対応コントローラー",
+              "ブランドをまたぐ照明、コンセント、センサー、カーテン",
+              "機器の種類が対応しているか確認"
+            ],
+            "fr": [
+              "Matter",
+              "Un contrôleur Matter",
+              "Éclairage, prises, capteurs et stores de marques variées",
+              "Vérifier que le type d'appareil est pris en charge"
+            ],
+            "es": [
+              "Matter",
+              "Un controlador Matter",
+              "Luces, enchufes, sensores y cortinas de varias marcas",
+              "Comprobar que el tipo de dispositivo es compatible"
+            ]
+          },
+          {
+            "zh": [
+              "Zigbee",
+              "閘道器",
+              "用電池的感測器與按鈕",
+              "閘道器離線時，裝置無法從 App 操作"
+            ],
+            "zhCN": [
+              "Zigbee",
+              "网关",
+              "用电池的传感器与按钮",
+              "网关离线时，设备无法从 App 操作"
+            ],
+            "en": [
+              "Zigbee",
+              "A gateway",
+              "Battery sensors and buttons",
+              "If the gateway is offline, the app cannot reach the devices"
+            ],
+            "ja": [
+              "Zigbee",
+              "ゲートウェイ",
+              "電池式のセンサーやボタン",
+              "ゲートウェイが止まるとアプリから操作できない"
+            ],
+            "fr": [
+              "Zigbee",
+              "Une passerelle",
+              "Capteurs et boutons à pile",
+              "Passerelle hors ligne : appareils inaccessibles depuis l'application"
+            ],
+            "es": [
+              "Zigbee",
+              "Una pasarela",
+              "Sensores y botones a batería",
+              "Sin pasarela, la app no llega a los dispositivos"
+            ]
+          },
+          {
+            "zh": [
+              "Wi-Fi",
+              "家用無線網路，多數為 2.4GHz",
+              "插電的裝置與攝影機",
+              "裝置多時，分享器的負擔較大"
+            ],
+            "zhCN": [
+              "Wi-Fi",
+              "家用无线网络，多数为 2.4GHz",
+              "插电的设备与摄影机",
+              "设备多时，分享器的负担较大"
+            ],
+            "en": [
+              "Wi-Fi",
+              "Home wireless, mostly 2.4GHz",
+              "Mains-powered devices and cameras",
+              "Many devices add load to the router"
+            ],
+            "ja": [
+              "Wi-Fi",
+              "家庭の無線、多くは 2.4GHz",
+              "電源につなぐ機器とカメラ",
+              "台数が増えるとルーターの負担が増す"
+            ],
+            "fr": [
+              "Wi-Fi",
+              "Réseau domestique, surtout 2,4 GHz",
+              "Appareils sur secteur et caméras",
+              "Beaucoup d'appareils chargent le routeur"
+            ],
+            "es": [
+              "Wi-Fi",
+              "Red doméstica, casi siempre 2.4GHz",
+              "Aparatos enchufados y cámaras",
+              "Muchos dispositivos cargan el router"
+            ]
+          },
+          {
+            "zh": [
+              "紅外線",
+              "紅外線遙控器裝置",
+              "原有的電視與冷氣",
+              "中間不能有遮擋，通常不會回報狀態"
+            ],
+            "zhCN": [
+              "红外线",
+              "红外线遥控器设备",
+              "原有的电视与冷气",
+              "中间不能有遮挡，通常不会回报状态"
+            ],
+            "en": [
+              "Infrared",
+              "An infrared remote device",
+              "Existing televisions and air conditioners",
+              "Needs a clear line of sight; usually reports no status"
+            ],
+            "ja": [
+              "赤外線",
+              "赤外線リモコン機器",
+              "既存のテレビやエアコン",
+              "間に障害物を置けず、通常は状態を返さない"
+            ],
+            "fr": [
+              "Infrarouge",
+              "Un émetteur infrarouge",
+              "Téléviseurs et climatiseurs existants",
+              "Ligne dégagée nécessaire ; en général sans retour d'état"
+            ],
+            "es": [
+              "Infrarrojos",
+              "Un emisor infrarrojo",
+              "Televisores y aires existentes",
+              "Requiere línea de visión; normalmente no informa del estado"
+            ]
+          }
+        ]
+      },
+      "law": [
+        {
+          "href": "https://csa-iot.org/all-solutions/matter/matter-faq/",
+          "label": {
+            "zh": "連接標準聯盟：Matter 常見問題",
+            "zhCN": "连接标准联盟：Matter 常见问题",
+            "en": "Connectivity Standards Alliance: Matter FAQ",
+            "ja": "Connectivity Standards Alliance：Matter のよくある質問",
+            "fr": "Connectivity Standards Alliance : FAQ Matter",
+            "es": "Connectivity Standards Alliance: preguntas frecuentes de Matter"
+          }
+        }
+      ]
+    },
+    {
+      "id": "equipment",
+      "short": {
+        "zh": "預留位置",
+        "zhCN": "预留位置",
+        "en": "Prepared points",
+        "ja": "準備する位置",
+        "fr": "Emplacements",
+        "es": "Puntos previstos"
+      },
+      "title": {
+        "zh": "窗簾、空調與感測器要先留什麼？",
+        "zhCN": "窗帘、空调与传感器要先留什么？",
+        "en": "What should be prepared for curtains, air conditioning and sensors?",
+        "ja": "カーテン・空調・センサーのために何を用意するか",
+        "fr": "Que prévoir pour rideaux, climatisation et capteurs ?",
+        "es": "¿Qué prever para cortinas, clima y sensores?"
+      },
+      "body": {
+        "zh": "電動窗簾要在窗簾盒旁預留電源；牆掛平板需要常時供電，位置以站著方便操作為準；空調先確認型號能不能接、用哪一種方式接。漏水感測器放在廚房、浴室與陽台的低處。封板前拍下每面牆的管線照片，之後維修會省很多時間。",
+        "zhCN": "电动窗帘要在窗帘盒旁预留电源；墙挂平板需要常时供电，位置以站着方便操作为准；空调先确认型号能不能接、用哪一种方式接。漏水传感器放在厨房、浴室与阳台的低处。封板前拍下每面墙的管线照片，之后维修会省很多时间。",
+        "en": "Motorised curtains need a power point beside the curtain box. A wall tablet needs constant power at a comfortable standing height. For air conditioning, confirm whether the model can connect and how. Water-leak sensors go low down in the kitchen, bathroom and balcony. Photograph the pipes and cables in every wall before it is closed; later repairs become much quicker.",
+        "ja": "電動カーテンにはカーテンボックス脇の電源、壁掛けタブレットには立って操作しやすい高さの常時電源が必要です。空調は、機種が接続できるか、どの方式かを先に確認します。漏水センサーは台所、浴室、ベランダの低い位置に置きます。壁を閉じる前に配管と配線を撮影しておくと、後の修理が早く済みます。",
+        "fr": "Les rideaux motorisés demandent une prise près du caisson, la tablette murale une alimentation permanente à hauteur debout. Pour la climatisation, vérifier si le modèle se connecte et comment. Les détecteurs de fuite se posent bas, en cuisine, salle de bains et balcon. Photographier chaque mur avant fermeture : les réparations iront plus vite.",
+        "es": "Las cortinas motorizadas necesitan un enchufe junto al cajón; la tableta de pared, corriente permanente a una altura cómoda de pie. En el clima, confirmar si el modelo se conecta y cómo. Los sensores de fuga van abajo, en cocina, baño y balcón. Conviene fotografiar cada muro antes de cerrarlo: las reparaciones serán más rápidas."
+      },
+      "ask": {
+        "zh": [
+          "窗簾盒旁與平板位置的電源，會標在水電圖上嗎？",
+          "空調的品牌與型號，實際接過嗎？"
+        ],
+        "zhCN": [
+          "窗帘盒旁与平板位置的电源，会标在水电图上吗？",
+          "空调的品牌与型号，实际接过吗？"
+        ],
+        "en": [
+          "Will the power points for curtains and the tablet appear on the electrical drawing?",
+          "Has this air-conditioner brand and model been connected before?"
+        ],
+        "ja": [
+          "カーテンとタブレットの電源は電気図面に載るか。",
+          "この空調の機種を実際に接続したことがあるか。"
+        ],
+        "fr": [
+          "Les alimentations des rideaux et de la tablette figurent-elles sur le plan électrique ?",
+          "Ce modèle de climatiseur a-t-il déjà été raccordé ?"
+        ],
+        "es": [
+          "¿Las tomas para cortinas y tableta aparecen en el plano eléctrico?",
+          "¿Se ha conectado antes este modelo de aire acondicionado?"
+        ]
+      }
+    },
+    {
+      "id": "handover",
+      "short": {
+        "zh": "斷網與交接",
+        "zhCN": "断网与交接",
+        "en": "Outages and handover",
+        "ja": "断線と引き継ぎ",
+        "fr": "Panne et transmission",
+        "es": "Cortes y traspaso"
+      },
+      "title": {
+        "zh": "網路斷線或換屋主時，怎麼辦？",
+        "zhCN": "网络断线或换屋主时，怎么办？",
+        "en": "What happens when the network fails or the home changes hands?",
+        "ja": "ネットが切れたとき、住む人が替わるときは",
+        "fr": "Que se passe-t-il en cas de panne ou de changement d'occupant ?",
+        "es": "¿Qué pasa si falla la red o cambia el propietario?"
+      },
+      "body": {
+        "zh": "牆上的開關應該永遠可以用手操作，不能只靠手機。請廠商逐一說明哪些功能在網路中斷時還能用。完工時要拿到裝置清單、帳號的持有人、保固資料與線路照片，日後換住戶或換廠商才接得下去。",
+        "zhCN": "墙上的开关应该永远可以用手操作，不能只靠手机。请厂商逐一说明哪些功能在网络中断时还能用。完工时要拿到设备清单、帐号的持有人、保固数据与线路照片，日后换住户或换厂商才接得下去。",
+        "en": "Wall switches should always work by hand, never by phone alone. Ask the vendor to go through which functions remain when the network is down. At completion, collect the device list, the account holder, warranty documents and wiring photographs, so that a new resident or vendor can take over.",
+        "ja": "壁のスイッチは、スマートフォンだけに頼らず、常に手で操作できることが大切です。ネットワークが切れたときに使える機能を、業者に一つずつ説明してもらいます。完成時には機器一覧、アカウントの所有者、保証書、配線の写真を受け取ると、次の住人や業者に引き継げます。",
+        "fr": "Les interrupteurs muraux doivent toujours fonctionner à la main, jamais seulement par téléphone. Faire préciser ce qui reste utilisable sans réseau. À la réception, obtenir la liste des appareils, le titulaire du compte, les garanties et les photos des câblages, pour qu'un nouvel occupant ou prestataire puisse prendre la suite.",
+        "es": "Los interruptores de pared deben funcionar siempre a mano, nunca solo con el teléfono. Conviene que el proveedor detalle qué sigue funcionando sin red. Al terminar, pedir la lista de dispositivos, el titular de la cuenta, las garantías y las fotos del cableado, para que otro residente o proveedor pueda continuar."
+      },
+      "ask": {
+        "zh": [
+          "網路中斷時，哪些裝置還能操作？情境會不會執行？",
+          "搬家時，帳號與裝置怎麼移交？"
+        ],
+        "zhCN": [
+          "网络中断时，哪些设备还能操作？情境会不会运行？",
+          "搬家时，帐号与设备怎么移交？"
+        ],
+        "en": [
+          "Which devices still work without the network, and do scenes run?",
+          "How are the account and devices handed over on moving out?"
+        ],
+        "ja": [
+          "ネットが切れても使える機器はどれか。シーンは動くか。",
+          "引っ越しのとき、アカウントと機器をどう引き継ぐか。"
+        ],
+        "fr": [
+          "Quels appareils fonctionnent sans réseau ? Et les scénarios ?",
+          "Comment transférer compte et appareils en cas de déménagement ?"
+        ],
+        "es": [
+          "¿Qué dispositivos funcionan sin red? ¿Y las escenas?",
+          "¿Cómo se traspasan la cuenta y los dispositivos en una mudanza?"
+        ]
+      }
+    }
+  ],
+  "start": {
+    "title": {
+      "zh": "施工前的三個步驟",
+      "zhCN": "施工前的三个步骤",
+      "en": "Three steps before work begins",
+      "ja": "工事前の三つの手順",
+      "fr": "Trois étapes avant les travaux",
+      "es": "Tres pasos antes de la obra"
+    },
+    "steps": {
+      "zh": [
+        "在平面圖上標出每個情境用到的開關、插座、感測器與網路孔。",
+        "請設計師、水電與智慧家居廠商看同一張圖，一次確認。",
+        "先完成一個房間的配置，確認好用，再套用到其他房間。"
+      ],
+      "zhCN": [
+        "在平面图上标出每个情境用到的开关、插座、传感器与网络孔。",
+        "请设计师、水电与智慧家居厂商看同一张图，一次确认。",
+        "先完成一个房间的配置，确认好用，再套用到其他房间。"
+      ],
+      "en": [
+        "Mark the switches, sockets, sensors and network points for every routine on the floor plan.",
+        "Have the designer, electrician and smart home vendor review the same drawing together.",
+        "Finish one room, confirm that it works well, then repeat it in the others."
+      ],
+      "ja": [
+        "場面ごとに必要なスイッチ、コンセント、センサー、LAN 端子を図面に記入する。",
+        "設計者、電気工事業者、スマートホーム業者が同じ図面を一緒に確認する。",
+        "まず一部屋を仕上げ、使いやすさを確かめてから他の部屋に広げる。"
+      ],
+      "fr": [
+        "Reporter sur le plan interrupteurs, prises, capteurs et points réseau de chaque usage.",
+        "Réunir décorateur, électricien et prestataire domotique autour du même plan.",
+        "Terminer une pièce, vérifier son confort, puis reproduire dans les autres."
+      ],
+      "es": [
+        "Marcar en el plano interruptores, enchufes, sensores y puntos de red de cada uso.",
+        "Reunir al diseñador, al electricista y al proveedor ante el mismo plano.",
+        "Terminar una habitación, comprobar que funciona bien y repetirlo en las demás."
+      ]
+    }
+  },
+  "engo": {
+    "to": "/solutions/home",
+    "title": {
+      "zh": "enGo 目前做到哪裡",
+      "zhCN": "enGo 目前做到哪里",
+      "en": "Where enGo stands today",
+      "ja": "enGo の現在の対応範囲",
+      "fr": "Où en est enGo aujourd'hui",
+      "es": "Hasta dónde llega enGo hoy"
+    },
+    "body": {
+      "zh": "enGo 以牆掛平板與手機 App 管理家裡的燈、冷氣、窗簾與感測器，支援 Wi-Fi、Zigbee、Matter 與紅外線，實際支援範圍依裝置型號確認。人在家且裝置與平板在同一個家用網路時，窗簾、部分感測器與開關類裝置在對外網路中斷後仍可操作；情境需要連網。新北與台中的展間可以預約體驗。",
+      "zhCN": "enGo 以墙挂平板与手机 App 管理家里的灯、冷气、窗帘与传感器，支持 Wi-Fi、Zigbee、Matter 与红外线，实际支持范围依设备型号确认。人在家且设备与平板在同一个家用网络时，窗帘、部分传感器与开关类设备在对外网络中断后仍可操作；情境需要连网。新北与台中的展间可以预约体验。",
+      "en": "enGo manages lights, air conditioning, curtains and sensors from a wall tablet and a phone app, over Wi-Fi, Zigbee, Matter and infrared; support is confirmed by device model. When people are at home and the devices share the tablet's home network, curtains, some sensors and switch-type devices still respond after the internet connection drops; scenes need the internet. Showrooms in New Taipei and Taichung are open by appointment.",
+      "ja": "enGo は壁掛けタブレットとスマートフォンアプリで照明、冷房、カーテン、センサーを管理し、Wi-Fi、Zigbee、Matter、赤外線に対応します。対応範囲は機種ごとに確認します。在宅で、機器とタブレットが同じ家庭内ネットワークにあるときは、外部回線が切れてもカーテン、一部のセンサー、スイッチ類は操作できます。シーンの実行にはインターネット接続が必要です。新北と台中のショールームは予約制です。",
+      "fr": "enGo gère éclairage, climatisation, rideaux et capteurs depuis une tablette murale et une application, en Wi-Fi, Zigbee, Matter et infrarouge ; la compatibilité se vérifie par modèle. Sur place, si les appareils partagent le réseau domestique de la tablette, rideaux, certains capteurs et interrupteurs répondent encore après une coupure d'Internet ; les scénarios exigent une connexion. Showrooms à New Taipei et Taichung sur rendez-vous.",
+      "es": "enGo gestiona luces, clima, cortinas y sensores desde una tableta de pared y una app, por Wi-Fi, Zigbee, Matter e infrarrojos; la compatibilidad se confirma por modelo. En casa, si los dispositivos comparten la red doméstica de la tableta, las cortinas, algunos sensores y los interruptores siguen respondiendo tras un corte de internet; las escenas necesitan conexión. Hay salas de exhibición en New Taipei y Taichung con cita previa."
+    },
+    "more": {
+      "zh": "看住家方案",
+      "zhCN": "看住家方案",
+      "en": "See the home solution",
+      "ja": "住まい向けの詳細",
+      "fr": "Voir la solution maison",
+      "es": "Ver la solución para el hogar"
+    },
+    "contact": {
+      "zh": "預約展間或詢問規劃",
+      "zhCN": "预约展间或询问规划",
+      "en": "Book a showroom or ask for advice",
+      "ja": "ショールーム予約・相談",
+      "fr": "Réserver ou demander conseil",
+      "es": "Reservar visita o pedir asesoría"
+    }
+  },
+  "note": {
+    "zh": "條文以全國法規資料庫公布的現行版本為準。本文為一般資訊，配線與施工請由合格的專業人員依現場判斷。",
+    "zhCN": "条文以全国法规数据库公布的现行版本为准。本文为一般信息，配线与施工请由合格的专业人员依现场判断。",
+    "en": "The current text in the Laws & Regulations Database of Taiwan prevails. This is general information; wiring and installation should be judged on site by qualified professionals.",
+    "ja": "条文は全国法規資料庫の現行版によります。本稿は一般的な情報であり、配線と施工は現場で有資格者が判断します。",
+    "fr": "Le texte en vigueur de la base juridique de Taïwan fait foi. Informations générales ; câblage et pose relèvent de professionnels qualifiés.",
+    "es": "Prevalece el texto vigente en la base de datos legal de Taiwán. Información general; el cableado y la instalación corresponden a profesionales cualificados."
+  },
+  "edition": {
+    "zh": "裝修前智慧家居規劃指南 · 第 1.0 版 · 2026 年 12 月",
+    "zhCN": "装修前智慧家居规划指南 · 第 1.0 版 · 2026 年 12 月",
+    "en": "Smart home renovation guide · Version 1.0 · December 2026",
+    "ja": "リフォーム前スマートホーム計画ガイド · 第1.0版 · 2026年12月",
+    "fr": "Guide maison connectée et rénovation · Version 1.0 · Décembre 2026",
+    "es": "Guía de hogar inteligente y reforma · Versión 1.0 · Diciembre de 2026"
+  },
+  "area": "home"
+}

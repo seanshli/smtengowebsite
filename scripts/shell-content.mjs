@@ -71,6 +71,8 @@ export function ledeTx(file, L) {
 const solutionsData = readJson('src/data/solutions.json')
 const SOLS = solutionsData.solutions
 const CASES = readJson('src/data/cases.json')
+/** The buyer guides (src/views/guide.vue), one data file each. */
+export const GUIDES = ['community-system', 'renovation', 'fresh-air'].map((f) => readJson(`src/data/guide-${f}.json`))
 const LANG_PREFIX = { zh: '', zhCN: '/zh-cn', en: '/en' }
 /** Placeholder values the case data still carries for fields nobody filled in. */
 const UNKNOWN = /^(待定|未定|TBD|À déterminer|À définir|Por definir)$/
@@ -234,9 +236,9 @@ export function shellContentFor(route, L) {
       ].filter(Boolean)
     }
   }
-  if (route === '/guides/choosing-community-system') {
-    // guide.vue, top to bottom: each check with its vendor questions, how to start, where enGo stands, the sources.
-    const g = readJson('src/data/guide-community-system.json')
+  const g = GUIDES.find((x) => `/guides/${x.slug}` === route)
+  if (g) {
+    // guide.vue, top to bottom: each check with its table and questions, how to start, where enGo stands, the other guides.
     return {
       crumb: ['enGo', pickL(g.crumb, L)],
       h1: pickL(g.title, L),
@@ -245,11 +247,13 @@ export function shellContentFor(route, L) {
         ...g.checks.map((c) => ({
           h2: pickL(c.title, L),
           ps: [pickL(c.body, L)],
-          items: pickL(c.ask, L),
+          table: c.table && { caption: pickL(c.table.caption, L), head: pickL(c.table.head, L), rows: c.table.rows.map((r) => pickL(r, L)) },
+          items: c.ask && pickL(c.ask, L),
           links: (c.law || []).map((l) => ({ href: l.href, text: pickL(l.label, L) }))
         })),
         { h2: pickL(g.start.title, L), items: pickL(g.start.steps, L) },
-        { h2: pickL(g.engo.title, L), ps: [pickL(g.engo.body, L)], links: [{ href: `${LANG_PREFIX[L]}/solutions/building`, text: pickL(g.engo.more, L) }] },
+        { h2: pickL(g.engo.title, L), ps: [pickL(g.engo.body, L)], links: [{ href: `${LANG_PREFIX[L]}${g.engo.to}`, text: pickL(g.engo.more, L) }] },
+        { h2: tKey(L, 'moreGuides'), links: GUIDES.filter((x) => x !== g).map((x) => ({ href: `${LANG_PREFIX[L]}/guides/${x.slug}`, text: pickL(x.title, L).replace('\n', '') })) },
         { ps: [pickL(g.note, L), pickL(g.edition, L)] }
       ]
     }

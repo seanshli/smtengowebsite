@@ -17,7 +17,7 @@ export const LOCALE_PREFIXES: Record<UrlLocale, string> = { zh: '', en: '/en', z
 export const LOCALIZED = new Set([
   'home', 'core', 'brand', 'mission', 'team', 'enviro', 'vision',
   'ecosystem', 'product', 'contact', 'packages', 'tutorial', 'cases',
-  'case-detail', 'legal', 'solution', 'guide-community-system'
+  'case-detail', 'legal', 'solution', 'guide-community-system', 'guide-fresh-air', 'guide-renovation'
 ])
 
 // First path segment of every localized route ('' = home). case-detail shares 'cases'.

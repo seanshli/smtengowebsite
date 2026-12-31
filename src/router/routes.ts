@@ -160,9 +160,22 @@ const baseRoutes: any[] = [
       name: 'guide-community-system',
       component: () => import('@/views/guide.vue'),
       meta: {
+        guide: 'community-system',
         titleKey: 'seo.guideCommunitySystem.title',
         descKey: 'seo.guideCommunitySystem.description'
       }
+    },
+    {
+      path: '/guides/fresh-air-and-dehumidifying',
+      name: 'guide-fresh-air',
+      component: () => import('@/views/guide.vue'),
+      meta: { guide: 'fresh-air', titleKey: 'seo.guideFreshAir.title', descKey: 'seo.guideFreshAir.description' }
+    },
+    {
+      path: '/guides/smart-home-renovation',
+      name: 'guide-renovation',
+      component: () => import('@/views/guide.vue'),
+      meta: { guide: 'renovation', titleKey: 'seo.guideRenovation.title', descKey: 'seo.guideRenovation.description' }
     },
     {
       path: '/success',

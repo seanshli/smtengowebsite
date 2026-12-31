@@ -21,7 +21,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { shellContentFor } from './shell-content.mjs'
+import { GUIDES, shellContentFor } from './shell-content.mjs'
 import { caseMeta } from '../src/utils/caseMeta.mjs'
 
 const BASE = 'https://www.smtengo.com'
@@ -101,6 +101,16 @@ export const ROUTES = {
     zhCN: ['社区物业管理系统怎么选？管委会先问这 7 件事 | enGo', '管委会与物业挑选社区管理系统时，先确认数据归属、住户个资、现有门禁与对讲能否整合，以及三年总费用。附可以直接问厂商的问题，可打印带去开会。'],
     en: ['Choosing a Community Management System in Taiwan | enGo Guide', 'Seven questions for a management committee before choosing a system: data ownership, residents\' privacy, existing equipment and three-year cost. A printable checklist.']
   },
+  '/guides/fresh-air-and-dehumidifying': {
+    zh: ['新風機、全熱交換器、新風除濕機差在哪？三種比較表 | enGo', '新風機負責換氣，全熱交換器減少冷氣負擔，新風除濕機再加上除濕。用一張表比較三種設備，並列出裝修前要預留的空間與可以直接問廠商的問題。'],
+    zhCN: ['新风机、全热交换器、新风除湿机差在哪？三种比较表 | enGo', '新风机负责换气，全热交换器减少冷气负担，新风除湿机再加上除湿。用一张表比较三种设备，并列出装修前要预留的空间与可以直接问厂商的问题。'],
+    en: ['Fresh Air Units, ERVs and Dehumidifiers Compared | enGo Guide', 'What separates a fresh air unit, an energy recovery ventilator and a fresh air dehumidifier in a humid climate, with a comparison table and questions for vendors.']
+  },
+  '/guides/smart-home-renovation': {
+    zh: ['裝修前的智慧家居規劃：水電施工前先決定 6 件事 | enGo', '新成屋或老屋裝修想做智慧家居，先確認中性線、網路線、窗簾電源與通訊協定。附 Matter、Zigbee、Wi-Fi、紅外線比較表，以及給設計師的問題。'],
+    zhCN: ['装修前的智慧家居规划：水电施工前先决定 6 件事 | enGo', '新成屋或老屋装修想做智慧家居，先确认中性线、网线、窗帘电源与通信协议。附 Matter、Zigbee、Wi-Fi、红外线比较表，以及给设计师的问题。'],
+    en: ['Smart Home Planning Before Renovation: 6 Decisions | enGo Guide', 'Neutral wires, network cables, curtain power and protocols: six decisions to make before electrical work, with a Matter, Zigbee, Wi-Fi and infrared comparison.']
+  },
   '/legal': {
     zh: ['法務文件中心 | 服務條款、隱私權政策、退貨與保固政策', '商城買家、住戶、建案與社區、合作夥伴適用的全部法律文件，繁體中文與英文版本。依身分找到適用文件，看完即可在線上留下審閱確認，由專人跟進。'],
     zhCN: ['法务文件中心 | 服务条款、隐私权政策、退货与保固政策', '商城买家、住户、建案与社区、合作伙伴适用的全部法律文件，繁体中文与英文版本。依身份找到适用文件，看完即可在线上留下审阅确认，由专人跟进。'],
@@ -131,9 +141,8 @@ for (const s of SOLUTIONS) {
 }
 
 
-// Buyer guide (src/views/guide.vue): its text, dates and sources live in one data file.
-export const GUIDE = readJson('src/data/guide-community-system.json')
-export const GUIDE_ROUTE = `/guides/${GUIDE.slug}`
+// Buyer guides (src/views/guide.vue): each one's text, dates and sources live in one data file.
+export const guideFor = (route) => GUIDES.find((g) => `/guides/${g.slug}` === route) || null
 
 const shortTitle = (t) => t.split(/ [|-] /)[0].trim()
 
@@ -331,18 +340,19 @@ export function jsonLdFor(route, lang) {
     const vid = videoObject(kase.video, L, desc)
     if (vid) blocks.push(vid)
   }
-  if (route === GUIDE_ROUTE) {
+  const guide = guideFor(route)
+  if (guide) {
     const [, desc] = ROUTES[route][L]
     blocks.push({
       '@context': 'https://schema.org', '@type': 'Article',
-      headline: plain(pickL(GUIDE.title, L)), description: desc,
+      headline: plain(pickL(guide.title, L)), description: desc,
       image: [DEFAULT_OG_IMAGE],
       url: urlFor(route, L), mainEntityOfPage: urlFor(route, L), inLanguage: HTML_LANG[L],
-      datePublished: GUIDE.published, dateModified: GUIDE.checked, version: GUIDE.version,
+      datePublished: guide.published, dateModified: guide.checked, version: guide.version,
       author: { '@type': 'Organization', '@id': `${BASE}/#organization`, name: 'enGo', url: BASE },
       publisher: { '@id': `${BASE}/#organization` },
       isPartOf: { '@id': `${BASE}${prefix}/#website` },
-      citation: GUIDE.checks.flatMap((c) => c.law || []).map((l) => ({ '@type': 'CreativeWork', name: pickL(l.label, L), url: l.href }))
+      citation: guide.checks.flatMap((c) => c.law || []).map((l) => ({ '@type': 'CreativeWork', name: pickL(l.label, L), url: l.href }))
     })
   }
   if (route === '/contact') {
@@ -405,7 +415,7 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 // #app; Vue's app.mount('#app') clears the container, so it is replaced on
 // hydration with no runtime code. Deliberately NOT display:none: hidden duplicate
 // text can be read as cloaking.
-const PF_STYLE = `  <style data-prerender>.pf{max-width:60ch;margin:0 auto;padding:24px;font-family:'Noto Sans TC',system-ui,sans-serif;color:#152939}.pf h1{white-space:pre-line}.pf ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px}.pf .pf-list{display:block}.pf .pf-list li{margin:0 0 8px}</style>`
+const PF_STYLE = `  <style data-prerender>.pf{max-width:60ch;margin:0 auto;padding:24px;font-family:'Noto Sans TC',system-ui,sans-serif;color:#152939}.pf h1{white-space:pre-line}.pf ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px}.pf .pf-list{display:block}.pf .pf-list li{margin:0 0 8px}.pf table{border-collapse:collapse}.pf th,.pf td{padding:6px 8px;text-align:left;vertical-align:top}</style>`
 const PF_LINKS = {
   zhCN: { nav: '网站导览', app: 'enGo智慧管家 App', shop: 'enGo 商城', phone: '电话 02-27510218，周一至周五 09:00-18:00', kb: '知识库' },
   zh: { nav: '網站導覽', app: 'enGo智慧管家 App', shop: 'enGo 商城', phone: '電話 02-27510218，週一至週五 09:00-18:00', kb: '知識庫' },
@@ -415,6 +425,10 @@ const PF_LINKS = {
 const sectionHtml = (sec) => {
   const parts = sec.h2 ? [`<h2>${esc(sec.h2)}</h2>`] : []
   for (const t of sec.ps || []) parts.push(`<p>${esc(t)}</p>`)
+  if (sec.table) {
+    const cells = (tag, row) => row.map((x, i) => (tag === 'td' && i === 0 ? `<th scope="row">${esc(x)}</th>` : `<${tag}${tag === 'th' ? ' scope="col"' : ''}>${esc(x)}</${tag}>`)).join('')
+    parts.push(`<table><caption>${esc(sec.table.caption)}</caption><thead><tr>${cells('th', sec.table.head)}</tr></thead><tbody>${sec.table.rows.map((r) => `<tr>${cells('td', r)}</tr>`).join('')}</tbody></table>`)
+  }
   if (sec.items && sec.items.length) parts.push(`<ul class="pf-list">${sec.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`)
   if (sec.links && sec.links.length) parts.push(`<ul class="pf-list">${sec.links.map((l) => `<li><a href="${esc(l.href)}">${esc(l.text)}</a></li>`).join('')}</ul>`)
   if (sec.p) parts.push(`<p>${esc(sec.p)}</p>`)

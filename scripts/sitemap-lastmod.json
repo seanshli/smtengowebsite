@@ -1,7 +1,7 @@
 {
   "/": {
     "date": "2026-12-29",
-    "hash": "ea9fecba7cf4e820"
+    "hash": "f2043085d1b2c29c"
   },
   "/core": {
     "date": "2026-12-24",
@@ -20,8 +20,8 @@
     "hash": "e5a03cdf57456cdd"
   },
   "/enviro": {
-    "date": "2026-11-25",
-    "hash": "cc9c18422ed62585"
+    "date": "2026-12-31",
+    "hash": "eff6da38f1d21fa9"
   },
   "/vision": {
     "date": "2026-10-18",
@@ -49,7 +49,15 @@
   },
   "/guides/choosing-community-system": {
     "date": "2026-12-29",
-    "hash": "00989c05369be6c4"
+    "hash": "16564b263e422d4a"
+  },
+  "/guides/fresh-air-and-dehumidifying": {
+    "date": "2026-12-31",
+    "hash": "0222f182d787285c"
+  },
+  "/guides/smart-home-renovation": {
+    "date": "2026-12-31",
+    "hash": "70e3f70f6add707f"
   },
   "/legal": {
     "date": "2026-12-20",
@@ -57,27 +65,27 @@
   },
   "/contact": {
     "date": "2026-12-29",
-    "hash": "e4c6b4a2de70893a"
+    "hash": "9f83c36eb5b2d42e"
   },
   "/solutions/home": {
-    "date": "2026-12-29",
-    "hash": "1d71379b22462a5f"
+    "date": "2026-12-31",
+    "hash": "223467756f867f60"
   },
   "/solutions/care": {
     "date": "2026-12-29",
-    "hash": "1d71379b22462a5f"
+    "hash": "223467756f867f60"
   },
   "/solutions/building": {
     "date": "2026-12-29",
-    "hash": "1d71379b22462a5f"
+    "hash": "223467756f867f60"
   },
   "/solutions/shop": {
     "date": "2026-12-29",
-    "hash": "1d71379b22462a5f"
+    "hash": "223467756f867f60"
   },
   "/solutions/integration": {
     "date": "2026-12-29",
-    "hash": "1d71379b22462a5f"
+    "hash": "223467756f867f60"
   },
   "/cases/5": {
     "date": "2026-12-25",

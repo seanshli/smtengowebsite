@@ -1,0 +1,683 @@
+{
+  "slug": "fresh-air-and-dehumidifying",
+  "version": "1.0",
+  "published": "2026-12-31",
+  "checked": "2026-12-31",
+  "title": {
+    "zh": "新風機、全熱交換器、新風除濕機\n差在哪裡？",
+    "zhCN": "新风机、全热交换器、新风除湿机\n差在哪里？",
+    "en": "Fresh air units, energy recovery ventilators and fresh air dehumidifiers: what is the difference?",
+    "ja": "給気換気機・全熱交換器・換気除湿機\n違いはどこにあるか",
+    "fr": "Ventilation simple, échangeur enthalpique ou déshumidificateur à air neuf : quelles différences ?",
+    "es": "Ventilación simple, intercambiador entálpico o deshumidificador con aire exterior: ¿en qué se diferencian?"
+  },
+  "lede": {
+    "zh": "三種設備都會把室外空氣送進室內。新風機負責引入與過濾；全熱交換器在換氣時交換熱與部分水氣，減少冷氣的負擔，但不等於除濕；新風除濕機則在換氣之外主動除濕。",
+    "zhCN": "三种设备都会把室外空气送进室内。新风机负责引入与过滤；全热交换器在换气时交换热与部分水气，减少冷气的负担，但不等于除湿；新风除湿机则在换气之外主动除湿。",
+    "en": "All three bring outdoor air indoors. A fresh air unit supplies and filters it. An energy recovery ventilator (ERV) also exchanges heat and some moisture, which eases the load on the air conditioner but is not dehumidifying. A fresh air dehumidifier ventilates and actively removes moisture.",
+    "ja": "三つとも外気を室内へ取り入れます。給気換気機は取り入れとろ過、全熱交換器は換気の際に熱と一部の水蒸気を交換して冷房の負担を減らしますが、除湿とは別です。換気除湿機は換気に加えて能動的に除湿します。",
+    "fr": "Les trois appareils amènent de l'air extérieur. La ventilation simple l'introduit et le filtre. L'échangeur enthalpique échange aussi la chaleur et une partie de l'humidité, ce qui allège la climatisation sans déshumidifier. Le déshumidificateur à air neuf ventile et retire activement l'humidité.",
+    "es": "Los tres introducen aire exterior. La ventilación simple lo introduce y lo filtra. El intercambiador entálpico también intercambia calor y parte de la humedad, lo que alivia el aire acondicionado pero no deshumidifica. El deshumidificador con aire exterior ventila y además extrae humedad."
+  },
+  "crumb": {
+    "zh": "選購指南",
+    "zhCN": "选购指南",
+    "en": "Guides",
+    "ja": "選び方ガイド",
+    "fr": "Guides",
+    "es": "Guías"
+  },
+  "sourceLabel": {
+    "zh": "依據",
+    "zhCN": "依据",
+    "en": "Source",
+    "ja": "根拠",
+    "fr": "Source",
+    "es": "Fuente"
+  },
+  "print": {
+    "zh": "列印這份指南",
+    "zhCN": "打印这份指南",
+    "en": "Print this guide",
+    "ja": "このガイドを印刷",
+    "fr": "Imprimer ce guide",
+    "es": "Imprimir esta guía"
+  },
+  "indexTitle": {
+    "zh": "本文重點",
+    "zhCN": "本文重点",
+    "en": "In this guide",
+    "ja": "このガイドの内容",
+    "fr": "Dans ce guide",
+    "es": "En esta guía"
+  },
+  "askLabel": {
+    "zh": "可以這樣問廠商",
+    "zhCN": "可以这样问厂商",
+    "en": "Questions for the vendor",
+    "ja": "業者への質問例",
+    "fr": "Questions au prestataire",
+    "es": "Preguntas para el proveedor"
+  },
+  "checks": [
+    {
+      "id": "compare",
+      "short": {
+        "zh": "三種比較",
+        "zhCN": "三种比较",
+        "en": "Comparison",
+        "ja": "三つの比較",
+        "fr": "Comparaison",
+        "es": "Comparación"
+      },
+      "title": {
+        "zh": "三種設備怎麼比較？",
+        "zhCN": "三种设备怎么比较？",
+        "en": "How do the three compare?",
+        "ja": "三つをどう比べるか",
+        "fr": "Comment les comparer ?",
+        "es": "¿Cómo se comparan?"
+      },
+      "body": {
+        "zh": "先看住家最困擾的是空氣悶、冷氣耗電，還是濕氣。各品牌對「新風機」的定義不完全相同，購買前以規格表上的功能為準。",
+        "zhCN": "先看住家最困扰的是空气闷、冷气耗电，还是湿气。各品牌对「新风机」的定义不完全相同，购买前以规格表上的功能为准。",
+        "en": "Start with the main problem at home: stale air, air-conditioning cost or damp. Brands use the term \"fresh air unit\" differently, so the specification sheet decides.",
+        "ja": "まず、空気のこもり、冷房の電気代、湿気のうち何が一番の悩みかを確かめます。名称の使い方はメーカーごとに異なるため、仕様書の機能で判断します。",
+        "fr": "Partir du problème principal : air vicié, coût de la climatisation ou humidité. Les marques n'emploient pas les mêmes termes ; la fiche technique fait foi.",
+        "es": "Conviene partir del problema principal: aire viciado, gasto del aire acondicionado o humedad. Cada marca usa los términos a su manera; decide la ficha técnica."
+      },
+      "table": {
+        "caption": {
+          "zh": "新風機、全熱交換器與新風除濕機的比較",
+          "zhCN": "新风机、全热交换器与新风除湿机的比较",
+          "en": "Fresh air unit, ERV and fresh air dehumidifier compared",
+          "ja": "給気換気機・全熱交換器・換気除湿機の比較",
+          "fr": "Comparaison des trois appareils",
+          "es": "Comparación de los tres equipos"
+        },
+        "head": {
+          "zh": [
+            "項目",
+            "新風機",
+            "全熱交換器",
+            "新風除濕機"
+          ],
+          "zhCN": [
+            "项目",
+            "新风机",
+            "全热交换器",
+            "新风除湿机"
+          ],
+          "en": [
+            "Item",
+            "Fresh air unit",
+            "Energy recovery ventilator",
+            "Fresh air dehumidifier"
+          ],
+          "ja": [
+            "項目",
+            "給気換気機",
+            "全熱交換器",
+            "換気除湿機"
+          ],
+          "fr": [
+            "Critère",
+            "Ventilation simple",
+            "Échangeur enthalpique",
+            "Déshumidificateur à air neuf"
+          ],
+          "es": [
+            "Aspecto",
+            "Ventilación simple",
+            "Intercambiador entálpico",
+            "Deshumidificador con aire exterior"
+          ]
+        },
+        "rows": [
+          {
+            "zh": [
+              "引入室外空氣",
+              "有",
+              "有",
+              "有"
+            ],
+            "zhCN": [
+              "引入室外空气",
+              "有",
+              "有",
+              "有"
+            ],
+            "en": [
+              "Brings in outdoor air",
+              "Yes",
+              "Yes",
+              "Yes"
+            ],
+            "ja": [
+              "外気の取り入れ",
+              "あり",
+              "あり",
+              "あり"
+            ],
+            "fr": [
+              "Apport d'air extérieur",
+              "Oui",
+              "Oui",
+              "Oui"
+            ],
+            "es": [
+              "Introduce aire exterior",
+              "Sí",
+              "Sí",
+              "Sí"
+            ]
+          },
+          {
+            "zh": [
+              "交換熱與水氣",
+              "一般沒有",
+              "有",
+              "依機型"
+            ],
+            "zhCN": [
+              "交换热与水气",
+              "一般没有",
+              "有",
+              "依机型"
+            ],
+            "en": [
+              "Exchanges heat and moisture",
+              "Usually no",
+              "Yes",
+              "Depends on the model"
+            ],
+            "ja": [
+              "熱と水蒸気の交換",
+              "通常なし",
+              "あり",
+              "機種による"
+            ],
+            "fr": [
+              "Échange chaleur et humidité",
+              "En général non",
+              "Oui",
+              "Selon le modèle"
+            ],
+            "es": [
+              "Intercambia calor y humedad",
+              "Normalmente no",
+              "Sí",
+              "Según el modelo"
+            ]
+          },
+          {
+            "zh": [
+              "主動除濕",
+              "沒有",
+              "沒有",
+              "有"
+            ],
+            "zhCN": [
+              "主动除湿",
+              "没有",
+              "没有",
+              "有"
+            ],
+            "en": [
+              "Actively dehumidifies",
+              "No",
+              "No",
+              "Yes"
+            ],
+            "ja": [
+              "能動的な除湿",
+              "なし",
+              "なし",
+              "あり"
+            ],
+            "fr": [
+              "Déshumidification active",
+              "Non",
+              "Non",
+              "Oui"
+            ],
+            "es": [
+              "Deshumidifica activamente",
+              "No",
+              "No",
+              "Sí"
+            ]
+          },
+          {
+            "zh": [
+              "施工重點",
+              "進氣開口與電源",
+              "進氣與排氣兩路風管",
+              "風管、排水與檢修空間"
+            ],
+            "zhCN": [
+              "施工重点",
+              "进气开口与电源",
+              "进气与排气两路风管",
+              "风管、排水与检修空间"
+            ],
+            "en": [
+              "Installation focus",
+              "Air inlet and power",
+              "Separate supply and exhaust ducts",
+              "Ducts, drainage and service access"
+            ],
+            "ja": [
+              "施工の要点",
+              "給気口と電源",
+              "給気と排気の二系統のダクト",
+              "ダクト、排水、点検スペース"
+            ],
+            "fr": [
+              "Points d'installation",
+              "Prise d'air et alimentation",
+              "Deux réseaux : soufflage et extraction",
+              "Conduits, évacuation d'eau et accès"
+            ],
+            "es": [
+              "Claves de instalación",
+              "Toma de aire y corriente",
+              "Conductos de impulsión y extracción",
+              "Conductos, desagüe y acceso técnico"
+            ]
+          },
+          {
+            "zh": [
+              "適合的情況",
+              "空氣悶，已有除濕設備",
+              "長時間開冷氣，同時要換氣",
+              "空氣悶又潮濕，想用一台處理"
+            ],
+            "zhCN": [
+              "适合的情况",
+              "空气闷，已有除湿设备",
+              "长时间开冷气，同时要换气",
+              "空气闷又潮湿，想用一台处理"
+            ],
+            "en": [
+              "Suits",
+              "Stale air, with a dehumidifier already in place",
+              "Long air-conditioning hours with ventilation",
+              "Stale and damp air, handled by one unit"
+            ],
+            "ja": [
+              "向いている場面",
+              "空気がこもり、除湿機は既にある",
+              "冷房を長時間使いながら換気したい",
+              "こもりと湿気を一台で解決したい"
+            ],
+            "fr": [
+              "Convient si",
+              "Air vicié, déshumidificateur déjà présent",
+              "Climatisation prolongée avec ventilation",
+              "Air vicié et humide, un seul appareil"
+            ],
+            "es": [
+              "Adecuado cuando",
+              "Aire viciado y ya hay deshumidificador",
+              "Muchas horas de aire acondicionado con ventilación",
+              "Aire viciado y húmedo, con un solo equipo"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "humidity",
+      "short": {
+        "zh": "換氣與除濕",
+        "zhCN": "换气与除湿",
+        "en": "Ventilation and damp",
+        "ja": "換気と除湿",
+        "fr": "Ventiler et déshumidifier",
+        "es": "Ventilar y deshumidificar"
+      },
+      "title": {
+        "zh": "裝了全熱交換器，還需要除濕機嗎？",
+        "zhCN": "装了全热交换器，还需要除湿机吗？",
+        "en": "Is a dehumidifier still needed with an ERV?",
+        "ja": "全熱交換器があれば除湿機は要らないか",
+        "fr": "Un échangeur enthalpique remplace-t-il un déshumidificateur ?",
+        "es": "¿El intercambiador entálpico sustituye al deshumidificador?"
+      },
+      "body": {
+        "zh": "潮濕的季節通常仍然需要。全熱交換器讓一部分水氣在進氣與排氣之間轉移，可以減少換氣帶進來的濕氣，但不會把室內的水排掉。天氣不熱、冷氣很少運轉時，室內濕度更容易升高。美國環保署建議室內相對濕度低於 60%，理想範圍是 30% 到 50%。",
+        "zhCN": "潮湿的季节通常仍然需要。全热交换器让一部分水气在进气与排气之间转移，可以减少换气带进来的湿气，但不会把室内的水排掉。天气不热、冷气很少运转时，室内湿度更容易升高。美国环保署建议室内相对湿度低于 60%，理想范围是 30% 到 50%。",
+        "en": "In humid seasons, usually yes. An ERV passes part of the moisture between the incoming and outgoing air, so ventilation adds less damp, but it does not drain water from the home. Humidity rises more easily in mild weather, when the air conditioner seldom runs. The US EPA advises keeping relative humidity below 60%, ideally between 30% and 50%.",
+        "ja": "湿度の高い季節には、通常は必要です。全熱交換器は給気と排気の間で水蒸気の一部を移すため、換気で入る湿気は減りますが、室内の水分を排出するわけではありません。冷房をあまり使わない時期は湿度が上がりやすくなります。米国環境保護庁は相対湿度60%未満、理想は30〜50%としています。",
+        "fr": "En saison humide, en général non. L'échangeur transfère une partie de l'humidité entre l'air entrant et l'air sortant : la ventilation apporte moins d'humidité, mais l'eau n'est pas évacuée du logement. L'humidité monte plus vite par temps doux, quand la climatisation tourne peu. L'EPA américaine conseille moins de 60 % d'humidité relative, idéalement entre 30 et 50 %.",
+        "es": "En temporada húmeda, normalmente no. El intercambiador traslada parte de la humedad entre el aire que entra y el que sale: la ventilación aporta menos humedad, pero no extrae agua de la vivienda. La humedad sube más con tiempo templado, cuando el aire acondicionado apenas funciona. La EPA de EE. UU. aconseja menos del 60 % de humedad relativa, idealmente entre 30 % y 50 %."
+      },
+      "ask": {
+        "zh": [
+          "規格表上的除濕能力，每天幾公升？在什麼溫濕度下測得？",
+          "梅雨季不開冷氣時，濕度可以維持在多少？"
+        ],
+        "zhCN": [
+          "规格表上的除湿能力，每天几公升？在什么温湿度下测得？",
+          "梅雨季不开冷气时，湿度可以维持在多少？"
+        ],
+        "en": [
+          "What is the rated dehumidifying capacity per day, and at what temperature and humidity?",
+          "What humidity can be held in the rainy season without air conditioning?"
+        ],
+        "ja": [
+          "仕様書の除湿能力は一日何リットルか。どの温湿度での値か。",
+          "梅雨時に冷房なしで、湿度をどこまで保てるか。"
+        ],
+        "fr": [
+          "Quelle capacité de déshumidification par jour, et à quelles conditions d'essai ?",
+          "Quelle humidité peut être maintenue à la saison des pluies sans climatisation ?"
+        ],
+        "es": [
+          "¿Qué capacidad de deshumidificación diaria tiene y en qué condiciones se midió?",
+          "¿Qué humedad se mantiene en época de lluvias sin aire acondicionado?"
+        ]
+      },
+      "law": [
+        {
+          "href": "https://bsesc.energy.gov/energy-basics/hvac-energy-recovery-ventilation",
+          "label": {
+            "zh": "美國能源部：熱回收換氣",
+            "zhCN": "美国能源部：热回收换气",
+            "en": "US Department of Energy: energy recovery ventilation",
+            "ja": "米国エネルギー省：熱回収換気",
+            "fr": "Département de l'Énergie des États-Unis : ventilation à récupération",
+            "es": "Departamento de Energía de EE. UU.: ventilación con recuperación"
+          }
+        },
+        {
+          "href": "https://basc.pnnl.gov/resource-guides/whole-house-ventilation-strategies-new-homes",
+          "label": {
+            "zh": "美國太平洋西北國家實驗室：全屋換氣指南",
+            "zhCN": "美国太平洋西北国家实验室：全屋换气指南",
+            "en": "Pacific Northwest National Laboratory: whole-house ventilation",
+            "ja": "米国パシフィック・ノースウエスト国立研究所：全館換気",
+            "fr": "Pacific Northwest National Laboratory : ventilation de la maison entière",
+            "es": "Pacific Northwest National Laboratory: ventilación de toda la casa"
+          }
+        },
+        {
+          "href": "https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home",
+          "label": {
+            "zh": "美國環保署：居家黴菌與濕氣",
+            "zhCN": "美国环保署：居家霉菌与湿气",
+            "en": "US EPA: mold, moisture and the home",
+            "ja": "米国環境保護庁：住まいのカビと湿気",
+            "fr": "EPA des États-Unis : moisissures et humidité",
+            "es": "EPA de EE. UU.: moho y humedad en el hogar"
+          }
+        }
+      ]
+    },
+    {
+      "id": "measure",
+      "short": {
+        "zh": "先量再決定",
+        "zhCN": "先量再决定",
+        "en": "Measure first",
+        "ja": "まず測る",
+        "fr": "Mesurer d'abord",
+        "es": "Medir primero"
+      },
+      "title": {
+        "zh": "怎麼知道家裡需要換氣？",
+        "zhCN": "怎么知道家里需要换气？",
+        "en": "How can a household tell that it needs ventilation?",
+        "ja": "換気が必要かどうかをどう見分けるか",
+        "fr": "Comment savoir si le logement manque de ventilation ?",
+        "es": "¿Cómo saber si hace falta ventilar?"
+      },
+      "body": {
+        "zh": "在臥室放一台二氧化碳偵測器，關門睡一晚再看數值。台灣的室內空氣品質標準是：二氧化碳八小時平均 1,000 ppm、甲醛一小時平均 0.08 ppm、PM2.5 二十四小時平均 35 μg/m³。這套標準適用於公告的公共場所，不是住宅的強制規定，但可以當作參考。",
+        "zhCN": "在卧室放一台二氧化碳侦测器，关门睡一晚再看数值。台湾的室内空气品质标准是：二氧化碳八小时平均 1,000 ppm、甲醛一小时平均 0.08 ppm、PM2.5 二十四小时平均 35 μg/m³。这套标准适用于公告的公共场所，不是住宅的强制规定，但可以当作参考。",
+        "en": "Place a carbon dioxide monitor in a bedroom, sleep with the door closed for one night and read the figures. Taiwan's indoor air quality standards are 1,000 ppm for carbon dioxide (8-hour average), 0.08 ppm for formaldehyde (1-hour average) and 35 μg/m³ for PM2.5 (24-hour average). They bind designated public places, not homes, but are a useful reference.",
+        "ja": "寝室に二酸化炭素の測定器を置き、ドアを閉めて一晩眠ったあとの数値を見ます。台湾の室内空気品質標準は、二酸化炭素が8時間平均1,000 ppm、ホルムアルデヒドが1時間平均0.08 ppm、PM2.5が24時間平均35 μg/m³です。対象は指定された公共の場所で、住宅への義務ではありませんが、目安になります。",
+        "fr": "Placer un capteur de CO₂ dans une chambre, dormir une nuit porte fermée, puis lire les valeurs. Les normes taïwanaises sont de 1 000 ppm pour le CO₂ (moyenne sur 8 h), 0,08 ppm pour le formaldéhyde (1 h) et 35 μg/m³ pour les PM2,5 (24 h). Elles visent des lieux publics désignés, pas les logements, mais servent de repère.",
+        "es": "Colocar un medidor de CO₂ en un dormitorio, dormir una noche con la puerta cerrada y leer los valores. Las normas de Taiwán son 1,000 ppm de CO₂ (promedio de 8 horas), 0.08 ppm de formaldehído (1 hora) y 35 μg/m³ de PM2.5 (24 horas). Obligan a lugares públicos designados, no a viviendas, pero sirven de referencia."
+      },
+      "law": [
+        {
+          "href": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=O0130005&flno=2",
+          "label": {
+            "zh": "室內空氣品質標準第 2 條",
+            "zhCN": "室内空气品质标准第 2 条",
+            "en": "Indoor Air Quality Standards, Art. 2 (Taiwan)",
+            "ja": "室内空気品質標準 第2条（台湾）",
+            "fr": "Normes de qualité de l'air intérieur, art. 2 (Taïwan)",
+            "es": "Normas de calidad del aire interior, art. 2 (Taiwán)"
+          }
+        },
+        {
+          "href": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=O0130001&flno=6",
+          "label": {
+            "zh": "室內空氣品質管理法第 6 條",
+            "zhCN": "室内空气品质管理法第 6 条",
+            "en": "Indoor Air Quality Act, Art. 6 (Taiwan)",
+            "ja": "室内空気品質管理法 第6条（台湾）",
+            "fr": "Loi sur la qualité de l'air intérieur, art. 6 (Taïwan)",
+            "es": "Ley de calidad del aire interior, art. 6 (Taiwán)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "space",
+      "short": {
+        "zh": "裝修前預留",
+        "zhCN": "装修前预留",
+        "en": "Before renovation",
+        "ja": "工事前の準備",
+        "fr": "Avant travaux",
+        "es": "Antes de la obra"
+      },
+      "title": {
+        "zh": "裝修前要先留哪些空間？",
+        "zhCN": "装修前要先留哪些空间？",
+        "en": "What has to be planned before renovation?",
+        "ja": "工事の前に何を確保しておくか",
+        "fr": "Que faut-il prévoir avant les travaux ?",
+        "es": "¿Qué hay que prever antes de la reforma?"
+      },
+      "body": {
+        "zh": "吊隱式設備要在天花板封板前決定。需要確認的有：天花板高度、風管走向、外牆開口、電源、排水坡度，以及更換濾網用的維修孔。在外牆開口之前，先查社區規約；規約對外牆變更另有限制時，要依規約辦理。",
+        "zhCN": "吊隐式设备要在天花板封板前决定。需要确认的有：天花板高度、风管走向、外墙开口、电源、排水坡度，以及更换滤网用的维修孔。在外墙开口之前，先查社区规约；规约对外墙变更另有限制时，要依规约办理。",
+        "en": "Ceiling-concealed equipment has to be decided before the ceiling is closed. Check ceiling height, duct routes, wall openings, power, drainage slope and an access panel for changing filters. Before opening an exterior wall, check the building's bylaws, which may restrict changes to the facade.",
+        "ja": "天井埋込型は、天井を閉じる前に決める必要があります。確認するのは、天井高、ダクトの経路、外壁の開口、電源、排水の勾配、フィルター交換用の点検口です。外壁に穴を開ける前に、管理規約に制限がないかを確かめます。",
+        "fr": "Un appareil encastré se décide avant la fermeture du plafond. À vérifier : hauteur de plafond, passage des conduits, percement du mur, alimentation, pente d'évacuation et trappe pour les filtres. Avant de percer une façade, consulter le règlement de copropriété, qui peut limiter ces modifications.",
+        "es": "Un equipo oculto en el techo se decide antes de cerrarlo. Hay que comprobar la altura, el recorrido de los conductos, la abertura en el muro, la corriente, la pendiente del desagüe y un registro para cambiar filtros. Antes de perforar la fachada, conviene revisar el reglamento de la comunidad, que puede limitar esos cambios."
+      },
+      "ask": {
+        "zh": [
+          "天花板最少要降多少？維修孔開在哪裡？",
+          "外牆需要開幾個孔、多大？排水接到哪裡？"
+        ],
+        "zhCN": [
+          "天花板最少要降多少？维修孔开在哪里？",
+          "外墙需要开几个孔、多大？排水接到哪里？"
+        ],
+        "en": [
+          "How far must the ceiling drop, and where is the access panel?",
+          "How many wall openings are needed, how large, and where does the water drain?"
+        ],
+        "ja": [
+          "天井は最低どれだけ下がるか。点検口はどこか。",
+          "外壁の穴はいくつ、どの大きさか。排水先はどこか。"
+        ],
+        "fr": [
+          "De combien faut-il abaisser le plafond, et où est la trappe ?",
+          "Combien de percements, de quel diamètre, et où s'évacue l'eau ?"
+        ],
+        "es": [
+          "¿Cuánto baja el techo y dónde queda el registro?",
+          "¿Cuántas perforaciones, de qué tamaño, y a dónde va el desagüe?"
+        ]
+      },
+      "law": [
+        {
+          "href": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0070118&flno=8",
+          "label": {
+            "zh": "公寓大廈管理條例第 8 條",
+            "zhCN": "公寓大厦管理条例第 8 条",
+            "en": "Condominium Administration Act, Art. 8 (Taiwan)",
+            "ja": "公寓大廈管理条例 第8条（台湾）",
+            "fr": "Loi sur les copropriétés, art. 8 (Taïwan)",
+            "es": "Ley de administración de condominios, art. 8 (Taiwán)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "short": {
+        "zh": "長期費用",
+        "zhCN": "长期费用",
+        "en": "Running cost",
+        "ja": "維持費",
+        "fr": "Coût dans la durée",
+        "es": "Costo a largo plazo"
+      },
+      "title": {
+        "zh": "除了機器價格，還要算什麼？",
+        "zhCN": "除了机器价格，还要算什么？",
+        "en": "What costs come after the purchase?",
+        "ja": "本体価格のほかに何がかかるか",
+        "fr": "Quels coûts après l'achat ?",
+        "es": "¿Qué costos hay después de la compra?"
+      },
+      "body": {
+        "zh": "把三年的費用列在一起比較：濾網更換、用電、風管清潔與維修。臥室附近的設備也要看噪音值，並確認是在哪一段風量測得。",
+        "zhCN": "把三年的费用列在一起比较：滤网更换、用电、风管清洁与维修。卧室附近的设备也要看噪音值，并确认是在哪一段风量测得。",
+        "en": "Compare three years together: filters, electricity, duct cleaning and repairs. For equipment near bedrooms, check the noise level and the fan speed at which it was measured.",
+        "ja": "三年分をまとめて比べます。フィルター交換、電気代、ダクト清掃、修理です。寝室の近くに置く場合は、騒音値と、それがどの風量での値かも確認します。",
+        "fr": "Comparer sur trois ans : filtres, électricité, nettoyage des conduits et réparations. Près des chambres, vérifier le niveau sonore et le débit auquel il a été mesuré.",
+        "es": "Comparar tres años completos: filtros, electricidad, limpieza de conductos y reparaciones. Cerca de los dormitorios, revisar el nivel de ruido y a qué caudal se midió."
+      },
+      "ask": {
+        "zh": [
+          "濾網多久更換一次？一組多少錢？自己可以換嗎？",
+          "睡眠風量的噪音是幾分貝？"
+        ],
+        "zhCN": [
+          "滤网多久更换一次？一组多少钱？自己可以换吗？",
+          "睡眠风量的噪音是几分贝？"
+        ],
+        "en": [
+          "How often are filters replaced, at what price, and can residents change them?",
+          "What is the noise level at the night setting?"
+        ],
+        "ja": [
+          "フィルターの交換時期と価格は。自分で交換できるか。",
+          "就寝時の風量で騒音は何デシベルか。"
+        ],
+        "fr": [
+          "À quelle fréquence et à quel prix changer les filtres ? Est-ce faisable soi-même ?",
+          "Quel niveau sonore en mode nuit ?"
+        ],
+        "es": [
+          "¿Cada cuánto y a qué precio se cambian los filtros? ¿Puede hacerlo el residente?",
+          "¿Qué nivel de ruido tiene en modo nocturno?"
+        ]
+      }
+    }
+  ],
+  "start": {
+    "title": {
+      "zh": "怎麼開始",
+      "zhCN": "怎么开始",
+      "en": "Where to start",
+      "ja": "始め方",
+      "fr": "Par où commencer",
+      "es": "Cómo empezar"
+    },
+    "steps": {
+      "zh": [
+        "量一週的二氧化碳與濕度，記下最悶與最潮濕的時段。",
+        "請設計師在平面圖上標出天花板高度與可以開口的外牆。",
+        "帶著數據與平面圖，請兩到三家廠商提出做法與三年費用。"
+      ],
+      "zhCN": [
+        "量一周的二氧化碳与湿度，记下最闷与最潮湿的时段。",
+        "请设计师在平面图上标出天花板高度与可以开口的外墙。",
+        "带着数据与平面图，请两到三家厂商提出做法与三年费用。"
+      ],
+      "en": [
+        "Record carbon dioxide and humidity for a week, noting the stalest and dampest hours.",
+        "Ask the designer to mark ceiling heights and possible wall openings on the floor plan.",
+        "Take the readings and plan to two or three vendors, and ask for a proposal with three-year cost."
+      ],
+      "ja": [
+        "一週間、二酸化炭素と湿度を測り、最もこもる時間と湿る時間を記録する。",
+        "設計者に、天井高と開口できる外壁を図面へ記入してもらう。",
+        "数値と図面を二、三社に渡し、方法と三年間の費用を出してもらう。"
+      ],
+      "fr": [
+        "Relever le CO₂ et l'humidité pendant une semaine et noter les heures les plus critiques.",
+        "Faire indiquer sur le plan les hauteurs de plafond et les murs à percer.",
+        "Soumettre relevés et plan à deux ou trois entreprises, avec le coût sur trois ans."
+      ],
+      "es": [
+        "Medir CO₂ y humedad durante una semana y anotar las peores horas.",
+        "Pedir al diseñador que marque en el plano alturas de techo y muros perforables.",
+        "Llevar datos y plano a dos o tres proveedores y pedir propuesta con costo a tres años."
+      ]
+    }
+  },
+  "engo": {
+    "to": "/product",
+    "title": {
+      "zh": "enGo 目前提供什麼",
+      "zhCN": "enGo 目前提供什么",
+      "en": "What enGo offers today",
+      "ja": "enGo が現在提供しているもの",
+      "fr": "Ce qu'enGo propose aujourd'hui",
+      "es": "Qué ofrece enGo hoy"
+    },
+    "body": {
+      "zh": "合作夥伴米多力的吊隱式新風除濕機，整合新風、清淨與除濕，自然排水，並可依二氧化碳濃度自動換氣。搭配 6合1 空氣品質偵測器，由 enGo 牆掛平板與手機 App 控制。機型與價格依坪數與現場條件規劃，請洽專人。",
+      "zhCN": "合作伙伴米多力的吊隐式新风除湿机，集成新风、清净与除湿，自然排水，并可依二氧化碳浓度自动换气。搭配 6合1 空气品质侦测器，由 enGo 墙挂平板与手机 App 控制。机型与价格依坪数与现场条件规划，请洽专人。",
+      "en": "The ceiling-concealed fresh air dehumidifier from partner MEDOLE combines fresh air, purification and dehumidifying, drains by gravity and can ventilate automatically according to carbon dioxide. With a 6-in-1 air quality sensor, it is controlled from the enGo wall tablet and phone app. Model and price depend on floor area and site conditions; the enGo team can advise.",
+      "ja": "提携先 MEDOLE の天井埋込型換気除湿機は、換気・清浄・除湿を一台にまとめ、自然排水で、二酸化炭素濃度に応じた自動換気に対応します。6-in-1 空気質センサーと合わせ、enGo の壁掛けタブレットとスマートフォンアプリで操作します。機種と価格は面積と現場の条件によるため、担当者が案内します。",
+      "fr": "Le déshumidificateur à air neuf encastré du partenaire MEDOLE réunit air neuf, purification et déshumidification, avec évacuation par gravité et ventilation automatique selon le CO₂. Associé à un capteur 6-en-1, il se pilote depuis la tablette murale et l'application enGo. Le modèle et le prix dépendent de la surface et du chantier ; l'équipe enGo renseigne.",
+      "es": "El deshumidificador con aire exterior oculto en techo del socio MEDOLE reúne aire exterior, purificación y deshumidificación, con desagüe por gravedad y ventilación automática según el CO₂. Con un sensor 6 en 1, se controla desde la tableta de pared y la app de enGo. El modelo y el precio dependen de la superficie y la obra; el equipo de enGo asesora."
+    },
+    "more": {
+      "zh": "看產品介紹",
+      "zhCN": "看产品介绍",
+      "en": "See the product",
+      "ja": "製品を見る",
+      "fr": "Voir le produit",
+      "es": "Ver el producto"
+    },
+    "contact": {
+      "zh": "詢問規劃",
+      "zhCN": "询问规划",
+      "en": "Ask for planning advice",
+      "ja": "相談する",
+      "fr": "Demander conseil",
+      "es": "Pedir asesoría"
+    }
+  },
+  "note": {
+    "zh": "室內空氣品質標準以全國法規資料庫公布的現行版本為準。本文為一般資訊，實際選型與施工請由專業人員依現場判斷。",
+    "zhCN": "室内空气品质标准以全国法规数据库公布的现行版本为准。本文为一般信息，实际选型与施工请由专业人员依现场判断。",
+    "en": "The current text in the Laws & Regulations Database of Taiwan prevails. This is general information; selection and installation should be judged on site by qualified professionals.",
+    "ja": "基準は全国法規資料庫の現行版によります。本稿は一般的な情報であり、機種選定と施工は現場で専門家が判断します。",
+    "fr": "Le texte en vigueur de la base juridique de Taïwan fait foi. Informations générales ; le choix et la pose relèvent de professionnels sur place.",
+    "es": "Prevalece el texto vigente en la base de datos legal de Taiwán. Información general; la selección y la instalación corresponden a profesionales en el lugar."
+  },
+  "edition": {
+    "zh": "換氣與除濕設備指南 · 第 1.0 版 · 2026 年 12 月",
+    "zhCN": "换气与除湿设备指南 · 第 1.0 版 · 2026 年 12 月",
+    "en": "Ventilation and dehumidifying guide · Version 1.0 · December 2026",
+    "ja": "換気・除湿ガイド · 第1.0版 · 2026年12月",
+    "fr": "Guide ventilation et humidité · Version 1.0 · Décembre 2026",
+    "es": "Guía de ventilación y humedad · Versión 1.0 · Diciembre de 2026"
+  },
+  "area": "home"
+}

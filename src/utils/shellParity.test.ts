@@ -81,9 +81,9 @@ describe('shell content is real and substantial', () => {
   })
   // Readers without JavaScript got one tagline on the seven About pages (search review 2026-12-25).
   const squash = (el: Element | null) => (el?.textContent ?? '').replace(/\s+/g, '')
-  it.each(['/guides/choosing-community-system', '/core', '/brand', '/mission', '/team', '/enviro', '/vision', '/ecosystem'].flatMap((r) => (LANGS as string[]).map((l) => [r, l])))('%s [%s]: the shell carries the page body, and only text the page shows', async (route: string, lang: string) => {
+  it.each(['/guides/choosing-community-system', '/guides/fresh-air-and-dehumidifying', '/guides/smart-home-renovation', '/core', '/brand', '/mission', '/team', '/enviro', '/vision', '/ecosystem'].flatMap((r) => (LANGS as string[]).map((l) => [r, l])))('%s [%s]: the shell carries the page body, and only text the page shows', async (route: string, lang: string) => {
     const doc = shellDoc(route, lang)
-    const bits = [...doc.querySelectorAll('section h2, section p, section .pf-list li')].map((e) => squash(e))
+    const bits = [...doc.querySelectorAll('section h2, section p, section .pf-list li, section caption, section th, section td')].map((e) => squash(e))
     expect(bits.length).toBeGreaterThanOrEqual(4)
     expect(bits.every(Boolean)).toBe(true)
     const w = await mountAt(`${(PREFIXES as Record<string, string>)[lang]}${route}`, lang)

@@ -10,6 +10,7 @@ export const jaLocale = {
     tutorialSubtitle: 'enGoでスマートライフをより快適に',
     faqTitle: 'よくあるご質問',
     watchTutorials: '全ての動画チュートリアルを見る',
+    moreGuides: 'ほかのガイド',
     videoGuideDesc: '製品の使用方法とスマートシーンの詳細なビデオガイド',
     designExamplesTitle: 'デザイン例',
     designExamplesDesc: 'AIスマートホームのデザインインスピレーションと例を探索する',
@@ -76,6 +77,14 @@ export const jaLocale = {
         guideCommunitySystem: {
           title: 'マンション管理システムの選び方：先に確認したい七つのこと | enGo',
           description: 'データの帰属、居住者の個人情報、既存設備との連携、三年間の総額。管理委員会が業者にそのまま聞ける質問をまとめた、印刷できる確認リストです。'
+        },
+        guideFreshAir: {
+          title: '給気換気機・全熱交換器・換気除湿機の違いを比較 | enGo',
+          description: '換気、熱の交換、除湿。三つの設備の役割を一つの表で比べ、工事前に確保する空間と、業者にそのまま聞ける質問をまとめました。'
+        },
+        guideRenovation: {
+          title: 'リフォーム前のスマートホーム計画：配線工事の前に決める6項目 | enGo',
+          description: '中性線、LAN 配線、カーテンの電源、通信規格。Matter・Zigbee・Wi-Fi・赤外線の比較表と、設計者への質問をまとめたガイドです。'
         },
         legal: {
           title: '法務文書センター | 利用規約・プライバシー・返品と保証',

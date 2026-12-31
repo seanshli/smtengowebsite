@@ -39,6 +39,8 @@
             <router-link :to="{ path: '/tutorial', hash: '#faq' }">{{ $t('faqTitle') }}</router-link>
             <router-link to="/cases">{{ $t('casesTitle') }}</router-link>
             <router-link to="/guides/choosing-community-system">{{ tx('社區系統選購指南', '社区系统选购指南', 'System buying guide', { ja: 'システム選び方ガイド', fr: 'Guide de choix', es: 'Guía de compra' }) }}</router-link>
+            <router-link to="/guides/smart-home-renovation">{{ tx('裝修前智慧家居規劃', '装修前智慧家居规划', 'Smart home renovation', { ja: 'リフォーム前の計画', fr: 'Rénovation connectée', es: 'Reforma inteligente' }) }}</router-link>
+            <router-link to="/guides/fresh-air-and-dehumidifying">{{ tx('換氣與除濕設備比較', '换气与除湿设备比较', 'Ventilation and damp', { ja: '換気と除湿の比較', fr: 'Ventilation et humidité', es: 'Ventilación y humedad' }) }}</router-link>
             <router-link to="/contact">{{ $t('footer.contactUs') }}</router-link>
             <router-link to="/login">{{ $t('login') }}</router-link>
           </div>

@@ -54,6 +54,9 @@
           <router-link to="/contact" class="ap-link">
             {{ tx('與我們聊聊您的空間', '与我们聊聊您的空间', 'Talk to us about your space', { ja: 'ご自宅・ご利用空間についてご相談ください', fr: 'Parlez-nous de votre espace', es: 'Cuéntenos sobre su espacio' }) }}
           </router-link>
+          <router-link to="/guides/fresh-air-and-dehumidifying" class="ap-link">
+            {{ tx('比較換氣與除濕設備', '比较换气与除湿设备', 'Compare ventilation and dehumidifying', { ja: '換気と除湿の設備を比べる', fr: 'Comparer ventilation et déshumidification', es: 'Comparar ventilación y deshumidificación' }) }}
+          </router-link>
         </div>
       </div>
     </div>

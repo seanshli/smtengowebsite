@@ -208,7 +208,7 @@ describe('/zh-cn shells', () => {
   })
 
   it.each(routes)('%s: zh-cn title and description come from the zhCN locale and are free of Traditional-only characters', (route) => {
-    const key = route === '/' ? 'home' : route.startsWith('/guides/') ? 'guideCommunitySystem' : route.slice(1)
+    const key = route === '/' ? 'home' : ({ '/guides/choosing-community-system': 'guideCommunitySystem', '/guides/fresh-air-and-dehumidifying': 'guideFreshAir', '/guides/smart-home-renovation': 'guideRenovation' } as Record<string, string>)[route] ?? route.slice(1)
     const [title, desc] = (ROUTES as any)[route].zhCN as [string, string]
     // Solution pages are titled from src/data/solutions.json (see seoParity.test.ts), not seo.*.
     if (!route.startsWith('/solutions/')) {

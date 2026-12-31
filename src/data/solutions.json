@@ -298,6 +298,33 @@
         "ja": "スマートホーム：タブレット、アプリ、コミュニティ | enGo HMS",
         "fr": "Maison connectée : tablette, application et résidence | enGo HMS",
         "es": "Hogar inteligente: tableta, app y comunidad | enGo HMS"
+      },
+      "guide": {
+        "to": "/guides/smart-home-renovation",
+        "title": {
+          "zh": "準備裝修？水電施工前先決定六件事",
+          "zhCN": "准备装修？水电施工前先决定六件事",
+          "en": "Renovating? Six decisions before the wiring starts",
+          "ja": "リフォーム前に決めたい六つのこと",
+          "fr": "Des travaux en vue ? Six décisions avant l'électricité",
+          "es": "¿Va a haber reforma? Seis decisiones previas"
+        },
+        "body": {
+          "zh": "中性線、網路線、窗簾電源與通訊協定：一份可以帶去和設計師、水電討論的清單。",
+          "zhCN": "中性线、网络线、窗帘电源与通信协定：一份可以带去和设计师、水电讨论的清单。",
+          "en": "Neutral wires, network cables, curtain power and protocols: a list to take to the designer and electrician.",
+          "ja": "中性線、LAN 配線、カーテンの電源、通信規格。設計者や電気工事業者との打ち合わせに使える一覧です。",
+          "fr": "Neutre, câblage réseau, alimentation des rideaux et protocoles : une liste à présenter au décorateur et à l'électricien.",
+          "es": "Neutro, red, corriente para cortinas y protocolos: una lista para llevar al diseñador y al electricista."
+        },
+        "action": {
+          "zh": "看規劃指南",
+          "zhCN": "看规划指南",
+          "en": "Read the guide",
+          "ja": "ガイドを読む",
+          "fr": "Lire le guide",
+          "es": "Leer la guía"
+        }
       }
     },
     {
