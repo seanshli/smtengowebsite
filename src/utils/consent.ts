@@ -2,7 +2,16 @@
 // to run before GTM loads); this module only records the visitor's answer and
 // tells Google about it.
 
+import { isInternalTraffic } from './siteTracking'
+
 export type ConsentChoice = 'granted' | 'denied'
+
+/**
+ * dataLayer event sent when a visitor accepts. The LINE and Meta tags need ad_storage consent, and
+ * their page-load trigger has already passed by the time someone accepts, so without this signal a
+ * first-visit accept is only counted after a reload (measured on the live site 2026-12-31).
+ */
+export const CONSENT_GRANTED_EVENT = 'cookie_consent_granted'
 
 const KEY = 'cookieConsent'
 const LEGACY_KEY = 'acceptCookie' // pre-consent-mode banner
@@ -41,4 +50,9 @@ export const setConsent = (choice: ConsentChoice): void => {
     personalization_storage: choice,
     security_storage: 'granted'
   })
+
+  // After the update above, so GTM already sees the new state when the trigger runs.
+  if (choice === 'granted' && !isInternalTraffic()) {
+    ;(window as any).dataLayer?.push({ event: CONSENT_GRANTED_EVENT })
+  }
 }
