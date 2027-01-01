@@ -93,6 +93,14 @@ export const frLocale = {
       title: 'Choisir un logiciel de gestion de résidence : 7 questions | enGo',
       description: 'Propriété des données, vie privée des résidents, équipements en place, coût sur trois ans : sept questions à poser à tout prestataire, à imprimer pour le conseil.'
     },
+    guideFreshAir: {
+      title: 'Ventilation, échangeur enthalpique, déshumidificateur : comparatif | enGo',
+      description: 'Ce qui distingue trois appareils à air neuf en climat humide : un tableau comparatif, les espaces à prévoir et les questions à poser au prestataire.'
+    },
+    guideRenovation: {
+      title: 'Maison connectée et rénovation : 6 décisions avant l\'électricité | enGo',
+      description: 'Neutre, câblage réseau, alimentation des rideaux et protocoles : six décisions avant les travaux, avec un comparatif Matter, Zigbee, Wi-Fi et infrarouge.'
+    },
     legal: {
       title: 'Centre juridique | Conditions, confidentialité, retours et garantie',
       description: 'Tous les documents juridiques pour les clients de la boutique, les foyers, les promoteurs et les partenaires, en chinois traditionnel et en anglais.'
@@ -278,6 +286,7 @@ export const frLocale = {
   tutorialSubtitle: 'Optimisez votre vie intelligente avec enGo',
   faqTitle: 'Foire Aux Questions',
   watchTutorials: 'Voir tous les tutoriels vidéo',
+  moreGuides: 'Autres guides',
   videoGuideDesc: 'Guides vidéo détaillés pour l\'utilisation des produits et les scènes intelligentes',
   designExamplesTitle: 'Exemples de conception',
   designExamplesDesc: 'Explorez des inspirations et des exemples de conception pour les maisons intelligentes IA',

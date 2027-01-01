@@ -2,7 +2,7 @@
 
 品牌名稱統一為 enGo（各語系相同）；「enGo智管家」是早期名稱，指的是同一個品牌。
 
-公司：智管家科技股份有限公司（英文名稱 Smart enGo Home Technology Corp.）。最後更新：2026-12-29。
+公司：智管家科技股份有限公司（英文名稱 Smart enGo Home Technology Corp.）。最後更新：2026-12-31。
 
 > enGo 是住家與社區合一的智慧生活系統：一台牆掛平板＋手機 App（enGo智慧管家）＋雲端服務，同時管理家裡的照明、插座、窗簾、空調、感測器、攝影機，以及社區的公告、報修、公設預約、包裹通知。由智管家科技股份有限公司（台北）提供。
 
@@ -30,6 +30,8 @@
 ## 選購指南
 
 - [社區物業系統怎麼選？先問這七件事](https://www.smtengo.com/guides/choosing-community-system)：給管委會與物業的檢查清單，涵蓋資料歸屬與移交、住戶個資、使用者體驗、物業工作量、會議紀錄與帳目、現有設備整合、三年總費用；引用公寓大廈管理條例第 20、35、36 條與個人資料保護法施行細則第 8 條。英文 /en/guides/choosing-community-system，簡體中文 /zh-cn/guides/choosing-community-system。
+- [裝修前的智慧家居規劃：水電施工前先決定六件事](https://www.smtengo.com/guides/smart-home-renovation)：給新成屋與老屋裝修的規劃清單，涵蓋生活情境、開關中性線、網路線、通訊協定（附 Matter、Zigbee、Wi-Fi、紅外線比較表）、預留位置、斷網與交接；引用電業法第 59 條與連接標準聯盟的 Matter 說明。英文 /en/guides/smart-home-renovation，簡體中文 /zh-cn/guides/smart-home-renovation。
+- [新風機、全熱交換器、新風除濕機差在哪裡？](https://www.smtengo.com/guides/fresh-air-and-dehumidifying)：三種換氣設備的比較表、換氣與除濕的差別、台灣室內空氣品質標準（二氧化碳、甲醛、PM2.5）、裝修前預留空間與三年費用。英文 /en/guides/fresh-air-and-dehumidifying，簡體中文 /zh-cn/guides/fresh-air-and-dehumidifying。
 
 ## 案例（過往實作紀錄；住宅不具名）
 

@@ -10,6 +10,7 @@ export const enLocale = {
   tutorialSubtitle: 'Empowering your smart life with enGo',
   faqTitle: 'Frequently Asked Questions',
   watchTutorials: 'Watch Full Video Tutorials',
+  moreGuides: 'More guides',
   videoGuideDesc: 'Detailed video guides for product usage and smart scenes',
   designExamplesTitle: 'Design Examples',
   designExamplesDesc: 'Explore design inspirations and examples for AI smart homes',
@@ -76,6 +77,14 @@ export const enLocale = {
     guideCommunitySystem: {
       title: 'Choosing a Community Management System in Taiwan | enGo Guide',
       description: 'Seven questions for a management committee before choosing a system: data ownership, residents\' privacy, existing equipment and three-year cost. A printable checklist.'
+    },
+    guideFreshAir: {
+      title: 'Fresh Air Units, ERVs and Dehumidifiers Compared | enGo Guide',
+      description: 'What separates a fresh air unit, an energy recovery ventilator and a fresh air dehumidifier in a humid climate, with a comparison table and questions for vendors.'
+    },
+    guideRenovation: {
+      title: 'Smart Home Planning Before Renovation: 6 Decisions | enGo Guide',
+      description: 'Neutral wires, network cables, curtain power and protocols: six decisions to make before electrical work, with a Matter, Zigbee, Wi-Fi and infrared comparison.'
     },
     legal: {
       title: 'Legal Center | Terms, Privacy, Returns & Warranty',

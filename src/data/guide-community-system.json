@@ -525,6 +525,7 @@
     }
   },
   "engo": {
+    "to": "/solutions/building",
     "title": {
       "zh": "enGo 目前做到哪裡",
       "zhCN": "enGo 目前做到哪里",
@@ -573,5 +574,6 @@
     "ja": "マンション管理システム選び方ガイド · 第1.0版 · 2026年12月",
     "fr": "Guide d'achat logiciel de résidence · Version 1.0 · Décembre 2026",
     "es": "Guía de compra de sistemas para comunidades · Versión 1.0 · Diciembre de 2026"
-  }
+  },
+  "area": "building"
 }

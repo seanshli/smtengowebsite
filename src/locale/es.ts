@@ -10,6 +10,7 @@ export const esLocale = {
   tutorialSubtitle: 'Empoderando tu vida inteligente con enGo',
   faqTitle: 'Preguntas Frecuentes',
   watchTutorials: 'Ver Tutoriales en Video Completo',
+  moreGuides: 'Más guías',
   videoGuideDesc: 'Guías de video detalladas para el uso de productos y escenas inteligentes',
   designExamplesTitle: 'Ejemplos de Diseño',
   designExamplesDesc: 'Explora inspiraciones y ejemplos de diseño para hogares inteligentes AI',
@@ -76,6 +77,14 @@ export const esLocale = {
     guideCommunitySystem: {
       title: 'Cómo elegir un sistema de gestión para comunidades | enGo',
       description: 'Propiedad de los datos, privacidad, equipos actuales y costo a tres años: siete preguntas para cualquier proveedor, en una lista que se puede imprimir.'
+    },
+    guideFreshAir: {
+      title: 'Ventilación, intercambiador entálpico y deshumidificador: comparación | enGo',
+      description: 'En qué se diferencian tres equipos de aire exterior en clima húmedo: tabla comparativa, espacios que prever y preguntas para el proveedor.'
+    },
+    guideRenovation: {
+      title: 'Hogar inteligente y reforma: 6 decisiones previas | enGo',
+      description: 'Neutro, red, corriente para cortinas y protocolos: seis decisiones antes de la obra eléctrica, con una comparación de Matter, Zigbee, Wi-Fi e infrarrojos.'
     },
     legal: {
       title: 'Centro legal | Términos, privacidad, devoluciones y garantía',

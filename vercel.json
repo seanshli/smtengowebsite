@@ -176,6 +176,14 @@
             "destination": "/guides/choosing-community-system/index.html"
         },
         {
+            "source": "/guides/fresh-air-and-dehumidifying",
+            "destination": "/guides/fresh-air-and-dehumidifying/index.html"
+        },
+        {
+            "source": "/guides/smart-home-renovation",
+            "destination": "/guides/smart-home-renovation/index.html"
+        },
+        {
             "source": "/en",
             "destination": "/en/index.html"
         },
@@ -230,6 +238,14 @@
         {
             "source": "/en/guides/choosing-community-system",
             "destination": "/en/guides/choosing-community-system/index.html"
+        },
+        {
+            "source": "/en/guides/fresh-air-and-dehumidifying",
+            "destination": "/en/guides/fresh-air-and-dehumidifying/index.html"
+        },
+        {
+            "source": "/en/guides/smart-home-renovation",
+            "destination": "/en/guides/smart-home-renovation/index.html"
         },
         {
             "source": "/zh-cn",
@@ -288,6 +304,14 @@
             "destination": "/zh-cn/guides/choosing-community-system/index.html"
         },
         {
+            "source": "/zh-cn/guides/fresh-air-and-dehumidifying",
+            "destination": "/zh-cn/guides/fresh-air-and-dehumidifying/index.html"
+        },
+        {
+            "source": "/zh-cn/guides/smart-home-renovation",
+            "destination": "/zh-cn/guides/smart-home-renovation/index.html"
+        },
+        {
             "source": "/login",
             "destination": "/index.html"
         },
@@ -321,6 +345,15 @@
         }
     ],
     "headers": [
+        {
+            "source": "/(login|success|display|admin|admin/.*)",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex"
+                }
+            ]
+        },
         {
             "source": "/(.*)",
             "headers": [

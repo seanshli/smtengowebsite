@@ -10,6 +10,7 @@ export const zhCNLocale = {
   tutorialSubtitle: 'enGo，启动您的智慧生活',
   faqTitle: '常见问题',
   watchTutorials: '观看完整影片教学',
+  moreGuides: '其他指南',
   videoGuideDesc: '关于产品使用与智慧场景的详细影音指南',
   designExamplesTitle: '设计范例',
   designExamplesDesc: '探索 AI 智慧家居的设计灵感与范例',
@@ -77,6 +78,14 @@ export const zhCNLocale = {
     guideCommunitySystem: {
       title: '社区物业管理系统怎么选？管委会先问这 7 件事 | enGo',
       description: '管委会与物业挑选社区管理系统时，先确认数据归属、住户个资、现有门禁与对讲能否整合，以及三年总费用。附可以直接问厂商的问题，可打印带去开会。'
+    },
+    guideFreshAir: {
+      title: '新风机、全热交换器、新风除湿机差在哪？三种比较表 | enGo',
+      description: '新风机负责换气，全热交换器减少冷气负担，新风除湿机再加上除湿。用一张表比较三种设备，并列出装修前要预留的空间与可以直接问厂商的问题。'
+    },
+    guideRenovation: {
+      title: '装修前的智慧家居规划：水电施工前先决定 6 件事 | enGo',
+      description: '新成屋或老屋装修想做智慧家居，先确认中性线、网线、窗帘电源与通信协议。附 Matter、Zigbee、Wi-Fi、红外线比较表，以及给设计师的问题。'
     },
     legal: {
       title: '法务文件中心 | 服务条款、隐私权政策、退货与保固政策',

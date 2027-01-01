@@ -15,7 +15,7 @@ import { pickField } from '../composables/useLocaleText'
 // either (found 2026-11-05: /product shell vs runtime title). The shell strings
 // are the source of truth; the locale files must match them exactly.
 const LOCALES: Record<string, any> = { zh: zhLocale, zhCN: zhCNLocale, en: enLocale }
-const SEO_KEYS: Record<string, string> = { '/': 'home', '/guides/choosing-community-system': 'guideCommunitySystem' }
+const SEO_KEYS: Record<string, string> = { '/': 'home', '/guides/choosing-community-system': 'guideCommunitySystem', '/guides/fresh-air-and-dehumidifying': 'guideFreshAir', '/guides/smart-home-renovation': 'guideRenovation' }
 const seoKey = (route: string) => SEO_KEYS[route] ?? route.slice(1)
 
 describe('prerendered shells and runtime seo.* agree', () => {
